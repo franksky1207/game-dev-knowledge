@@ -1,0 +1,173 @@
+{
+  "seedBase": 20270102,
+  "framesPerScenario": 96,
+  "gap": 0.012,
+  "slotStep": [
+    0.152,
+    0.192
+  ],
+  "result": [
+    {
+      "scenario": "center-8",
+      "actors": 8,
+      "frames": 96,
+      "baselinePairs": 3456,
+      "baselineOut": 0,
+      "stateless": {
+        "totalUnplaced": 0,
+        "unplacedFrames": 0,
+        "maxUnplaced": 0,
+        "violatingPairs": 0,
+        "outOfBounds": 0,
+        "reassignedSurvivors": 89,
+        "enterExitSlot": 31,
+        "candidateTests": 3897
+      },
+      "retained": {
+        "totalUnplaced": 0,
+        "unplacedFrames": 0,
+        "maxUnplaced": 0,
+        "violatingPairs": 0,
+        "outOfBounds": 0,
+        "reassignedSurvivors": 0,
+        "enterExitSlot": 31,
+        "candidateTests": 894
+      }
+    },
+    {
+      "scenario": "center-18",
+      "actors": 18,
+      "frames": 96,
+      "baselinePairs": 16416,
+      "baselineOut": 0,
+      "stateless": {
+        "totalUnplaced": 0,
+        "unplacedFrames": 0,
+        "maxUnplaced": 0,
+        "violatingPairs": 0,
+        "outOfBounds": 0,
+        "reassignedSurvivors": 228,
+        "enterExitSlot": 31,
+        "candidateTests": 20745
+      },
+      "retained": {
+        "totalUnplaced": 0,
+        "unplacedFrames": 0,
+        "maxUnplaced": 0,
+        "violatingPairs": 0,
+        "outOfBounds": 0,
+        "reassignedSurvivors": 0,
+        "enterExitSlot": 31,
+        "candidateTests": 2213
+      }
+    },
+    {
+      "scenario": "left-edge-12",
+      "actors": 12,
+      "frames": 96,
+      "baselinePairs": 7488,
+      "baselineOut": 0,
+      "stateless": {
+        "totalUnplaced": 0,
+        "unplacedFrames": 0,
+        "maxUnplaced": 0,
+        "violatingPairs": 0,
+        "outOfBounds": 0,
+        "reassignedSurvivors": 150,
+        "enterExitSlot": 31,
+        "candidateTests": 13536
+      },
+      "retained": {
+        "totalUnplaced": 0,
+        "unplacedFrames": 0,
+        "maxUnplaced": 0,
+        "violatingPairs": 0,
+        "outOfBounds": 0,
+        "reassignedSurvivors": 0,
+        "enterExitSlot": 31,
+        "candidateTests": 1626
+      }
+    },
+    {
+      "scenario": "moving-12",
+      "actors": 12,
+      "frames": 96,
+      "baselinePairs": 7488,
+      "baselineOut": 0,
+      "stateless": {
+        "totalUnplaced": 0,
+        "unplacedFrames": 0,
+        "maxUnplaced": 0,
+        "violatingPairs": 0,
+        "outOfBounds": 0,
+        "reassignedSurvivors": 244,
+        "enterExitSlot": 31,
+        "candidateTests": 10507
+      },
+      "retained": {
+        "totalUnplaced": 0,
+        "unplacedFrames": 0,
+        "maxUnplaced": 0,
+        "violatingPairs": 0,
+        "outOfBounds": 0,
+        "reassignedSurvivors": 11,
+        "enterExitSlot": 31,
+        "candidateTests": 1636
+      }
+    },
+    {
+      "scenario": "short-region-12",
+      "actors": 12,
+      "frames": 96,
+      "baselinePairs": 7488,
+      "baselineOut": 0,
+      "stateless": {
+        "totalUnplaced": 0,
+        "unplacedFrames": 0,
+        "maxUnplaced": 0,
+        "violatingPairs": 0,
+        "outOfBounds": 0,
+        "reassignedSurvivors": 163,
+        "enterExitSlot": 31,
+        "candidateTests": 10560
+      },
+      "retained": {
+        "totalUnplaced": 0,
+        "unplacedFrames": 0,
+        "maxUnplaced": 0,
+        "violatingPairs": 0,
+        "outOfBounds": 0,
+        "reassignedSurvivors": 0,
+        "enterExitSlot": 31,
+        "candidateTests": 1495
+      }
+    },
+    {
+      "scenario": "overload-40",
+      "actors": 40,
+      "frames": 96,
+      "baselinePairs": 78720,
+      "baselineOut": 0,
+      "stateless": {
+        "totalUnplaced": 1248,
+        "unplacedFrames": 96,
+        "maxUnplaced": 13,
+        "violatingPairs": 0,
+        "outOfBounds": 0,
+        "reassignedSurvivors": 180,
+        "enterExitSlot": 20,
+        "candidateTests": 294528
+      },
+      "retained": {
+        "totalUnplaced": 1248,
+        "unplacedFrames": 96,
+        "maxUnplaced": 13,
+        "violatingPairs": 0,
+        "outOfBounds": 0,
+        "reassignedSurvivors": 0,
+        "enterExitSlot": 21,
+        "candidateTests": 245599
+      }
+    }
+  ]
+}
