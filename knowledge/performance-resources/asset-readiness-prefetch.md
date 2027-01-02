@@ -56,6 +56,12 @@ BackgroundLoader（固定 v8.14.0）_maxConcurrent=1，add 將工作放入 _asse
 
 限制：每個場景在本模型視為一組必要 bundle，真實系統可平行載入及漸進顯示；in-flight decode/transport 記憶體未計（resident峰值上限不是裝置峰值），encoded cache 理想無上限，沒測真實 CORS/CDN/瀏覽器、UI、GPU 或耗電。p50/p95 只算顯示完成之請求，必須同時看取消數，不能單比延遲。未曾請求 bytes 不含曾點擊但取消的浪費；blockedBySpeculativeMs 是每次請求曝露於未完成 speculative 工作的加總，重疊可能重算。程式檢查無舊世代顯示逆序、全部 request 已完成或取消、resident cap 未破；並不證明任何現成引擎的並行安全。這些模型參數與工作數不是產品固定規格。
 
+### 限時互動的原子可見門檻（工程衍生隔離實證）
+
+限時問答、操作評量等產品，準備階段不能洩露題面再延後倒數，也不能在圖片慢載或字型重排期間開始扣時。將當前必要內容以不可見、不可互動狀態準備，同一世代核對圖像解碼、字型及完整配置、所有作答控制，再原子揭露並啟動唯一權威時鐘；載入／幾何不足安全取消且不記成功／失敗成績，不能靜默縮字、提供錯圖或在旋轉後重給一次作答時間。雙rAF只證明已跨過渲染機會，非實體像素或人類理解證據。從[W3C CSS Font Loading ready](https://www.w3.org/TR/css-font-loading-3/#font-face-set-ready)與[HTML圖像解碼](https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-decode)核對字型及圖像就緒語意。
+
+工程隔離案例以六種Chromium視口×7種圖文類型真操作，第一輪窄屏7/42拒載、修整布局後42/42；注入850ms必要圖片延遲時保持原完整10秒且題面未曝光、實際逾時約10.024秒，錯圖與取消不結算。刻意過長題面仍有四個窄視口拒載，故作者端須有長內容反例與裝置覆蓋。這不是正式產品或真人學習成效、Safari或全部內容可讀證明。[固定研究來源及可重現腳本](https://github.com/franksky1207/wandao-stories/tree/d2b1b6f4c2d4d03c4cdd638932af97f52e407a9a/research/u3/c)。
+
 ## 五、實際驗收方法
 
 - 每次 operation 用單調時計標注 intent、request start、response end、decode／transcode、upload、合法 ready、首張正確可操作的呈現及取消；用實際畫面查白屏、舊 scene、幽靈動畫與布局位移，不能僅用 Promise resolve 判可用。
