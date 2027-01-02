@@ -49,6 +49,12 @@ Workbox 能降低重複實作成本，但是否等候啟用、何時清理、如
 
 這是實際瀏覽器的受控最小反例，不是正式產品、CDN、桌面 Safari/iPhone、真實 PWA 或持久儲存可靠性的全面驗收。保留舊 cache 的做法也不保證新版 Worker 的所有 API 與舊資料結構相容。
 
+## 同源跨頁內容尋址與資源管理隔離（工程衍生證據）
+
+相鄰應用入口在同一個 origin 及儲存分區時，應共同採用內容 SHA-256 身份，而不是僅共用下載程式或URL。清冊將 canonical path／來源版本／大小／MIME 映射至內容hash；已驗證hash只保存一份，多路徑與release皆可引用。發布清冊須由真正可達程式、動態引用與資產索引自動展開，未知路徑或缺必要資源fail closed；區分目前實際發布overlay、來源raw alias與完整必要包，不以整個資產目錄或副檔名估算。跨域opaque response不能校驗內容，取可讀CORS bytes後verify；投影索引與raw同名不同hash不可互相覆蓋。若project位於共用host的子目錄，將Worker放在該project根、scope不超出project，_Storage與Cache命名也要project-specific_；全量清除下載時不能清整個origin或玩家/用戶的正式資料。資源已儲存不等同已解碼。
+
+[工程衍生真Chromium及可重現原型](https://github.com/franksky1207/wandao-stories/tree/6d1153b3fd8d3b30a7e47f19c910364072cdbb4e/research/u3/supplement/b-engine)：真實5檔、兩個入口與兩代版本，18/18定點含暫停/重載續傳、跨頁未變hash零重抓、兩分頁增量只抓一次、損壞修復、舊版pin、離線重載及clear保護其他project/cache及獨立存檔；獨立複核重新實跑18/18。另[資產稽核](https://github.com/franksky1207/wandao-stories/tree/6d1153b3fd8d3b30a7e47f19c910364072cdbb4e/research/u3/supplement/b-audit)由實際發布清冊、閉包與資產hash識別5,290邏輯檔；同名不同內容raw索引需另列alias。這是全量靜態分類＋小型實際瀏覽器機制測試，非全量下載或實體Safari/PWA驗收；原型重hash有較高成本、Range與ESM、冷啟、quota/fence及GC仍需正式驗收。小檔封包只在量測RTT/請求成本有實益時引入，逐成員verify且不得額外保存整包重複bytes。參考成熟前作[固定程式版本](https://github.com/franksky1207/teacher-hell/tree/77a9536b39fbf266333ff30e2ce9739e15fa4f6c)的cache hash、release marker與pin（原始碼/23定點驗證，非本產品直接套用）；[Service Workers](https://w3c.github.io/ServiceWorker/)、[WebKit Storage](https://webkit.org/blog/14403/updates-to-storage-policy/)、[WHATWG Storage](https://storage.spec.whatwg.org/)。持久許可和quota上限不保證永不被逐出，不同瀏覽器、安裝PWA或private容器不承諾跨分區共用。
+
 ## 發布前後如何收集證據
 
 - 區分建置來源 commit、產物 manifest、部署版本、實際公開頁與客戶端控制的 Worker；診斷可記錄 release ID、cache/manifest 版本、實際回應資源 hash、失敗原因（不收集私人狀態），與[可觀測性與長尾診斷](observability-and-tail-latency.md)互補。
