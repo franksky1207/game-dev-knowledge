@@ -1,0 +1,874 @@
+{
+  "browser": "151.0.7922.34",
+  "pillow": "13.0.0",
+  "rows": [
+    {
+      "fmt": "JPEG",
+      "orient": 1,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "original": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "normalized": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "originalPass": true,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": null
+    },
+    {
+      "fmt": "JPEG",
+      "orient": 2,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        32,
+        24,
+        "G",
+        "R",
+        "Y",
+        "B"
+      ],
+      "original": [
+        32,
+        24,
+        "G",
+        "R",
+        "Y",
+        "B"
+      ],
+      "normalized": [
+        32,
+        24,
+        "G",
+        "R",
+        "Y",
+        "B"
+      ],
+      "originalPass": true,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": null
+    },
+    {
+      "fmt": "JPEG",
+      "orient": 3,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        32,
+        24,
+        "Y",
+        "B",
+        "G",
+        "R"
+      ],
+      "original": [
+        32,
+        24,
+        "Y",
+        "B",
+        "G",
+        "R"
+      ],
+      "normalized": [
+        32,
+        24,
+        "Y",
+        "B",
+        "G",
+        "R"
+      ],
+      "originalPass": true,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": null
+    },
+    {
+      "fmt": "JPEG",
+      "orient": 4,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        32,
+        24,
+        "B",
+        "Y",
+        "R",
+        "G"
+      ],
+      "original": [
+        32,
+        24,
+        "B",
+        "Y",
+        "R",
+        "G"
+      ],
+      "normalized": [
+        32,
+        24,
+        "B",
+        "Y",
+        "R",
+        "G"
+      ],
+      "originalPass": true,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": null
+    },
+    {
+      "fmt": "JPEG",
+      "orient": 5,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        24,
+        32,
+        "R",
+        "B",
+        "G",
+        "Y"
+      ],
+      "original": [
+        24,
+        32,
+        "R",
+        "B",
+        "G",
+        "Y"
+      ],
+      "normalized": [
+        24,
+        32,
+        "R",
+        "B",
+        "G",
+        "Y"
+      ],
+      "originalPass": true,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": null
+    },
+    {
+      "fmt": "JPEG",
+      "orient": 6,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        24,
+        32,
+        "B",
+        "R",
+        "Y",
+        "G"
+      ],
+      "original": [
+        24,
+        32,
+        "B",
+        "R",
+        "Y",
+        "G"
+      ],
+      "normalized": [
+        24,
+        32,
+        "B",
+        "R",
+        "Y",
+        "G"
+      ],
+      "originalPass": true,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": null,
+      "bitmapPaths": {
+        "from-image": [
+          24,
+          32,
+          "B",
+          "R",
+          "Y",
+          "G"
+        ],
+        "flipY": [
+          24,
+          32,
+          "Y",
+          "G",
+          "B",
+          "R"
+        ],
+        "none": [
+          24,
+          32,
+          "B",
+          "R",
+          "Y",
+          "G"
+        ]
+      }
+    },
+    {
+      "fmt": "JPEG",
+      "orient": 7,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        24,
+        32,
+        "Y",
+        "G",
+        "B",
+        "R"
+      ],
+      "original": [
+        24,
+        32,
+        "Y",
+        "G",
+        "B",
+        "R"
+      ],
+      "normalized": [
+        24,
+        32,
+        "Y",
+        "G",
+        "B",
+        "R"
+      ],
+      "originalPass": true,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": null
+    },
+    {
+      "fmt": "JPEG",
+      "orient": 8,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        24,
+        32,
+        "G",
+        "Y",
+        "R",
+        "B"
+      ],
+      "original": [
+        24,
+        32,
+        "G",
+        "Y",
+        "R",
+        "B"
+      ],
+      "normalized": [
+        24,
+        32,
+        "G",
+        "Y",
+        "R",
+        "B"
+      ],
+      "originalPass": true,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": null
+    },
+    {
+      "fmt": "WEBP",
+      "orient": 1,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "original": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "normalized": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "originalPass": true,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": [
+        [
+          "VP8X",
+          10
+        ],
+        [
+          "VP8L",
+          44
+        ],
+        [
+          "EXIF",
+          26
+        ]
+      ],
+      "earlyExif": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "earlyPass": true
+    },
+    {
+      "fmt": "WEBP",
+      "orient": 2,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        32,
+        24,
+        "G",
+        "R",
+        "Y",
+        "B"
+      ],
+      "original": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "normalized": [
+        32,
+        24,
+        "G",
+        "R",
+        "Y",
+        "B"
+      ],
+      "originalPass": false,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": [
+        [
+          "VP8X",
+          10
+        ],
+        [
+          "VP8L",
+          44
+        ],
+        [
+          "EXIF",
+          26
+        ]
+      ],
+      "earlyExif": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "earlyPass": false
+    },
+    {
+      "fmt": "WEBP",
+      "orient": 3,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        32,
+        24,
+        "Y",
+        "B",
+        "G",
+        "R"
+      ],
+      "original": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "normalized": [
+        32,
+        24,
+        "Y",
+        "B",
+        "G",
+        "R"
+      ],
+      "originalPass": false,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": [
+        [
+          "VP8X",
+          10
+        ],
+        [
+          "VP8L",
+          44
+        ],
+        [
+          "EXIF",
+          26
+        ]
+      ],
+      "earlyExif": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "earlyPass": false
+    },
+    {
+      "fmt": "WEBP",
+      "orient": 4,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        32,
+        24,
+        "B",
+        "Y",
+        "R",
+        "G"
+      ],
+      "original": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "normalized": [
+        32,
+        24,
+        "B",
+        "Y",
+        "R",
+        "G"
+      ],
+      "originalPass": false,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": [
+        [
+          "VP8X",
+          10
+        ],
+        [
+          "VP8L",
+          44
+        ],
+        [
+          "EXIF",
+          26
+        ]
+      ],
+      "earlyExif": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "earlyPass": false
+    },
+    {
+      "fmt": "WEBP",
+      "orient": 5,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        24,
+        32,
+        "R",
+        "B",
+        "G",
+        "Y"
+      ],
+      "original": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "normalized": [
+        24,
+        32,
+        "R",
+        "B",
+        "G",
+        "Y"
+      ],
+      "originalPass": false,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": [
+        [
+          "VP8X",
+          10
+        ],
+        [
+          "VP8L",
+          44
+        ],
+        [
+          "EXIF",
+          26
+        ]
+      ],
+      "earlyExif": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "earlyPass": false
+    },
+    {
+      "fmt": "WEBP",
+      "orient": 6,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        24,
+        32,
+        "B",
+        "R",
+        "Y",
+        "G"
+      ],
+      "original": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "normalized": [
+        24,
+        32,
+        "B",
+        "R",
+        "Y",
+        "G"
+      ],
+      "originalPass": false,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": [
+        [
+          "VP8X",
+          10
+        ],
+        [
+          "VP8L",
+          44
+        ],
+        [
+          "EXIF",
+          26
+        ]
+      ],
+      "earlyExif": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "earlyPass": false,
+      "bitmapPaths": {
+        "from-image": [
+          32,
+          24,
+          "R",
+          "G",
+          "B",
+          "Y"
+        ],
+        "flipY": [
+          32,
+          24,
+          "B",
+          "Y",
+          "R",
+          "G"
+        ],
+        "none": [
+          32,
+          24,
+          "R",
+          "G",
+          "B",
+          "Y"
+        ]
+      }
+    },
+    {
+      "fmt": "WEBP",
+      "orient": 7,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        24,
+        32,
+        "Y",
+        "G",
+        "B",
+        "R"
+      ],
+      "original": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "normalized": [
+        24,
+        32,
+        "Y",
+        "G",
+        "B",
+        "R"
+      ],
+      "originalPass": false,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": [
+        [
+          "VP8X",
+          10
+        ],
+        [
+          "VP8L",
+          44
+        ],
+        [
+          "EXIF",
+          26
+        ]
+      ],
+      "earlyExif": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "earlyPass": false
+    },
+    {
+      "fmt": "WEBP",
+      "orient": 8,
+      "raw": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "expected": [
+        24,
+        32,
+        "G",
+        "Y",
+        "R",
+        "B"
+      ],
+      "original": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "normalized": [
+        24,
+        32,
+        "G",
+        "Y",
+        "R",
+        "B"
+      ],
+      "originalPass": false,
+      "normalizedPass": true,
+      "normalizedExif": null,
+      "chunks": [
+        [
+          "VP8X",
+          10
+        ],
+        [
+          "VP8L",
+          44
+        ],
+        [
+          "EXIF",
+          26
+        ]
+      ],
+      "earlyExif": [
+        32,
+        24,
+        "R",
+        "G",
+        "B",
+        "Y"
+      ],
+      "earlyPass": false
+    }
+  ]
+}

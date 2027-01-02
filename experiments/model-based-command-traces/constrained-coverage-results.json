@@ -1,0 +1,1135 @@
+{
+  "python": "3.12.16",
+  "axes": {
+    "layout": [
+      "portrait",
+      "short",
+      "desktop"
+    ],
+    "input": [
+      "touch",
+      "keyboard",
+      "pointer"
+    ],
+    "scene": [
+      "overview",
+      "activity",
+      "result"
+    ],
+    "network": [
+      "online",
+      "offline"
+    ],
+    "release": [
+      "current",
+      "old"
+    ],
+    "density": [
+      "empty",
+      "normal",
+      "many"
+    ]
+  },
+  "cartesian": 324,
+  "legal": 210,
+  "unconstrained_generated_rows": 13,
+  "invalid_count": 114,
+  "invalid_are_rejected_without_mutation": 114,
+  "fault_signatures": {
+    "one_factor_many": {
+      "density": "many"
+    },
+    "two_factors_short_keyboard": {
+      "layout": "short",
+      "input": "keyboard"
+    },
+    "three_factors_portrait_touch_many": {
+      "layout": "portrait",
+      "input": "touch",
+      "density": "many"
+    },
+    "three_factors_offline_old_activity": {
+      "network": "offline",
+      "release": "old",
+      "scene": "activity"
+    },
+    "three_other_short_pointer_result": {
+      "layout": "short",
+      "input": "pointer",
+      "scene": "result"
+    },
+    "four_factors_old_offline_keyboard_result": {
+      "release": "old",
+      "network": "offline",
+      "input": "keyboard",
+      "scene": "result"
+    },
+    "four_other_portrait_keyboard_activity_many": {
+      "layout": "portrait",
+      "input": "keyboard",
+      "scene": "activity",
+      "density": "many"
+    }
+  },
+  "retrospective_uncovered_triple": {
+    "signature": {
+      "parameters": [
+        "layout",
+        "input",
+        "scene"
+      ],
+      "values": [
+        "portrait",
+        "touch",
+        "result"
+      ]
+    },
+    "detected": {
+      "pairs": 0,
+      "mixed": 0,
+      "triples": 2,
+      "exhaustive": 8
+    }
+  },
+  "results": {
+    "unconstrained_then_filter": {
+      "rows": 9,
+      "pair": {
+        "covered": 89,
+        "feasible": 103,
+        "lower_bound_rows": 9
+      },
+      "triple": {
+        "covered": 163,
+        "feasible": 341,
+        "lower_bound_rows": 24
+      },
+      "risk_triples": {
+        "covered": 16,
+        "feasible": 33,
+        "lower_bound_rows": 21
+      },
+      "first_uncovered_pair": [
+        {
+          "parameters": [
+            "layout",
+            "input"
+          ],
+          "values": [
+            "short",
+            "keyboard"
+          ]
+        }
+      ],
+      "first_uncovered_triple": [
+        {
+          "parameters": [
+            "layout",
+            "input",
+            "scene"
+          ],
+          "values": [
+            "portrait",
+            "touch",
+            "activity"
+          ]
+        }
+      ],
+      "faults_detected": {
+        "one_factor_many": 2,
+        "two_factors_short_keyboard": 0,
+        "three_factors_portrait_touch_many": 0,
+        "three_factors_offline_old_activity": 1,
+        "three_other_short_pointer_result": 1,
+        "four_factors_old_offline_keyboard_result": 0,
+        "four_other_portrait_keyboard_activity_many": 0
+      },
+      "cases": [
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "activity",
+          "network": "offline",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "result",
+          "network": "online",
+          "release": "old",
+          "density": "many"
+        },
+        {
+          "layout": "desktop",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "overview",
+          "network": "offline",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "desktop",
+          "input": "pointer",
+          "scene": "activity",
+          "network": "online",
+          "release": "old",
+          "density": "empty"
+        },
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "result",
+          "network": "online",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "touch",
+          "scene": "activity",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        }
+      ]
+    },
+    "feasible_pairs": {
+      "rows": 12,
+      "pair": {
+        "covered": 103,
+        "feasible": 103,
+        "lower_bound_rows": 9
+      },
+      "triple": {
+        "covered": 210,
+        "feasible": 341,
+        "lower_bound_rows": 24
+      },
+      "risk_triples": {
+        "covered": 21,
+        "feasible": 33,
+        "lower_bound_rows": 21
+      },
+      "first_uncovered_pair": [],
+      "first_uncovered_triple": [
+        {
+          "parameters": [
+            "layout",
+            "input",
+            "scene"
+          ],
+          "values": [
+            "portrait",
+            "touch",
+            "result"
+          ]
+        }
+      ],
+      "faults_detected": {
+        "one_factor_many": 3,
+        "two_factors_short_keyboard": 1,
+        "three_factors_portrait_touch_many": 1,
+        "three_factors_offline_old_activity": 1,
+        "three_other_short_pointer_result": 1,
+        "four_factors_old_offline_keyboard_result": 0,
+        "four_other_portrait_keyboard_activity_many": 0
+      },
+      "cases": [
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "activity",
+          "network": "offline",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "result",
+          "network": "online",
+          "release": "old",
+          "density": "many"
+        },
+        {
+          "layout": "desktop",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "offline",
+          "release": "current",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "touch",
+          "scene": "result",
+          "network": "offline",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "desktop",
+          "input": "pointer",
+          "scene": "activity",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "short",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "old",
+          "density": "empty"
+        },
+        {
+          "layout": "desktop",
+          "input": "pointer",
+          "scene": "overview",
+          "network": "online",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "activity",
+          "network": "online",
+          "release": "old",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "activity",
+          "network": "offline",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "result",
+          "network": "online",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "desktop",
+          "input": "keyboard",
+          "scene": "result",
+          "network": "online",
+          "release": "current",
+          "density": "normal"
+        }
+      ]
+    },
+    "pairs_plus_risk_groups": {
+      "rows": 22,
+      "pair": {
+        "covered": 103,
+        "feasible": 103,
+        "lower_bound_rows": 9
+      },
+      "triple": {
+        "covered": 267,
+        "feasible": 341,
+        "lower_bound_rows": 24
+      },
+      "risk_triples": {
+        "covered": 33,
+        "feasible": 33,
+        "lower_bound_rows": 21
+      },
+      "first_uncovered_pair": [],
+      "first_uncovered_triple": [
+        {
+          "parameters": [
+            "layout",
+            "input",
+            "scene"
+          ],
+          "values": [
+            "portrait",
+            "touch",
+            "result"
+          ]
+        }
+      ],
+      "faults_detected": {
+        "one_factor_many": 7,
+        "two_factors_short_keyboard": 3,
+        "three_factors_portrait_touch_many": 1,
+        "three_factors_offline_old_activity": 1,
+        "three_other_short_pointer_result": 1,
+        "four_factors_old_offline_keyboard_result": 1,
+        "four_other_portrait_keyboard_activity_many": 0
+      },
+      "cases": [
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "activity",
+          "network": "offline",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "result",
+          "network": "online",
+          "release": "old",
+          "density": "many"
+        },
+        {
+          "layout": "desktop",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "offline",
+          "release": "current",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "touch",
+          "scene": "result",
+          "network": "offline",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "desktop",
+          "input": "pointer",
+          "scene": "activity",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "short",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "old",
+          "density": "empty"
+        },
+        {
+          "layout": "desktop",
+          "input": "pointer",
+          "scene": "overview",
+          "network": "online",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "activity",
+          "network": "online",
+          "release": "old",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "activity",
+          "network": "offline",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "result",
+          "network": "online",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "desktop",
+          "input": "keyboard",
+          "scene": "result",
+          "network": "online",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "overview",
+          "network": "offline",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "result",
+          "network": "offline",
+          "release": "old",
+          "density": "many"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "short",
+          "input": "touch",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "short",
+          "input": "touch",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "short",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "desktop",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "desktop",
+          "input": "pointer",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "many"
+        }
+      ]
+    },
+    "all_feasible_triples": {
+      "rows": 32,
+      "pair": {
+        "covered": 103,
+        "feasible": 103,
+        "lower_bound_rows": 9
+      },
+      "triple": {
+        "covered": 341,
+        "feasible": 341,
+        "lower_bound_rows": 24
+      },
+      "risk_triples": {
+        "covered": 33,
+        "feasible": 33,
+        "lower_bound_rows": 21
+      },
+      "first_uncovered_pair": [],
+      "first_uncovered_triple": [],
+      "faults_detected": {
+        "one_factor_many": 10,
+        "two_factors_short_keyboard": 4,
+        "three_factors_portrait_touch_many": 2,
+        "three_factors_offline_old_activity": 2,
+        "three_other_short_pointer_result": 1,
+        "four_factors_old_offline_keyboard_result": 1,
+        "four_other_portrait_keyboard_activity_many": 0
+      },
+      "cases": [
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "activity",
+          "network": "offline",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "result",
+          "network": "online",
+          "release": "old",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "touch",
+          "scene": "result",
+          "network": "offline",
+          "release": "current",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "keyboard",
+          "scene": "activity",
+          "network": "online",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "desktop",
+          "input": "pointer",
+          "scene": "overview",
+          "network": "online",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "desktop",
+          "input": "pointer",
+          "scene": "activity",
+          "network": "offline",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "short",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "offline",
+          "release": "old",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "touch",
+          "scene": "activity",
+          "network": "online",
+          "release": "old",
+          "density": "empty"
+        },
+        {
+          "layout": "desktop",
+          "input": "keyboard",
+          "scene": "result",
+          "network": "offline",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "result",
+          "network": "offline",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "offline",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "desktop",
+          "input": "keyboard",
+          "scene": "activity",
+          "network": "online",
+          "release": "old",
+          "density": "many"
+        },
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "result",
+          "network": "online",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "activity",
+          "network": "online",
+          "release": "current",
+          "density": "many"
+        },
+        {
+          "layout": "desktop",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "old",
+          "density": "empty"
+        },
+        {
+          "layout": "desktop",
+          "input": "pointer",
+          "scene": "result",
+          "network": "online",
+          "release": "current",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "activity",
+          "network": "offline",
+          "release": "old",
+          "density": "many"
+        },
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "overview",
+          "network": "offline",
+          "release": "old",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "touch",
+          "scene": "overview",
+          "network": "offline",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "overview",
+          "network": "offline",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "desktop",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "offline",
+          "release": "current",
+          "density": "many"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "activity",
+          "network": "online",
+          "release": "old",
+          "density": "empty"
+        },
+        {
+          "layout": "desktop",
+          "input": "pointer",
+          "scene": "activity",
+          "network": "online",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "result",
+          "network": "offline",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "short",
+          "input": "keyboard",
+          "scene": "activity",
+          "network": "offline",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "short",
+          "input": "keyboard",
+          "scene": "result",
+          "network": "online",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "overview",
+          "network": "online",
+          "release": "old",
+          "density": "empty"
+        },
+        {
+          "layout": "desktop",
+          "input": "keyboard",
+          "scene": "result",
+          "network": "offline",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "overview",
+          "network": "offline",
+          "release": "current",
+          "density": "empty"
+        }
+      ]
+    },
+    "mixed_plus_known_anchors": {
+      "rows": 24,
+      "pair": {
+        "covered": 103,
+        "feasible": 103,
+        "lower_bound_rows": 9
+      },
+      "triple": {
+        "covered": 274,
+        "feasible": 341,
+        "lower_bound_rows": 24
+      },
+      "risk_triples": {
+        "covered": 33,
+        "feasible": 33,
+        "lower_bound_rows": 21
+      },
+      "first_uncovered_pair": [],
+      "first_uncovered_triple": [
+        {
+          "parameters": [
+            "layout",
+            "input",
+            "scene"
+          ],
+          "values": [
+            "portrait",
+            "touch",
+            "result"
+          ]
+        }
+      ],
+      "faults_detected": {
+        "one_factor_many": 8,
+        "two_factors_short_keyboard": 3,
+        "three_factors_portrait_touch_many": 1,
+        "three_factors_offline_old_activity": 1,
+        "three_other_short_pointer_result": 1,
+        "four_factors_old_offline_keyboard_result": 2,
+        "four_other_portrait_keyboard_activity_many": 1
+      },
+      "cases": [
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "activity",
+          "network": "offline",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "result",
+          "network": "online",
+          "release": "old",
+          "density": "many"
+        },
+        {
+          "layout": "desktop",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "offline",
+          "release": "current",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "touch",
+          "scene": "result",
+          "network": "offline",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "desktop",
+          "input": "pointer",
+          "scene": "activity",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "short",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "old",
+          "density": "empty"
+        },
+        {
+          "layout": "desktop",
+          "input": "pointer",
+          "scene": "overview",
+          "network": "online",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "activity",
+          "network": "online",
+          "release": "old",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "activity",
+          "network": "offline",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "result",
+          "network": "online",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "desktop",
+          "input": "keyboard",
+          "scene": "result",
+          "network": "online",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "touch",
+          "scene": "overview",
+          "network": "offline",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "result",
+          "network": "offline",
+          "release": "old",
+          "density": "many"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "short",
+          "input": "touch",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "short",
+          "input": "touch",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "short",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "many"
+        },
+        {
+          "layout": "short",
+          "input": "pointer",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "normal"
+        },
+        {
+          "layout": "desktop",
+          "input": "keyboard",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "empty"
+        },
+        {
+          "layout": "desktop",
+          "input": "pointer",
+          "scene": "overview",
+          "network": "online",
+          "release": "current",
+          "density": "many"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "result",
+          "network": "offline",
+          "release": "old",
+          "density": "normal"
+        },
+        {
+          "layout": "portrait",
+          "input": "keyboard",
+          "scene": "activity",
+          "network": "online",
+          "release": "current",
+          "density": "many"
+        }
+      ]
+    },
+    "exhaustive_legal": {
+      "rows": 210,
+      "pair": {
+        "covered": 103,
+        "feasible": 103,
+        "lower_bound_rows": 9
+      },
+      "triple": {
+        "covered": 341,
+        "feasible": 341,
+        "lower_bound_rows": 24
+      },
+      "risk_triples": {
+        "covered": 33,
+        "feasible": 33,
+        "lower_bound_rows": 21
+      },
+      "first_uncovered_pair": [],
+      "first_uncovered_triple": [],
+      "faults_detected": {
+        "one_factor_many": 84,
+        "two_factors_short_keyboard": 30,
+        "three_factors_portrait_touch_many": 12,
+        "three_factors_offline_old_activity": 14,
+        "three_other_short_pointer_result": 8,
+        "four_factors_old_offline_keyboard_result": 6,
+        "four_other_portrait_keyboard_activity_many": 4
+      }
+    }
+  }
+}

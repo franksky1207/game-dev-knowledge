@@ -36,7 +36,13 @@ Long-term cross-domain knowledge base for development, research and creation
 
 ## 現況與使用方法
 
-每日台灣時間03:00自主研修已啟用（Asia/Taipei）；正式工程或其他研修重疊按既有契約處理，額外研修不改排程。依[管理規則](management/研修規則.md)、[最近研修紀錄](logs/README.md)及[知識索引](knowledge/README.md)確認最新入口，先查相關主題及證據再研究，避免重讀全庫或重複知識。2027-01-02首次自主研修的穩定槽位、指定專題的局部襯底合成實驗及Chromium縮覽仍完整保存；原始碼／案例觀察、隔離實驗、真人、真機與正式導入的證據不能混同。
+每日台灣時間03:00自主研修已啟用（Asia/Taipei）；正式工程或其他研修重疊按既有契約處理，額外研修不改排程。依[管理規則](management/研修規則.md)、[最近研修紀錄](logs/README.md)及[知識索引](knowledge/README.md)確認最新入口，先查相關主題及證據再研究，避免重讀全庫或重複知識。各主題的歷史與限制由[實驗及證據索引](experiments/README.md)動態維護；原始碼／案例觀察、隔離實驗、真人、真機與正式導入的證據不能混同。
+
+按實際問題可先沿知識入口追查（示例不等於固定工作流程）：
+
+- 產生學生版與教師版教材：查[結構化出版](knowledge/document-publishing/structured-document-conversion.md)、[紙本評量](knowledge/document-publishing/assessment-print-layout.md)及[用途最小化](knowledge/security-privacy/bounded-import-and-data-minimization.md)，依角色投影真正內容及依賴，而非僅隱藏答案。
+- 掃描數學內容並修訂錯誤：查[辨識與語意驗證](knowledge/document-publishing/recognition-verification.md)、[符號與定義域](knowledge/mathematical-methods/symbolic-equivalence.md)及[版本化來源](knowledge/ai-engineering/artifact-provenance.md)，保存原文、確認數學結構與當前權威。
+- 失聯、版本更新、回覆遺失：查[未確認意圖](knowledge/ui-ux/optimistic-intent-recovery.md)、[離線版本](knowledge/performance-resources/web-release-cache-consistency.md)與[發布信任](knowledge/security-privacy/release-trust-boundary.md)，先核對來源及權威，再決定是否重試。
 
 採應用專案主動查詢及引用的單向維護責任：本庫僅維護自身索引、內部引用、來源及實驗連結；外部專案自行查詢最新知識、確認適用性並負責自己的引用，需長期追溯者可用固定Git SHA。外部引用不限制本庫移動、拆合或重構。
 

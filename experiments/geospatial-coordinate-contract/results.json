@@ -72,5 +72,77 @@
     "-179.5": true,
     "0": false,
     "179.5": true
+  },
+  "raster": {
+    "source_transform": [
+      100.0,
+      10.0,
+      2.0,
+      200.0,
+      1.0,
+      -10.0
+    ],
+    "cropped_transform": [
+      112.0,
+      10.0,
+      2.0,
+      191.0,
+      1.0,
+      -10.0
+    ],
+    "source_pixel_center_world": [
+      118.0,
+      186.5
+    ],
+    "cropped_pixel_center_world": [
+      118.0,
+      186.5
+    ],
+    "cropped_pixel_corner_world": [
+      112.0,
+      191.0
+    ],
+    "inverse_pixel": [
+      0.5000000000000004,
+      0.5
+    ]
+  },
+  "shared_boundary": {
+    "initial_vertices": 11,
+    "simplified_vertices": 8,
+    "original_left_area": 82.0,
+    "independent": {
+      "valid": true,
+      "overlap": 0.7999999999999998,
+      "missing": 4.799999999999999,
+      "extra": 0.0,
+      "left_area": 81.5
+    },
+    "shared": {
+      "valid": true,
+      "overlap": 0.0,
+      "missing": 0.0,
+      "extra": 0.0,
+      "left_area": 81.5
+    }
+  },
+  "spatial_index": {
+    "sqlite": "3.46.1",
+    "rounded_box": [
+      0.09999998658895493,
+      0.30000001192092896,
+      0.19999997317790985,
+      0.4000000059604645
+    ],
+    "contained": [],
+    "overlap": [
+      1
+    ],
+    "point_candidates": [
+      2
+    ],
+    "point_exact_intersection": false,
+    "boundary_intersects": true,
+    "boundary_contains": false
   }
 }

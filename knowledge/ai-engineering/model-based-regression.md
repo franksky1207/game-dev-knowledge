@@ -70,3 +70,22 @@
 本庫延伸[隔離排程實驗](../../experiments/model-based-command-traces/schedule-replay.py)（Python 3.12.16 真實 asyncio Tasks、人工注入 await 許可點；執行 `python experiments/model-based-command-traces/schedule-replay.py`，輸出見[結果](../../experiments/model-based-command-traces/schedule-replay-results.json)）。二個工作者各兩個有先後條件的控制點共 6 種合法交錯；交易前再次檢查接管世代的版本 6/6，故意只在 await 前檢查的版本 2/6 發現過期寫入。額外加入與業務不相干的遙測點，合法交錯擴為 30，正確版 30/30、故意錯誤 10/30。以同一 seed=1，沒有遙測時先完成 A 提交、後 B 接管，新增遙測候選改變選擇順序時卻使 B 在 A 提交前接管，故意錯誤由通過變失敗；記錄每步 ready 集合與選擇可對同一程式精確重播，改版後 ready 不符即報 divergence，而非默認舊重播已通過。負向對照：若遙測 ID 排在既有候選最後，受此 Python `Random.choice` 行為影響，測得 30/30 seed 的業務順序仍相同；單一「seed 可重播」成功示例不能證明任何增量改版都穩定。這是兩個受控工作者的完整列舉，不包含作業系統排程、未受控網路、實際 DB 或跨瀏覽器；兩次執行結果逐 bytes 相同。
 
 實務上可先找真正有共享權威、跨 await 更新的少量邊界，按**合法交錯、實際被探索、截斷與未受控**分列，不把普通流程重複 N 次當成並行驗收；保留業務不變條件及具語義名稱的排程 trace，程式改版時必須重新驗證該 trace 的合法性。對於能證明獨立且不共享時間、資源或副作用的診斷工作，才考慮合併等價交錯減少驗收成本；不能僅因最終值相同便忽略順序型副作用。涉及真實存檔，仍需[實際中斷、交易與收據實驗](../data-reliability/atomic-command-persistence.md)。
+### 組合覆蓋：依真正合法可執行情境，給高風險交互較深驗收
+
+對多參數產品（裝置／輸入方式／功能模式／資料邊界／舊新版／連線或其他選項），t-way covering array 可減少遍歷完整笛卡兒積，補足單獨測各參數的盲點。先定義代表等價類及合法限制；覆蓋分母是**至少存在一個合法完整情境的 t 個參數值組合**。不能先生成無限制 pairwise，再刪掉違反限制的整列，因該列可能也是其他合法 pair 的唯一見證。測試 API 應明確拒絕的非法輸入，需另外安排反例，不能用「合法情境限制」跳過。覆蓋輸入組合不等於執行到相同分支、驗證正確結果或完整使用者旅程；不能替代可重現狀態序列、必要視覺驗收及權威資料獨立 oracle。
+
+NIST [SP 800-142](https://csrc.nist.gov/pubs/sp/800/142/final)（Kuhn 等，2010）與[組合覆蓋量測](https://csrc.nist.gov/pubs/ir/7878/final)（2012）支持依交互維度建模、量測夠不夠；[Do's and don'ts](https://csrc.nist.gov/Projects/automated-combinatorial-testing-for-software/software-testing-methodology/dos-and-don-ts-of-testing)明確反對假定 pairwise 即足夠。實讀 **Microsoft PICT** main [77dfe511](https://github.com/microsoft/pict/tree/77dfe5117b8191330f842a21ce8512ed53dde948)，[CMake](https://github.com/microsoft/pict/blob/77dfe5117b8191330f842a21ce8512ed53dde948/CMakeLists.txt)版本3.7.4，[MIT](https://github.com/microsoft/pict/blob/77dfe5117b8191330f842a21ce8512ed53dde948/LICENSE.TXT)，2027-01-03。[官方文件](https://github.com/microsoft/pict/blob/77dfe5117b8191330f842a21ce8512ed53dde948/doc/pict.md)支援限制、必保留種子列、子模型各自交互強度；[combination.cpp L143–223](https://github.com/microsoft/pict/blob/77dfe5117b8191330f842a21ce8512ed53dde948/api/combination.cpp#L143-L223)實碼把覆蓋、排除、未覆蓋值分開，排除可以先移出待覆蓋集合。[model.cpp L99–175、L182–205、L397–444](https://github.com/microsoft/pict/blob/77dfe5117b8191330f842a21ce8512ed53dde948/api/model.cpp#L99-L205)先處理 exclusions、固定 seed rows，`gcd`以未覆蓋計數工作；approximate mode 有嘗試數上限可提早停，並記錄剩餘組合（[後段](https://github.com/microsoft/pict/blob/77dfe5117b8191330f842a21ce8512ed53dde948/api/model.cpp#L397-L444)），preview mode 另可過濾非法列。因此不能只看輸出列數、不看工具模式及剩餘 coverage。以上外部工具只讀原碼，未執行或安裝。
+
+本庫[合成實驗](../../experiments/model-based-command-traces/constrained-coverage.py)（Python 3.12.16；`python experiments/model-based-command-traces/constrained-coverage.py`、[結果](../../experiments/model-based-command-traces/constrained-coverage-results.json)）：6軸、324笛卡兒積、210合法完整情境，獨立枚舉每個組合的可行完整延伸核對 greedy set-cover 產生的測試列（不宣稱最小解）。另定義7種可識別的刻意單／雙／三／四因子錯誤，以及114非法情境應拒絕且無副作用的獨立測試。兩次執行完全相同。
+
+| 生成方法 | 實際合法列 | 合法 pairs | 合法 triples | 兩組高風險 triples | 預先定義7故意錯誤辨識 |
+|---|---:|---:|---:|---:|---:|
+| 無限制造13列後刪非法 | 9 | 89/103 | 163/341 | 16/33 | 3/7 |
+| 合法組合 pairwise | 12 | 103/103 | 210/341 | 21/33 | 5/7 |
+| pairs＋兩組高風險 triples | 22 | 103/103 | 267/341 | 33/33 | 6/7 |
+| 全域3-way | 32 | 103/103 | 341/341 | 33/33 | 6/7 |
+| 混合強度＋兩個已知4-way反例列 | 24 | 103/103 | 274/341 | 33/33 | 7/7 |
+
+全合法210列辨識7/7；114非法負向檢驗均拒絕、不改狀態。事後以一個 pairwise 未覆蓋的合法 triple（portrait＋touch＋result）建立純 triple 錯誤，12列 pairwise 與22列混合強度都未發現，32列全3-way有2列、全合法有8列辨識。這是刻意依缺口挑選的診斷，非 held-out 真實缺陷率；同樣也不代表每一項未覆蓋 triple 都有實際 bug。數學上若某純 t 因子故障只需其組合成立且每列 oracle 都有效，完整可行 t-way 足以提供至少一個觸發見證；實際程式則需要有關流程、狀態、非同步、測試品質達到此前提。
+
+實用取捨：從已通過的案例集量測確實覆蓋的互動，把舊反例及使用者驗收要求固定種子；依改動權威與風險決定特定參數組需要3-way或更深，其他可由較低強度充分代表。矩陣未曾包含的因素、長程序列和真機環境不會因列數增加自動出現。尤其真實硬體／長時間活動很昂貴時，要考慮配置切換成本、時間與共用橋接流程，不以最少測試列等同最省總驗收成本。對已結案數百關或已驗證玩法，有必要重新覆蓋其**實際受影響契約**而非無條件全量重跑；已知重大交互及正式使用者要求不得因省算力被削弱。

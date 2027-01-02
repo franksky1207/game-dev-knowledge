@@ -12,7 +12,7 @@
 ## 渲染、美術、動畫與聲音
 
 - **空間及材質**：[穩定視覺槽位](stable-visual-slots/README.md)、[環景構圖](panorama-framing/README.md)、[程序美術家族](procedural-visual-family/README.md)、[透明合成及圖集](alpha-atlas/README.md)、[距離場符號](distance-field/README.md)、[像素相位](pixel-phase/README.md)、[色彩空間合成](color-space-blend/README.md)
-- **時鐘與資源**：[模擬及呈現時鐘](presentation-time/README.md)、[可中斷動態](retarget-motion/README.md)、[紋理表示預算](texture-budgets/README.md)、[緩存與預取](asset-prefetch/README.md)、[Canvas分塊快取](chunk-cache/README.md)
+- **時鐘與資源**：[模擬及呈現時鐘](presentation-time/README.md)、[可中斷動態](retarget-motion/README.md)、[紋理表示預算](texture-budgets/README.md)、[圖像方向及錨點](image-orientation-contract/README.md)、[緩存與預取](asset-prefetch/README.md)、[Canvas分塊快取](chunk-cache/README.md)
 - **音訊**：[淡化曲線與聲部預算](audio-envelope/README.md)、[單聲道回饋](mono-feedback/README.md)、[循環接點及解碼](audio-loop-integrity/README.md)
 
 ## 遊戲與敘事系統
@@ -22,7 +22,7 @@
 
 ## 數學、教育及資料視覺化
 
-- **推理及數學建模**：[符號等價](symbolic-equality/README.md)、[逐步方程推理](algebra-step-relations/README.md)、[穩健幾何判定](geometry-predicates/README.md)、[量和單位](quantity-semantics/README.md)、[敏感度／配對](sensitivity-paired/README.md)、[最佳化界限](pareto-constraints/README.md)、[因果政策估計](causal-policy-evaluation/README.md)、[離線政策支持度](off-policy-support/README.md)、[線性不可行證明](linear-feasibility-certificates/README.md)、[分批合併統計](mergeable-metrics/README.md)
+- **推理及數學建模**：[符號等價](symbolic-equality/README.md)、[逐步方程推理](algebra-step-relations/README.md)、[穩健幾何判定](geometry-predicates/README.md)、[量和單位](quantity-semantics/README.md)、[敏感度／配對](sensitivity-paired/README.md)、[最佳化界限](pareto-constraints/README.md)、[因果政策估計](causal-policy-evaluation/README.md)、[離線政策支持度](off-policy-support/README.md)、[線性不可行證明](linear-feasibility-certificates/README.md)、[分批合併統計](mergeable-metrics/README.md)、[序列觀察與多重比較](sequential-evidence/README.md)
 - **圖形及教學呈現**：[圖表標籤](chart-label-placement/README.md)、[統計分母血緣](denominator-lineage/README.md)、[地理座標契約](geospatial-coordinate-contract/README.md)、[數學圖形](geometry-view/README.md)、[函數域與繪圖](function-domain-plot/README.md)、[幾何標註布局](diagram-label-layout/README.md)
 - **評量與學習**：[評量題目變體](assessment-variants/README.md)、[多模態構念](modality-task-contract/README.md)、[變體語意家族](semantic-variant-families/README.md)、[SSA唯一性](ssa-authoring/README.md)、[題目診斷](item-diagnostics/README.md)、[學習歷程](knowledge-tracing/README.md)、[題組約束](constrained-assembly/README.md)、[複習間隔模型](retention-interval/README.md)、[跨群表現尺度](cohort-standardization/README.md)
 
