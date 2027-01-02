@@ -1,0 +1,144 @@
+{
+  "max_budget": 6,
+  "steady": {
+    "events": 401,
+    "groups": {
+      "hit": 375,
+      "confirmation": 13,
+      "notice": 13
+    },
+    "results": {
+      "unbounded": {
+        "accepted": {
+          "hit": 375,
+          "confirmation": 13,
+          "notice": 13
+        },
+        "dropped": {},
+        "stolen_before_end": {},
+        "max_active_logical_voices": 23,
+        "required_notice_started": 13,
+        "required_notice_completed": 13
+      },
+      "first-come": {
+        "accepted": {
+          "hit": 106,
+          "confirmation": 5
+        },
+        "dropped": {
+          "hit": 269,
+          "confirmation": 8,
+          "notice": 13
+        },
+        "stolen_before_end": {},
+        "max_active_logical_voices": 6,
+        "required_notice_started": 0,
+        "required_notice_completed": 0
+      },
+      "priority-only": {
+        "accepted": {
+          "hit": 91,
+          "confirmation": 13,
+          "notice": 13
+        },
+        "dropped": {
+          "hit": 284
+        },
+        "stolen_before_end": {
+          "hit": 20
+        },
+        "max_active_logical_voices": 6,
+        "required_notice_started": 13,
+        "required_notice_completed": 13
+      },
+      "priority-retrigger": {
+        "accepted": {
+          "hit": 42,
+          "confirmation": 13,
+          "notice": 13
+        },
+        "dropped": {
+          "hit": 333
+        },
+        "stolen_before_end": {},
+        "max_active_logical_voices": 5,
+        "required_notice_started": 13,
+        "required_notice_completed": 13
+      }
+    }
+  },
+  "critical_overload": {
+    "events": 411,
+    "groups": {
+      "hit": 375,
+      "confirmation": 13,
+      "notice": 23
+    },
+    "results": {
+      "unbounded": {
+        "accepted": {
+          "hit": 375,
+          "confirmation": 13,
+          "notice": 23
+        },
+        "dropped": {},
+        "stolen_before_end": {},
+        "max_active_logical_voices": 33,
+        "required_notice_started": 23,
+        "required_notice_completed": 23
+      },
+      "first-come": {
+        "accepted": {
+          "hit": 102,
+          "notice": 3,
+          "confirmation": 6
+        },
+        "dropped": {
+          "hit": 273,
+          "confirmation": 7,
+          "notice": 20
+        },
+        "stolen_before_end": {},
+        "max_active_logical_voices": 6,
+        "required_notice_started": 3,
+        "required_notice_completed": 3
+      },
+      "priority-only": {
+        "accepted": {
+          "hit": 87,
+          "confirmation": 13,
+          "notice": 18
+        },
+        "dropped": {
+          "hit": 288,
+          "notice": 5
+        },
+        "stolen_before_end": {
+          "hit": 24,
+          "confirmation": 1
+        },
+        "max_active_logical_voices": 6,
+        "required_notice_started": 18,
+        "required_notice_completed": 18
+      },
+      "priority-retrigger": {
+        "accepted": {
+          "hit": 40,
+          "confirmation": 13,
+          "notice": 18
+        },
+        "dropped": {
+          "hit": 335,
+          "notice": 5
+        },
+        "stolen_before_end": {
+          "hit": 2,
+          "confirmation": 1
+        },
+        "max_active_logical_voices": 6,
+        "required_notice_started": 18,
+        "required_notice_completed": 18
+      }
+    }
+  }
+}

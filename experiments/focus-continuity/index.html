@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>操作集合與焦點</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;color:#f4e9d8;background:#16272e;font:16px system-ui,sans-serif}button{font:inherit;color:inherit;background:#29434c;border:1px solid #759397;border-radius:8px;padding:8px;min-height:44px;cursor:pointer}button:focus-visible{outline:3px solid #f3ce72;outline-offset:2px}h1{font:600 22px system-ui;letter-spacing:.03em;margin:0 0 12px}main{max-width:720px;margin:auto}header{display:flex;gap:8px;flex-wrap:wrap}#collection{margin:12px 0;border:1px solid #648789;border-radius:8px;max-height:45vh;overflow:auto;padding:5px;scroll-padding:7px}#collection button{width:100%;text-align:left;background:#20343b}#collection [role=row],#collection article{margin:5px}#after{display:block;width:100%}dialog{max-width:min(90vw,440px);color:#F4E9D8;background:#20343B;border:1px solid #a58c5c;border-radius:12px}dialog::backdrop{background:#0a1216b3}dialog button{margin:4px}#status{color:#D0D3B8;min-height:3em;margin:8px 0}
+</style></head>
+<body><main><h1>48 件物品的焦點導覽</h1><header><button id="sort">反轉排序</button><button id="filter">切換奇數篩選</button></header><p id="mode"></p><section id="collection" aria-label="物品"></section><button id="after">下一功能</button><p id="status" aria-live="polite" role="status"></p>
+<dialog id="detail" aria-labelledby="detail-title"><h2 id="detail-title"></h2><button id="close" autofocus>返回</button><button id="remove">移除此物品</button><button id="reorder">反轉排序後返回</button></dialog>
+</main>
+<script>
+const mode = new URLSearchParams(location.search).get('mode') || 'identity';
+const enhanced = mode !== 'native';
+const c=document.querySelector('#collection'), d=document.querySelector('#detail');
+const after=document.querySelector('#after'), status=document.querySelector('#status');
+let items=Array.from({length:48},(_,i)=>String(i+1).padStart(2,'0')), visible=items, reversed=false, odd=false, activeId='01', opened=null, openedIndex=0;
+const byId=id=>c.querySelector(`button[data-id="${id}"]`);
+const itemButton=(id)=>{const b=document.createElement('button');b.dataset.id=id;b.textContent='物品 '+id;b.tabIndex=!enhanced||id===activeId?0:-1;return b};
+function render(){visible=items.filter(id=>!odd||Number(id)%2);if(reversed)visible.reverse();
+  if(!visible.includes(activeId))activeId=visible[0]??null;
+  c.replaceChildren();
+  if(enhanced)c.setAttribute('role','grid');else c.removeAttribute('role');
+  for(const id of visible){
+    const row=document.createElement(enhanced?'div':'article'), b=itemButton(id);
+    if(enhanced){row.setAttribute('role','row');let cell=document.createElement('div');cell.setAttribute('role','gridcell');cell.append(b);row.append(cell)}
+    else row.append(b);
+    c.append(row);
+  }
+}
+function setActive(id, focus=true){
+  if(!id||!byId(id))return;
+  activeId=id;
+  if(enhanced)for(const b of c.querySelectorAll('button'))b.tabIndex=b.dataset.id===id?0:-1;
+  if(focus)byId(id).focus();
+}
+c.addEventListener('focusin',e=>{if(e.target.dataset.id)setActive(e.target.dataset.id,false)});
+c.addEventListener('keydown',e=>{if(!enhanced||!e.target.dataset.id)return;
+ const i=visible.indexOf(e.target.dataset.id);
+ const dest = ({ArrowDown:Math.min(i+1,visible.length-1),ArrowUp:Math.max(i-1,0),Home:0,End:visible.length-1})[e.key];
+ if(dest!==undefined){e.preventDefault();setActive(visible[dest])}
+});
+c.addEventListener('click',e=>{let b=e.target.closest('button[data-id]');if(!b)return;
+ opened=b.dataset.id;openedIndex=visible.indexOf(opened);setActive(opened,false);
+ document.querySelector('#detail-title').textContent='物品 '+opened;
+ d.showModal();status.textContent='';
+});
+document.querySelector('#sort').addEventListener('click',()=>{reversed=!reversed;render()});
+document.querySelector('#filter').addEventListener('click',()=>{odd=!odd;render()});
+document.querySelector('#close').addEventListener('click',()=>d.close());
+document.querySelector('#remove').addEventListener('click',()=>{items=items.filter(x=>x!==opened);render();d.close();status.textContent='已移除物品 '+opened});
+document.querySelector('#reorder').addEventListener('click',()=>{reversed=!reversed;render();d.close();status.textContent='已反轉排序'});
+d.addEventListener('close',()=>{
+  if(mode==='identity'){
+    const target=visible.includes(opened)?opened:visible[Math.min(openedIndex,visible.length-1)];
+    if(target)setActive(target);else after.focus();
+  }
+});
+// negative control "index": preserve the single tab stop but restore old ordinal after rerender.
+// "native": rely on browser modal restore, with no repair after replacing opener DOM.
+document.querySelector('#mode').textContent=mode==='identity'?'集合單一 Tab 入口：方向鍵、Home/End；以物品識別恢復焦點':mode==='index'?'對照：以舊排序位置復原焦點':'對照：每個物品獨立 Tab';
+if(mode==='index')d.addEventListener('close',()=>{if(visible.length)setActive(visible[Math.min(openedIndex,visible.length-1)]);else after.focus()});
+render();
+</script></body></html>

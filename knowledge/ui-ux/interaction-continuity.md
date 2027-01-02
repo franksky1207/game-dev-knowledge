@@ -1,0 +1,52 @@
+# 複合介面的多輸入操作、焦點連續性與事件所有權
+
+適用於遊戲物品／任務清單、交易、資料表、素材瀏覽器、教育工具及其他長生命週期互動。目標不是讓鍵盤操作勉強成功，而是讓使用者在排序、篩選、重繪、交易與視窗切換後，仍處於原來的意圖與正確功能位置。
+
+## 分離語意、狀態、行動與呈現
+
+- **優先原生語意**：一般按鈕用 button、連結用 anchor、單選／複選用對應表單控制。原生鍵盤、觸控及輔助技術行為通常較自製 div 完整。ARIA 增補語意不會自動實作鍵盤或焦點。
+- **先選互動模式，再選元件**：純選擇項目的清單可以用 listbox；包含單獨按鈕、連結、編輯／移除操作的列，不能以 listbox 包住巢狀互動控制；應使用普通語意列表或確實實作鍵盤合約的 grid。小清單未必需要複合元件。
+- **識別而非排序位置**：列 ID、已選 ID、焦點 ID、正在開啟的 ID、實際執行的交易 ID、目前可見集合分開保存。焦點移動不一定發出選擇命令，更不代表消耗資源。重新排序、過濾或資料更新時維持仍存在的 ID，而非第 n 格。
+- **視窗層生命週期**：模態視窗具明確開啟者、唯一可互動範圍與關閉規則；解除後回到開啟者，如已移除，選擇合理的仍存在鄰居或功能入口。非模態 popover 不一定要困住焦點、也不能預設所有點外即關閉。複數視窗只讓最上層處理關閉事件；關閉動畫、延遲事件、背景切換或舊非同步完成不得誤關另一個視窗。具有強制恢復或不能取消的交易應由正式機制決策，不由 ESC、焦點管理或通用 overlay 偷改。
+- **焦點顯示與可見性**：實際目標要在捲動容器與視口內，不被固定 HUD、底部控制或重疊面板遮住。焦點圈不只服務鍵盤，也可能來自輔助技術與程式化移動；不要全站移除 outline。方向鍵留在複合元件，Tab 進出元件，避免鍵盤循環陷阱；表單文字編輯中的方向鍵要留給游標操作。
+
+## 成熟技術的實作拆解
+
+2027-01-02 查閱兩個常用開源無樣式／可組合元件系統；僅原始碼閱讀，沒有安裝、執行或直接移植。
+
+| 機制 | 原始碼及具體做法 | 可重用原理 |
+|---|---|---|
+| React Aria 選取集合 | [useSelectableCollection.ts L173–213](https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/packages/react-aria/src/selection/useSelectableCollection.ts#L173-L213)：以 key 導航，聚焦、連結路由與選擇分支分離；依 selectOnFocus、Shift、選擇模式決定是否變動選取。 | 物件 ID 是操作意圖，視覺座標或索引不是；選擇與焦點是不同狀態。 |
+| React Aria 虛擬化列 | [useGridListItem.ts L113–146](https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/packages/react-aria/src/gridlist/useGridListItem.ts#L113-L146)：記住上次聚焦的 key，DOM 節點重用成另一筆資料時不錯當原焦點；已有有效列內焦點時不強搶。 | 資料 identity 與 DOM identity 不同；虛擬化、增量重繪要驗證焦點與交易指向。 |
+| React Aria 視窗 | [useOverlay.ts L80–160](https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/packages/react-aria/src/overlays/useOverlay.ts#L80-L160)：維護可見堆疊，在外部互動開始時記住最上層，再依結束時的條件關閉；Escape 僅處理最上層；焦點移往子 scope 或失去分頁焦點不能直接等同外點關閉。 | close 是範圍化命令，而非每一個視窗都訂閱全域 close。 |
+| React Aria 觸控 | [usePress.ts L568–739](https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/packages/react-aria/src/interactions/usePress.ts#L568-L739)：追蹤 active pointer ID、開始與離開，保留 click 路徑、處理 pointercancel/dragstart，另照顧輔助技術產生的 virtual click 與部分行動瀏覽器行為。 | 視覺按壓可以開始於 down；真正行動必須處理放開、取消、滑動與非指標啟動，不在 down 一律執行。別盲目重製函式庫的特定瀏覽器 workaround。 |
+| Radix Focus Scope | [focus-scope.tsx L156–220](https://github.com/radix-ui/primitives/blob/c86dc05ec93f24ef1a1475d551124abd7335365a/packages/react/focus-scope/src/focus-scope.tsx#L156-L220)：焦點限制可能引發同步再入，使用 guard；relatedTarget 為空可能是切換分頁或 DOM 刪除，不盲目再次聚焦造成循環。 | 防止焦點修復造成新的無窮迴圈與滯留。 |
+| Radix Dialog | [dialog.tsx L515–539](https://github.com/radix-ui/primitives/blob/c86dc05ec93f24ef1a1475d551124abd7335365a/packages/react/dialog/src/dialog.tsx#L515-L539)：閉合但仍有離場動畫時停止困住焦點／阻擋外部指標，關閉時聚焦 trigger；右鍵與控制鍵模擬右鍵不視作一般外點。 | 呈現存活、互動存活、交易終止是不同時間。若 trigger 被刪除，應用端需明確指定替代落點。 |
+
+來源版本與授權：[React Spectrum / React Aria 快照 5b5b089](https://github.com/adobe/react-spectrum/tree/5b5b089cd856dbf76a2b893fb75a588fb381838c)，Apache-2.0；[Radix Primitives 快照 c86dc05](https://github.com/radix-ui/primitives/tree/c86dc05ec93f24ef1a1475d551124abd7335365a)，MIT。個別依賴仍需另查；未確認正式產品的 npm 版本、包體、所有瀏覽器及輔助技術。已有原生控制可先用；不因這些成熟架構就指定必須 React、Radix 或新增依賴。
+
+## 多輸入與手機畫面
+
+- 原生 click 對鍵盤和輔助技術較通用；遊戲連續移動、拖曳、畫布手勢與按住技能等另用 pointer events，追蹤 pointerId；配對 release / cancel / lostpointercapture 並在取消後清掉暫態，不將手指滑過按鈕當點擊。capture 只在「拖出控制範圍仍需操作」時使用；按鈕觸控與遊戲拖曳的合約不同。
+- [W3C Pointer Events](https://www.w3.org/TR/pointerevents3/) 與 [MDN touch-action](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action) 說明瀏覽器原生手勢可能取消 pointer；以 CSS 事先劃定手勢所有權，不全頁禁止捲動、縮放。touch-action: none 適合明確需要自管的遊戲區域，不在一般閱讀區濫用。支援 drag 的功能若不是其本質（如整理清單），另提供點按移動等替代。
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/) 的 2.5.8 最低目標尺寸一般為24×24 CSS px（有間距等例外），2.5.5 加強級為44×44；不是所有 UI 圖示都必須畫到44px，也不是24px便足夠手遊快速操作。圖示視覺尺寸與 hit area 分開，驗重疊、拇指可達、連續誤觸成本；高頻或高代價操作應更寬裕。
+- 同一裝置可能同時有觸控、滑鼠、鍵盤。視口大小是空間條件而不是輸入類型，不能使用「窄版必定手機／寬版必定滑鼠」作為互動假設；hover 不應是唯一的重要資訊入口。長按不能是唯一危險操作確認。焦點不被遮蔽參見 [WCAG 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum)。
+
+## 小型隔離驗證：清單焦點連續性
+
+[原型、操作腳本、資料](../../experiments/focus-continuity/README.md)以同一份48物件合成資料、相同列表布局、原生 dialog，比較一般每列 Tab（沒有重繪後恢復邏輯）、複合 grid 依原序位恢復、複合 grid 依 ID 恢復。六視口的 Chromium headless 實際鍵盤操作18輪：
+
+| 指標（6視口結果一致） | 獨立每列 Tab | 單一入口、舊索引 | 單一入口、物件ID |
+|---|---:|---:|---:|
+| 篩選工具到下一功能按 Tab 次數 | 49 | 2 | 2 |
+| 正常 Escape 關閉回到24 | 6/6 | 6/6 | 6/6 |
+| 反轉排序後應回24 | BODY（0/6） | 25（0/6） | 24（6/6） |
+| 刪除24後合理鄰居23 | BODY（0/6） | 23（6/6） | 23（6/6） |
+
+測試也核對複合版本篩選後重新進入仍處於23、End 導航至末項01、焦點目標在列表與 viewport 內；沒有水平頁面溢出或 JS error。此為合成控制場景，不是所有自然語意清單都會失焦：對照故意完整替換 DOM 且未修復 opener；使用 keyed DOM、普通列表與 ID 焦點管理也能解決。不證明 roving grid 的真人操作效率、所有 AT 語意或行動裝置原生手勢正確。單一 Tab 的好處與箭頭操作、學習成本一起評估；靜態閱讀材料仍不必 grid 化。
+
+## 驗收清單
+
+從真實使用者流程開始，保留操作意圖 ID、焦點 ID、可見目標、開啟／關閉視窗、執行命令與權威結果；測試排序、篩選、更新、刪除、返回、快速連點、分頁切換、尺寸切換、捲動、Escape、按下後移開／取消及無 hover。使用鍵盤、滑鼠、觸控及必要的實機輔助技術分開驗收，不用自動化生成的焦點序列冒充真人理解或可及性完整合規。
+
+標準與模式來源（2027-01-02讀取）：[WAI APG 鍵盤界面](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/)、[Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/)、[Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)、[WCAG 2.2](https://www.w3.org/TR/WCAG22/)。APG 模式是可重用參考，實際支援、瀏覽器與 AT 行為仍須驗證；不將符合單一條文視為完整合規。

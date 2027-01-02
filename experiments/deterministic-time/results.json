@@ -1,0 +1,381 @@
+{
+  "durationSeconds": 120,
+  "chain": {
+    "a": 2,
+    "b": 3,
+    "initialX": 0,
+    "initialY": 1,
+    "analyticalCurrency": 43440,
+    "tickResults": {
+      "60": {
+        "forward": {
+          "currency": 21840.0,
+          "errorRatio": -0.497237569
+        },
+        "backward": {
+          "currency": 65040.0,
+          "errorRatio": 0.497237569
+        },
+        "exact": {
+          "currency": 43440.0,
+          "errorRatio": 0.0
+        }
+      },
+      "20": {
+        "forward": {
+          "currency": 36240.0,
+          "errorRatio": -0.165745856
+        },
+        "backward": {
+          "currency": 50640.0,
+          "errorRatio": 0.165745856
+        },
+        "exact": {
+          "currency": 43440.0,
+          "errorRatio": 0.0
+        }
+      },
+      "10": {
+        "forward": {
+          "currency": 39840.0,
+          "errorRatio": -0.082872928
+        },
+        "backward": {
+          "currency": 47040.0,
+          "errorRatio": 0.082872928
+        },
+        "exact": {
+          "currency": 43440.0,
+          "errorRatio": 0.0
+        }
+      },
+      "1": {
+        "forward": {
+          "currency": 43080.0,
+          "errorRatio": -0.008287293
+        },
+        "backward": {
+          "currency": 43800.0,
+          "errorRatio": 0.008287293
+        },
+        "exact": {
+          "currency": 43440.0,
+          "errorRatio": 0.0
+        }
+      },
+      "1/10": {
+        "forward": {
+          "currency": 43404.0,
+          "errorRatio": -0.000828729
+        },
+        "backward": {
+          "currency": 43476.0,
+          "errorRatio": 0.000828729
+        },
+        "exact": {
+          "currency": 43440.0,
+          "errorRatio": 0.0
+        }
+      }
+    }
+  },
+  "events": {
+    "initialRate": 1,
+    "incrementPerLevel": 2,
+    "initialCost": 10,
+    "costIncreasePerLevel": 3,
+    "maxLevel": 10,
+    "exact": {
+      "balance": 1824.213887867,
+      "level": 10,
+      "relativeBalanceError": 0.0,
+      "purchaseTimes": [
+        [
+          10.0,
+          1
+        ],
+        [
+          14.333333333,
+          2
+        ],
+        [
+          17.533333333,
+          3
+        ],
+        [
+          20.247619048,
+          4
+        ],
+        [
+          22.692063492,
+          5
+        ],
+        [
+          24.964790765,
+          6
+        ],
+        [
+          27.118636919,
+          7
+        ],
+        [
+          29.185303585,
+          8
+        ],
+        [
+          31.185303585,
+          9
+        ],
+        [
+          33.132672006,
+          10
+        ]
+      ]
+    },
+    "tickResults": {
+      "60": {
+        "balance": 365.0,
+        "level": 10,
+        "relativeBalanceError": -0.799913814,
+        "purchaseTimes": [
+          [
+            60.0,
+            1
+          ],
+          [
+            60.0,
+            2
+          ],
+          [
+            60.0,
+            3
+          ],
+          [
+            60.0,
+            4
+          ],
+          [
+            120.0,
+            5
+          ],
+          [
+            120.0,
+            6
+          ],
+          [
+            120.0,
+            7
+          ],
+          [
+            120.0,
+            8
+          ],
+          [
+            120.0,
+            9
+          ],
+          [
+            120.0,
+            10
+          ]
+        ]
+      },
+      "20": {
+        "balance": 1325.0,
+        "level": 10,
+        "relativeBalanceError": -0.273659734,
+        "purchaseTimes": [
+          [
+            20.0,
+            1
+          ],
+          [
+            40.0,
+            2
+          ],
+          [
+            40.0,
+            3
+          ],
+          [
+            40.0,
+            4
+          ],
+          [
+            40.0,
+            5
+          ],
+          [
+            60.0,
+            6
+          ],
+          [
+            60.0,
+            7
+          ],
+          [
+            60.0,
+            8
+          ],
+          [
+            60.0,
+            9
+          ],
+          [
+            60.0,
+            10
+          ]
+        ]
+      },
+      "10": {
+        "balance": 1685.0,
+        "level": 10,
+        "relativeBalanceError": -0.076314455,
+        "purchaseTimes": [
+          [
+            10.0,
+            1
+          ],
+          [
+            20.0,
+            2
+          ],
+          [
+            20.0,
+            3
+          ],
+          [
+            30.0,
+            4
+          ],
+          [
+            30.0,
+            5
+          ],
+          [
+            30.0,
+            6
+          ],
+          [
+            40.0,
+            7
+          ],
+          [
+            40.0,
+            8
+          ],
+          [
+            40.0,
+            9
+          ],
+          [
+            40.0,
+            10
+          ]
+        ]
+      },
+      "1": {
+        "balance": 1809.0,
+        "level": 10,
+        "relativeBalanceError": -0.008339969,
+        "purchaseTimes": [
+          [
+            10.0,
+            1
+          ],
+          [
+            15.0,
+            2
+          ],
+          [
+            18.0,
+            3
+          ],
+          [
+            21.0,
+            4
+          ],
+          [
+            24.0,
+            5
+          ],
+          [
+            26.0,
+            6
+          ],
+          [
+            28.0,
+            7
+          ],
+          [
+            30.0,
+            8
+          ],
+          [
+            32.0,
+            9
+          ],
+          [
+            34.0,
+            10
+          ]
+        ]
+      },
+      "1/10": {
+        "balance": 1822.4,
+        "level": 10,
+        "relativeBalanceError": -0.000994339,
+        "purchaseTimes": [
+          [
+            10.0,
+            1
+          ],
+          [
+            14.4,
+            2
+          ],
+          [
+            17.6,
+            3
+          ],
+          [
+            20.3,
+            4
+          ],
+          [
+            22.8,
+            5
+          ],
+          [
+            25.1,
+            6
+          ],
+          [
+            27.2,
+            7
+          ],
+          [
+            29.3,
+            8
+          ],
+          [
+            31.3,
+            9
+          ],
+          [
+            33.3,
+            10
+          ]
+        ]
+      }
+    },
+    "splitChecks": [
+      "1",
+      "10",
+      "13",
+      "37/5",
+      "60",
+      "100"
+    ]
+  }
+}

@@ -1,0 +1,531 @@
+{
+  "version": 1,
+  "seed": 1729,
+  "dimensions": [
+    512,
+    512
+  ],
+  "pillow": "13.0.0",
+  "numpy": "2.3.5",
+  "codecVersions": {
+    "webp": "1.6.0",
+    "avif": "1.4.2",
+    "zlib": "1.3.1"
+  },
+  "encoders": {
+    "PNG": {
+      "format": "PNG",
+      "optimize": true
+    },
+    "WebP-lossless": {
+      "format": "WEBP",
+      "lossless": true,
+      "method": 6,
+      "exact": true
+    },
+    "WebP-Q85": {
+      "format": "WEBP",
+      "quality": 85,
+      "method": 6,
+      "exact": true
+    },
+    "WebP-Q95": {
+      "format": "WEBP",
+      "quality": 95,
+      "method": 6,
+      "exact": true
+    },
+    "AVIF-Q85": {
+      "format": "AVIF",
+      "quality": 85,
+      "speed": 6,
+      "subsampling": "4:4:4"
+    },
+    "AVIF-Q95": {
+      "format": "AVIF",
+      "quality": 95,
+      "speed": 6,
+      "subsampling": "4:4:4"
+    }
+  },
+  "compositeBackgrounds": [
+    [
+      18,
+      28,
+      44
+    ],
+    [
+      244,
+      239,
+      220
+    ]
+  ],
+  "subjects": {
+    "ui-flat": {
+      "PNG": {
+        "encodedBytes": 3564,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        },
+        "compositeLight": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        }
+      },
+      "WebP-lossless": {
+        "encodedBytes": 448,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        },
+        "compositeLight": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        }
+      },
+      "WebP-Q85": {
+        "encodedBytes": 6350,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": 29.7977,
+          "mae": 3.0869,
+          "maxChannelError": 101
+        },
+        "compositeLight": {
+          "psnrDb": 29.7977,
+          "mae": 3.0869,
+          "maxChannelError": 101
+        }
+      },
+      "WebP-Q95": {
+        "encodedBytes": 9060,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": 29.97521,
+          "mae": 2.84147,
+          "maxChannelError": 100
+        },
+        "compositeLight": {
+          "psnrDb": 29.97521,
+          "mae": 2.84147,
+          "maxChannelError": 100
+        }
+      },
+      "AVIF-Q85": {
+        "encodedBytes": 1445,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": 50.61071,
+          "mae": 0.48139,
+          "maxChannelError": 6
+        },
+        "compositeLight": {
+          "psnrDb": 50.61071,
+          "mae": 0.48139,
+          "maxChannelError": 6
+        }
+      },
+      "AVIF-Q95": {
+        "encodedBytes": 1515,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": 51.40722,
+          "mae": 0.46015,
+          "maxChannelError": 6
+        },
+        "compositeLight": {
+          "psnrDb": 51.40722,
+          "mae": 0.46015,
+          "maxChannelError": 6
+        }
+      }
+    },
+    "diagram-lines": {
+      "PNG": {
+        "encodedBytes": 13717,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        },
+        "compositeLight": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        }
+      },
+      "WebP-lossless": {
+        "encodedBytes": 6708,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        },
+        "compositeLight": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        }
+      },
+      "WebP-Q85": {
+        "encodedBytes": 36260,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": 26.1583,
+          "mae": 7.01377,
+          "maxChannelError": 116
+        },
+        "compositeLight": {
+          "psnrDb": 26.1583,
+          "mae": 7.01377,
+          "maxChannelError": 116
+        }
+      },
+      "WebP-Q95": {
+        "encodedBytes": 54492,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": 26.25865,
+          "mae": 6.74278,
+          "maxChannelError": 104
+        },
+        "compositeLight": {
+          "psnrDb": 26.25865,
+          "mae": 6.74278,
+          "maxChannelError": 104
+        }
+      },
+      "AVIF-Q85": {
+        "encodedBytes": 11397,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": 49.02046,
+          "mae": 0.68437,
+          "maxChannelError": 44
+        },
+        "compositeLight": {
+          "psnrDb": 49.02046,
+          "mae": 0.68437,
+          "maxChannelError": 44
+        }
+      },
+      "AVIF-Q95": {
+        "encodedBytes": 12126,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": 49.76634,
+          "mae": 0.66856,
+          "maxChannelError": 17
+        },
+        "compositeLight": {
+          "psnrDb": 49.76634,
+          "mae": 0.66856,
+          "maxChannelError": 17
+        }
+      }
+    },
+    "background-texture": {
+      "PNG": {
+        "encodedBytes": 531432,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        },
+        "compositeLight": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        }
+      },
+      "WebP-lossless": {
+        "encodedBytes": 288678,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        },
+        "compositeLight": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        }
+      },
+      "WebP-Q85": {
+        "encodedBytes": 77834,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": 38.18978,
+          "mae": 2.45253,
+          "maxChannelError": 17
+        },
+        "compositeLight": {
+          "psnrDb": 38.18978,
+          "mae": 2.45253,
+          "maxChannelError": 17
+        }
+      },
+      "WebP-Q95": {
+        "encodedBytes": 120864,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": 44.33969,
+          "mae": 1.18545,
+          "maxChannelError": 8
+        },
+        "compositeLight": {
+          "psnrDb": 44.33969,
+          "mae": 1.18545,
+          "maxChannelError": 8
+        }
+      },
+      "AVIF-Q85": {
+        "encodedBytes": 92374,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": 41.05116,
+          "mae": 1.77039,
+          "maxChannelError": 11
+        },
+        "compositeLight": {
+          "psnrDb": 41.05116,
+          "mae": 1.77039,
+          "maxChannelError": 11
+        }
+      },
+      "AVIF-Q95": {
+        "encodedBytes": 146338,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": 47.61641,
+          "mae": 0.77757,
+          "maxChannelError": 6
+        },
+        "compositeLight": {
+          "psnrDb": 47.61641,
+          "mae": 0.77757,
+          "maxChannelError": 6
+        }
+      }
+    },
+    "alpha-sprite": {
+      "PNG": {
+        "encodedBytes": 18171,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        },
+        "compositeLight": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        }
+      },
+      "WebP-lossless": {
+        "encodedBytes": 12244,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        },
+        "compositeLight": {
+          "psnrDb": null,
+          "mae": 0.0,
+          "maxChannelError": 0
+        }
+      },
+      "WebP-Q85": {
+        "encodedBytes": 10468,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": 48.23902,
+          "mae": 0.45715,
+          "maxChannelError": 9
+        },
+        "compositeLight": {
+          "psnrDb": 48.24136,
+          "mae": 0.45706,
+          "maxChannelError": 9
+        }
+      },
+      "WebP-Q95": {
+        "encodedBytes": 15978,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.0,
+        "alphaMaxError": 0,
+        "compositeDark": {
+          "psnrDb": 51.3213,
+          "mae": 0.30727,
+          "maxChannelError": 6
+        },
+        "compositeLight": {
+          "psnrDb": 51.31875,
+          "mae": 0.30746,
+          "maxChannelError": 6
+        }
+      },
+      "AVIF-Q85": {
+        "encodedBytes": 9965,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.03785,
+        "alphaMaxError": 13,
+        "compositeDark": {
+          "psnrDb": 53.2959,
+          "mae": 0.23672,
+          "maxChannelError": 10
+        },
+        "compositeLight": {
+          "psnrDb": 53.31783,
+          "mae": 0.23584,
+          "maxChannelError": 12
+        }
+      },
+      "AVIF-Q95": {
+        "encodedBytes": 21665,
+        "rgba8PayloadBytes": 1048576,
+        "alphaMAE": 0.01614,
+        "alphaMaxError": 5,
+        "compositeDark": {
+          "psnrDb": 53.91665,
+          "mae": 0.21581,
+          "maxChannelError": 5
+        },
+        "compositeLight": {
+          "psnrDb": 53.91767,
+          "mae": 0.21522,
+          "maxChannelError": 5
+        }
+      }
+    }
+  },
+  "idealTexturePayloads": {
+    "512x512": {
+      "RGBA8": {
+        "level0": 1048576,
+        "fullMipChain": 1398100
+      },
+      "BC1 4bpp": {
+        "level0": 131072,
+        "fullMipChain": 174776
+      },
+      "BC3/BC7/ASTC4x4 8bpp": {
+        "level0": 262144,
+        "fullMipChain": 349552
+      },
+      "ASTC6x6": {
+        "level0": 118336,
+        "fullMipChain": 158432
+      }
+    },
+    "2048x2048": {
+      "RGBA8": {
+        "level0": 16777216,
+        "fullMipChain": 22369620
+      },
+      "BC1 4bpp": {
+        "level0": 2097152,
+        "fullMipChain": 2796216
+      },
+      "BC3/BC7/ASTC4x4 8bpp": {
+        "level0": 4194304,
+        "fullMipChain": 5592432
+      },
+      "ASTC6x6": {
+        "level0": 1871424,
+        "fullMipChain": 2497712
+      }
+    },
+    "1774x887": {
+      "RGBA8": {
+        "level0": 6294152,
+        "fullMipChain": 8386712
+      },
+      "BC1 4bpp": {
+        "level0": 788544,
+        "fullMipChain": 1052192
+      },
+      "BC3/BC7/ASTC4x4 8bpp": {
+        "level0": 1577088,
+        "fullMipChain": 2104384
+      },
+      "ASTC6x6": {
+        "level0": 700928,
+        "fullMipChain": 935392
+      }
+    },
+    "65x65": {
+      "RGBA8": {
+        "level0": 16900,
+        "fullMipChain": 22360
+      },
+      "BC1 4bpp": {
+        "level0": 2312,
+        "fullMipChain": 3008
+      },
+      "BC3/BC7/ASTC4x4 8bpp": {
+        "level0": 4624,
+        "fullMipChain": 6016
+      },
+      "ASTC6x6": {
+        "level0": 1936,
+        "fullMipChain": 2768
+      }
+    }
+  }
+}

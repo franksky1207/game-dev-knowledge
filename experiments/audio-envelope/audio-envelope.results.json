@@ -1,0 +1,145 @@
+{
+  "sampleRate": 48000,
+  "samples": 48000,
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+  "crossfade": [
+    {
+      "correlation": "independent",
+      "curve": "linear",
+      "midRms": 0.357286,
+      "midDbRelativeToSingle": -2.919069,
+      "peak": 0.5
+    },
+    {
+      "correlation": "independent",
+      "curve": "equalPower",
+      "midRms": 0.504453,
+      "midDbRelativeToSingle": 0.077011,
+      "peak": 0.707107
+    },
+    {
+      "correlation": "same",
+      "curve": "linear",
+      "midRms": 0.5,
+      "midDbRelativeToSingle": 0,
+      "peak": 0.5
+    },
+    {
+      "correlation": "same",
+      "curve": "equalPower",
+      "midRms": 0.70638,
+      "midDbRelativeToSingle": 3.001372,
+      "peak": 0.707107
+    },
+    {
+      "correlation": "opposite",
+      "curve": "linear",
+      "midRms": 0.028868,
+      "midDbRelativeToSingle": -24.771213,
+      "peak": 0.5
+    },
+    {
+      "correlation": "opposite",
+      "curve": "equalPower",
+      "midRms": 0.032044,
+      "midDbRelativeToSingle": -23.864473,
+      "peak": 0.5
+    }
+  ],
+  "cancellation": [
+    {
+      "kind": "cancel-set",
+      "supported": true,
+      "samples": [
+        [
+          0.2,
+          0
+        ],
+        [
+          0.3999,
+          0
+        ],
+        [
+          0.4,
+          0.4
+        ],
+        [
+          0.4001,
+          0.399948
+        ],
+        [
+          0.6,
+          0.3
+        ],
+        [
+          0.8,
+          0.2
+        ]
+      ],
+      "maxAdjacentAtCut": 0.4
+    },
+    {
+      "kind": "hold",
+      "supported": true,
+      "samples": [
+        [
+          0.2,
+          0.2
+        ],
+        [
+          0.3999,
+          0.399896
+        ],
+        [
+          0.4,
+          0.4
+        ],
+        [
+          0.4001,
+          0.399948
+        ],
+        [
+          0.6,
+          0.3
+        ],
+        [
+          0.8,
+          0.2
+        ]
+      ],
+      "maxAdjacentAtCut": 0.000021
+    },
+    {
+      "kind": "reconstruct-ramp",
+      "supported": true,
+      "samples": [
+        [
+          0.2,
+          0.2
+        ],
+        [
+          0.3999,
+          0.399896
+        ],
+        [
+          0.4,
+          0.4
+        ],
+        [
+          0.4001,
+          0.399948
+        ],
+        [
+          0.6,
+          0.3
+        ],
+        [
+          0.8,
+          0.2
+        ]
+      ],
+      "maxAdjacentAtCut": 0.000021
+    }
+  ],
+  "browserErrors": []
+}

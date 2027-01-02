@@ -6,6 +6,8 @@
 
 - [Game Feel：回饋強度與可辨識的節奏](feedback-intensity.md)
 
+- [模擬時間、呈現時間及中斷](simulation-presentation-time.md)
+
 ## 關聯知識與實驗
 
 - [程序化效果](../rendering-vfx/procedural-effects.md)

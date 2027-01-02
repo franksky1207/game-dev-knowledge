@@ -7,6 +7,9 @@
 - [Taste Skill：以需求、設計品味、實際操作和證據改善介面](taste-design-method.md)
 - [首次體驗、操作可發現性及內容閱讀](first-time-experience.md)
 
+- [複合介面、焦點連續性與事件所有權](interaction-continuity.md)
+- [設計代幣及跨情境視覺語言](design-token-architecture.md)
+
 ## 關聯知識與實驗
 
 - [藝術方向與場景主導介面](../art-direction/scene-led-interfaces.md)

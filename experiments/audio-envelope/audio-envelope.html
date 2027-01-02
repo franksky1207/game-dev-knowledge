@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><title>Offline audio envelope experiment</title><pre id="results">running</pre>
+<script>
+(async()=>{
+const SR=48000,N=SR;
+const rounded=x=>Math.round(x*1e6)/1e6;
+let seed=16811;
+const next=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296<.5?-.5:.5};
+const a=Float32Array.from({length:N},next), b=Float32Array.from({length:N},next);
+function rms(x,s,e){let p=0;for(let i=s;i<e;i++)p+=x[i]*x[i];return Math.sqrt(p/(e-s))}
+function peak(x){let v=0;for(const n of x)v=Math.max(v,Math.abs(n));return v}
+async function fade(kind, corr){
+  const c=new OfflineAudioContext(1,N,SR);
+  const signal=[a,corr==="same"?a:corr==="opposite"?Float32Array.from(a,x=>-x):b];
+  const gain=[new Float32Array(N),new Float32Array(N)];
+  for(let i=0;i<N;i++){
+    const t=i/(N-1);
+    gain[0][i]=kind==="linear"?1-t:Math.cos(t*Math.PI/2);
+    gain[1][i]=kind==="linear"?t:Math.sin(t*Math.PI/2);
+  }
+  for(let j=0;j<2;j++){
+    const buf=c.createBuffer(1,N,SR);buf.copyToChannel(signal[j],0);
+    const s=c.createBufferSource(),g=c.createGain();s.buffer=buf;
+    g.gain.setValueCurveAtTime(gain[j],0,1);
+    s.connect(g).connect(c.destination);s.start(0);
+  }
+  const result=(await c.startRendering()).getChannelData(0);
+  return {correlation:corr,curve:kind,midRms:rounded(rms(result,21600,26400)),midDbRelativeToSingle:rounded(20*Math.log10(Math.max(1e-12,rms(result,21600,26400))/.5)),peak:rounded(peak(result))};
+}
+async function cancel(kind){
+ const c=new OfflineAudioContext(1,N,SR), s=c.createConstantSource(), g=c.createGain();
+ s.offset.value=1;s.connect(g).connect(c.destination);s.start();
+ let p=g.gain;p.setValueAtTime(0,0);p.linearRampToValueAtTime(1,1);
+ if(kind==="hold"){
+   if(typeof p.cancelAndHoldAtTime!=="function")return {kind,supported:false};
+   p.cancelAndHoldAtTime(.4);p.linearRampToValueAtTime(.2,.8);
+ }else if(kind==="cancel-set"){
+   p.cancelScheduledValues(.4);p.setValueAtTime(.4,.4);p.linearRampToValueAtTime(.2,.8);
+ }else{
+   p.cancelScheduledValues(.4);p.linearRampToValueAtTime(.4,.4);p.linearRampToValueAtTime(.2,.8);
+ }
+ const y=(await c.startRendering()).getChannelData(0);
+ return {kind,supported:true,samples:[.2,.3999,.4,.4001,.6,.8].map(t=>[t,rounded(y[Math.round(t*SR)])]),maxAdjacentAtCut:rounded(Math.max(...Array.from({length:12},(_,i)=>Math.abs(y[19195+i]-y[19194+i]))))};
+}
+const crossfade=[];for(const corr of ["independent","same","opposite"])for(const mode of ["linear","equalPower"])crossfade.push(await fade(mode,corr));
+const cancellation=[];for(const kind of ["cancel-set","hold","reconstruct-ramp"])cancellation.push(await cancel(kind));
+document.getElementById("results").textContent=JSON.stringify({sampleRate:SR,samples:N,userAgent:navigator.userAgent,crossfade,cancellation},null,2);
+})().catch(e=>document.getElementById("results").textContent=String(e.stack||e));
+</script>

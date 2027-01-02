@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "seed": 1729,
+  "durationSec": 10,
+  "tickMs": 10,
+  "springAngularFrequencyRadSec": 4,
+  "analytic": {
+    "x": -0.666938,
+    "v": -2.980453,
+    "downwardCrossingSec": [
+      0.392699,
+      1.963495,
+      3.534292,
+      5.105088,
+      6.675884,
+      8.246681,
+      9.817477
+    ]
+  },
+  "schedules": {
+    "30Hz": {
+      "variableIntegration": {
+        "x": -0.737203,
+        "v": -2.906414,
+        "ticksUS": 10000000,
+        "absolutePositionError": 0.070265,
+        "energyDrift": 0.071421,
+        "downwardZeroCrossingsSec": [
+          0.37575,
+          1.945379,
+          3.515006,
+          5.084633,
+          6.65426,
+          8.223889,
+          9.79352
+        ]
+      },
+      "fixedIntegration": {
+        "x": -0.683793,
+        "v": -2.973922,
+        "ticksUS": 10000000,
+        "absolutePositionError": 0.016855,
+        "energyDrift": 0.020335,
+        "downwardZeroCrossingsSec": [
+          0.387673,
+          1.958364,
+          3.529056,
+          5.099748,
+          6.670439,
+          8.241131,
+          9.811823
+        ]
+      },
+      "presentation": {
+        "frames": 300,
+        "hold": {
+          "positionErrorPixels": {
+            "mean": 0.4,
+            "p95": 0.80004,
+            "max": 0.80004
+          },
+          "speedErrorPixelsPerSec": {
+            "mean": 16.00084,
+            "p95": 24.00144,
+            "max": 24.00144
+          }
+        },
+        "interpolated": {
+          "positionErrorPixelsAtDelayedTime": {
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "speedErrorPixelsPerSec": {
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "presentationLagMs": 10
+        }
+      }
+    },
+    "60Hz": {
+      "variableIntegration": {
+        "x": -0.697127,
+        "v": -2.962246,
+        "ticksUS": 10000000,
+        "absolutePositionError": 0.030189,
+        "energyDrift": 0.034418,
+        "downwardZeroCrossingsSec": [
+          0.384294,
+          1.954799,
+          3.525304,
+          5.095808,
+          6.666314,
+          8.236821,
+          9.807325
+        ]
+      },
+      "fixedIntegration": {
+        "x": -0.683793,
+        "v": -2.973922,
+        "ticksUS": 10000000,
+        "absolutePositionError": 0.016855,
+        "energyDrift": 0.020335,
+        "downwardZeroCrossingsSec": [
+          0.387673,
+          1.958364,
+          3.529056,
+          5.099748,
+          6.670439,
+          8.241131,
+          9.811823
+        ]
+      },
+      "presentation": {
+        "frames": 600,
+        "hold": {
+          "positionErrorPixels": {
+            "mean": 0.4,
+            "p95": 0.80004,
+            "max": 0.80004
+          },
+          "speedErrorPixelsPerSec": {
+            "mean": 32.00144,
+            "p95": 48.00144,
+            "max": 48.00144
+          }
+        },
+        "interpolated": {
+          "positionErrorPixelsAtDelayedTime": {
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "speedErrorPixelsPerSec": {
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "presentationLagMs": 10
+        }
+      }
+    },
+    "120Hz": {
+      "variableIntegration": {
+        "x": -0.680717,
+        "v": -2.97592,
+        "ticksUS": 10000000,
+        "absolutePositionError": 0.013779,
+        "energyDrift": 0.016881,
+        "downwardZeroCrossingsSec": [
+          0.388514,
+          1.959238,
+          3.529961,
+          5.100685,
+          6.671409,
+          8.242132,
+          9.812856
+        ]
+      },
+      "fixedIntegration": {
+        "x": -0.683793,
+        "v": -2.973922,
+        "ticksUS": 10000000,
+        "absolutePositionError": 0.016855,
+        "energyDrift": 0.020335,
+        "downwardZeroCrossingsSec": [
+          0.387673,
+          1.958364,
+          3.529056,
+          5.099748,
+          6.670439,
+          8.241131,
+          9.811823
+        ]
+      },
+      "presentation": {
+        "frames": 1200,
+        "hold": {
+          "positionErrorPixels": {
+            "mean": 0.5,
+            "p95": 0.99996,
+            "max": 0.99996
+          },
+          "speedErrorPixelsPerSec": {
+            "mean": 39.99904,
+            "p95": 120,
+            "max": 120
+          }
+        },
+        "interpolated": {
+          "positionErrorPixelsAtDelayedTime": {
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "speedErrorPixelsPerSec": {
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "presentationLagMs": 10
+        }
+      }
+    },
+    "jitter+dropped": {
+      "variableIntegration": {
+        "x": -0.794443,
+        "v": -2.420637,
+        "ticksUS": 10000000,
+        "absolutePositionError": 0.127504,
+        "energyDrift": -0.002643,
+        "downwardZeroCrossingsSec": [
+          0.381073,
+          1.936346,
+          3.504508,
+          5.074727,
+          6.628493,
+          8.203978,
+          9.762949
+        ]
+      },
+      "fixedIntegration": {
+        "x": -0.683793,
+        "v": -2.973922,
+        "ticksUS": 10000000,
+        "absolutePositionError": 0.016855,
+        "energyDrift": 0.020335,
+        "downwardZeroCrossingsSec": [
+          0.387673,
+          1.958364,
+          3.529056,
+          5.099748,
+          6.670439,
+          8.241131,
+          9.811823
+        ]
+      },
+      "presentation": {
+        "frames": 496,
+        "hold": {
+          "positionErrorPixels": {
+            "mean": 0.629995,
+            "p95": 1.14792,
+            "max": 1.1958
+          },
+          "speedErrorPixelsPerSec": {
+            "mean": 28.252018,
+            "p95": 120,
+            "max": 120
+          }
+        },
+        "interpolated": {
+          "positionErrorPixelsAtDelayedTime": {
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "speedErrorPixelsPerSec": {
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "presentationLagMs": 10
+        }
+      }
+    }
+  },
+  "policyCases": {
+    "fully-catch-up": {
+      "elapsedWallMs": 2000,
+      "ticksProcessed": 200,
+      "simulationAdvanceMs": 2000,
+      "debtMs": 0,
+      "discardedMs": 0,
+      "pausedWallMs": 0
+    },
+    "bounded-8-discard": {
+      "elapsedWallMs": 2000,
+      "ticksProcessed": 8,
+      "simulationAdvanceMs": 80,
+      "debtMs": 0,
+      "discardedMs": 1920,
+      "pausedWallMs": 0
+    },
+    "bounded-8-retain": {
+      "elapsedWallMs": 2000,
+      "ticksProcessed": 8,
+      "simulationAdvanceMs": 80,
+      "debtMs": 1920,
+      "discardedMs": 0,
+      "pausedWallMs": 0
+    },
+    "deliberate-pause": {
+      "elapsedWallMs": 2000,
+      "ticksProcessed": 0,
+      "simulationAdvanceMs": 0,
+      "debtMs": 0,
+      "discardedMs": 0,
+      "pausedWallMs": 2000
+    }
+  },
+  "fixedExactlySame": true,
+  "discontinuousTeleport": {
+    "from": 10,
+    "to": 1000,
+    "alpha": 0.8,
+    "withoutReset": 802,
+    "withReset": 1000,
+    "ghostPathErrorPixels": 198
+  }
+}

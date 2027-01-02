@@ -16,18 +16,10 @@ Long-term cross-domain knowledge base for development, research and creation
 
 **[完整分類與主題索引](knowledge/README.md)**：正式知識依領域、問題、方法及情境組織，目前已有以下內容。每個領域索引均列真正可查的內容與跨域關聯，不是僵化架構或預建空目錄。
 
-| 領域 | 代表內容 |
-|---|---|
-| [UI與UX](knowledge/ui-ux/README.md) | Taste方法、首次體驗、操作可發現性、圖文閱讀 |
-| [美術與視覺設計](knowledge/art-direction/README.md) | 成熟遊戲視覺語言、場景主導、HUD襯底比較 |
-| [渲染與特效](knowledge/rendering-vfx/README.md) | 程序化效果、穩定排列、遮擋與視覺代理 |
-| [動畫與Game Feel](knowledge/animation-game-feel/README.md) | 回饋強度及可辨識節奏 |
-| [遊戲設計與玩家心理](knowledge/player-experience/README.md) | 自主、勝任、趣味及長期體驗 |
-| [遊戲系統與數學](knowledge/game-systems/README.md) | 權威事件、判定與呈現責任 |
-| [敘事與互動內容](knowledge/narrative-interaction/README.md) | 舞台、人物、音訊、資料驅動演出 |
-| [效能與資源](knowledge/performance-resources/README.md) | 程序化效果及界面效能、品質與成本共同驗收 |
-| [資訊檢索與知識工程](knowledge/information-retrieval/README.md) | 混合中文／英數檢索、分段定位及證據查找 |
-| [AI開發工程](knowledge/ai-engineering/README.md) | 第三方工具安全採納、多維品質及盲點發現 |
+目前可按需求探索：
+- **互動與呈現**：[UI/UX](knowledge/ui-ux/README.md)、[美術](knowledge/art-direction/README.md)、[渲染](knowledge/rendering-vfx/README.md)、[動畫](knowledge/animation-game-feel/README.md)、[音訊](knowledge/audio-design/README.md)、[敘事](knowledge/narrative-interaction/README.md)。
+- **系統、體驗及創作**：[遊戲系統與數學](knowledge/game-systems/README.md)、[玩家體驗](knowledge/player-experience/README.md)、[教育與學習](knowledge/education-learning/README.md)、[資料視覺化](knowledge/data-visualization/README.md)。
+- **工程與知識**：[效能與資源](knowledge/performance-resources/README.md)、[可靠資料](knowledge/data-reliability/README.md)、[資訊檢索](knowledge/information-retrieval/README.md)、[AI開發工程](knowledge/ai-engineering/README.md)。
 
 ## 研修與管理入口
 
@@ -40,7 +32,7 @@ Long-term cross-domain knowledge base for development, research and creation
 
 ## 現階段優先研修
 
-[九大動態優先領域、已有成果與缺口](management/優先研修方向.md)為現行方向入口：UI藝術、UX可用性、美術整合、Game Feel、趣味及長期體驗、敘事、世界生命感與音訊、高品質呈現效能、品質實證方法。可依價值重新排序；不是固定日課、目錄數量、正式改版或產量目標。
+[動態優先領域、已有成果與缺口](management/優先研修方向.md)為現行方向入口：UI藝術、UX可用性、美術整合、Game Feel、趣味及長期體驗、敘事、世界生命感與音訊、高品質呈現效能、品質實證方法。並已擴展至教育評量、資料視覺化、可靠資料與資訊檢索等跨域知識。可依價值重新排序；不是固定日課、目錄數量、正式改版或產量目標。
 
 ## 現況與使用方法
 

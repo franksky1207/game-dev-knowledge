@@ -7,6 +7,8 @@
 - [程序化特效與介面效能](procedural-vfx-ui.md)
 - [高品質畫面與呈現成本共同驗收](visual-quality-cost.md)
 
+- [傳輸、解碼及 GPU 紋理表示](texture-representation-budgets.md)
+
 ## 關聯知識與實驗
 
 - [程序化效果](../rendering-vfx/procedural-effects.md)

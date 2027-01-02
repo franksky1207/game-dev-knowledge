@@ -1,6 +1,6 @@
 # 外部來源與證據索引
 
-按來源家族及可用研究問題導航，不另外複製知識正文、外部完整文章或第三方程式。下列來源採實際既有研究版本與查閱日；各主題文件保留詳細原始碼路徑、行號、授權、原始研究限制與使用條件，來源索引不能代替它們。固定SHA連結保留，引用沒有固定版本的官方文件時以日期及原始頁追溯。這不是已定期巡檢或全部重新實證的宣稱。
+按來源家族及可用研究問題導航，不另外複製知識正文、外部完整文章或第三方程式。下列來源採實際既有研究版本與查閱日；各主題文件保留詳細原始碼路徑、行號、授權、原始研究限制與使用條件，來源索引不能代替它們。固定SHA連結保留，引用沒有固定版本的官方文件時以日期及原始頁追溯。這不是已定期巡檢或全部重新實證的宣稱。新來源家族可由主題索引直接進入詳細固定版本與原始碼；本頁不逐次複製每一篇文章及檔案路徑。
 
 ## 開源專案、技術與工具
 
@@ -13,6 +13,14 @@
 | [萬道學園公開程式固定快照](https://github.com/franksky1207/wandao-stories/tree/e507a5de505fdc5c3194847805c6f0f64dbdf2f9) | 2027-01-02唯讀，未取得LICENSE文件，不推定開源；實際權威事件與繪製路徑 | [權威事件案例](../knowledge/game-systems/authoritative-events.md) |
 | [Ren'Py官方文件](https://www.renpy.org/doc/html/layeredimage.html) | 8.6.3／2027-01-02；層圖、ATL、轉場、音訊、screen原理，未安裝或移植；授權及第三方素材需另核 | [敘事演出資料](../knowledge/narrative-interaction/stage-data.md) |
 | [Pagefind](https://github.com/pagefind/pagefind/tree/189c45f2c8544937d685aad71b0a5f3020f34f97)、[SQLite FTS5](https://sqlite.org/fts5.html) | 2027-01-02；MIT／SQLite公有領域；倒排、分塊、混合分詞及排名，原碼或文件確認 | [資訊檢索](../knowledge/information-retrieval/lexical-retrieval.md) |
+| React Aria、Radix | 固定原碼、語意、焦點與彈層生命週期 | [複合互動](../knowledge/ui-ux/interaction-continuity.md) |
+| Primer Primitives、Style Dictionary | 固定原碼、語意token與跨主題輸出 | [設計代幣](../knowledge/ui-ux/design-token-architecture.md) |
+| PixiJS、Godot、three.js | 固定版本原碼、保留式渲染、物理插值、紋理轉碼 | [渲染](../knowledge/rendering-vfx/retained-rendering.md)、[時鐘](../knowledge/animation-game-feel/simulation-presentation-time.md)、[紋理](../knowledge/performance-resources/texture-representation-budgets.md) |
+| Howler.js | v2.2.4 固定原碼、音訊解鎖及淡化／pool生命週期 | [音訊](../knowledge/audio-design/audio-lifecycle.md) |
+| Antimatter Dimensions | MIT固定原碼、分層成長、批量、離線模擬折衷 | [經濟](../knowledge/game-systems/economy-progression.md)、[事件切點](../knowledge/game-systems/deterministic-time.md) |
+| STACK、Khan Perseus、ts-fsrs | 固定原碼、題目資料和評分、反解間隔模型 | [互動評量](../knowledge/education-learning/assessment-authority.md)、[複習](../knowledge/education-learning/retrieval-practice.md) |
+| D3、Vega、Vega-Lite | 固定原碼、刻度／標籤配置 | [資料視覺化](../knowledge/data-visualization/adaptive-labels.md) |
+| Automerge、Yjs、fast-check | 固定原碼、同步語義、模型式回歸與縮減 | [Local-first](../knowledge/data-reliability/local-first-and-convergence.md)、[模型式回歸](../knowledge/ai-engineering/model-based-regression.md) |
 
 ## 成熟產品、開發者與官方工程方法
 
@@ -22,6 +30,11 @@
 | [Xbox Accessibility Guidelines 102](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/102)、[112](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/112)、[114](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/114) | 文字對比、焦點、控制含意及行動結果的可用性候選 | [視覺介面](../knowledge/art-direction/scene-led-interfaces.md)、[首次體驗](../knowledge/ui-ux/first-time-experience.md) |
 | [W3C WAI Complex Images](https://www.w3.org/WAI/tutorials/images/complex/) | 圖文、圖表等價資訊、閱讀及答題避免洩漏推理 | [圖文內容閱讀](../knowledge/ui-ux/first-time-experience.md) |
 | [Chrome/web.dev Rendering performance](https://web.dev/articles/rendering-performance)、[CSS動畫](https://web.dev/articles/animations-guide)、[Compositor layer](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count) | layout／paint／composite、圖層成本與品質取捨原理；本庫未以其宣稱已測GPU或真機 | [高品質畫面與效能](../knowledge/performance-resources/visual-quality-cost.md) |
+| DTCG 2025.10、WAI、CSS/ARIA規範 | 設計token、主題作用域、鍵盤與焦點語意 | [設計代幣](../knowledge/ui-ux/design-token-architecture.md)、[複合互動](../knowledge/ui-ux/interaction-continuity.md) |
+| Khronos KTX／glTF、WebP | 傳輸、GPU格式及轉碼取捨 | [紋理表示](../knowledge/performance-resources/texture-representation-budgets.md) |
+| W3C Web Audio、Chrome、Unreal Engine、ITU-R | 播放、混音、自動化、聲部及真峰值 | [音訊生命週期](../knowledge/audio-design/audio-lifecycle.md) |
+| 1EdTech QTI、STACK相關文件 | 題目資料交換、評分模型、生成與回饋 | [互動評量](../knowledge/education-learning/assessment-authority.md) |
+| W3C IndexedDB／Web Locks、WHATWG Storage、SQLite | 原子交易、持久、同源鎖、備份 | [本機命令持久](../knowledge/data-reliability/atomic-command-persistence.md) |
 
 ## 學術研究與原始論文
 
@@ -32,6 +45,10 @@
 | [Pichlmair、Johansen，Designing Game Feel: A Survey](https://arxiv.org/abs/2011.09201) | 2020預印本／2021 IEEE TG，綜述分類而非受試者試驗 | [Game Feel](../knowledge/animation-game-feel/feedback-intensity.md) |
 | [The effects of juiciness in an action RPG](https://doi.org/10.1016/j.entcom.2020.100359) | 2020開放取用原研究、N=3018，效果量及遊戲差異不可外推普適參數 | [Game Feel及回饋強度](../knowledge/animation-game-feel/feedback-intensity.md) |
 | [BEIR](https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/65b9eea6e1cc6bb9f0cd2a47751a186f-Abstract-round2.html)、[MIRACL](https://aclanthology.org/2023.tacl-1.63/) | 2021／2023；跨領域零樣本、多語搜尋評估；研究結果不等於台灣技術文件 | [資訊檢索](../knowledge/information-retrieval/lexical-retrieval.md) |
+| Dormans（Machinations，2011） | 資源流及回饋環，研究模型而非既有產品最佳策略 | [長期經濟](../knowledge/game-systems/economy-progression.md) |
+| Roediger、Karpicke、Butler、Cepeda、Rohrer等 | 提取、回饋、間隔、交錯練習；研究結果依學習情境 | [學習效果](../knowledge/education-learning/retrieval-practice.md) |
+| Kleppmann、Bailis、Balegas等 | Local-first、協調避免、守恆及bounded counter | [同步及不變條件](../knowledge/data-reliability/local-first-and-convergence.md) |
+| QuickCheck及後續測試方法 | 性質、生成器、模型、反例；不保證任意正確 | [模型式回歸](../knowledge/ai-engineering/model-based-regression.md) |
 
 本庫[隔離實驗](../experiments/README.md)是獨立自編證據，不等同外部實證、正式遊戲或真機結果。
 

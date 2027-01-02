@@ -1,0 +1,324 @@
+{
+  "browser": "151.0.7922.34",
+  "environment": "Chromium headless; keyboard automation (not human/screen-reader/mobile hardware)",
+  "results": [
+    {
+      "width": 1280,
+      "height": 900,
+      "mode": "native",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 49,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "BODY",
+      "removeReturns": "BODY",
+      "filterReentry": "47",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "mode": "index",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 2,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "25",
+      "removeReturns": "23",
+      "filterReentry": "23",
+      "endFocus": "01",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "mode": "identity",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 2,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "24",
+      "removeReturns": "23",
+      "filterReentry": "23",
+      "endFocus": "01",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "native",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 49,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "BODY",
+      "removeReturns": "BODY",
+      "filterReentry": "47",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "index",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 2,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "25",
+      "removeReturns": "23",
+      "filterReentry": "23",
+      "endFocus": "01",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "identity",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 2,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "24",
+      "removeReturns": "23",
+      "filterReentry": "23",
+      "endFocus": "01",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "native",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 49,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "BODY",
+      "removeReturns": "BODY",
+      "filterReentry": "47",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "index",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 2,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "25",
+      "removeReturns": "23",
+      "filterReentry": "23",
+      "endFocus": "01",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "identity",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 2,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "24",
+      "removeReturns": "23",
+      "filterReentry": "23",
+      "endFocus": "01",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "mode": "native",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 49,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "BODY",
+      "removeReturns": "BODY",
+      "filterReentry": "47",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "mode": "index",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 2,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "25",
+      "removeReturns": "23",
+      "filterReentry": "23",
+      "endFocus": "01",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "mode": "identity",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 2,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "24",
+      "removeReturns": "23",
+      "filterReentry": "23",
+      "endFocus": "01",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "native",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 49,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "BODY",
+      "removeReturns": "BODY",
+      "filterReentry": "47",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "index",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 2,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "25",
+      "removeReturns": "23",
+      "filterReentry": "23",
+      "endFocus": "01",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "identity",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 2,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "24",
+      "removeReturns": "23",
+      "filterReentry": "23",
+      "endFocus": "01",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 1024,
+      "height": 360,
+      "mode": "native",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 49,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "BODY",
+      "removeReturns": "BODY",
+      "filterReentry": "47",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 1024,
+      "height": 360,
+      "mode": "index",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 2,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "25",
+      "removeReturns": "23",
+      "filterReentry": "23",
+      "endFocus": "01",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    },
+    {
+      "width": 1024,
+      "height": 360,
+      "mode": "identity",
+      "errors": [],
+      "tabsFromHeaderToNextFunction": 2,
+      "modalFocus": "close",
+      "escapeReturns": "24",
+      "reorderReturns": "24",
+      "removeReturns": "23",
+      "filterReentry": "23",
+      "endFocus": "01",
+      "finalGeometry": {
+        "focusWithinCollection": true,
+        "focusVisibleWithinViewport": true,
+        "rootOverflow": false
+      }
+    }
+  ]
+}

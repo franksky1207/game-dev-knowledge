@@ -1,0 +1,100 @@
+{
+  "runtime": {
+    "browser": "151.0.7922.34",
+    "playwright": "1.62.1",
+    "node": "v24.24.0"
+  },
+  "conditions": "Chromium two pages, same origin & context; strict durability hint; synthetic credits; no power/crash claims",
+  "runs": {
+    "negative_stale_snapshot": {
+      "credits": 20,
+      "epoch": 1,
+      "rev": 1,
+      "receiptCount": 2,
+      "totalSpent": 160
+    },
+    "negative_split_receipt": {
+      "credits": 60,
+      "epoch": 1,
+      "rev": 2,
+      "receiptCount": 1,
+      "totalSpent": 20
+    },
+    "concurrent": {
+      "statuses": [
+        "committed",
+        "insufficient"
+      ],
+      "credits": 20,
+      "epoch": 1,
+      "rev": 1,
+      "receiptCount": 1,
+      "totalSpent": 80
+    },
+    "duplicates": {
+      "statuses": [
+        "committed",
+        "replay"
+      ],
+      "identityMismatch": "identity-conflict",
+      "credits": 75,
+      "epoch": 1,
+      "rev": 1,
+      "receiptCount": 1,
+      "totalSpent": 25
+    },
+    "rollback": {
+      "after-state": {
+        "before": {
+          "credits": 100,
+          "epoch": 1,
+          "rev": 0,
+          "receiptCount": 0,
+          "totalSpent": 0
+        },
+        "after": {
+          "credits": 65,
+          "epoch": 1,
+          "rev": 1,
+          "receiptCount": 1,
+          "totalSpent": 35
+        }
+      },
+      "after-receipt": {
+        "before": {
+          "credits": 100,
+          "epoch": 1,
+          "rev": 0,
+          "receiptCount": 0,
+          "totalSpent": 0
+        },
+        "after": {
+          "credits": 65,
+          "epoch": 1,
+          "rev": 1,
+          "receiptCount": 1,
+          "totalSpent": 35
+        }
+      }
+    },
+    "lost_response_reload": {
+      "status": "replay",
+      "credits": 60,
+      "epoch": 1,
+      "rev": 1,
+      "receiptCount": 1,
+      "totalSpent": 40
+    },
+    "takeover": {
+      "credits": 90,
+      "epoch": 2,
+      "rev": 1,
+      "receiptCount": 1,
+      "totalSpent": 10
+    },
+    "web_lock_owner_closed": {
+      "acquiredAfterClose": true
+    }
+  },
+  "pageErrors": []
+}

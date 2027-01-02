@@ -7,6 +7,8 @@ AI工作流程、測試、量產、第三方工具與品質控制。
 - [第三方技能與設計工具的採納](third-party-tools.md)
 - [多維品質比較與盲點發現](multi-perspective-quality.md)
 
+- [模型式回歸及反例縮減](model-based-regression.md)
+
 ## 關聯知識與實驗
 
 - [Taste Skill設計與實證方法](../ui-ux/taste-design-method.md)

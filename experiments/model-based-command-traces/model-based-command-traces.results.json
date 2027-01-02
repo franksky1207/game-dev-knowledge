@@ -1,0 +1,1022 @@
+{
+  "runtime": "v24.24.0",
+  "oracle": "append-only ideal ledger, no real storage; negative controls deliberately mutated",
+  "ordinaryExamples": {
+    "no-dedup": 0,
+    "ignore-identity": 0,
+    "ignore-epoch": 0,
+    "partial-abort": 0,
+    "allow-negative": 0,
+    "replay-current-balance": 0
+  },
+  "targetedExamples": {
+    "no-dedup": 3,
+    "ignore-identity": 1,
+    "ignore-epoch": 1,
+    "partial-abort": 1,
+    "allow-negative": 1,
+    "replay-current-balance": 1
+  },
+  "simple": {
+    "name": "ordinary unique normal commands",
+    "traces": 100,
+    "commandsPerTrace": 32,
+    "coverage": {
+      "committed": 1136,
+      "insufficient": 2064
+    },
+    "kills": {
+      "no-dedup": {
+        "failedTraces": 0,
+        "first": null
+      },
+      "ignore-identity": {
+        "failedTraces": 0,
+        "first": null
+      },
+      "ignore-epoch": {
+        "failedTraces": 0,
+        "first": null
+      },
+      "partial-abort": {
+        "failedTraces": 0,
+        "first": null
+      },
+      "allow-negative": {
+        "failedTraces": 100,
+        "first": {
+          "seed": 1,
+          "originalFailurePrefix": [
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 10,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id1",
+              "cost": 10,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id2",
+              "cost": 2,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id3",
+              "cost": 16,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id4",
+              "cost": 14,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id5",
+              "cost": 5,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id6",
+              "cost": 3,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id7",
+              "cost": 11,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id8",
+              "cost": 10,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id9",
+              "cost": 13,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id10",
+              "cost": 20,
+              "writer": "current",
+              "mode": "normal"
+            }
+          ],
+          "originalSteps": 11,
+          "minimized": [
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 10,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id3",
+              "cost": 16,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id4",
+              "cost": 14,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id5",
+              "cost": 5,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id6",
+              "cost": 3,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id7",
+              "cost": 11,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id8",
+              "cost": 10,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id9",
+              "cost": 13,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id10",
+              "cost": 20,
+              "writer": "current",
+              "mode": "normal"
+            }
+          ],
+          "minimizedSteps": 9,
+          "rechecks": 65,
+          "proof": {
+            "failure": "negative-credits",
+            "step": 9,
+            "command": {
+              "op": "buy",
+              "id": "id10",
+              "cost": 20,
+              "writer": "current",
+              "mode": "normal"
+            },
+            "want": {
+              "status": "insufficient"
+            },
+            "got": {
+              "status": "committed",
+              "receipt": {
+                "id": "id10",
+                "cost": 20,
+                "after": -2
+              }
+            },
+            "state": {
+              "epoch": 1,
+              "credits": -2,
+              "receipts": [
+                {
+                  "id": "id0",
+                  "cost": 10,
+                  "after": 90
+                },
+                {
+                  "id": "id3",
+                  "cost": 16,
+                  "after": 74
+                },
+                {
+                  "id": "id4",
+                  "cost": 14,
+                  "after": 60
+                },
+                {
+                  "id": "id5",
+                  "cost": 5,
+                  "after": 55
+                },
+                {
+                  "id": "id6",
+                  "cost": 3,
+                  "after": 52
+                },
+                {
+                  "id": "id7",
+                  "cost": 11,
+                  "after": 41
+                },
+                {
+                  "id": "id8",
+                  "cost": 10,
+                  "after": 31
+                },
+                {
+                  "id": "id9",
+                  "cost": 13,
+                  "after": 18
+                },
+                {
+                  "id": "id10",
+                  "cost": 20,
+                  "after": -2
+                }
+              ]
+            },
+            "expected": {
+              "epoch": 1,
+              "credits": 18,
+              "receipts": [
+                {
+                  "id": "id0",
+                  "cost": 10,
+                  "after": 90
+                },
+                {
+                  "id": "id3",
+                  "cost": 16,
+                  "after": 74
+                },
+                {
+                  "id": "id4",
+                  "cost": 14,
+                  "after": 60
+                },
+                {
+                  "id": "id5",
+                  "cost": 5,
+                  "after": 55
+                },
+                {
+                  "id": "id6",
+                  "cost": 3,
+                  "after": 52
+                },
+                {
+                  "id": "id7",
+                  "cost": 11,
+                  "after": 41
+                },
+                {
+                  "id": "id8",
+                  "cost": 10,
+                  "after": 31
+                },
+                {
+                  "id": "id9",
+                  "cost": 13,
+                  "after": 18
+                }
+              ]
+            },
+            "coverage": {
+              "committed": 8,
+              "insufficient": 1
+            }
+          }
+        }
+      },
+      "replay-current-balance": {
+        "failedTraces": 0,
+        "first": null
+      }
+    }
+  },
+  "interaction": {
+    "name": "identity/recovery/takeover/boundary",
+    "traces": 100,
+    "commandsPerTrace": 32,
+    "coverage": {
+      "unknown": 207,
+      "identity-conflict": 107,
+      "takeover": 363,
+      "replay": 182,
+      "stale": 466,
+      "committed": 341,
+      "insufficient": 1154,
+      "aborted": 191,
+      "skip": 189
+    },
+    "kills": {
+      "no-dedup": {
+        "failedTraces": 90,
+        "first": {
+          "seed": 1,
+          "originalFailurePrefix": [
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "lost"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 1,
+              "writer": "current",
+              "mode": "normal"
+            }
+          ],
+          "originalSteps": 2,
+          "minimized": [
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "lost"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 1,
+              "writer": "current",
+              "mode": "normal"
+            }
+          ],
+          "minimizedSteps": 2,
+          "rechecks": 4,
+          "proof": {
+            "failure": "conservation",
+            "step": 2,
+            "command": {
+              "op": "buy",
+              "id": "id0",
+              "cost": 1,
+              "writer": "current",
+              "mode": "normal"
+            },
+            "want": {
+              "status": "identity-conflict"
+            },
+            "got": {
+              "status": "committed",
+              "receipt": {
+                "id": "id0",
+                "cost": 1,
+                "after": 94
+              }
+            },
+            "state": {
+              "epoch": 1,
+              "credits": 94,
+              "receipts": [
+                {
+                  "id": "id0",
+                  "cost": 1,
+                  "after": 94
+                }
+              ]
+            },
+            "expected": {
+              "epoch": 1,
+              "credits": 95,
+              "receipts": [
+                {
+                  "id": "id0",
+                  "cost": 5,
+                  "after": 95
+                }
+              ]
+            },
+            "coverage": {
+              "unknown": 1,
+              "identity-conflict": 1
+            }
+          }
+        }
+      },
+      "ignore-identity": {
+        "failedTraces": 57,
+        "first": {
+          "seed": 1,
+          "originalFailurePrefix": [
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "lost"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 1,
+              "writer": "current",
+              "mode": "normal"
+            }
+          ],
+          "originalSteps": 2,
+          "minimized": [
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "lost"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 1,
+              "writer": "current",
+              "mode": "normal"
+            }
+          ],
+          "minimizedSteps": 2,
+          "rechecks": 4,
+          "proof": {
+            "failure": "reply",
+            "step": 2,
+            "command": {
+              "op": "buy",
+              "id": "id0",
+              "cost": 1,
+              "writer": "current",
+              "mode": "normal"
+            },
+            "want": {
+              "status": "identity-conflict"
+            },
+            "got": {
+              "status": "replay",
+              "receipt": {
+                "id": "id0",
+                "cost": 5,
+                "after": 95
+              }
+            },
+            "state": {
+              "epoch": 1,
+              "credits": 95,
+              "receipts": [
+                {
+                  "id": "id0",
+                  "cost": 5,
+                  "after": 95
+                }
+              ]
+            },
+            "expected": {
+              "epoch": 1,
+              "credits": 95,
+              "receipts": [
+                {
+                  "id": "id0",
+                  "cost": 5,
+                  "after": 95
+                }
+              ]
+            },
+            "coverage": {
+              "unknown": 1,
+              "identity-conflict": 1
+            }
+          }
+        }
+      },
+      "ignore-epoch": {
+        "failedTraces": 96,
+        "first": {
+          "seed": 1,
+          "originalFailurePrefix": [
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "lost"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 1,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "advance"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id4",
+              "cost": 10,
+              "writer": "current",
+              "mode": "lost"
+            },
+            {
+              "op": "buy",
+              "id": "id5",
+              "cost": 1,
+              "writer": "previous",
+              "mode": "normal"
+            }
+          ],
+          "originalSteps": 6,
+          "minimized": [
+            {
+              "op": "advance"
+            },
+            {
+              "op": "buy",
+              "id": "id5",
+              "cost": 1,
+              "writer": "previous",
+              "mode": "normal"
+            }
+          ],
+          "minimizedSteps": 2,
+          "rechecks": 11,
+          "proof": {
+            "failure": "reply",
+            "step": 2,
+            "command": {
+              "op": "buy",
+              "id": "id5",
+              "cost": 1,
+              "writer": "previous",
+              "mode": "normal"
+            },
+            "want": {
+              "status": "stale"
+            },
+            "got": {
+              "status": "committed",
+              "receipt": {
+                "id": "id5",
+                "cost": 1,
+                "after": 99
+              }
+            },
+            "state": {
+              "epoch": 2,
+              "credits": 99,
+              "receipts": [
+                {
+                  "id": "id5",
+                  "cost": 1,
+                  "after": 99
+                }
+              ]
+            },
+            "expected": {
+              "epoch": 2,
+              "credits": 100,
+              "receipts": []
+            },
+            "coverage": {
+              "takeover": 1,
+              "stale": 1
+            }
+          }
+        }
+      },
+      "partial-abort": {
+        "failedTraces": 73,
+        "first": {
+          "seed": 1,
+          "originalFailurePrefix": [
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "lost"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 1,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "advance"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id4",
+              "cost": 10,
+              "writer": "current",
+              "mode": "lost"
+            },
+            {
+              "op": "buy",
+              "id": "id5",
+              "cost": 1,
+              "writer": "previous",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id5",
+              "cost": 1,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id7",
+              "cost": 101,
+              "writer": "current",
+              "mode": "abort"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id7",
+              "cost": 101,
+              "writer": "previous",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id10",
+              "cost": 1,
+              "writer": "previous",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id10",
+              "cost": 2,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id12",
+              "cost": 5,
+              "writer": "current",
+              "mode": "abort"
+            }
+          ],
+          "originalSteps": 13,
+          "minimized": [
+            {
+              "op": "buy",
+              "id": "id12",
+              "cost": 5,
+              "writer": "current",
+              "mode": "abort"
+            }
+          ],
+          "minimizedSteps": 1,
+          "rechecks": 5,
+          "proof": {
+            "failure": "conservation",
+            "step": 1,
+            "command": {
+              "op": "buy",
+              "id": "id12",
+              "cost": 5,
+              "writer": "current",
+              "mode": "abort"
+            },
+            "want": {
+              "status": "aborted"
+            },
+            "got": {
+              "status": "aborted"
+            },
+            "state": {
+              "epoch": 1,
+              "credits": 95,
+              "receipts": []
+            },
+            "expected": {
+              "epoch": 1,
+              "credits": 100,
+              "receipts": []
+            },
+            "coverage": {
+              "aborted": 1
+            }
+          }
+        }
+      },
+      "allow-negative": {
+        "failedTraces": 100,
+        "first": {
+          "seed": 1,
+          "originalFailurePrefix": [
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "lost"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 1,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "advance"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id4",
+              "cost": 10,
+              "writer": "current",
+              "mode": "lost"
+            },
+            {
+              "op": "buy",
+              "id": "id5",
+              "cost": 1,
+              "writer": "previous",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id5",
+              "cost": 1,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id7",
+              "cost": 101,
+              "writer": "current",
+              "mode": "abort"
+            }
+          ],
+          "originalSteps": 8,
+          "minimized": [
+            {
+              "op": "buy",
+              "id": "id7",
+              "cost": 101,
+              "writer": "current",
+              "mode": "abort"
+            }
+          ],
+          "minimizedSteps": 1,
+          "rechecks": 4,
+          "proof": {
+            "failure": "reply",
+            "step": 1,
+            "command": {
+              "op": "buy",
+              "id": "id7",
+              "cost": 101,
+              "writer": "current",
+              "mode": "abort"
+            },
+            "want": {
+              "status": "insufficient"
+            },
+            "got": {
+              "status": "aborted"
+            },
+            "state": {
+              "epoch": 1,
+              "credits": 100,
+              "receipts": []
+            },
+            "expected": {
+              "epoch": 1,
+              "credits": 100,
+              "receipts": []
+            },
+            "coverage": {
+              "insufficient": 1
+            }
+          }
+        }
+      },
+      "replay-current-balance": {
+        "failedTraces": 64,
+        "first": {
+          "seed": 1,
+          "originalFailurePrefix": [
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "lost"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 1,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "advance"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id4",
+              "cost": 10,
+              "writer": "current",
+              "mode": "lost"
+            },
+            {
+              "op": "buy",
+              "id": "id5",
+              "cost": 1,
+              "writer": "previous",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id5",
+              "cost": 1,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id7",
+              "cost": 101,
+              "writer": "current",
+              "mode": "abort"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "normal"
+            }
+          ],
+          "originalSteps": 9,
+          "minimized": [
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "lost"
+            },
+            {
+              "op": "buy",
+              "id": "id5",
+              "cost": 1,
+              "writer": "current",
+              "mode": "normal"
+            },
+            {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "normal"
+            }
+          ],
+          "minimizedSteps": 3,
+          "rechecks": 20,
+          "proof": {
+            "failure": "reply",
+            "step": 3,
+            "command": {
+              "op": "buy",
+              "id": "id0",
+              "cost": 5,
+              "writer": "current",
+              "mode": "normal"
+            },
+            "want": {
+              "status": "replay",
+              "receipt": {
+                "id": "id0",
+                "cost": 5,
+                "after": 95
+              }
+            },
+            "got": {
+              "status": "replay",
+              "receipt": {
+                "id": "id0",
+                "cost": 5,
+                "after": 94
+              }
+            },
+            "state": {
+              "epoch": 1,
+              "credits": 94,
+              "receipts": [
+                {
+                  "id": "id0",
+                  "cost": 5,
+                  "after": 95
+                },
+                {
+                  "id": "id5",
+                  "cost": 1,
+                  "after": 94
+                }
+              ]
+            },
+            "expected": {
+              "epoch": 1,
+              "credits": 94,
+              "receipts": [
+                {
+                  "id": "id0",
+                  "cost": 5,
+                  "after": 95
+                },
+                {
+                  "id": "id5",
+                  "cost": 1,
+                  "after": 94
+                }
+              ]
+            },
+            "coverage": {
+              "unknown": 1,
+              "committed": 1,
+              "replay": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

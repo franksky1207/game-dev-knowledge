@@ -1,0 +1,282 @@
+{
+  "assumption": "illustrative one- and two-component decay curves; no human data or actual scheduler",
+  "single_trace_decay": 0.2,
+  "single_trace_intervals": [
+    {
+      "s_days": 0.1,
+      "target": 0.8,
+      "ideal_days": 0.295851742,
+      "min1_rounded_days": 1,
+      "retention_at_rounded": 0.660829851,
+      "target_error": -0.139170149
+    },
+    {
+      "s_days": 0.1,
+      "target": 0.85,
+      "ideal_days": 0.180783304,
+      "min1_rounded_days": 1,
+      "retention_at_rounded": 0.660829851,
+      "target_error": -0.189170149
+    },
+    {
+      "s_days": 0.1,
+      "target": 0.9,
+      "ideal_days": 0.1,
+      "min1_rounded_days": 1,
+      "retention_at_rounded": 0.660829851,
+      "target_error": -0.239170149
+    },
+    {
+      "s_days": 0.1,
+      "target": 0.95,
+      "ideal_days": 0.042155982,
+      "min1_rounded_days": 1,
+      "retention_at_rounded": 0.660829851,
+      "target_error": -0.289170149
+    },
+    {
+      "s_days": 0.1,
+      "target": 0.99,
+      "ideal_days": 0.007431155,
+      "min1_rounded_days": 1,
+      "retention_at_rounded": 0.660829851,
+      "target_error": -0.329170149
+    },
+    {
+      "s_days": 0.5,
+      "target": 0.8,
+      "ideal_days": 1.479258712,
+      "min1_rounded_days": 1,
+      "retention_at_rounded": 0.840289385,
+      "target_error": 0.040289385
+    },
+    {
+      "s_days": 0.5,
+      "target": 0.85,
+      "ideal_days": 0.903916521,
+      "min1_rounded_days": 1,
+      "retention_at_rounded": 0.840289385,
+      "target_error": -0.009710615
+    },
+    {
+      "s_days": 0.5,
+      "target": 0.9,
+      "ideal_days": 0.5,
+      "min1_rounded_days": 1,
+      "retention_at_rounded": 0.840289385,
+      "target_error": -0.059710615
+    },
+    {
+      "s_days": 0.5,
+      "target": 0.95,
+      "ideal_days": 0.210779909,
+      "min1_rounded_days": 1,
+      "retention_at_rounded": 0.840289385,
+      "target_error": -0.109710615
+    },
+    {
+      "s_days": 0.5,
+      "target": 0.99,
+      "ideal_days": 0.037155775,
+      "min1_rounded_days": 1,
+      "retention_at_rounded": 0.840289385,
+      "target_error": -0.149710615
+    },
+    {
+      "s_days": 1,
+      "target": 0.8,
+      "ideal_days": 2.958517425,
+      "min1_rounded_days": 3,
+      "retention_at_rounded": 0.798500173,
+      "target_error": -0.001499827
+    },
+    {
+      "s_days": 1,
+      "target": 0.85,
+      "ideal_days": 1.807833042,
+      "min1_rounded_days": 2,
+      "retention_at_rounded": 0.840289385,
+      "target_error": -0.009710615
+    },
+    {
+      "s_days": 1,
+      "target": 0.9,
+      "ideal_days": 1.0,
+      "min1_rounded_days": 1,
+      "retention_at_rounded": 0.9,
+      "target_error": 0.0
+    },
+    {
+      "s_days": 1,
+      "target": 0.95,
+      "ideal_days": 0.421559817,
+      "min1_rounded_days": 1,
+      "retention_at_rounded": 0.9,
+      "target_error": -0.05
+    },
+    {
+      "s_days": 1,
+      "target": 0.99,
+      "ideal_days": 0.074311551,
+      "min1_rounded_days": 1,
+      "retention_at_rounded": 0.9,
+      "target_error": -0.09
+    },
+    {
+      "s_days": 10,
+      "target": 0.8,
+      "ideal_days": 29.58517425,
+      "min1_rounded_days": 30,
+      "retention_at_rounded": 0.798500173,
+      "target_error": -0.001499827
+    },
+    {
+      "s_days": 10,
+      "target": 0.85,
+      "ideal_days": 18.078330417,
+      "min1_rounded_days": 18,
+      "retention_at_rounded": 0.85041035,
+      "target_error": 0.00041035
+    },
+    {
+      "s_days": 10,
+      "target": 0.9,
+      "ideal_days": 10.0,
+      "min1_rounded_days": 10,
+      "retention_at_rounded": 0.9,
+      "target_error": 0.0
+    },
+    {
+      "s_days": 10,
+      "target": 0.95,
+      "ideal_days": 4.215598172,
+      "min1_rounded_days": 4,
+      "retention_at_rounded": 0.952213597,
+      "target_error": 0.002213597
+    },
+    {
+      "s_days": 10,
+      "target": 0.99,
+      "ideal_days": 0.743115505,
+      "min1_rounded_days": 1,
+      "retention_at_rounded": 0.986679157,
+      "target_error": -0.003320843
+    },
+    {
+      "s_days": 100,
+      "target": 0.8,
+      "ideal_days": 295.851742498,
+      "min1_rounded_days": 296,
+      "retention_at_rounded": 0.799946105,
+      "target_error": -5.3895e-05
+    },
+    {
+      "s_days": 100,
+      "target": 0.85,
+      "ideal_days": 180.78330417,
+      "min1_rounded_days": 181,
+      "retention_at_rounded": 0.849886689,
+      "target_error": -0.000113311
+    },
+    {
+      "s_days": 100,
+      "target": 0.9,
+      "ideal_days": 100.0,
+      "min1_rounded_days": 100,
+      "retention_at_rounded": 0.9,
+      "target_error": 0.0
+    },
+    {
+      "s_days": 100,
+      "target": 0.95,
+      "ideal_days": 42.155981723,
+      "min1_rounded_days": 42,
+      "retention_at_rounded": 0.950159117,
+      "target_error": 0.000159117
+    },
+    {
+      "s_days": 100,
+      "target": 0.99,
+      "ideal_days": 7.431155053,
+      "min1_rounded_days": 7,
+      "retention_at_rounded": 0.990563986,
+      "target_error": 0.000563986
+    }
+  ],
+  "mixture_cases": 1152,
+  "raw_time_newton_unresolved": 736,
+  "hybrid_fallback_count": 389,
+  "hybrid_unresolved": 0,
+  "max_probability_residual": 9.964884473134816e-11,
+  "max_bisection_iterations_after_bracket": 45,
+  "raw_unresolved_examples": [
+    {
+      "components": [
+        [
+          0.05,
+          0.01,
+          0.1
+        ],
+        [
+          0.95,
+          0.0001,
+          0.15
+        ]
+      ],
+      "target": 0.99,
+      "initial": 10000.0,
+      "bisect_days": 273.09537506103516
+    },
+    {
+      "components": [
+        [
+          0.05,
+          0.01,
+          0.1
+        ],
+        [
+          0.95,
+          0.0001,
+          0.15
+        ]
+      ],
+      "target": 0.999,
+      "initial": 10000.0,
+      "bisect_days": 16.629173278808594
+    },
+    {
+      "components": [
+        [
+          0.5,
+          0.01,
+          0.1
+        ],
+        [
+          0.5,
+          0.0001,
+          0.15
+        ]
+      ],
+      "target": 0.85,
+      "initial": 10000.0,
+      "bisect_days": 2233.63614654541
+    },
+    {
+      "components": [
+        [
+          0.5,
+          0.01,
+          0.1
+        ],
+        [
+          0.5,
+          0.0001,
+          0.15
+        ]
+      ],
+      "target": 0.9,
+      "initial": 10000.0,
+      "bisect_days": 718.8866653442383
+    }
+  ]
+}

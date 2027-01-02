@@ -6,6 +6,9 @@
 
 - [權威事件及視覺代理契約](authoritative-events.md)
 
+- [長期經濟、首達時間與策略韌性](economy-progression.md)
+- [連續產出與事件切點](deterministic-time.md)
+
 ## 關聯知識與實驗
 
 - [穩定實體槽位](../rendering-vfx/stable-visual-slots.md)
