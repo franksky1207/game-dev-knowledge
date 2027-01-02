@@ -10,6 +10,10 @@
 - [複合介面、焦點連續性與事件所有權](interaction-continuity.md)
 - [設計代幣及跨情境視覺語言](design-token-architecture.md)
 
+- [適應式多欄與工作情境](adaptive-pane-architecture.md)
+- [繁體中文混排與語意斷行](cjk-typography.md)
+- [行動發現、命令入口及可逆性](action-discovery-and-reversibility.md)
+
 ## 關聯知識與實驗
 
 - [藝術方向與場景主導介面](../art-direction/scene-led-interfaces.md)

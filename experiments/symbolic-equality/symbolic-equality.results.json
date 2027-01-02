@@ -1,0 +1,88 @@
+{
+  "sympy_version": "1.14.0",
+  "case_results": {
+    "expansion": {
+      "status": "correct",
+      "left_exclusions_within_declared_domain": "EmptySet",
+      "right_exclusions_within_declared_domain": "EmptySet",
+      "cancelled_difference": "0"
+    },
+    "self-division": {
+      "status": "different_domain",
+      "left_exclusions_within_declared_domain": "{0}",
+      "right_exclusions_within_declared_domain": "EmptySet",
+      "cancelled_difference": "0"
+    },
+    "self-division on nonzero": {
+      "status": "correct",
+      "left_exclusions_within_declared_domain": "EmptySet",
+      "right_exclusions_within_declared_domain": "EmptySet",
+      "cancelled_difference": "0"
+    },
+    "cancel factor": {
+      "status": "different_domain",
+      "left_exclusions_within_declared_domain": "{1}",
+      "right_exclusions_within_declared_domain": "EmptySet",
+      "cancelled_difference": "0"
+    },
+    "cancel on restricted domain": {
+      "status": "correct",
+      "left_exclusions_within_declared_domain": "EmptySet",
+      "right_exclusions_within_declared_domain": "EmptySet",
+      "cancelled_difference": "0"
+    },
+    "nested division": {
+      "status": "different_domain",
+      "left_exclusions_within_declared_domain": "{0}",
+      "right_exclusions_within_declared_domain": "EmptySet",
+      "cancelled_difference": "0"
+    },
+    "polynomial different": {
+      "status": "wrong",
+      "cancelled_difference": "-x**4 + x**2",
+      "left_exclusions": "EmptySet",
+      "right_exclusions": "EmptySet"
+    },
+    "domain preserved despite expression becoming zero": {
+      "status": "different_domain",
+      "left_exclusions_within_declared_domain": "{0}",
+      "right_exclusions_within_declared_domain": "EmptySet",
+      "cancelled_difference": "0"
+    }
+  },
+  "invalid_AST_cases": [
+    "unknown op",
+    "exp",
+    "constant",
+    "constant",
+    "symbol",
+    "division by zero",
+    "node not record",
+    "intermediate polynomial budget"
+  ],
+  "cas_automatic_domain_erasure": {
+    "simplified": "1",
+    "domain_check_at_zero": true,
+    "unevaluated": "x/x",
+    "domain_check_unevaluated_at_zero": false
+  },
+  "squaring_extra_root": {
+    "squared_candidates": "{-1, 2}",
+    "actual_real_solution": "{2}"
+  },
+  "sampling_counterexample": {
+    "samples": [
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3
+    ],
+    "all_sample_results_zero": true,
+    "degree": 7,
+    "witness_at_4": 5040,
+    "exact_polynomial_zero": false
+  }
+}

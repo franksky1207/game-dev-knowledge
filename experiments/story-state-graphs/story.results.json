@@ -1,0 +1,125 @@
+{
+  "unsafe": {
+    "structural_locations_reaching_hall": [
+      "archive",
+      "gate",
+      "hall",
+      "interior",
+      "market",
+      "plaza"
+    ],
+    "state_count": 43,
+    "edge_count": 77,
+    "can_finish_states": 27,
+    "cannot_finish_states": 16,
+    "reachable_complete_states": 6,
+    "dead_end_states": 0,
+    "has_first_softlock_trace": [
+      "visit-market",
+      "buy-souvenir"
+    ],
+    "first_softlock_state": [
+      "market",
+      false,
+      1,
+      false,
+      false,
+      false,
+      0
+    ],
+    "has_duplicate_reward_trace": null,
+    "duplicate_reward_state": null,
+    "reachable_unfinished_cycle": true,
+    "all_reachable_states_can_finish": false,
+    "reward_once_invariant": true
+  },
+  "reserve": {
+    "structural_locations_reaching_hall": [
+      "archive",
+      "gate",
+      "hall",
+      "interior",
+      "market",
+      "plaza"
+    ],
+    "state_count": 27,
+    "edge_count": 47,
+    "can_finish_states": 27,
+    "cannot_finish_states": 0,
+    "reachable_complete_states": 6,
+    "dead_end_states": 0,
+    "has_first_softlock_trace": null,
+    "first_softlock_state": null,
+    "has_duplicate_reward_trace": null,
+    "duplicate_reward_state": null,
+    "reachable_unfinished_cycle": true,
+    "all_reachable_states_can_finish": true,
+    "reward_once_invariant": true
+  },
+  "fallback": {
+    "structural_locations_reaching_hall": [
+      "archive",
+      "gate",
+      "hall",
+      "interior",
+      "market",
+      "plaza"
+    ],
+    "state_count": 73,
+    "edge_count": 136,
+    "can_finish_states": 73,
+    "cannot_finish_states": 0,
+    "reachable_complete_states": 18,
+    "dead_end_states": 0,
+    "has_first_softlock_trace": null,
+    "first_softlock_state": null,
+    "has_duplicate_reward_trace": null,
+    "duplicate_reward_state": null,
+    "reachable_unfinished_cycle": true,
+    "all_reachable_states_can_finish": true,
+    "reward_once_invariant": true
+  },
+  "repeat-reward": {
+    "structural_locations_reaching_hall": [
+      "archive",
+      "gate",
+      "hall",
+      "interior",
+      "market",
+      "plaza"
+    ],
+    "state_count": 91,
+    "edge_count": 168,
+    "can_finish_states": 91,
+    "cannot_finish_states": 0,
+    "reachable_complete_states": 36,
+    "dead_end_states": 0,
+    "has_first_softlock_trace": null,
+    "first_softlock_state": null,
+    "has_duplicate_reward_trace": [
+      "visit-archive",
+      "read-clue",
+      "recover-key",
+      "return-plaza",
+      "visit-gate",
+      "open-gate",
+      "complete",
+      "hall-return",
+      "visit-gate",
+      "enter-open",
+      "complete"
+    ],
+    "duplicate_reward_state": [
+      "hall",
+      false,
+      2,
+      true,
+      true,
+      true,
+      2
+    ],
+    "reachable_unfinished_cycle": true,
+    "all_reachable_states_can_finish": true,
+    "reward_once_invariant": false
+  }
+}

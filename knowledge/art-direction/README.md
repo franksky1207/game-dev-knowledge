@@ -6,6 +6,8 @@
 
 - [遊戲視覺語言與場景主導介面的比較](scene-led-interfaces.md)
 
+- [感知色盤、色域及對比](perceptual-palette.md)
+
 ## 關聯知識與實驗
 
 - [介面設計方法](../ui-ux/taste-design-method.md)

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>圖形呈現隔離實驗</title>
+<style>
+* {box-sizing:border-box} html,body {margin:0;background:#101d2b;color:#edf5ff;font:16px system-ui,sans-serif}
+main {max-width:960px;margin:0 auto;padding:16px}
+h1 {font-size:1.2rem;margin:0 0 8px} p {margin:.4em 0;line-height:1.35} .layout {display:grid; gap:12px}
+#board {width:100%;height:clamp(230px,45vh,470px);background:#f2f6ff;border-radius:8px;overflow:hidden;position:relative}
+svg {width:100%;height:100%;display:block} .grid {stroke:#c6d5e6;stroke-width:1}
+.axis {stroke:#4b6177;stroke-width:1.5} .shape {stroke:#3e7298;stroke-width:2;fill:none;stroke-dasharray:4 3}
+.segment {stroke:#0a617d;stroke-width:3} .point {fill:#b45309;stroke:#fff;stroke-width:2}
+.label {fill:#133049;stroke:#f2f6ff;stroke-width:3;paint-order:stroke;stroke-linejoin:round;font-size:14px;font-weight:600}
+#handle {fill:#14799c;stroke:#fff;stroke-width:2;touch-action:none;cursor:grab}
+#handleHit {position:absolute;width:46px;height:46px;transform:translate(-50%,-50%);touch-action:none;cursor:grab}
+#controls {padding:12px;border:1px solid #526e85;border-radius:8px;align-self:center}
+fieldset {border:none;padding:0;display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+button,input {font:inherit;min-height:44px;border-radius:5px;border:1px solid #7c9cb5}
+button {background:#3b5975;color:#fff;padding:8px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible {outline:3px solid gold;outline-offset:3px} input {max-width:88px;padding:6px;background:white;color:#192b3b}
+small {color:#b6ccd9;display:block} output {display:block;margin:10px 0;color:#fae1a2}
+@media (min-width:700px) and (max-height:600px) {
+ main {padding:10px} .layout {grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr)}
+ #board {height:calc(100vh - 100px);min-height:210px}
+}
+</style></head>
+<body><main><h1>圖形與資料同源：不等比例／等比例投影</h1>
+<p>移動藍色 B 點，使 <strong>AB 的斜率為 -2/3</strong>。虛線圓是用於檢查比例的參考圖形。</p>
+<div class="layout">
+<div id="board">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="figureTitle figureDescription" id="svg">
+    <title id="figureTitle">平面座標圖</title><desc id="figureDescription"></desc>
+    <g id="grid"></g><ellipse id="ref" class="shape"></ellipse><line id="segment" class="segment"></line>
+    <circle id="a" class="point" r="6"></circle><circle id="handle" class="point" r="8"></circle>
+    <text id="aLabel" class="label"></text><text id="bLabel" class="label"></text>
+  </svg><div id="handleHit" aria-hidden="true"></div>
+</div>
+<section id="controls">
+  <p id="pointData"></p><small>拖曳 B 點，或用鍵盤直接輸入其座標／操作移動按鈕。</small>
+  <fieldset aria-label="B 點座標">
+    <label>B 的 x <input id="bx" type="number" min="-4" max="4" step="1"></label>
+    <label>B 的 y <input id="by" type="number" min="-4" max="4" step="1"></label>
+  </fieldset>
+  <fieldset aria-label="移動 B 點">
+    <button data-move="-1,0">← 左</button><button data-move="1,0">→ 右</button>
+    <button data-move="0,1">↑ 上</button><button data-move="0,-1">↓ 下</button>
+  </fieldset>
+  <button id="check">檢查答案</button> <button id="reset">重置</button>
+  <output id="feedback" aria-live="polite"></output>
+</section></div>
+</main>
+<script>
+// Original example: view-only transform and geometry domain state are independent.
+const model = {a:{x:-1,y:1}, b:{x:2,y:2}, range:4};
+const preserve = new URLSearchParams(location.search).get('fit') !== 'stretch';
+const svg=document.querySelector('#svg'), board=document.querySelector('#board');
+const $=s=>document.querySelector(s);
+const set=(id,attrs)=>{const el=$('#'+id);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));return el;};
+const clamp=v=>Math.max(-4,Math.min(4,Math.round(v)));
+let transform;
+function coordinates(x,y){return {x:transform.cx+x*transform.sx,y:transform.cy-y*transform.sy}}
+function inv(x,y){return {x:clamp((x-transform.cx)/transform.sx),y:clamp((transform.cy-y)/transform.sy)}}
+function label(id,q,word){
+ const txt=set(id,{x:q.x+12,y:q.y-12});txt.textContent=word;
+ const box=txt.getBBox(); if(box.x+box.width>transform.w-7)txt.setAttribute('x',q.x-12-box.width);
+ if(box.y<7)txt.setAttribute('y',q.y+25);
+}
+function render(){
+ const {width:w,height:h}=board.getBoundingClientRect();
+ const pad=34;let sx=(w-2*pad)/8,sy=(h-2*pad)/8;
+ if(preserve)sx=sy=Math.min(sx,sy);
+ transform={w,h,sx,sy,cx:w/2,cy:h/2};
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ let lines=[];
+ // Draw within the mathematical domain; keep labels pixel-size constant.
+ for(let n=-4;n<=4;n++){
+  let a=coordinates(n,-4),b=coordinates(n,4),c=coordinates(-4,n),d=coordinates(4,n);
+  lines.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="${n?'grid':'axis'}"/>`);
+  lines.push(`<line x1="${c.x}" y1="${c.y}" x2="${d.x}" y2="${d.y}" class="${n?'grid':'axis'}"/>`);
+ }
+ $('#grid').innerHTML=lines.join('');
+ const a=coordinates(model.a.x,model.a.y),b=coordinates(model.b.x,model.b.y);
+ const p=coordinates(0,0);set('ref',{cx:p.x,cy:p.y,rx:2*sx,ry:2*sy});
+ set('a',{cx:a.x,cy:a.y});set('handle',{cx:b.x,cy:b.y});$('#handleHit').style.left=b.x+'px';$('#handleHit').style.top=b.y+'px';
+ set('segment',{x1:a.x,y1:a.y,x2:b.x,y2:b.y});
+ label('aLabel',a,'A');label('bLabel',b,'B');
+ const desc=`A 點（${model.a.x}, ${model.a.y}），B 點（${model.b.x}, ${model.b.y}）。連線 AB；以原點為圓心、半徑 2 的虛線參考圓。`;
+ $('#figureDescription').textContent=desc;$('#pointData').textContent=desc;
+ $('#bx').value=model.b.x;$('#by').value=model.b.y;
+}
+function move(x,y){model.b={x:clamp(x),y:clamp(y)};$('#feedback').textContent='';render()}
+for(const b of document.querySelectorAll('[data-move]')) b.addEventListener('click',()=>{const [x,y]=b.dataset.move.split(',').map(Number);move(model.b.x+x,model.b.y+y)});
+for(const el of [$('#bx'),$('#by')]) el.addEventListener('change',()=>{if($('#bx').value===''||$('#by').value===''){render();return}move(Number($('#bx').value),Number($('#by').value))});
+let active=null;
+$('#handleHit').addEventListener('pointerdown',event=>{active=event.pointerId;event.currentTarget.setPointerCapture(active)});
+$('#handleHit').addEventListener('pointermove',event=>{if(active!==event.pointerId)return;const q=board.getBoundingClientRect();const p=inv(event.clientX-q.left,event.clientY-q.top);move(p.x,p.y)});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])$('#handleHit').addEventListener(ev,()=>active=null);
+$('#reset').addEventListener('click',()=>move(2,2));
+$('#check').addEventListener('click',()=>{
+ const dx=model.b.x-model.a.x,dy=model.b.y-model.a.y;
+ $('#feedback').textContent=dx!==0&&3*dy===-2*dx?'正確':'尚未符合目標斜率';
+});
+new ResizeObserver(render).observe(board);render();
+window.evidence=()=>({model:structuredClone(model),transform:{...transform},visibleDescription:$('#pointData').textContent,
+ circle:$('#ref').getBoundingClientRect().toJSON(),labels:['aLabel','bLabel'].map(id=>$('#'+id).getBoundingClientRect().toJSON()),
+ board:board.getBoundingClientRect().toJSON(),bodyWidth:document.documentElement.scrollWidth});
+</script></body></html>

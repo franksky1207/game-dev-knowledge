@@ -1,0 +1,62 @@
+{
+  "runtime": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "jsonschema": "4.26.0"
+  },
+  "compatibility": {
+    "new_optional_reader_accepts_old": true,
+    "new_required_reader_accepts_old_despite_default": false,
+    "default_did_not_mutate_old": true,
+    "old_open_reader_accepts_new": true,
+    "old_closed_reader_accepts_new": false,
+    "whitelist_rewrite_lost_future_field": true,
+    "path_update_retains_future_field": true
+  },
+  "atomic_rollback": {
+    "after-first-row": {
+      "old_rows_and_version_retained": true,
+      "retry_final_version": 2,
+      "retry_current_noop": true
+    },
+    "after-version-header": {
+      "old_rows_and_version_retained": true,
+      "retry_final_version": 2,
+      "retry_current_noop": true
+    }
+  },
+  "migration": {
+    "documents": 3,
+    "exact_minor": [
+      1230,
+      310,
+      9007199254740991
+    ],
+    "explicit_zero_missing_default_and_hundred": [
+      0,
+      70,
+      100
+    ],
+    "extensions_equal": true,
+    "old_writer_refused_no_mutation": true,
+    "backup_restore_old_rows_and_version_equal": true
+  },
+  "nonrepresentable_legacy_data": [
+    {
+      "input": "0.005",
+      "rejected_without_partial_conversion": true
+    },
+    {
+      "input": "90071992547409.92",
+      "rejected_without_partial_conversion": true
+    }
+  ],
+  "future_version": {
+    "unsupported_version_unchanged": true
+  },
+  "negative_split_version_marker": {
+    "header_version": 2,
+    "actual_record_version": 1,
+    "semantic_validation_rejected": true
+  }
+}

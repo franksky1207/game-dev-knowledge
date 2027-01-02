@@ -1,0 +1,16 @@
+[
+{"query":"同一筆扣款傳回逾時重試不可以扣兩次","kind":"改寫","relevant":["data-reliability/atomic-command-persistence"]},
+{"query":"兩台裝置離線各花80元如何防止超支","kind":"改寫","relevant":["data-reliability/local-first-and-convergence"]},
+{"query":"紀錄目前頁面多欄清單排序後原本選項焦點","kind":"改寫","relevant":["ui-ux/interaction-continuity"]},
+{"query":"根 css 變數繼承後覆寫主題失效","kind":"改寫","relevant":["ui-ux/design-token-architecture"]},
+{"query":"滑鼠和觸控版上圖表標示碰撞必填有哪些位置","kind":"改寫","relevant":["data-visualization/adaptive-labels"]},
+{"query":"CAST 一像素科學圖表線條畫質壓縮","kind":"改寫","relevant":["performance-resources/texture-representation-budgets"]},
+{"query":"兩個場景音效同時播放切換音量不突變","kind":"改寫","relevant":["audio-design/audio-lifecycle"]},
+{"query":"教學同時不同種類題目讓學童分辨解法","kind":"改寫","relevant":["education-learning/retrieval-practice"]},
+{"query":"斜率倒數選項重複如何測出題目非法","kind":"改寫","relevant":["education-learning/assessment-authority"]},
+{"query":"總體收益平均相同結果不同長尾等待","kind":"改寫","relevant":["game-systems/economy-progression"]},
+{"query":"離線期間計算領取獎勵產率永久改變","kind":"改寫","relevant":["game-systems/deterministic-time"]},
+{"query":"同一個真假負例先縮減命令用於模型回歸測試","kind":"改寫","relevant":["ai-engineering/model-based-regression"]},
+{"query":"Hadoop MapReduce 編排工作節點","kind":"負例","relevant":[]},
+{"query":"n-gon 3D 網格拓樸四邊面轉換","kind":"負例","relevant":[]}
+]

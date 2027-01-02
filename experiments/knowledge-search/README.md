@@ -24,3 +24,13 @@ cmp /tmp/knowledge-search.json experiments/knowledge-search/results.json
 [機讀結果](results.json)含每查詢排序、第一候選原始行號及分數。對自然改寫，字串首筆2/15，bigram章節13/15。仍有實際反例：「傳統遊戲數值和畫面分開管理」未把權威事件列進正確首位；「固定位置」是模糊詞；「保留避免活動成果重複結算」無明確契合的第一候選；無直接答案的「傅立葉快速變換 FFT」與「金融債券存續期間」誤匹配部分詞彙。簡單升高重合率閾值亦可能排除真實自然改寫，本次不根據三負例擬合置信門檻。
 
 以同指令再次執行結果逐位元一致。本實驗只比較在本固定快照的候選排序，沒有真實人工搜尋完成率、記憶體綜合基準、HTTP流量、實際語義模型及大庫效能。相關一般方法、原碼和決策界線見[分段取證知識](../../knowledge/information-retrieval/lexical-retrieval.md)。
+
+
+## 擴增後的獨立新題組複核
+
+另一獨立AI工作者在執行排名前撰寫12個新主題自然改寫及2個根本沒有正文的查詢，固定快照[64bf912](https://github.com/franksky1207/game-dev-knowledge/tree/64bf912cc480a08b4c2e07c1c6c5d4eac963c540)有28主要主題、119章節。原來的排名演算法不改；[新題組](holdout.json)及[完整結果](holdout-results.json)：章節bigram標題3倍首筆10/12，前3 11/12、前5 12/12、MRR .8958；兩個負例都回傳誤匹配。仍為獨立AI標註的小資料集，不是真人研究，不能據此設定自動答覆信心門檻。
+
+```sh
+python3 tools/search-knowledge.py --ref 64bf912cc480a08b4c2e07c1c6c5d4eac963c540 --evaluate experiments/knowledge-search/holdout.json > /tmp/knowledge-holdout.json
+cmp /tmp/knowledge-holdout.json experiments/knowledge-search/holdout-results.json
+```

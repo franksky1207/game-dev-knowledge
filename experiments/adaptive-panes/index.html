@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>資料瀏覽與編輯的面板</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eef0;color:#19333d;font:16px system-ui,sans-serif}button,input,textarea{font:inherit}button{border:1px solid #81969a;border-radius:6px;min-height:44px;background:#fbfcfd;color:#19333d;padding:8px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #916413;outline-offset:1px}header{height:56px;padding:12px 16px;background:#173641;color:#fff;display:flex;align-items:center;gap:10px}h1{font-size:19px;margin:0}main{height:calc(100dvh - 56px);display:flex;gap:1px;background:#b3c5ca}aside,article{background:#f6f8f9;min-width:0}aside{flex:none;width:32%;display:flex;flex-direction:column;padding:12px;gap:8px}aside h2{font-size:17px;margin:0}#search{width:100%;min-height:44px;padding:8px;border:1px solid #81969a;border-radius:6px}#list{flex:1;overflow:auto;padding:3px;scroll-padding:3px}#list button{width:100%;text-align:left;margin-bottom:4px}#list button[aria-current=true]{background:#dcebea;border-color:#2a6b70}article{flex:1;overflow:auto;padding:16px}article h2{font-size:22px;margin:10px 0}article p{line-height:1.55;margin:8px 0 16px}article form{display:grid;gap:8px}article textarea{min-height:100px;width:100%;padding:8px;resize:vertical}article button{justify-self:start}#back{display:none;margin-bottom:6px}#badge{color:#48666f;font-size:12px}
+body.fixed main{min-width:760px}body.fixed aside{min-width:280px}body.fixed article{min-width:480px}
+body.packed main{min-width:0}body.packed aside{width:42%;padding-inline:6px}body.packed article{padding-inline:8px}
+body.adaptive main{min-width:0}body.adaptive .one-pane{width:100%;flex:1}
+[hidden]{display:none!important}
+</style></head>
+<body><header><h1>知識項目與資料詳細內容</h1></header>
+<main id="layout"><aside id="listPane"><h2>項目</h2><label for="search">篩選名稱</label><input id="search" placeholder="搜尋項目"><div id="list"></div></aside><article id="detailPane"><button id="back">返回清單</button><div id="badge"></div><h2 id="title" tabindex="-1">請從清單選擇一個項目</h2><p id="body">這個視窗會呈現已選擇項目的資料以及編輯內容。</p><form id="form" hidden><label for="draft">個人備註（未儲存草稿）</label><textarea id="draft"></textarea><button type="button" id="save">儲存備註</button><output id="status"></output></form></article></main>
+<script>
+const mode=new URLSearchParams(location.search).get('mode')||'adaptive';document.body.className=mode;
+const listPane=document.querySelector('#listPane'),detail=document.querySelector('#detailPane'),list=document.querySelector('#list'),search=document.querySelector('#search'),draft=document.querySelector('#draft'),title=document.querySelector('#title'),form=document.querySelector('#form'),back=document.querySelector('#back'),status=document.querySelector('#status');
+const items=Array.from({length:80},(_,i)=>({id:String(i+1).padStart(2,'0'),name:(i%2?'設計':'研究')+'｜跨裝置互動與資料呈現 '+String(i+1).padStart(2,'0')}));
+let state={selected:null,pane:'list',query:'',scroll:0,drafts:{},saved:{},writeCount:0};
+function renderList(){
+ const matched=items.filter(x=>x.name.includes(state.query));list.replaceChildren(...matched.map(x=>{let b=document.createElement('button');b.type='button';b.textContent=x.name;b.dataset.id=x.id;b.setAttribute('aria-current',String(x.id===state.selected));return b;}));
+}
+function renderDetail(){
+ const item=items.find(x=>x.id===state.selected);form.hidden=!item;
+ title.textContent=item?.name||'請從清單選擇一個項目';document.querySelector('#badge').textContent=item?'資料 '+item.id:'';
+ document.querySelector('#body').textContent=item?'這個合成項目的說明包括適用條件、重要細節、限制、需要完成的後續步驟，以及完整內容。保留相同文字、字級和操作，避免在手機上因資料過密而難以閱讀。':'這個視窗會呈現已選擇項目的資料以及編輯內容。';
+ draft.value=item?(state.drafts[item.id]??state.saved[item.id]??''):'';
+ status.textContent='';
+}
+function adapt(){
+ const single=mode==='adaptive'&&innerWidth<760;
+ listPane.classList.toggle('one-pane',single);detail.classList.toggle('one-pane',single);
+ const wasDetail=detail.hidden,wasList=listPane.hidden;
+ listPane.hidden=single&&state.pane==='detail';detail.hidden=single&&state.pane==='list';back.style.display=single&&state.pane==='detail'?'inline-block':'none';
+ if(wasList&&!listPane.hidden)list.scrollTop=state.scroll;
+ // Never reset selection or drafts during layout change.
+ if(document.activeElement===document.body){
+  if(wasDetail&&!detail.hidden&&state.selected&&single)title.focus({preventScroll:true});
+ }
+}
+// The last actual pane interaction, not merely the existence of a selected item, determines the single-pane destination.
+listPane.addEventListener('focusin',()=>{state.pane='list'});detail.addEventListener('focusin',()=>{if(state.selected)state.pane='detail'});
+list.addEventListener('scroll',()=>{if(!listPane.hidden)state.scroll=list.scrollTop});
+search.addEventListener('input',()=>{state.query=search.value;renderList();list.scrollTop=0;state.scroll=0;});
+list.addEventListener('click',e=>{let b=e.target.closest('button[data-id]');if(!b)return;state.scroll=list.scrollTop;state.selected=b.dataset.id;state.pane='detail';for(const x of list.querySelectorAll('button'))x.setAttribute('aria-current',String(x.dataset.id===state.selected));renderDetail();adapt();if(listPane.hidden)title.focus({preventScroll:true});});
+draft.addEventListener('input',()=>{if(state.selected)state.drafts[state.selected]=draft.value;});
+document.querySelector('#save').addEventListener('click',()=>{if(!state.selected)return;state.saved[state.selected]=draft.value;state.writeCount++;status.textContent='備註已儲存';});
+back.addEventListener('click',()=>{state.pane='list';adapt();let b=list.querySelector('[data-id="'+state.selected+'"]');b?.focus({preventScroll:true});});
+window.addEventListener('resize',adapt);window.getState=()=>structuredClone(state);renderList();renderDetail();adapt();
+</script></body></html>

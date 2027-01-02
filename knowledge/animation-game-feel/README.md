@@ -8,6 +8,8 @@
 
 - [模擬時間、呈現時間及中斷](simulation-presentation-time.md)
 
+- [可中斷動態及速度連續性](interruptible-motion.md)
+
 ## 關聯知識與實驗
 
 - [程序化效果](../rendering-vfx/procedural-effects.md)

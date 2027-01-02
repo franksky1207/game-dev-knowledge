@@ -1,0 +1,536 @@
+{
+  "browser": "151.0.7922.34",
+  "results": [
+    {
+      "mode": "fixed",
+      "width": 1280,
+      "height": 900,
+      "overflow": false,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 869.40625,
+      "detailViewportWidth": 869.40625,
+      "bodyWidth": 837.40625,
+      "bodyLines": 2,
+      "textareaVisibleWidth": 837.40625,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "fixed",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 978.203125,
+      "detailViewportWidth": 978.203125,
+      "bodyWidth": 946.203125,
+      "bodyLines": 2,
+      "textareaVisibleWidth": 946.203125,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "fixed",
+      "width": 390,
+      "height": 844,
+      "overflow": true,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 480,
+      "detailViewportWidth": 170,
+      "bodyWidth": 448,
+      "bodyLines": 3,
+      "textareaVisibleWidth": 154,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "fixed",
+      "width": 320,
+      "height": 720,
+      "overflow": true,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 480,
+      "detailViewportWidth": 170,
+      "bodyWidth": 448,
+      "bodyLines": 3,
+      "textareaVisibleWidth": 154,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "fixed",
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 563,
+      "detailViewportWidth": 563,
+      "bodyWidth": 531,
+      "bodyLines": 3,
+      "textareaVisibleWidth": 531,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "fixed",
+      "width": 1024,
+      "height": 360,
+      "overflow": false,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 695.328125,
+      "detailViewportWidth": 695.328125,
+      "bodyWidth": 663.328125,
+      "bodyLines": 2,
+      "textareaVisibleWidth": 663.328125,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "packed",
+      "width": 1280,
+      "height": 900,
+      "overflow": false,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 741.40625,
+      "detailViewportWidth": 741.40625,
+      "bodyWidth": 725.40625,
+      "bodyLines": 2,
+      "textareaVisibleWidth": 725.40625,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "packed",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 834.203125,
+      "detailViewportWidth": 834.203125,
+      "bodyWidth": 818.203125,
+      "bodyLines": 2,
+      "textareaVisibleWidth": 818.203125,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "packed",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 225.203125,
+      "detailViewportWidth": 225.203125,
+      "bodyWidth": 209.203125,
+      "bodyLines": 6,
+      "textareaVisibleWidth": 209.203125,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "packed",
+      "width": 320,
+      "height": 720,
+      "overflow": false,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 184.609375,
+      "detailViewportWidth": 184.609375,
+      "bodyWidth": 168.609375,
+      "bodyLines": 8,
+      "textareaVisibleWidth": 168.609375,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "packed",
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 488.53125,
+      "detailViewportWidth": 488.53125,
+      "bodyWidth": 472.53125,
+      "bodyLines": 3,
+      "textareaVisibleWidth": 472.53125,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "packed",
+      "width": 1024,
+      "height": 360,
+      "overflow": false,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 592.921875,
+      "detailViewportWidth": 592.921875,
+      "bodyWidth": 576.921875,
+      "bodyLines": 2,
+      "textareaVisibleWidth": 576.921875,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "adaptive",
+      "width": 1280,
+      "height": 900,
+      "overflow": false,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 869.40625,
+      "detailViewportWidth": 869.40625,
+      "bodyWidth": 837.40625,
+      "bodyLines": 2,
+      "textareaVisibleWidth": 837.40625,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "adaptive",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 978.203125,
+      "detailViewportWidth": 978.203125,
+      "bodyWidth": 946.203125,
+      "bodyLines": 2,
+      "textareaVisibleWidth": 946.203125,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "adaptive",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "listVisible": false,
+      "detailVisible": true,
+      "detailWidth": 390,
+      "detailViewportWidth": 390,
+      "bodyWidth": 358,
+      "bodyLines": 4,
+      "textareaVisibleWidth": 358,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "adaptive",
+      "width": 320,
+      "height": 720,
+      "overflow": false,
+      "listVisible": false,
+      "detailVisible": true,
+      "detailWidth": 320,
+      "detailViewportWidth": 320,
+      "bodyWidth": 288,
+      "bodyLines": 4,
+      "textareaVisibleWidth": 288,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "adaptive",
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 572.921875,
+      "detailViewportWidth": 572.921875,
+      "bodyWidth": 540.921875,
+      "bodyLines": 3,
+      "textareaVisibleWidth": 540.921875,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    },
+    {
+      "mode": "adaptive",
+      "width": 1024,
+      "height": 360,
+      "overflow": false,
+      "listVisible": true,
+      "detailVisible": true,
+      "detailWidth": 695.328125,
+      "detailViewportWidth": 695.328125,
+      "bodyWidth": 663.328125,
+      "bodyLines": 2,
+      "textareaVisibleWidth": 663.328125,
+      "selection": "40",
+      "query": "設計",
+      "draft": "保留尚未儲存的備註",
+      "errors": []
+    }
+  ],
+  "continuity": [
+    {
+      "name": "desktop",
+      "state": {
+        "selected": "40",
+        "pane": "detail",
+        "query": "設計",
+        "scroll": 586,
+        "drafts": {
+          "40": "40草稿"
+        },
+        "saved": {},
+        "writeCount": 0
+      },
+      "visible": {
+        "list": true,
+        "detail": true
+      },
+      "scrollTop": 586,
+      "activeId": "draft",
+      "actionValue": "40草稿"
+    },
+    {
+      "name": "narrow detail",
+      "state": {
+        "selected": "40",
+        "pane": "detail",
+        "query": "設計",
+        "scroll": 586,
+        "drafts": {
+          "40": "40草稿"
+        },
+        "saved": {},
+        "writeCount": 0
+      },
+      "visible": {
+        "list": false,
+        "detail": true
+      },
+      "scrollTop": 0,
+      "activeId": "draft",
+      "actionValue": "40草稿"
+    },
+    {
+      "name": "narrow list restored",
+      "state": {
+        "selected": "40",
+        "pane": "list",
+        "query": "設計",
+        "scroll": 586,
+        "drafts": {
+          "40": "40草稿"
+        },
+        "saved": {},
+        "writeCount": 0
+      },
+      "visible": {
+        "list": true,
+        "detail": false
+      },
+      "scrollTop": 586,
+      "activeId": "40",
+      "actionValue": "40草稿"
+    },
+    {
+      "name": "narrow different item",
+      "state": {
+        "selected": "42",
+        "pane": "detail",
+        "query": "設計",
+        "scroll": 586,
+        "drafts": {
+          "40": "40草稿",
+          "42": "42草稿"
+        },
+        "saved": {},
+        "writeCount": 0
+      },
+      "visible": {
+        "list": false,
+        "detail": true
+      },
+      "scrollTop": 0,
+      "activeId": "draft",
+      "actionValue": "42草稿"
+    },
+    {
+      "name": "narrow original draft",
+      "state": {
+        "selected": "40",
+        "pane": "detail",
+        "query": "設計",
+        "scroll": 586,
+        "drafts": {
+          "40": "40草稿",
+          "42": "42草稿"
+        },
+        "saved": {},
+        "writeCount": 0
+      },
+      "visible": {
+        "list": false,
+        "detail": true
+      },
+      "scrollTop": 0,
+      "activeId": "title",
+      "actionValue": "40草稿"
+    },
+    {
+      "name": "landscape both",
+      "state": {
+        "selected": "40",
+        "pane": "detail",
+        "query": "設計",
+        "scroll": 586,
+        "drafts": {
+          "40": "40草稿",
+          "42": "42草稿"
+        },
+        "saved": {},
+        "writeCount": 0
+      },
+      "visible": {
+        "list": true,
+        "detail": true
+      },
+      "scrollTop": 586,
+      "activeId": "title",
+      "actionValue": "40草稿"
+    },
+    {
+      "name": "small narrow detail",
+      "state": {
+        "selected": "40",
+        "pane": "detail",
+        "query": "設計",
+        "scroll": 586,
+        "drafts": {
+          "40": "40草稿",
+          "42": "42草稿"
+        },
+        "saved": {},
+        "writeCount": 0
+      },
+      "visible": {
+        "list": false,
+        "detail": true
+      },
+      "scrollTop": 0,
+      "activeId": "title",
+      "actionValue": "40草稿"
+    },
+    {
+      "name": "explicit save",
+      "state": {
+        "selected": "40",
+        "pane": "detail",
+        "query": "設計",
+        "scroll": 586,
+        "drafts": {
+          "40": "40草稿",
+          "42": "42草稿"
+        },
+        "saved": {
+          "40": "40草稿"
+        },
+        "writeCount": 1
+      },
+      "visible": {
+        "list": false,
+        "detail": true
+      },
+      "scrollTop": 0,
+      "activeId": "save",
+      "actionValue": "40草稿"
+    },
+    {
+      "name": "desktop after save",
+      "state": {
+        "selected": "40",
+        "pane": "detail",
+        "query": "設計",
+        "scroll": 586,
+        "drafts": {
+          "40": "40草稿",
+          "42": "42草稿"
+        },
+        "saved": {
+          "40": "40草稿"
+        },
+        "writeCount": 1
+      },
+      "visible": {
+        "list": true,
+        "detail": true
+      },
+      "scrollTop": 586,
+      "activeId": "save",
+      "actionValue": "40草稿"
+    },
+    {
+      "name": "desktop search intent narrowed",
+      "state": {
+        "selected": "40",
+        "pane": "list",
+        "query": "設計",
+        "scroll": 586,
+        "drafts": {
+          "40": "40草稿",
+          "42": "42草稿"
+        },
+        "saved": {
+          "40": "40草稿"
+        },
+        "writeCount": 1
+      },
+      "visible": {
+        "list": true,
+        "detail": false
+      },
+      "scrollTop": 586,
+      "activeId": "search",
+      "actionValue": "40草稿"
+    }
+  ]
+}

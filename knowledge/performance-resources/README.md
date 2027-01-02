@@ -9,6 +9,8 @@
 
 - [傳輸、解碼及 GPU 紋理表示](texture-representation-budgets.md)
 
+- [資產就緒及條件式預取](asset-readiness-prefetch.md)
+
 ## 關聯知識與實驗
 
 - [程序化效果](../rendering-vfx/procedural-effects.md)

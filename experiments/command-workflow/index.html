@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>創作工具：共同命令、預覽、復原</title>
+<style>
+*{box-sizing:border-box}body{font:16px system-ui;margin:0;background:#e8eef0;color:#19333e}main{max-width:800px;margin:auto;padding:12px}h1{font-size:20px}button,input{font:inherit}button{border-radius:6px;border:1px solid #728e95;background:#fff;color:#19333e;min-height:44px;padding:8px}button:disabled{opacity:.5}button:focus-visible,input:focus-visible{outline:3px solid #976b18;outline-offset:1px}header{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.canvas{height:180px;background:#f7faf9;border:1px solid #b1c6c8;position:relative;overflow:hidden;margin:10px 0}.object{position:absolute;width:80px;height:58px;background:#487981;color:#fff;display:grid;place-items:center;border-radius:8px}.object:nth-child(2){background:#87583d}.status{min-height:2em}.palette{width:min(94vw,480px);border:1px solid #b0bdc1;border-radius:12px;background:#fff;color:inherit;padding:12px}.palette::backdrop{background:#1d313b66}.palette input{width:100%;min-height:44px;border:1px solid #728e95;padding:6px;border-radius:5px}.palette #picks{display:grid;gap:4px;margin:8px 0}.palette #picks button{text-align:left}.palette button[data-active=true]{outline:2px solid #976b18}.hint{color:#52656b;font-size:14px}.toolbar-label{font-weight:600}
+</style></head>
+<body><main><h1>畫布編輯器（離線合成）</h1><header><span class="toolbar-label">常用操作</span><button id="move">右移</button><button id="align">對齊</button><button id="undo">復原</button><button id="redo">重做</button><button id="palette">更多命令 Ctrl+K</button></header>
+<div class="canvas" id="canvas" aria-label="編輯畫布"></div><p class="status" id="state"></p><p class="hint">右移、對齊可透過常用按鈕或命令入口執行；上／下鍵只切換命令，Enter 才確認。移除不會因搜尋或選取項而自動執行。</p><button id="external">模擬另一方修改物件（實驗工具）</button>
+<dialog class="palette" id="dialog" aria-labelledby="dialog-title"><h2 id="dialog-title">命令</h2><label for="query">名稱／別名</label><input id="query" autofocus><p class="hint" id="hint"></p><div id="picks"></div><button id="cancel">取消</button><p id="preview"></p></dialog></main>
+<script>
+const $=id=>document.getElementById(id), clone=x=>structuredClone(x);
+let model={objects:[{id:'A',x:14,y:12},{id:'B',x:96,y:62}],rev:0}, past=[],future=[], writeCount=0;
+const actions=[
+ {id:'move',name:'右移 10px',alias:'移動 move',desc:'兩個圖形共同右移10px',apply:m=>m.objects.map(o=>({...o,x:o.x+10}))},
+ {id:'align',name:'對齊上緣',alias:'排列 align',desc:'以第一個圖形的 y 為共同基準',apply:m=>m.objects.map(o=>({...o,y:m.objects[0].y}))},
+ {id:'remove',name:'移除圖形 B',alias:'刪除 remove',desc:'移除B；離線畫布可以復原',can:m=>m.objects.some(o=>o.id==='B'),apply:m=>m.objects.filter(o=>o.id!=='B')},
+ {id:'restore',name:'復原',alias:'undo',desc:'回復最近一次可逆操作'},
+];
+const lookup=id=>actions.find(a=>a.id===id);const actionAvailable=a=>a&&(a.id==='restore'?past.length>0:(!a.can||a.can(model)));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function render(message=''){
+ const canvas=$('canvas');canvas.replaceChildren(...model.objects.map(o=>{let e=document.createElement('div');e.className='object';e.style.left=o.x+'px';e.style.top=o.y+'px';e.textContent=o.id;return e}));
+ $('state').textContent=message||'圖形 '+model.objects.map(o=>o.id+'('+o.x+','+o.y+')').join('、')+'；歷史 '+past.length+' 步。';
+ $('undo').disabled=!past.length;$('redo').disabled=!future.length;
+}
+function execute(ticket){
+ let a=lookup(ticket.id);
+ if(ticket.rev!==model.rev||!actionAvailable(a)){render('狀態已更新，請重新選擇命令。');return false}
+ if(a.id==='restore')return undo();
+ const before=clone(model.objects),after=a.apply(clone(model));
+ if(same(before,after)){render('沒有變更');return true}
+ model.objects=after;model.rev++;writeCount++;past.push({id:a.id,before,after});future=[];render('已執行 '+a.name);
+ return true;
+}
+function undo(){
+ const entry=past.at(-1);if(!entry)return false;
+ if(!same(entry.after,model.objects)){render('目前資料已被其他來源修改，無法安全復原。');return false}
+ past.pop();model.objects=clone(entry.before);model.rev++;writeCount++;future.push(entry);render('已復原 '+lookup(entry.id).name);return true;
+}
+function redo(){
+ const entry=future.at(-1);if(!entry)return false;
+ if(!same(entry.before,model.objects)){render('目前資料與重做前提不同。');return false}
+ future.pop();model.objects=clone(entry.after);model.rev++;writeCount++;past.push(entry);render('已重做 '+lookup(entry.id).name);return true;
+}
+const commandFor=id=>({id,rev:model.rev});
+$('move').onclick=()=>execute(commandFor('move'));$('align').onclick=()=>execute(commandFor('align'));$('undo').onclick=undo;$('redo').onclick=redo;
+$('external').onclick=()=>{model.objects=model.objects.map((o,i)=>i===0?{...o,y:o.y+1}:o);model.rev++;writeCount++;render('另一來源已修改資料');};
+let generation=0,picks=[],active=0,lastTicket=null,opener=null;
+const dlg=$('dialog');
+function setPicks(results){
+ picks=results.map(a=>({id:a.id,rev:model.rev})); active=0;
+ $('picks').replaceChildren(...picks.map((t,i)=>{const b=document.createElement('button');b.type='button';b.dataset.command=t.id;b.textContent=lookup(t.id).name;b.onmouseenter=()=>{active=i;preview()};b.onclick=()=>{active=i;accept()};return b}));
+ $('hint').textContent=picks.length?'常用功能也可直接由工具列操作。':'沒有可用命令';
+ preview();
+}
+function preview(){
+ $('picks').querySelectorAll('button').forEach((b,i)=>b.dataset.active=String(i===active));
+ const t=picks[active];lastTicket=t||null;
+ $('preview').textContent=t?lookup(t.id).desc:'';
+}
+function search(){
+ const gen=++generation, q=$('query').value.trim().toLowerCase();
+ // Deterministic artificial remote latency: query "刪除" is slow; others fast.
+ const t=setTimeout(()=>{if(gen!==generation||!dlg.open)return;setPicks(actions.filter(a=>actionAvailable(a)&&(!q||(a.name+' '+a.alias).toLowerCase().includes(q))))},q==='刪除'?120:15);
+ $('picks').replaceChildren();picks=[];lastTicket=null;$('hint').textContent='查詢中';$('preview').textContent='';
+}
+function open(){
+ if(dlg.open)return;opener=document.activeElement;dlg.showModal();$('query').value='';search();
+}
+function accept(){
+ if(!lastTicket)return;const ticket=lastTicket;dlg.close();execute(ticket);
+}
+$('palette').onclick=open;$('cancel').onclick=()=>dlg.close();$('query').oninput=search;
+$('query').onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();active=Math.max(0,Math.min(picks.length-1,active+(e.key==='ArrowDown'?1:-1)));preview()}else if(e.key==='Enter'&&!e.isComposing){e.preventDefault();accept()}};
+window.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();open()}});
+dlg.addEventListener('close',()=>{generation++;opener?.focus();});
+window.getState=()=>clone({model,past,future,writeCount,picks,active,dialogOpen:dlg.open,status:$('state').textContent});
+window.testStaleTicket=()=>{const t=commandFor('align');$('external').click();return execute(t)};
+render();
+</script>
+</body></html>

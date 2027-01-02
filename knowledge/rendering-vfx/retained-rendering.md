@@ -1,6 +1,6 @@
 # 場景結構、繪製順序與快取：保留式渲染的分工
 
-> 證據：PixiJS v8.14.0、Godot 4.4.1-stable 固定版本原始碼確認；本篇尚無實際引擎效能測量。適用於 2D 遊戲、互動地圖、資料視覺化及其他持續變動的複合畫面；不代表推薦導入任何特定引擎。
+> 證據：PixiJS v8.14.0、Godot 4.4.1-stable 固定版本原始碼確認；附獨立 Chromium Canvas2D 合成比較；尚無實際 PixiJS/Godot 引擎或真機效能量測。適用於 2D 遊戲、互動地圖、資料視覺化及其他持續變動的複合畫面；不代表推薦導入任何特定引擎。
 
 ## 一、把三種關係分開
 
@@ -50,6 +50,14 @@ PixiJS Batcher.break 依調整後的 blend mode、primitive topology 及可容�
 近似最小 RGBA8 texture 容量：W×H×4 bytes；兩軸解析度乘 2 時容量 ×4。1024² cache 約4 MiB；2048² 約16 MiB；4096² 約64 MiB。這不含 mipmap、MSAA、depth stencil、雙緩衝、重複解碼及實際 GPU 對齊。僅下載檔 bytes 小，無法推出 GPU 低用量。快取生成前後並存的峰值，才可能是低階裝置真正風險。
 
 驗收應固定場景、視口與輸入：留意交錯遮擋、半透明、相機 pan／zoom、視口尺寸改變、密集動態、進場登入或離場、進出取消、失效重建是否影響正確性。量 p50/p95 幀間與主執行緒成本、render call／batch、快取 miss／重建、texture 峰值及視覺差異；不使用單張好看截圖、JS 指令時間或 CPU/GPU 理論公式充當實機幀率。引擎 culling、cache、layer lifetime 都需在所採版本及實際硬體驗證。
+
+## 五、獨立合成瀏覽器實測：快取不必然勝過裁切
+
+[實際 Canvas2D 區塊快取比較](../../experiments/chunk-cache/README.md)：原創2048²、4800矩形靜態場景＋同一動態標記／HUD，640×360及390×844，平移與相機跳轉＋局部改色；四種方法、兩次96 frame 測量，84個取樣畫面逐RGBA完全一致。既有 Chromium headless shell 151.0.7922.34、--disable-gpu、DPR1；畫面非真實遊戲、GPU或手機。
+
+代表案例：390×844 相機跳轉及局部改色，full-redraw p95 JS submit 3.2–3.3ms、viewport-cull 0.5ms、world-cache 1.1ms、tile-cache **10.8–12.4ms**，雖然 tile-cache 名目快取峰值6MiB（相對全圖16MiB）、總繪製呼叫少，但此路徑觸發76次新區塊 cache。全圖 cache 的穩態提交低，第一次生成最高177.1ms，640×360相機跳轉及編輯案例其中一輪出現單幀 submit153.9ms。其餘詳細兩輪數據與命令計數見實驗。rAF p95 大多仍近16.7ms，偶發多種長影格，雲端共享負載未隔離，不宣稱 FPS 改善或通用 culling 必勝；JS submit 不是 GPU / scanout，名目 cache bytes 不是實機記憶體。
+
+設計含意：空間快取分割、LRU、預先索引和 dirty 仍要依跳轉速度、變動區域、目前 viewport、首張／重新建立的工作成本選擇。組件化和指令減少只描述某一部分瓶頸；實際證據若顯示 cache churn 拉高尾延遲，可先採低複雜度可見裁切，再按問題增加有預算的準備或快取。不要一開始為所有大場景建立巨型 raster cache 或大量切片。
 
 ## 來源、版本與證據界線
 

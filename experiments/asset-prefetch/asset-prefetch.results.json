@@ -1,0 +1,1041 @@
+{
+  "version": 1,
+  "assumptions": {
+    "assets": {
+      "A": {
+        "wireKiB": 650,
+        "decodeMs": 42,
+        "residentMiB": 16
+      },
+      "B": {
+        "wireKiB": 550,
+        "decodeMs": 32,
+        "residentMiB": 12
+      },
+      "C": {
+        "wireKiB": 900,
+        "decodeMs": 57,
+        "residentMiB": 20
+      },
+      "D": {
+        "wireKiB": 420,
+        "decodeMs": 24,
+        "residentMiB": 10
+      },
+      "E": {
+        "wireKiB": 1050,
+        "decodeMs": 64,
+        "residentMiB": 24
+      },
+      "F": {
+        "wireKiB": 360,
+        "decodeMs": 20,
+        "residentMiB": 8
+      },
+      "G": {
+        "wireKiB": 1200,
+        "decodeMs": 73,
+        "residentMiB": 28
+      },
+      "H": {
+        "wireKiB": 530,
+        "decodeMs": 36,
+        "residentMiB": 12
+      }
+    },
+    "budgetMiB": 56,
+    "networkKiBperMs": 1.8,
+    "requestOverheadMs": 55,
+    "predictions": {
+      "A": "B",
+      "B": "C",
+      "C": "B",
+      "D": "E",
+      "E": "D",
+      "F": "H",
+      "G": "H",
+      "H": "A"
+    },
+    "traces": {
+      "predictable": [
+        [
+          0,
+          "A"
+        ],
+        [
+          2000,
+          "B"
+        ],
+        [
+          4000,
+          "C"
+        ],
+        [
+          6000,
+          "B"
+        ],
+        [
+          8000,
+          "C"
+        ],
+        [
+          10000,
+          "D"
+        ],
+        [
+          12000,
+          "E"
+        ],
+        [
+          14000,
+          "D"
+        ],
+        [
+          16000,
+          "E"
+        ],
+        [
+          18000,
+          "H"
+        ]
+      ],
+      "divergent": [
+        [
+          0,
+          "A"
+        ],
+        [
+          1700,
+          "G"
+        ],
+        [
+          3500,
+          "D"
+        ],
+        [
+          5300,
+          "H"
+        ],
+        [
+          7000,
+          "C"
+        ],
+        [
+          8500,
+          "F"
+        ],
+        [
+          10100,
+          "B"
+        ],
+        [
+          11900,
+          "E"
+        ],
+        [
+          13600,
+          "A"
+        ],
+        [
+          15400,
+          "G"
+        ]
+      ],
+      "interrupted": [
+        [
+          0,
+          "A"
+        ],
+        [
+          800,
+          "B"
+        ],
+        [
+          870,
+          "D"
+        ],
+        [
+          1100,
+          "E"
+        ],
+        [
+          2400,
+          "G"
+        ],
+        [
+          2470,
+          "C"
+        ],
+        [
+          4200,
+          "D"
+        ],
+        [
+          4300,
+          "B"
+        ],
+        [
+          4410,
+          "A"
+        ],
+        [
+          6000,
+          "E"
+        ],
+        [
+          6700,
+          "H"
+        ]
+      ]
+    },
+    "serialNonpreemptiveTransportDecode": true,
+    "inFlightWorkMemoryExcluded": true,
+    "wireCacheUnlimited": true
+  },
+  "results": {
+    "predictable": {
+      "on-demand": {
+        "requests": 10,
+        "shown": 10,
+        "cancelled": 0,
+        "startupLatencyMs": 459,
+        "p50Ms": 313,
+        "p95Ms": 703,
+        "maxMs": 703,
+        "residentPeakMiB": 54,
+        "unusedSpeculativeWireKiB": 0,
+        "wireKiB": 4100,
+        "speculativeWireKiB": 0,
+        "cacheEvictions": 3,
+        "hits": 4,
+        "staleCompletions": 0,
+        "blockedBySpeculativeMs": 0,
+        "discardedSpeculativeResults": 0,
+        "foregroundDecodes": 6,
+        "speculativeDecodes": 0,
+        "requestTrace": [
+          {
+            "id": 1,
+            "asset": "A",
+            "requestAt": 0,
+            "shownAt": 459,
+            "latencyMs": 459
+          },
+          {
+            "id": 2,
+            "asset": "B",
+            "requestAt": 2000,
+            "shownAt": 2393,
+            "latencyMs": 393
+          },
+          {
+            "id": 3,
+            "asset": "C",
+            "requestAt": 4000,
+            "shownAt": 4612,
+            "latencyMs": 612
+          },
+          {
+            "id": 4,
+            "asset": "B",
+            "requestAt": 6000,
+            "shownAt": 6000,
+            "latencyMs": 0
+          },
+          {
+            "id": 5,
+            "asset": "C",
+            "requestAt": 8000,
+            "shownAt": 8000,
+            "latencyMs": 0
+          },
+          {
+            "id": 6,
+            "asset": "D",
+            "requestAt": 10000,
+            "shownAt": 10313,
+            "latencyMs": 313
+          },
+          {
+            "id": 7,
+            "asset": "E",
+            "requestAt": 12000,
+            "shownAt": 12703,
+            "latencyMs": 703
+          },
+          {
+            "id": 8,
+            "asset": "D",
+            "requestAt": 14000,
+            "shownAt": 14000,
+            "latencyMs": 0
+          },
+          {
+            "id": 9,
+            "asset": "E",
+            "requestAt": 16000,
+            "shownAt": 16000,
+            "latencyMs": 0
+          },
+          {
+            "id": 10,
+            "asset": "H",
+            "requestAt": 18000,
+            "shownAt": 18386,
+            "latencyMs": 386
+          }
+        ]
+      },
+      "catalog-while-idle": {
+        "requests": 10,
+        "shown": 10,
+        "cancelled": 0,
+        "startupLatencyMs": 459,
+        "p50Ms": 24,
+        "p95Ms": 512,
+        "maxMs": 512,
+        "residentPeakMiB": 54,
+        "unusedSpeculativeWireKiB": 1560,
+        "wireKiB": 5660,
+        "speculativeWireKiB": 5010,
+        "cacheEvictions": 10,
+        "hits": 4,
+        "staleCompletions": 0,
+        "blockedBySpeculativeMs": 480,
+        "discardedSpeculativeResults": 0,
+        "foregroundDecodes": 6,
+        "speculativeDecodes": 7,
+        "requestTrace": [
+          {
+            "id": 1,
+            "asset": "A",
+            "requestAt": 0,
+            "shownAt": 459,
+            "latencyMs": 459
+          },
+          {
+            "id": 2,
+            "asset": "B",
+            "requestAt": 2000,
+            "shownAt": 2512,
+            "latencyMs": 512
+          },
+          {
+            "id": 3,
+            "asset": "C",
+            "requestAt": 4000,
+            "shownAt": 4057,
+            "latencyMs": 57
+          },
+          {
+            "id": 4,
+            "asset": "B",
+            "requestAt": 6000,
+            "shownAt": 6000,
+            "latencyMs": 0
+          },
+          {
+            "id": 5,
+            "asset": "C",
+            "requestAt": 8000,
+            "shownAt": 8000,
+            "latencyMs": 0
+          },
+          {
+            "id": 6,
+            "asset": "D",
+            "requestAt": 10000,
+            "shownAt": 10024,
+            "latencyMs": 24
+          },
+          {
+            "id": 7,
+            "asset": "E",
+            "requestAt": 12000,
+            "shownAt": 12064,
+            "latencyMs": 64
+          },
+          {
+            "id": 8,
+            "asset": "D",
+            "requestAt": 14000,
+            "shownAt": 14000,
+            "latencyMs": 0
+          },
+          {
+            "id": 9,
+            "asset": "E",
+            "requestAt": 16000,
+            "shownAt": 16000,
+            "latencyMs": 0
+          },
+          {
+            "id": 10,
+            "asset": "H",
+            "requestAt": 18000,
+            "shownAt": 18036,
+            "latencyMs": 36
+          }
+        ]
+      },
+      "predict-one-bounded": {
+        "requests": 10,
+        "shown": 10,
+        "cancelled": 0,
+        "startupLatencyMs": 459,
+        "p50Ms": 0,
+        "p95Ms": 703,
+        "maxMs": 703,
+        "residentPeakMiB": 54,
+        "unusedSpeculativeWireKiB": 0,
+        "wireKiB": 4100,
+        "speculativeWireKiB": 1450,
+        "cacheEvictions": 3,
+        "hits": 6,
+        "staleCompletions": 0,
+        "blockedBySpeculativeMs": 0,
+        "discardedSpeculativeResults": 0,
+        "foregroundDecodes": 4,
+        "speculativeDecodes": 2,
+        "requestTrace": [
+          {
+            "id": 1,
+            "asset": "A",
+            "requestAt": 0,
+            "shownAt": 459,
+            "latencyMs": 459
+          },
+          {
+            "id": 2,
+            "asset": "B",
+            "requestAt": 2000,
+            "shownAt": 2000,
+            "latencyMs": 0
+          },
+          {
+            "id": 3,
+            "asset": "C",
+            "requestAt": 4000,
+            "shownAt": 4000,
+            "latencyMs": 0
+          },
+          {
+            "id": 4,
+            "asset": "B",
+            "requestAt": 6000,
+            "shownAt": 6000,
+            "latencyMs": 0
+          },
+          {
+            "id": 5,
+            "asset": "C",
+            "requestAt": 8000,
+            "shownAt": 8000,
+            "latencyMs": 0
+          },
+          {
+            "id": 6,
+            "asset": "D",
+            "requestAt": 10000,
+            "shownAt": 10313,
+            "latencyMs": 313
+          },
+          {
+            "id": 7,
+            "asset": "E",
+            "requestAt": 12000,
+            "shownAt": 12703,
+            "latencyMs": 703
+          },
+          {
+            "id": 8,
+            "asset": "D",
+            "requestAt": 14000,
+            "shownAt": 14000,
+            "latencyMs": 0
+          },
+          {
+            "id": 9,
+            "asset": "E",
+            "requestAt": 16000,
+            "shownAt": 16000,
+            "latencyMs": 0
+          },
+          {
+            "id": 10,
+            "asset": "H",
+            "requestAt": 18000,
+            "shownAt": 18386,
+            "latencyMs": 386
+          }
+        ]
+      }
+    },
+    "divergent": {
+      "on-demand": {
+        "requests": 10,
+        "shown": 10,
+        "cancelled": 0,
+        "startupLatencyMs": 459,
+        "p50Ms": 386,
+        "p95Ms": 795,
+        "maxMs": 795,
+        "residentPeakMiB": 54,
+        "unusedSpeculativeWireKiB": 0,
+        "wireKiB": 5660,
+        "speculativeWireKiB": 0,
+        "cacheEvictions": 8,
+        "hits": 0,
+        "staleCompletions": 0,
+        "blockedBySpeculativeMs": 0,
+        "discardedSpeculativeResults": 0,
+        "foregroundDecodes": 10,
+        "speculativeDecodes": 0,
+        "requestTrace": [
+          {
+            "id": 1,
+            "asset": "A",
+            "requestAt": 0,
+            "shownAt": 459,
+            "latencyMs": 459
+          },
+          {
+            "id": 2,
+            "asset": "G",
+            "requestAt": 1700,
+            "shownAt": 2495,
+            "latencyMs": 795
+          },
+          {
+            "id": 3,
+            "asset": "D",
+            "requestAt": 3500,
+            "shownAt": 3813,
+            "latencyMs": 313
+          },
+          {
+            "id": 4,
+            "asset": "H",
+            "requestAt": 5300,
+            "shownAt": 5686,
+            "latencyMs": 386
+          },
+          {
+            "id": 5,
+            "asset": "C",
+            "requestAt": 7000,
+            "shownAt": 7612,
+            "latencyMs": 612
+          },
+          {
+            "id": 6,
+            "asset": "F",
+            "requestAt": 8500,
+            "shownAt": 8775,
+            "latencyMs": 275
+          },
+          {
+            "id": 7,
+            "asset": "B",
+            "requestAt": 10100,
+            "shownAt": 10493,
+            "latencyMs": 393
+          },
+          {
+            "id": 8,
+            "asset": "E",
+            "requestAt": 11900,
+            "shownAt": 12603,
+            "latencyMs": 703
+          },
+          {
+            "id": 9,
+            "asset": "A",
+            "requestAt": 13600,
+            "shownAt": 13642,
+            "latencyMs": 42
+          },
+          {
+            "id": 10,
+            "asset": "G",
+            "requestAt": 15400,
+            "shownAt": 15473,
+            "latencyMs": 73
+          }
+        ]
+      },
+      "catalog-while-idle": {
+        "requests": 10,
+        "shown": 10,
+        "cancelled": 0,
+        "startupLatencyMs": 459,
+        "p50Ms": 57,
+        "p95Ms": 872,
+        "maxMs": 872,
+        "residentPeakMiB": 54,
+        "unusedSpeculativeWireKiB": 0,
+        "wireKiB": 5660,
+        "speculativeWireKiB": 3810,
+        "cacheEvictions": 12,
+        "hits": 2,
+        "staleCompletions": 0,
+        "blockedBySpeculativeMs": 127,
+        "discardedSpeculativeResults": 0,
+        "foregroundDecodes": 8,
+        "speculativeDecodes": 6,
+        "requestTrace": [
+          {
+            "id": 1,
+            "asset": "A",
+            "requestAt": 0,
+            "shownAt": 459,
+            "latencyMs": 459
+          },
+          {
+            "id": 2,
+            "asset": "G",
+            "requestAt": 1700,
+            "shownAt": 2572,
+            "latencyMs": 872
+          },
+          {
+            "id": 3,
+            "asset": "D",
+            "requestAt": 3500,
+            "shownAt": 3574,
+            "latencyMs": 74
+          },
+          {
+            "id": 4,
+            "asset": "H",
+            "requestAt": 5300,
+            "shownAt": 5300,
+            "latencyMs": 0
+          },
+          {
+            "id": 5,
+            "asset": "C",
+            "requestAt": 7000,
+            "shownAt": 7057,
+            "latencyMs": 57
+          },
+          {
+            "id": 6,
+            "asset": "F",
+            "requestAt": 8500,
+            "shownAt": 8500,
+            "latencyMs": 0
+          },
+          {
+            "id": 7,
+            "asset": "B",
+            "requestAt": 10100,
+            "shownAt": 10132,
+            "latencyMs": 32
+          },
+          {
+            "id": 8,
+            "asset": "E",
+            "requestAt": 11900,
+            "shownAt": 11964,
+            "latencyMs": 64
+          },
+          {
+            "id": 9,
+            "asset": "A",
+            "requestAt": 13600,
+            "shownAt": 13642,
+            "latencyMs": 42
+          },
+          {
+            "id": 10,
+            "asset": "G",
+            "requestAt": 15400,
+            "shownAt": 15473,
+            "latencyMs": 73
+          }
+        ]
+      },
+      "predict-one-bounded": {
+        "requests": 10,
+        "shown": 10,
+        "cancelled": 0,
+        "startupLatencyMs": 459,
+        "p50Ms": 313,
+        "p95Ms": 795,
+        "maxMs": 795,
+        "residentPeakMiB": 56,
+        "unusedSpeculativeWireKiB": 0,
+        "wireKiB": 5660,
+        "speculativeWireKiB": 550,
+        "cacheEvictions": 9,
+        "hits": 0,
+        "staleCompletions": 0,
+        "blockedBySpeculativeMs": 0,
+        "discardedSpeculativeResults": 0,
+        "foregroundDecodes": 10,
+        "speculativeDecodes": 1,
+        "requestTrace": [
+          {
+            "id": 1,
+            "asset": "A",
+            "requestAt": 0,
+            "shownAt": 459,
+            "latencyMs": 459
+          },
+          {
+            "id": 2,
+            "asset": "G",
+            "requestAt": 1700,
+            "shownAt": 2495,
+            "latencyMs": 795
+          },
+          {
+            "id": 3,
+            "asset": "D",
+            "requestAt": 3500,
+            "shownAt": 3813,
+            "latencyMs": 313
+          },
+          {
+            "id": 4,
+            "asset": "H",
+            "requestAt": 5300,
+            "shownAt": 5686,
+            "latencyMs": 386
+          },
+          {
+            "id": 5,
+            "asset": "C",
+            "requestAt": 7000,
+            "shownAt": 7612,
+            "latencyMs": 612
+          },
+          {
+            "id": 6,
+            "asset": "F",
+            "requestAt": 8500,
+            "shownAt": 8775,
+            "latencyMs": 275
+          },
+          {
+            "id": 7,
+            "asset": "B",
+            "requestAt": 10100,
+            "shownAt": 10132,
+            "latencyMs": 32
+          },
+          {
+            "id": 8,
+            "asset": "E",
+            "requestAt": 11900,
+            "shownAt": 12603,
+            "latencyMs": 703
+          },
+          {
+            "id": 9,
+            "asset": "A",
+            "requestAt": 13600,
+            "shownAt": 13642,
+            "latencyMs": 42
+          },
+          {
+            "id": 10,
+            "asset": "G",
+            "requestAt": 15400,
+            "shownAt": 15473,
+            "latencyMs": 73
+          }
+        ]
+      }
+    },
+    "interrupted": {
+      "on-demand": {
+        "requests": 11,
+        "shown": 6,
+        "cancelled": 5,
+        "startupLatencyMs": 459,
+        "p50Ms": 386,
+        "p95Ms": 1337,
+        "maxMs": 1337,
+        "residentPeakMiB": 54,
+        "unusedSpeculativeWireKiB": 0,
+        "wireKiB": 5300,
+        "speculativeWireKiB": 0,
+        "cacheEvictions": 6,
+        "hits": 0,
+        "staleCompletions": 3,
+        "blockedBySpeculativeMs": 0,
+        "discardedSpeculativeResults": 0,
+        "foregroundDecodes": 9,
+        "speculativeDecodes": 0,
+        "requestTrace": [
+          {
+            "id": 1,
+            "asset": "A",
+            "requestAt": 0,
+            "shownAt": 459,
+            "latencyMs": 459
+          },
+          {
+            "id": 2,
+            "asset": "B",
+            "requestAt": 800,
+            "cancelledAt": 870
+          },
+          {
+            "id": 3,
+            "asset": "D",
+            "requestAt": 870,
+            "cancelledAt": 1100
+          },
+          {
+            "id": 4,
+            "asset": "E",
+            "requestAt": 1100,
+            "shownAt": 1896,
+            "latencyMs": 796
+          },
+          {
+            "id": 5,
+            "asset": "G",
+            "requestAt": 2400,
+            "cancelledAt": 2470
+          },
+          {
+            "id": 6,
+            "asset": "C",
+            "requestAt": 2470,
+            "shownAt": 3807,
+            "latencyMs": 1337
+          },
+          {
+            "id": 7,
+            "asset": "D",
+            "requestAt": 4200,
+            "cancelledAt": 4300
+          },
+          {
+            "id": 8,
+            "asset": "B",
+            "requestAt": 4300,
+            "cancelledAt": 4410
+          },
+          {
+            "id": 9,
+            "asset": "A",
+            "requestAt": 4410,
+            "shownAt": 4555,
+            "latencyMs": 145
+          },
+          {
+            "id": 10,
+            "asset": "E",
+            "requestAt": 6000,
+            "shownAt": 6064,
+            "latencyMs": 64
+          },
+          {
+            "id": 11,
+            "asset": "H",
+            "requestAt": 6700,
+            "shownAt": 7086,
+            "latencyMs": 386
+          }
+        ]
+      },
+      "catalog-while-idle": {
+        "requests": 11,
+        "shown": 9,
+        "cancelled": 2,
+        "startupLatencyMs": 459,
+        "p50Ms": 42,
+        "p95Ms": 1067,
+        "maxMs": 1067,
+        "residentPeakMiB": 56,
+        "unusedSpeculativeWireKiB": 360,
+        "wireKiB": 5660,
+        "speculativeWireKiB": 3960,
+        "cacheEvictions": 10,
+        "hits": 1,
+        "staleCompletions": 0,
+        "blockedBySpeculativeMs": 1048,
+        "discardedSpeculativeResults": 0,
+        "foregroundDecodes": 7,
+        "speculativeDecodes": 6,
+        "requestTrace": [
+          {
+            "id": 1,
+            "asset": "A",
+            "requestAt": 0,
+            "shownAt": 459,
+            "latencyMs": 459
+          },
+          {
+            "id": 2,
+            "asset": "B",
+            "requestAt": 800,
+            "shownAt": 852,
+            "latencyMs": 52
+          },
+          {
+            "id": 3,
+            "asset": "D",
+            "requestAt": 870,
+            "cancelledAt": 1100
+          },
+          {
+            "id": 4,
+            "asset": "E",
+            "requestAt": 1100,
+            "shownAt": 2167,
+            "latencyMs": 1067
+          },
+          {
+            "id": 5,
+            "asset": "G",
+            "requestAt": 2400,
+            "cancelledAt": 2470
+          },
+          {
+            "id": 6,
+            "asset": "C",
+            "requestAt": 2470,
+            "shownAt": 2470,
+            "latencyMs": 0
+          },
+          {
+            "id": 7,
+            "asset": "D",
+            "requestAt": 4200,
+            "shownAt": 4224,
+            "latencyMs": 24
+          },
+          {
+            "id": 8,
+            "asset": "B",
+            "requestAt": 4300,
+            "shownAt": 4332,
+            "latencyMs": 32
+          },
+          {
+            "id": 9,
+            "asset": "A",
+            "requestAt": 4410,
+            "shownAt": 4452,
+            "latencyMs": 42
+          },
+          {
+            "id": 10,
+            "asset": "E",
+            "requestAt": 6000,
+            "shownAt": 6064,
+            "latencyMs": 64
+          },
+          {
+            "id": 11,
+            "asset": "H",
+            "requestAt": 6700,
+            "shownAt": 6736,
+            "latencyMs": 36
+          }
+        ]
+      },
+      "predict-one-bounded": {
+        "requests": 11,
+        "shown": 7,
+        "cancelled": 4,
+        "startupLatencyMs": 459,
+        "p50Ms": 145,
+        "p95Ms": 1067,
+        "maxMs": 1067,
+        "residentPeakMiB": 56,
+        "unusedSpeculativeWireKiB": 0,
+        "wireKiB": 5300,
+        "speculativeWireKiB": 1450,
+        "cacheEvictions": 6,
+        "hits": 1,
+        "staleCompletions": 2,
+        "blockedBySpeculativeMs": 958,
+        "discardedSpeculativeResults": 0,
+        "foregroundDecodes": 7,
+        "speculativeDecodes": 2,
+        "requestTrace": [
+          {
+            "id": 1,
+            "asset": "A",
+            "requestAt": 0,
+            "shownAt": 459,
+            "latencyMs": 459
+          },
+          {
+            "id": 2,
+            "asset": "B",
+            "requestAt": 800,
+            "shownAt": 852,
+            "latencyMs": 52
+          },
+          {
+            "id": 3,
+            "asset": "D",
+            "requestAt": 870,
+            "cancelledAt": 1100
+          },
+          {
+            "id": 4,
+            "asset": "E",
+            "requestAt": 1100,
+            "shownAt": 2167,
+            "latencyMs": 1067
+          },
+          {
+            "id": 5,
+            "asset": "G",
+            "requestAt": 2400,
+            "cancelledAt": 2470
+          },
+          {
+            "id": 6,
+            "asset": "C",
+            "requestAt": 2470,
+            "shownAt": 2470,
+            "latencyMs": 0
+          },
+          {
+            "id": 7,
+            "asset": "D",
+            "requestAt": 4200,
+            "cancelledAt": 4300
+          },
+          {
+            "id": 8,
+            "asset": "B",
+            "requestAt": 4300,
+            "cancelledAt": 4410
+          },
+          {
+            "id": 9,
+            "asset": "A",
+            "requestAt": 4410,
+            "shownAt": 4555,
+            "latencyMs": 145
+          },
+          {
+            "id": 10,
+            "asset": "E",
+            "requestAt": 6000,
+            "shownAt": 6064,
+            "latencyMs": 64
+          },
+          {
+            "id": 11,
+            "asset": "H",
+            "requestAt": 6700,
+            "shownAt": 7086,
+            "latencyMs": 386
+          }
+        ]
+      }
+    }
+  }
+}

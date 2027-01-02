@@ -1,0 +1,688 @@
+{
+  "version": 1,
+  "browser": "151.0.7922.34",
+  "flags": [
+    "--disable-gpu"
+  ],
+  "headless": true,
+  "settings": {
+    "world": [
+      2048,
+      2048
+    ],
+    "rects": 4800,
+    "tile": 256,
+    "maxTiles": 24,
+    "frames": 96,
+    "warmup": 12,
+    "repeats": 2,
+    "DPR": 1
+  },
+  "errors": [],
+  "cases": [
+    {
+      "viewport": [
+        640,
+        360
+      ],
+      "scenario": "camera-sweep",
+      "validation": {
+        "imageComparisons": 21,
+        "frames": [
+          0,
+          16,
+          24,
+          47,
+          48,
+          72,
+          95
+        ],
+        "identical": true
+      },
+      "measurements": {
+        "full-redraw": [
+          {
+            "firstFrameSubmitMs": 6.399999998509884,
+            "submitMs": {
+              "p50": 1.5,
+              "p95": 2.4,
+              "max": 4.1
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "drawOps": 462270,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          },
+          {
+            "firstFrameSubmitMs": 3.600000001490116,
+            "submitMs": {
+              "p50": 1.2,
+              "p95": 2.3,
+              "max": 17.5
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            "drawOps": 462270,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          }
+        ],
+        "viewport-cull": [
+          {
+            "firstFrameSubmitMs": 1.2000000029802322,
+            "submitMs": {
+              "p50": 0.2,
+              "p95": 0.6,
+              "max": 3.6
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            "drawOps": 30207,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          },
+          {
+            "firstFrameSubmitMs": 0.5999999940395355,
+            "submitMs": {
+              "p50": 0.2,
+              "p95": 0.4,
+              "max": 0.7
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            "drawOps": 30207,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          }
+        ],
+        "world-cache": [
+          {
+            "firstFrameSubmitMs": 81.60000000149012,
+            "submitMs": {
+              "p50": 0.1,
+              "p95": 0.5,
+              "max": 2.8
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 33.3
+            },
+            "drawOps": 6367,
+            "rebuilds": 1,
+            "logicalCachePeakMiB": 16,
+            "residentTileCount": null
+          },
+          {
+            "firstFrameSubmitMs": 71.5,
+            "submitMs": {
+              "p50": 0.1,
+              "p95": 0.2,
+              "max": 0.5
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "drawOps": 6367,
+            "rebuilds": 1,
+            "logicalCachePeakMiB": 16,
+            "residentTileCount": null
+          }
+        ],
+        "tile-cache": [
+          {
+            "firstFrameSubmitMs": 21.899999998509884,
+            "submitMs": {
+              "p50": 0.1,
+              "p95": 3.7,
+              "max": 8.1
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            "drawOps": 4837,
+            "rebuilds": 28,
+            "logicalCachePeakMiB": 6,
+            "residentTileCount": 24
+          },
+          {
+            "firstFrameSubmitMs": 10.5,
+            "submitMs": {
+              "p50": 0.1,
+              "p95": 3.6,
+              "max": 11
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "drawOps": 4837,
+            "rebuilds": 28,
+            "logicalCachePeakMiB": 6,
+            "residentTileCount": 24
+          }
+        ]
+      }
+    },
+    {
+      "viewport": [
+        640,
+        360
+      ],
+      "scenario": "jump+edits",
+      "validation": {
+        "imageComparisons": 21,
+        "frames": [
+          0,
+          16,
+          24,
+          47,
+          48,
+          72,
+          95
+        ],
+        "identical": true
+      },
+      "measurements": {
+        "full-redraw": [
+          {
+            "firstFrameSubmitMs": 8.100000001490116,
+            "submitMs": {
+              "p50": 2.2,
+              "p95": 5.7,
+              "max": 12.3
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 33.4
+            },
+            "drawOps": 462387,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          },
+          {
+            "firstFrameSubmitMs": 1.6000000014901161,
+            "submitMs": {
+              "p50": 1.6,
+              "p95": 6,
+              "max": 27
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 33.2,
+              "max": 83.3
+            },
+            "drawOps": 462387,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          }
+        ],
+        "viewport-cull": [
+          {
+            "firstFrameSubmitMs": 1.3999999985098839,
+            "submitMs": {
+              "p50": 0.4,
+              "p95": 2.1,
+              "max": 3.3
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "drawOps": 30973,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          },
+          {
+            "firstFrameSubmitMs": 1.3000000044703484,
+            "submitMs": {
+              "p50": 0.3,
+              "p95": 2.1,
+              "max": 5.5
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 83.3
+            },
+            "drawOps": 30973,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          }
+        ],
+        "world-cache": [
+          {
+            "firstFrameSubmitMs": 28.600000001490116,
+            "submitMs": {
+              "p50": 0.1,
+              "p95": 0.7,
+              "max": 153.9
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 233.3
+            },
+            "drawOps": 20887,
+            "rebuilds": 4,
+            "logicalCachePeakMiB": 16,
+            "residentTileCount": null
+          },
+          {
+            "firstFrameSubmitMs": 30.799999997019768,
+            "submitMs": {
+              "p50": 0.1,
+              "p95": 4.6,
+              "max": 22.7
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 66.6
+            },
+            "drawOps": 20887,
+            "rebuilds": 4,
+            "logicalCachePeakMiB": 16,
+            "residentTileCount": null
+          }
+        ],
+        "tile-cache": [
+          {
+            "firstFrameSubmitMs": 6.100000001490116,
+            "submitMs": {
+              "p50": 0.2,
+              "p95": 3.1,
+              "max": 18.9
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "drawOps": 7673,
+            "rebuilds": 56,
+            "logicalCachePeakMiB": 6,
+            "residentTileCount": 24
+          },
+          {
+            "firstFrameSubmitMs": 13,
+            "submitMs": {
+              "p50": 0.1,
+              "p95": 5.4,
+              "max": 13
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 100
+            },
+            "drawOps": 7673,
+            "rebuilds": 56,
+            "logicalCachePeakMiB": 6,
+            "residentTileCount": 24
+          }
+        ]
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenario": "camera-sweep",
+      "validation": {
+        "imageComparisons": 21,
+        "frames": [
+          0,
+          16,
+          24,
+          47,
+          48,
+          72,
+          95
+        ],
+        "identical": true
+      },
+      "measurements": {
+        "full-redraw": [
+          {
+            "firstFrameSubmitMs": 2.8000000044703484,
+            "submitMs": {
+              "p50": 1.6,
+              "p95": 3.6,
+              "max": 9.9
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 50.1
+            },
+            "drawOps": 463164,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          },
+          {
+            "firstFrameSubmitMs": 3.899999998509884,
+            "submitMs": {
+              "p50": 1.2,
+              "p95": 3.8,
+              "max": 16.2
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 50
+            },
+            "drawOps": 463164,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          }
+        ],
+        "viewport-cull": [
+          {
+            "firstFrameSubmitMs": 1.3999999985098839,
+            "submitMs": {
+              "p50": 0.5,
+              "p95": 4.5,
+              "max": 27.5
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 133.3
+            },
+            "drawOps": 44589,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          },
+          {
+            "firstFrameSubmitMs": 51.600000001490116,
+            "submitMs": {
+              "p50": 0.3,
+              "p95": 0.5,
+              "max": 1
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "drawOps": 44589,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          }
+        ],
+        "world-cache": [
+          {
+            "firstFrameSubmitMs": 109.79999999701977,
+            "submitMs": {
+              "p50": 0.1,
+              "p95": 0.4,
+              "max": 3.9
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 66.6
+            },
+            "drawOps": 7261,
+            "rebuilds": 1,
+            "logicalCachePeakMiB": 16,
+            "residentTileCount": null
+          },
+          {
+            "firstFrameSubmitMs": 36.400000005960464,
+            "submitMs": {
+              "p50": 0.1,
+              "p95": 0.7,
+              "max": 2.6
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 49.9
+            },
+            "drawOps": 7261,
+            "rebuilds": 1,
+            "logicalCachePeakMiB": 16,
+            "residentTileCount": null
+          }
+        ],
+        "tile-cache": [
+          {
+            "firstFrameSubmitMs": 8.899999998509884,
+            "submitMs": {
+              "p50": 0.2,
+              "p95": 1.6,
+              "max": 4.7
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "drawOps": 6767,
+            "rebuilds": 36,
+            "logicalCachePeakMiB": 6,
+            "residentTileCount": 24
+          },
+          {
+            "firstFrameSubmitMs": 5.399999998509884,
+            "submitMs": {
+              "p50": 0.2,
+              "p95": 3.7,
+              "max": 47.5
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 133.3
+            },
+            "drawOps": 6767,
+            "rebuilds": 36,
+            "logicalCachePeakMiB": 6,
+            "residentTileCount": 24
+          }
+        ]
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenario": "jump+edits",
+      "validation": {
+        "imageComparisons": 21,
+        "frames": [
+          0,
+          16,
+          24,
+          47,
+          48,
+          72,
+          95
+        ],
+        "identical": true
+      },
+      "measurements": {
+        "full-redraw": [
+          {
+            "firstFrameSubmitMs": 3.600000001490116,
+            "submitMs": {
+              "p50": 1.3,
+              "p95": 3.3,
+              "max": 8
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 66.8
+            },
+            "drawOps": 463095,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          },
+          {
+            "firstFrameSubmitMs": 4.5,
+            "submitMs": {
+              "p50": 1.4,
+              "p95": 3.2,
+              "max": 5
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 66.6
+            },
+            "drawOps": 463095,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          }
+        ],
+        "viewport-cull": [
+          {
+            "firstFrameSubmitMs": 2.8000000044703484,
+            "submitMs": {
+              "p50": 0.3,
+              "p95": 0.5,
+              "max": 0.9
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "drawOps": 42666,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          },
+          {
+            "firstFrameSubmitMs": 5.199999995529652,
+            "submitMs": {
+              "p50": 0.2,
+              "p95": 0.5,
+              "max": 0.9
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "drawOps": 42666,
+            "rebuilds": 0,
+            "logicalCachePeakMiB": 0,
+            "residentTileCount": null
+          }
+        ],
+        "world-cache": [
+          {
+            "firstFrameSubmitMs": 177.09999999403954,
+            "submitMs": {
+              "p50": 0.1,
+              "p95": 1.1,
+              "max": 15.5
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 33.3
+            },
+            "drawOps": 21595,
+            "rebuilds": 4,
+            "logicalCachePeakMiB": 16,
+            "residentTileCount": null
+          },
+          {
+            "firstFrameSubmitMs": 66.39999999850988,
+            "submitMs": {
+              "p50": 0.1,
+              "p95": 1.1,
+              "max": 17.5
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "drawOps": 21595,
+            "rebuilds": 4,
+            "logicalCachePeakMiB": 16,
+            "residentTileCount": null
+          }
+        ],
+        "tile-cache": [
+          {
+            "firstFrameSubmitMs": 12.5,
+            "submitMs": {
+              "p50": 0.2,
+              "p95": 12.4,
+              "max": 25.3
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 200.1
+            },
+            "drawOps": 10311,
+            "rebuilds": 76,
+            "logicalCachePeakMiB": 6,
+            "residentTileCount": 24
+          },
+          {
+            "firstFrameSubmitMs": 12.199999995529652,
+            "submitMs": {
+              "p50": 0.2,
+              "p95": 10.8,
+              "max": 32.8
+            },
+            "rAFIntervalMs": {
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 33.3
+            },
+            "drawOps": 10311,
+            "rebuilds": 76,
+            "logicalCachePeakMiB": 6,
+            "residentTileCount": 24
+          }
+        ]
+      }
+    }
+  ]
+}

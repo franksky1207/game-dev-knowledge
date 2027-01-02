@@ -7,6 +7,9 @@
 - [互動評量與題目權威](assessment-authority.md)
 - [提取練習、間隔與策略辨識](retrieval-practice.md)
 
+- [數學圖文與互動](math-visual-interaction.md)
+- [答題診斷與公平性](item-diagnostics.md)
+
 ## 關聯知識
 
 - [圖文可讀性](../ui-ux/first-time-experience.md)

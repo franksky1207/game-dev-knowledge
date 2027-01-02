@@ -9,6 +9,8 @@
 
 - [場景結構、繪製順序與快取](retained-rendering.md)
 
+- [環景投影與跨視口構圖](panorama-framing.md)
+
 ## 關聯知識與實驗
 
 - [事件權威與視覺代理](../game-systems/authoritative-events.md)

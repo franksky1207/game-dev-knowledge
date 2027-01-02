@@ -1,0 +1,3457 @@
+{
+  "browser": "151.0.7922.34",
+  "font": "Noto Sans CJK TC",
+  "parameter": {
+    "contentWidths": [
+      120,
+      180,
+      240
+    ],
+    "fontSizes": [
+      16,
+      20
+    ],
+    "cases": [
+      {
+        "id": "status",
+        "parts": [
+          [
+            "text",
+            "已完成第 "
+          ],
+          [
+            "atom",
+            "24／120 項"
+          ],
+          [
+            "text",
+            "，剩餘時間 "
+          ],
+          [
+            "atom",
+            "1:08:09"
+          ],
+          [
+            "text",
+            "。"
+          ]
+        ]
+      },
+      {
+        "id": "effects",
+        "parts": [
+          [
+            "text",
+            "效果：攻擊力 "
+          ],
+          [
+            "atom",
+            "+12.75%"
+          ],
+          [
+            "text",
+            "，冷卻 "
+          ],
+          [
+            "atom",
+            "2.50 秒"
+          ],
+          [
+            "text",
+            "（僅於探索時生效）。"
+          ]
+        ]
+      },
+      {
+        "id": "reading",
+        "parts": [
+          [
+            "text",
+            "主角說：「這是新的選擇，卻不是唯一答案。」（請先閱讀條件。）"
+          ]
+        ]
+      },
+      {
+        "id": "mixed",
+        "parts": [
+          [
+            "text",
+            "設定 "
+          ],
+          [
+            "atom",
+            "Game Feel"
+          ],
+          [
+            "text",
+            " 與輸出比例 "
+          ],
+          [
+            "atom",
+            "16:9"
+          ],
+          [
+            "text",
+            "，避免過度動畫。"
+          ]
+        ]
+      },
+      {
+        "id": "identifier",
+        "parts": [
+          [
+            "text",
+            "資料識別："
+          ],
+          [
+            "technical",
+            "A7C291E0FF10349BDE12C23A91EF178F0985B2"
+          ],
+          [
+            "text",
+            "，摘要已更新。"
+          ]
+        ]
+      }
+    ],
+    "strategies": [
+      "strict",
+      "aggressive",
+      "keep",
+      "semantic",
+      "semantic-tail"
+    ]
+  },
+  "results": [
+    {
+      "case": "status",
+      "strategy": "strict",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／",
+        "120 項，剩餘時",
+        "間 1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 2
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 1,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "strict",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力",
+        "+12.75%，冷卻",
+        "2.50 秒（僅於探",
+        "索時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "strict",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新",
+        "的選擇，卻不是",
+        "唯一答案。」（請",
+        "先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "strict",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel",
+        "與輸出比例",
+        "16:9，避免過度",
+        "動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "strict",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": true,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12C23A91EF178F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "aggressive",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／12",
+        "0 項，剩餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 2
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 1,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "aggressive",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +1",
+        "2.75%，冷卻 2.5",
+        "0 秒（僅於探索",
+        "時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 2
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 2
+        }
+      ],
+      "splitAtoms": 2,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "aggressive",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新",
+        "的選擇，卻不是",
+        "唯一答案。」（請",
+        "先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "aggressive",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel",
+        "與輸出比例 16:9",
+        "，避免過度動畫",
+        "。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 2,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "aggressive",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "資料識別：A7C2",
+        "91E0FF10349BD",
+        "E12C23A91EF17",
+        "8F0985B2，摘",
+        "要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "keep",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／",
+        "120 項，",
+        "剩餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 2
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 1,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "keep",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": true,
+      "lines": [
+        "效果：攻擊力",
+        "+12.75%，冷卻",
+        "2.50 秒",
+        "（僅於探索時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "keep",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": true,
+      "lines": [
+        "主角說：",
+        "「這是新的選擇，",
+        "卻不是唯一答案。」",
+        "（請先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "keep",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel",
+        "與輸出比例",
+        "16:9，",
+        "避免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "keep",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": true,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12C23A91EF178F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "semantic",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第",
+        "24／120 項，剩",
+        "餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "semantic",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力",
+        "+12.75%，冷卻",
+        "2.50 秒（僅於探",
+        "索時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "semantic",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新",
+        "的選擇，卻不是",
+        "唯一答案。」（請",
+        "先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "semantic",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel",
+        "與輸出比例",
+        "16:9，避免過度",
+        "動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "semantic",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF103",
+        "49BDE12C23A9",
+        "1EF178F0985B2",
+        "，摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 1,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "semantic-tail",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第",
+        "24／120 項，剩",
+        "餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "semantic-tail",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力",
+        "+12.75%，冷卻",
+        "2.50 秒（僅於探",
+        "索時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "semantic-tail",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新",
+        "的選擇，卻不是",
+        "唯一答案。」（請",
+        "先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "semantic-tail",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel",
+        "與輸出比例",
+        "16:9，避免過度",
+        "動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "semantic-tail",
+      "width": 120,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF103",
+        "49BDE12C23A9",
+        "1EF178F09",
+        "85B2，摘要已更",
+        "新。"
+      ],
+      "atoms": [
+        {
+          "text": "85B2，",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "strict",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第 24",
+        "／120 項，剩",
+        "餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 2
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 1,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "strict",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力",
+        "+12.75%，冷",
+        "卻 2.50 秒",
+        "（僅於探索時",
+        "生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "strict",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "主角說：「這",
+        "是新的選擇，",
+        "卻不是唯一答",
+        "案。」（請先",
+        "閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "strict",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "設定 Game",
+        "Feel 與輸出",
+        "比例 16:9，",
+        "避免過度動",
+        "畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 2
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 1,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "strict",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": true,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12C23A91EF178F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "aggressive",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第 24",
+        "／120 項，剩",
+        "餘時間 1:08:0",
+        "9。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 2
+        },
+        {
+          "text": "1:08:09",
+          "lines": 2
+        }
+      ],
+      "splitAtoms": 2,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "aggressive",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力",
+        "+12.75%，冷",
+        "卻 2.50 秒（",
+        "僅於探索時生",
+        "效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 1
+    },
+    {
+      "case": "reading",
+      "strategy": "aggressive",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "主角說：「這",
+        "是新的選擇，",
+        "卻不是唯一答",
+        "案。」（請先",
+        "閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "aggressive",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "設定 Game F",
+        "eel 與輸出比",
+        "例 16:9，避",
+        "免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 2
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 1,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "aggressive",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "資料識別：A",
+        "7C291E0FF1",
+        "0349BDE12C",
+        "23A91EF178",
+        "F0985B2，摘",
+        "要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "keep",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第 24",
+        "／120 項，",
+        "剩餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 2
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 1,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "keep",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": true,
+      "lines": [
+        "效果：攻擊力",
+        "+12.75%，",
+        "冷卻 2.50 秒",
+        "（僅於探索時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "keep",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": true,
+      "lines": [
+        "主角說：",
+        "「這是新的選擇，",
+        "卻不是唯一答案。」",
+        "（請先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "keep",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": true,
+      "lines": [
+        "設定 Game",
+        "Feel",
+        "與輸出比例",
+        "16:9，",
+        "避免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 2
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 1,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "keep",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": true,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12C23A91EF178F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "semantic",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第",
+        "24／120 項，",
+        "剩餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "semantic",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力",
+        "+12.75%，冷",
+        "卻 2.50 秒",
+        "（僅於探索時",
+        "生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "semantic",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "主角說：「這",
+        "是新的選擇，",
+        "卻不是唯一答",
+        "案。」（請先",
+        "閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "semantic",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "設定",
+        "Game Feel",
+        "與輸出比例",
+        "16:9，避免過",
+        "度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "semantic",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF",
+        "10349BDE12",
+        "C23A91EF17",
+        "8F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "semantic-tail",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第",
+        "24／120 項，",
+        "剩餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "semantic-tail",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力",
+        "+12.75%，冷",
+        "卻 2.50 秒",
+        "（僅於探索時",
+        "生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "semantic-tail",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "主角說：「這",
+        "是新的選擇，",
+        "卻不是唯一答",
+        "案。」（請先",
+        "閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "semantic-tail",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "設定",
+        "Game Feel",
+        "與輸出比例",
+        "16:9，避免過",
+        "度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "semantic-tail",
+      "width": 120,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF",
+        "10349BDE12",
+        "C23A91EF17",
+        "8F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [
+        {
+          "text": "85B2，",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "strict",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，剩",
+        "餘時間 1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "strict",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，",
+        "冷卻 2.50 秒（僅於探索",
+        "時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "strict",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的選",
+        "擇，卻不是唯一答案。」",
+        "（請先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "strict",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與輸出",
+        "比例 16:9，避免過度動",
+        "畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "strict",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": true,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12C23A91EF178F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "aggressive",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，剩",
+        "餘時間 1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "aggressive",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，",
+        "冷卻 2.50 秒（僅於探索",
+        "時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "aggressive",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的選擇",
+        "，卻不是唯一答案。」（",
+        "請先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 1,
+      "lineEndForbidden": 1
+    },
+    {
+      "case": "mixed",
+      "strategy": "aggressive",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與輸出",
+        "比例 16:9，避免過度動畫",
+        "。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 1,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "aggressive",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "資料識別：A7C291E0FF",
+        "10349BDE12C23A91EF1",
+        "78F0985B2，摘要已更新",
+        "。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 1,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "keep",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，",
+        "剩餘時間 1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "keep",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，",
+        "冷卻 2.50 秒",
+        "（僅於探索時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "keep",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "主角說：",
+        "「這是新的選擇，",
+        "卻不是唯一答案。」",
+        "（請先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "keep",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel",
+        "與輸出比例 16:9，",
+        "避免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "keep",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": true,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12C23A91EF178F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "semantic",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，剩",
+        "餘時間 1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "semantic",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，",
+        "冷卻 2.50 秒（僅於探索",
+        "時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "semantic",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的選",
+        "擇，卻不是唯一答案。」",
+        "（請先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "semantic",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與輸出",
+        "比例 16:9，避免過度動",
+        "畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "semantic",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE1",
+        "2C23A91EF178F0985B2",
+        "，摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 1,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "semantic-tail",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，剩",
+        "餘時間 1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "semantic-tail",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，",
+        "冷卻 2.50 秒（僅於探索",
+        "時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "semantic-tail",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的選",
+        "擇，卻不是唯一答案。」",
+        "（請先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "semantic-tail",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與輸出",
+        "比例 16:9，避免過度動",
+        "畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "semantic-tail",
+      "width": 180,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE1",
+        "2C23A91EF178F09",
+        "85B2，摘要已更新。"
+      ],
+      "atoms": [
+        {
+          "text": "85B2，",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "strict",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120",
+        "項，剩餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 2
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 1,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "strict",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力",
+        "+12.75%，冷卻",
+        "2.50 秒（僅於探索",
+        "時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "strict",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的",
+        "選擇，卻不是唯一答",
+        "案。」（請先閱讀條",
+        "件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "strict",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與",
+        "輸出比例 16:9，避",
+        "免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "strict",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": true,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12C23A91EF178F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "aggressive",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120",
+        "項，剩餘時間 1:08:0",
+        "9。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 2
+        },
+        {
+          "text": "1:08:09",
+          "lines": 2
+        }
+      ],
+      "splitAtoms": 2,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "aggressive",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.7",
+        "5%，冷卻 2.50 秒（",
+        "僅於探索時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 2
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 1,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 1
+    },
+    {
+      "case": "reading",
+      "strategy": "aggressive",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的",
+        "選擇，卻不是唯一答",
+        "案。」（請先閱讀條",
+        "件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "aggressive",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與",
+        "輸出比例 16:9，避",
+        "免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "aggressive",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "資料識別：A7C291",
+        "E0FF10349BDE12C",
+        "23A91EF178F0985",
+        "B2，摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "keep",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120",
+        "項，剩餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 2
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 1,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "keep",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": true,
+      "lines": [
+        "效果：攻擊力",
+        "+12.75%，冷卻",
+        "2.50 秒",
+        "（僅於探索時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "keep",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "主角說：",
+        "「這是新的選擇，",
+        "卻不是唯一答案。」",
+        "（請先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "keep",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel",
+        "與輸出比例 16:9，",
+        "避免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "keep",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": true,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12C23A91EF178F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "semantic",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第",
+        "24／120 項，剩餘時",
+        "間 1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "semantic",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力",
+        "+12.75%，冷卻",
+        "2.50 秒（僅於探索",
+        "時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "semantic",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的",
+        "選擇，卻不是唯一答",
+        "案。」（請先閱讀條",
+        "件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "semantic",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與",
+        "輸出比例 16:9，避",
+        "免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "semantic",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349",
+        "BDE12C23A91EF17",
+        "8F0985B2，摘要已",
+        "更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "semantic-tail",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第",
+        "24／120 項，剩餘時",
+        "間 1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "semantic-tail",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力",
+        "+12.75%，冷卻",
+        "2.50 秒（僅於探索",
+        "時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "semantic-tail",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的",
+        "選擇，卻不是唯一答",
+        "案。」（請先閱讀條",
+        "件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "semantic-tail",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與",
+        "輸出比例 16:9，避",
+        "免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "semantic-tail",
+      "width": 180,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349",
+        "BDE12C23A91EF17",
+        "8F0985B2，摘要已",
+        "更新。"
+      ],
+      "atoms": [
+        {
+          "text": "85B2，",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "strict",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，剩餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "strict",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，冷卻",
+        "2.50 秒（僅於探索時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "strict",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的選擇，卻不是",
+        "唯一答案。」（請先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "strict",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與輸出比例",
+        "16:9，避免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "strict",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": true,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12C23A91EF178F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "aggressive",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，剩餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "aggressive",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，冷卻 2.5",
+        "0 秒（僅於探索時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 2
+        }
+      ],
+      "splitAtoms": 1,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "aggressive",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的選擇，卻不是",
+        "唯一答案。」（請先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "aggressive",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與輸出比例 16:9",
+        "，避免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 1,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "aggressive",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "資料識別：A7C291E0FF10349BD",
+        "E12C23A91EF178F0985B2，摘要",
+        "已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "keep",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，剩餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "keep",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，冷卻",
+        "2.50 秒（僅於探索時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "keep",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的選擇，",
+        "卻不是唯一答案。」",
+        "（請先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "keep",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與輸出比例",
+        "16:9，避免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "keep",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": true,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12C23A91EF178F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "semantic",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，剩餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "semantic",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，冷卻",
+        "2.50 秒（僅於探索時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "semantic",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的選擇，卻不是",
+        "唯一答案。」（請先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "semantic",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與輸出比例",
+        "16:9，避免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "semantic",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12C23A91",
+        "EF178F0985B2，摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "semantic-tail",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，剩餘時間",
+        "1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "semantic-tail",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，冷卻",
+        "2.50 秒（僅於探索時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "semantic-tail",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的選擇，卻不是",
+        "唯一答案。」（請先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "semantic-tail",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與輸出比例",
+        "16:9，避免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "semantic-tail",
+      "width": 240,
+      "fontSize": 16,
+      "overflow": false,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12C23A91",
+        "EF178F0985B2，摘要已更新。"
+      ],
+      "atoms": [
+        {
+          "text": "85B2，",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "strict",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，剩",
+        "餘時間 1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "strict",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，",
+        "冷卻 2.50 秒（僅於探索時",
+        "生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "strict",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的選擇，",
+        "卻不是唯一答案。」（請先",
+        "閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "strict",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與輸出比",
+        "例 16:9，避免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "strict",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": true,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12C23A91EF178F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "aggressive",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，剩",
+        "餘時間 1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "aggressive",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，",
+        "冷卻 2.50 秒（僅於探索時",
+        "生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "aggressive",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的選擇，",
+        "卻不是唯一答案。」（請先",
+        "閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "aggressive",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與輸出比",
+        "例 16:9，避免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "aggressive",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "資料識別：A7C291E0FF10",
+        "349BDE12C23A91EF178F",
+        "0985B2，摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "keep",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，",
+        "剩餘時間 1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "keep",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，",
+        "冷卻 2.50 秒",
+        "（僅於探索時生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "keep",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的選擇，",
+        "卻不是唯一答案。」",
+        "（請先閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "keep",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel",
+        "與輸出比例 16:9，",
+        "避免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "keep",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": true,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12C23A91EF178F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "semantic",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，剩",
+        "餘時間 1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "semantic",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，",
+        "冷卻 2.50 秒（僅於探索時",
+        "生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "semantic",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的選擇，",
+        "卻不是唯一答案。」（請先",
+        "閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "semantic",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與輸出比",
+        "例 16:9，避免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "semantic",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12",
+        "C23A91EF178F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "status",
+      "strategy": "semantic-tail",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "已完成第 24／120 項，剩",
+        "餘時間 1:08:09。"
+      ],
+      "atoms": [
+        {
+          "text": "24／120 項",
+          "lines": 1
+        },
+        {
+          "text": "1:08:09",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "effects",
+      "strategy": "semantic-tail",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "效果：攻擊力 +12.75%，",
+        "冷卻 2.50 秒（僅於探索時",
+        "生效）。"
+      ],
+      "atoms": [
+        {
+          "text": "+12.75%",
+          "lines": 1
+        },
+        {
+          "text": "2.50 秒",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "reading",
+      "strategy": "semantic-tail",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "主角說：「這是新的選擇，",
+        "卻不是唯一答案。」（請先",
+        "閱讀條件。）"
+      ],
+      "atoms": [],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "mixed",
+      "strategy": "semantic-tail",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "設定 Game Feel 與輸出比",
+        "例 16:9，避免過度動畫。"
+      ],
+      "atoms": [
+        {
+          "text": "Game Feel",
+          "lines": 1
+        },
+        {
+          "text": "16:9",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    },
+    {
+      "case": "identifier",
+      "strategy": "semantic-tail",
+      "width": 240,
+      "fontSize": 20,
+      "overflow": false,
+      "lines": [
+        "資料識別：",
+        "A7C291E0FF10349BDE12",
+        "C23A91EF178F0985B2，",
+        "摘要已更新。"
+      ],
+      "atoms": [
+        {
+          "text": "85B2，",
+          "lines": 1
+        }
+      ],
+      "splitAtoms": 0,
+      "lineStartForbidden": 0,
+      "lineEndForbidden": 0
+    }
+  ],
+  "summary": {
+    "strict": {
+      "samples": 30,
+      "overflow": 6,
+      "splitAtoms": 4,
+      "forbiddenStart": 0,
+      "forbiddenEnd": 0
+    },
+    "aggressive": {
+      "samples": 30,
+      "overflow": 0,
+      "splitAtoms": 10,
+      "forbiddenStart": 6,
+      "forbiddenEnd": 3
+    },
+    "keep": {
+      "samples": 30,
+      "overflow": 12,
+      "splitAtoms": 4,
+      "forbiddenStart": 0,
+      "forbiddenEnd": 0
+    },
+    "semantic": {
+      "samples": 30,
+      "overflow": 0,
+      "splitAtoms": 0,
+      "forbiddenStart": 2,
+      "forbiddenEnd": 0
+    },
+    "semantic-tail": {
+      "samples": 30,
+      "overflow": 0,
+      "splitAtoms": 0,
+      "forbiddenStart": 0,
+      "forbiddenEnd": 0
+    }
+  }
+}

@@ -1,0 +1,2208 @@
+{
+  "version": 1,
+  "boundsDegrees": {
+    "yaw": [
+      -90,
+      90
+    ],
+    "pitch": [
+      -30,
+      60
+    ]
+  },
+  "posesDegrees": [
+    [
+      0,
+      15
+    ],
+    [
+      35,
+      15
+    ],
+    [
+      0,
+      35
+    ]
+  ],
+  "landmarksDegrees": [
+    [
+      -45,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      45,
+      0
+    ],
+    [
+      0,
+      40
+    ],
+    [
+      -30,
+      35
+    ],
+    [
+      30,
+      35
+    ]
+  ],
+  "pillow": "13.0.0",
+  "numpy": "2.3.5",
+  "cases": [
+    {
+      "viewport": [
+        1280,
+        900
+      ],
+      "pose": [
+        0,
+        15
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 70.22402,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -51.87663,
+            51.87663
+          ],
+          "latitudeMinMax": [
+            -20.08204,
+            50.08203
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            1.49438
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              640.0,
+              621.49
+            ],
+            null,
+            [
+              640.0,
+              151.56
+            ],
+            [
+              325.58,
+              165.63
+            ],
+            [
+              954.42,
+              165.63
+            ]
+          ],
+          "visibleCount": 4
+        },
+        "fixed-V60": {
+          "hfov": 78.78023,
+          "vfov": 60.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -45.13356,
+            45.13356
+          ],
+          "latitudeMinMax": [
+            -14.97242,
+            44.97242
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.67424,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              640.0,
+              658.85
+            ],
+            null,
+            [
+              640.0,
+              86.55
+            ],
+            [
+              257.08,
+              103.69
+            ],
+            [
+              1022.92,
+              103.69
+            ]
+          ],
+          "visibleCount": 4
+        },
+        "cap-H100-V75": {
+          "hfov": 95.00005,
+          "vfov": 75.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -54.85916,
+            54.85916
+          ],
+          "latitudeMinMax": [
+            -22.46924,
+            52.46922
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.19096,
+            1.58879
+          ],
+          "visibleLandmarkPoints": [
+            [
+              32.86,
+              607.14
+            ],
+            [
+              640.0,
+              607.14
+            ],
+            [
+              1247.14,
+              607.14
+            ],
+            [
+              640.0,
+              176.53
+            ],
+            [
+              351.89,
+              189.43
+            ],
+            [
+              928.11,
+              189.43
+            ]
+          ],
+          "visibleCount": 6
+        }
+      }
+    },
+    {
+      "viewport": [
+        1280,
+        900
+      ],
+      "pose": [
+        35,
+        15
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 70.22402,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -16.87663,
+            86.87663
+          ],
+          "latitudeMinMax": [
+            -20.08204,
+            50.08203
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            1.49438
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              176.06,
+              621.49
+            ],
+            [
+              756.83,
+              621.49
+            ],
+            [
+              275.97,
+              70.16
+            ],
+            null,
+            [
+              591.22,
+              215.76
+            ]
+          ],
+          "visibleCount": 4
+        },
+        "fixed-V60": {
+          "hfov": 78.78023,
+          "vfov": 60.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -10.13356,
+            80.13356
+          ],
+          "latitudeMinMax": [
+            -14.97242,
+            44.97242
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.67424,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              74.99,
+              658.85
+            ],
+            [
+              782.28,
+              658.85
+            ],
+            null,
+            null,
+            [
+              580.59,
+              164.73
+            ]
+          ],
+          "visibleCount": 3
+        },
+        "cap-H100-V75": {
+          "hfov": 95.00005,
+          "vfov": 75.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -19.85916,
+            89.85916
+          ],
+          "latitudeMinMax": [
+            -22.46924,
+            52.46922
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.19096,
+            1.58879
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              214.88,
+              607.14
+            ],
+            [
+              747.06,
+              607.14
+            ],
+            [
+              306.43,
+              101.94
+            ],
+            null,
+            [
+              595.3,
+              235.36
+            ]
+          ],
+          "visibleCount": 4
+        }
+      }
+    },
+    {
+      "viewport": [
+        1280,
+        900
+      ],
+      "pose": [
+        0,
+        35
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 70.22402,
+          "missingPixelPercent": 5.83316,
+          "longitudeMinMax": [
+            -67.38194,
+            67.38194
+          ],
+          "latitudeMinMax": [
+            -0.08205,
+            70.08201
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            1.49438
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              640.0,
+              898.13
+            ],
+            null,
+            [
+              640.0,
+              394.01
+            ],
+            [
+              351.98,
+              405.73
+            ],
+            [
+              928.02,
+              405.73
+            ]
+          ],
+          "visibleCount": 4
+        },
+        "fixed-V60": {
+          "hfov": 78.78023,
+          "vfov": 60.0,
+          "missingPixelPercent": 2.78733,
+          "longitudeMinMax": [
+            -59.23804,
+            59.23804
+          ],
+          "latitudeMinMax": [
+            4.09617,
+            64.97241
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.67424,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            null,
+            [
+              640.0,
+              381.81
+            ],
+            [
+              289.23,
+              396.09
+            ],
+            [
+              990.77,
+              396.09
+            ]
+          ],
+          "visibleCount": 3
+        },
+        "cap-H100-V75": {
+          "hfov": 95.00005,
+          "vfov": 75.0,
+          "missingPixelPercent": 7.00608,
+          "longitudeMinMax": [
+            -70.81016,
+            70.81016
+          ],
+          "latitudeMinMax": [
+            -2.46924,
+            72.4692
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.19096,
+            1.58879
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              640.0,
+              860.64
+            ],
+            null,
+            [
+              640.0,
+              398.69
+            ],
+            [
+              376.08,
+              409.44
+            ],
+            [
+              903.92,
+              409.44
+            ]
+          ],
+          "visibleCount": 4
+        }
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "pose": [
+        0,
+        15
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 64.01077,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -51.16932,
+            51.16932
+          ],
+          "latitudeMinMax": [
+            -16.97676,
+            46.97675
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            1.39062
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              720.0,
+              642.92
+            ],
+            null,
+            [
+              720.0,
+              114.26
+            ],
+            [
+              366.28,
+              130.09
+            ],
+            [
+              1073.72,
+              130.09
+            ]
+          ],
+          "visibleCount": 4
+        },
+        "fixed-V60": {
+          "hfov": 85.46106,
+          "vfov": 60.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -48.50153,
+            48.50153
+          ],
+          "latitudeMinMax": [
+            -14.97242,
+            44.97242
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.85333,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              720.0,
+              658.85
+            ],
+            null,
+            [
+              720.0,
+              86.55
+            ],
+            [
+              337.08,
+              103.69
+            ],
+            [
+              1102.92,
+              103.69
+            ]
+          ],
+          "visibleCount": 4
+        },
+        "cap-H100-V75": {
+          "hfov": 100.0,
+          "vfov": 73.36087,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -57.00124,
+            57.00124
+          ],
+          "latitudeMinMax": [
+            -21.64992,
+            51.64991
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.42028,
+            1.5548
+          ],
+          "visibleLandmarkPoints": [
+            [
+              94.54,
+              611.88
+            ],
+            [
+              720.0,
+              611.88
+            ],
+            [
+              1345.46,
+              611.88
+            ],
+            [
+              720.0,
+              168.28
+            ],
+            [
+              423.19,
+              181.56
+            ],
+            [
+              1016.81,
+              181.56
+            ]
+          ],
+          "visibleCount": 6
+        }
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "pose": [
+        35,
+        15
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 64.01077,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -16.16932,
+            86.16932
+          ],
+          "latitudeMinMax": [
+            -16.97676,
+            46.97675
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            1.39062
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              198.07,
+              642.92
+            ],
+            [
+              851.43,
+              642.92
+            ],
+            [
+              310.47,
+              22.68
+            ],
+            null,
+            [
+              665.12,
+              186.48
+            ]
+          ],
+          "visibleCount": 4
+        },
+        "fixed-V60": {
+          "hfov": 85.46106,
+          "vfov": 60.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -13.50153,
+            83.50153
+          ],
+          "latitudeMinMax": [
+            -14.97242,
+            44.97242
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.85333,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              154.99,
+              658.85
+            ],
+            [
+              862.28,
+              658.85
+            ],
+            null,
+            null,
+            [
+              660.59,
+              164.73
+            ]
+          ],
+          "visibleCount": 3
+        },
+        "cap-H100-V75": {
+          "hfov": 100.0,
+          "vfov": 73.36087,
+          "missingPixelPercent": 0.29228,
+          "longitudeMinMax": [
+            -22.00124,
+            92.00124
+          ],
+          "latitudeMinMax": [
+            -21.64992,
+            51.64991
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.42028,
+            1.5548
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              282.05,
+              611.88
+            ],
+            [
+              830.29,
+              611.88
+            ],
+            [
+              376.36,
+              91.44
+            ],
+            null,
+            [
+              673.95,
+              228.88
+            ]
+          ],
+          "visibleCount": 4
+        }
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "pose": [
+        0,
+        35
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 64.01077,
+          "missingPixelPercent": 3.60725,
+          "longitudeMinMax": [
+            -65.23209,
+            65.23209
+          ],
+          "latitudeMinMax": [
+            2.30572,
+            66.97674
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            1.39062
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            null,
+            [
+              720.0,
+              387.01
+            ],
+            [
+              395.98,
+              400.2
+            ],
+            [
+              1044.02,
+              400.2
+            ]
+          ],
+          "visibleCount": 3
+        },
+        "fixed-V60": {
+          "hfov": 85.46106,
+          "vfov": 60.0,
+          "missingPixelPercent": 2.47762,
+          "longitudeMinMax": [
+            -62.11943,
+            62.11943
+          ],
+          "latitudeMinMax": [
+            3.92455,
+            64.97241
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.85333,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            null,
+            [
+              720.0,
+              381.81
+            ],
+            [
+              369.23,
+              396.09
+            ],
+            [
+              1070.77,
+              396.09
+            ]
+          ],
+          "visibleCount": 3
+        },
+        "cap-H100-V75": {
+          "hfov": 100.0,
+          "vfov": 73.36087,
+          "missingPixelPercent": 5.88657,
+          "longitudeMinMax": [
+            -71.76336,
+            71.76336
+          ],
+          "latitudeMinMax": [
+            -1.64993,
+            71.64989
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.42028,
+            1.5548
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              720.0,
+              873.03
+            ],
+            null,
+            [
+              720.0,
+              397.14
+            ],
+            [
+              448.11,
+              408.21
+            ],
+            [
+              991.89,
+              408.21
+            ]
+          ],
+          "visibleCount": 4
+        }
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "pose": [
+        0,
+        15
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 130.39807,
+          "missingPixelPercent": 45.72427,
+          "longitudeMinMax": [
+            -67.82795,
+            67.82795
+          ],
+          "latitudeMinMax": [
+            -50.17312,
+            80.17297
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            5.68334
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              195.0,
+              474.25
+            ],
+            null,
+            [
+              195.0,
+              331.07
+            ],
+            [
+              99.2,
+              335.36
+            ],
+            [
+              290.8,
+              335.36
+            ]
+          ],
+          "visibleCount": 4
+        },
+        "fixed-V60": {
+          "hfov": 29.8755,
+          "vfov": 60.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -18.04743,
+            18.04743
+          ],
+          "latitudeMinMax": [
+            -14.97059,
+            44.97059
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.07117,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              195.0,
+              617.85
+            ],
+            null,
+            [
+              195.0,
+              81.16
+            ],
+            null,
+            null
+          ],
+          "visibleCount": 2
+        },
+        "cap-H100-V75": {
+          "hfov": 39.04601,
+          "vfov": 75.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -24.73832,
+            24.73832
+          ],
+          "latitudeMinMax": [
+            -22.46719,
+            52.46718
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.12572,
+            1.58879
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              195.0,
+              569.36
+            ],
+            null,
+            [
+              195.0,
+              165.55
+            ],
+            null,
+            null
+          ],
+          "visibleCount": 2
+        }
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "pose": [
+        35,
+        15
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 130.39807,
+          "missingPixelPercent": 46.48044,
+          "longitudeMinMax": [
+            -32.82795,
+            102.82795
+          ],
+          "latitudeMinMax": [
+            -50.17312,
+            80.17297
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            5.68334
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              53.64,
+              474.25
+            ],
+            [
+              230.6,
+              474.25
+            ],
+            [
+              84.09,
+              306.27
+            ],
+            null,
+            [
+              180.14,
+              350.63
+            ]
+          ],
+          "visibleCount": 4
+        },
+        "fixed-V60": {
+          "hfov": 29.8755,
+          "vfov": 60.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            16.95257,
+            53.04743
+          ],
+          "latitudeMinMax": [
+            -14.97059,
+            44.97059
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.07117,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            [
+              328.43,
+              617.85
+            ],
+            null,
+            null,
+            [
+              139.29,
+              154.48
+            ]
+          ],
+          "visibleCount": 2
+        },
+        "cap-H100-V75": {
+          "hfov": 39.04601,
+          "vfov": 75.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            10.26168,
+            59.73832
+          ],
+          "latitudeMinMax": [
+            -22.46719,
+            52.46718
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.12572,
+            1.58879
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            [
+              295.39,
+              569.36
+            ],
+            null,
+            null,
+            [
+              153.08,
+              220.71
+            ]
+          ],
+          "visibleCount": 2
+        }
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "pose": [
+        0,
+        35
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 130.39807,
+          "missingPixelPercent": 32.27427,
+          "longitudeMinMax": [
+            -179.65076,
+            179.65076
+          ],
+          "latitudeMinMax": [
+            -30.17314,
+            89.91573
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            5.68334
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              195.0,
+              558.54
+            ],
+            null,
+            [
+              195.0,
+              404.94
+            ],
+            [
+              107.24,
+              408.51
+            ],
+            [
+              282.76,
+              408.51
+            ]
+          ],
+          "visibleCount": 4
+        },
+        "fixed-V60": {
+          "hfov": 29.8755,
+          "vfov": 60.0,
+          "missingPixelPercent": 7.83084,
+          "longitudeMinMax": [
+            -28.58392,
+            28.58392
+          ],
+          "latitudeMinMax": [
+            4.90056,
+            64.97057
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.07117,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            null,
+            [
+              195.0,
+              358.05
+            ],
+            null,
+            null
+          ],
+          "visibleCount": 1
+        },
+        "cap-H100-V75": {
+          "hfov": 39.04601,
+          "vfov": 75.0,
+          "missingPixelPercent": 17.2366,
+          "longitudeMinMax": [
+            -42.9776,
+            42.9776
+          ],
+          "latitudeMinMax": [
+            -2.4672,
+            72.46715
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.12572,
+            1.58879
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              195.0,
+              807.09
+            ],
+            null,
+            [
+              195.0,
+              373.88
+            ],
+            null,
+            null
+          ],
+          "visibleCount": 2
+        }
+      }
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "pose": [
+        0,
+        15
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 132.07502,
+          "missingPixelPercent": 47.79688,
+          "longitudeMinMax": [
+            -68.91352,
+            68.91352
+          ],
+          "latitudeMinMax": [
+            -51.00789,
+            81.00765
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            6.0625
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              160.0,
+              402.87
+            ],
+            null,
+            [
+              160.0,
+              285.39
+            ],
+            [
+              81.39,
+              288.91
+            ],
+            [
+              238.61,
+              288.91
+            ]
+          ],
+          "visibleCount": 4
+        },
+        "fixed-V60": {
+          "hfov": 28.7832,
+          "vfov": 60.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -17.39097,
+            17.39097
+          ],
+          "latitudeMinMax": [
+            -14.96553,
+            44.96552
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.06584,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              160.0,
+              527.08
+            ],
+            null,
+            [
+              160.0,
+              69.24
+            ],
+            null,
+            null
+          ],
+          "visibleCount": 2
+        },
+        "cap-H100-V75": {
+          "hfov": 37.66227,
+          "vfov": 75.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -23.88838,
+            23.88838
+          ],
+          "latitudeMinMax": [
+            -22.46154,
+            52.46152
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.1163,
+            1.58879
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              160.0,
+              485.71
+            ],
+            null,
+            [
+              160.0,
+              141.23
+            ],
+            null,
+            null
+          ],
+          "visibleCount": 2
+        }
+      }
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "pose": [
+        35,
+        15
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 132.07502,
+          "missingPixelPercent": 48.52431,
+          "longitudeMinMax": [
+            -33.91352,
+            103.91352
+          ],
+          "latitudeMinMax": [
+            -51.00789,
+            81.00765
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            6.0625
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              44.01,
+              402.87
+            ],
+            [
+              189.21,
+              402.87
+            ],
+            [
+              68.99,
+              265.04
+            ],
+            null,
+            [
+              147.8,
+              301.44
+            ]
+          ],
+          "visibleCount": 4
+        },
+        "fixed-V60": {
+          "hfov": 28.7832,
+          "vfov": 60.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            17.60903,
+            52.39097
+          ],
+          "latitudeMinMax": [
+            -14.96553,
+            44.96552
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.06584,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            [
+              273.83,
+              527.08
+            ],
+            null,
+            null,
+            [
+              112.47,
+              131.78
+            ]
+          ],
+          "visibleCount": 2
+        },
+        "cap-H100-V75": {
+          "hfov": 37.66227,
+          "vfov": 75.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            11.11162,
+            58.88838
+          ],
+          "latitudeMinMax": [
+            -22.46154,
+            52.46152
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.1163,
+            1.58879
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            [
+              245.64,
+              485.71
+            ],
+            null,
+            null,
+            [
+              124.24,
+              188.29
+            ]
+          ],
+          "visibleCount": 2
+        }
+      }
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "pose": [
+        0,
+        35
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 132.07502,
+          "missingPixelPercent": 33.84115,
+          "longitudeMinMax": [
+            -179.61873,
+            179.61873
+          ],
+          "latitudeMinMax": [
+            -31.00792,
+            89.8973
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            6.0625
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              160.0,
+              472.03
+            ],
+            null,
+            [
+              160.0,
+              346.0
+            ],
+            [
+              87.99,
+              348.93
+            ],
+            [
+              232.01,
+              348.93
+            ]
+          ],
+          "visibleCount": 4
+        },
+        "fixed-V60": {
+          "hfov": 28.7832,
+          "vfov": 60.0,
+          "missingPixelPercent": 7.96441,
+          "longitudeMinMax": [
+            -27.64041,
+            27.64041
+          ],
+          "latitudeMinMax": [
+            4.91493,
+            64.9655
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.06584,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            null,
+            [
+              160.0,
+              305.45
+            ],
+            null,
+            null
+          ],
+          "visibleCount": 1
+        },
+        "cap-H100-V75": {
+          "hfov": 37.66227,
+          "vfov": 75.0,
+          "missingPixelPercent": 17.41753,
+          "longitudeMinMax": [
+            -41.84432,
+            41.84432
+          ],
+          "latitudeMinMax": [
+            -2.46155,
+            72.46148
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            1.1163,
+            1.58879
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              160.0,
+              688.51
+            ],
+            null,
+            [
+              160.0,
+              318.95
+            ],
+            null,
+            null
+          ],
+          "visibleCount": 2
+        }
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "pose": [
+        0,
+        15
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 49.60193,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -49.71405,
+            49.71405
+          ],
+          "latitudeMinMax": [
+            -9.74499,
+            39.74497
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            1.21352
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              422.0,
+              308.07
+            ],
+            null,
+            null,
+            [
+              214.68,
+              7.5
+            ],
+            [
+              629.32,
+              7.5
+            ]
+          ],
+          "visibleCount": 3
+        },
+        "fixed-V60": {
+          "hfov": 102.65557,
+          "vfov": 60.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -56.79246,
+            56.79246
+          ],
+          "latitudeMinMax": [
+            -14.93633,
+            44.9363
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.56111,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            [
+              72.34,
+              285.5
+            ],
+            [
+              422.0,
+              285.5
+            ],
+            [
+              771.66,
+              285.5
+            ],
+            [
+              422.0,
+              37.5
+            ],
+            [
+              256.07,
+              44.93
+            ],
+            [
+              587.93,
+              44.93
+            ]
+          ],
+          "visibleCount": 6
+        },
+        "cap-H100-V75": {
+          "hfov": 100.0,
+          "vfov": 57.68244,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -55.31529,
+            55.31529
+          ],
+          "latitudeMinMax": [
+            -13.77909,
+            43.77906
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.42028,
+            1.30326
+          ],
+          "visibleLandmarkPoints": [
+            [
+              55.41,
+              289.88
+            ],
+            [
+              422.0,
+              289.88
+            ],
+            [
+              788.59,
+              289.88
+            ],
+            [
+              422.0,
+              29.88
+            ],
+            [
+              248.04,
+              37.67
+            ],
+            [
+              595.96,
+              37.67
+            ]
+          ],
+          "visibleCount": 6
+        }
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "pose": [
+        35,
+        15
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 49.60193,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -14.71405,
+            84.71405
+          ],
+          "latitudeMinMax": [
+            -9.74499,
+            39.74497
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            1.21352
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              116.09,
+              308.07
+            ],
+            [
+              499.03,
+              308.07
+            ],
+            null,
+            null,
+            [
+              389.84,
+              40.55
+            ]
+          ],
+          "visibleCount": 3
+        },
+        "fixed-V60": {
+          "hfov": 102.65557,
+          "vfov": 60.0,
+          "missingPixelPercent": 0.32568,
+          "longitudeMinMax": [
+            -21.79246,
+            91.79246
+          ],
+          "latitudeMinMax": [
+            -14.93633,
+            44.9363
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.56111,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              177.16,
+              285.5
+            ],
+            [
+              483.66,
+              285.5
+            ],
+            null,
+            null,
+            [
+              396.26,
+              71.38
+            ]
+          ],
+          "visibleCount": 3
+        },
+        "cap-H100-V75": {
+          "hfov": 100.0,
+          "vfov": 57.68244,
+          "missingPixelPercent": 0.01276,
+          "longitudeMinMax": [
+            -20.31529,
+            90.31529
+          ],
+          "latitudeMinMax": [
+            -13.77909,
+            43.77906
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.42028,
+            1.30326
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              165.31,
+              289.88
+            ],
+            [
+              486.64,
+              289.88
+            ],
+            null,
+            null,
+            [
+              395.01,
+              65.4
+            ]
+          ],
+          "visibleCount": 3
+        }
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "pose": [
+        0,
+        35
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 49.60193,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -60.95008,
+            60.95008
+          ],
+          "latitudeMinMax": [
+            7.57717,
+            59.74494
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            1.21352
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            null,
+            [
+              422.0,
+              158.08
+            ],
+            [
+              232.09,
+              165.81
+            ],
+            [
+              611.91,
+              165.81
+            ]
+          ],
+          "visibleCount": 3
+        },
+        "fixed-V60": {
+          "hfov": 102.65557,
+          "vfov": 60.0,
+          "missingPixelPercent": 1.82768,
+          "longitudeMinMax": [
+            -68.60897,
+            68.60897
+          ],
+          "latitudeMinMax": [
+            3.43537,
+            64.93624
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.56111,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            null,
+            [
+              422.0,
+              165.45
+            ],
+            [
+              270.0,
+              171.64
+            ],
+            [
+              574.0,
+              171.64
+            ]
+          ],
+          "visibleCount": 3
+        },
+        "cap-H100-V75": {
+          "hfov": 100.0,
+          "vfov": 57.68244,
+          "missingPixelPercent": 1.33491,
+          "longitudeMinMax": [
+            -67.04781,
+            67.04781
+          ],
+          "latitudeMinMax": [
+            4.30021,
+            63.77901
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.42028,
+            1.30326
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            null,
+            [
+              422.0,
+              164.02
+            ],
+            [
+              262.64,
+              170.51
+            ],
+            [
+              581.36,
+              170.51
+            ]
+          ],
+          "visibleCount": 3
+        }
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        360
+      ],
+      "pose": [
+        0,
+        15
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 38.73952,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -48.78025,
+            48.78025
+          ],
+          "latitudeMinMax": [
+            -4.31995,
+            34.31993
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            1.1236
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              512.0,
+              317.19
+            ],
+            null,
+            null,
+            null,
+            null
+          ],
+          "visibleCount": 1
+        },
+        "fixed-V60": {
+          "hfov": 117.32351,
+          "vfov": 60.0,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -63.53021,
+            63.53021
+          ],
+          "latitudeMinMax": [
+            -14.93102,
+            44.93098
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            3.69695,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            [
+              189.23,
+              263.54
+            ],
+            [
+              512.0,
+              263.54
+            ],
+            [
+              834.77,
+              263.54
+            ],
+            [
+              512.0,
+              34.62
+            ],
+            [
+              358.83,
+              41.47
+            ],
+            [
+              665.17,
+              41.47
+            ]
+          ],
+          "visibleCount": 6
+        },
+        "cap-H100-V75": {
+          "hfov": 100.0,
+          "vfov": 45.46502,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -54.22826,
+            54.22826
+          ],
+          "latitudeMinMax": [
+            -7.67576,
+            37.67573
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.42028,
+            1.17554
+          ],
+          "visibleLandmarkPoints": [
+            [
+              67.23,
+              295.12
+            ],
+            [
+              512.0,
+              295.12
+            ],
+            [
+              956.77,
+              295.12
+            ],
+            null,
+            null,
+            null
+          ],
+          "visibleCount": 3
+        }
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        360
+      ],
+      "pose": [
+        35,
+        15
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 38.73952,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -13.78025,
+            83.78025
+          ],
+          "latitudeMinMax": [
+            -4.31995,
+            34.31993
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            1.1236
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              140.85,
+              317.19
+            ],
+            [
+              605.46,
+              317.19
+            ],
+            null,
+            null,
+            null
+          ],
+          "visibleCount": 2
+        },
+        "fixed-V60": {
+          "hfov": 117.32351,
+          "vfov": 60.0,
+          "missingPixelPercent": 7.99995,
+          "longitudeMinMax": [
+            -28.53021,
+            98.53021
+          ],
+          "latitudeMinMax": [
+            -14.93102,
+            44.93098
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            3.69695,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              286.0,
+              263.54
+            ],
+            [
+              568.91,
+              263.54
+            ],
+            null,
+            null,
+            [
+              488.24,
+              65.89
+            ]
+          ],
+          "visibleCount": 3
+        },
+        "cap-H100-V75": {
+          "hfov": 100.0,
+          "vfov": 45.46502,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -19.22826,
+            89.22826
+          ],
+          "latitudeMinMax": [
+            -7.67576,
+            37.67573
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.42028,
+            1.17554
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            [
+              200.57,
+              295.12
+            ],
+            [
+              590.43,
+              295.12
+            ],
+            null,
+            null,
+            [
+              479.25,
+              22.76
+            ]
+          ],
+          "visibleCount": 3
+        }
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        360
+      ],
+      "pose": [
+        0,
+        35
+      ],
+      "policies": {
+        "fixed-H90": {
+          "hfov": 90.0,
+          "vfov": 38.73952,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -58.25623,
+            58.25623
+          ],
+          "latitudeMinMax": [
+            11.3412,
+            54.31991
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.0,
+            1.1236
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            null,
+            [
+              512.0,
+              135.21
+            ],
+            [
+              281.58,
+              144.59
+            ],
+            [
+              742.42,
+              144.59
+            ]
+          ],
+          "visibleCount": 3
+        },
+        "fixed-V60": {
+          "hfov": 117.32351,
+          "vfov": 60.0,
+          "missingPixelPercent": 1.39486,
+          "longitudeMinMax": [
+            -73.4057,
+            73.4057
+          ],
+          "latitudeMinMax": [
+            2.91356,
+            64.93092
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            3.69695,
+            1.33333
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            null,
+            [
+              512.0,
+              152.72
+            ],
+            [
+              371.69,
+              158.44
+            ],
+            [
+              652.31,
+              158.44
+            ]
+          ],
+          "visibleCount": 3
+        },
+        "cap-H100-V75": {
+          "hfov": 100.0,
+          "vfov": 45.46502,
+          "missingPixelPercent": 0.0,
+          "longitudeMinMax": [
+            -64.04607,
+            64.04607
+          ],
+          "latitudeMinMax": [
+            8.2609,
+            57.67571
+          ],
+          "axisEdgeMagnificationRelativeToCenter": [
+            2.42028,
+            1.17554
+          ],
+          "visibleLandmarkPoints": [
+            null,
+            null,
+            null,
+            [
+              512.0,
+              142.41
+            ],
+            [
+              318.66,
+              150.29
+            ],
+            [
+              705.34,
+              150.29
+            ]
+          ],
+          "visibleCount": 3
+        }
+      }
+    }
+  ]
+}

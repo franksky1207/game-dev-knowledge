@@ -1,0 +1,10 @@
+# 數學方法、模型及推理驗證
+
+通用數學建模、離散決策、可驗證的符號與數值推理，不局限於任何遊戲或教學工具。
+
+- [敏感度與配對情境](sensitivity-and-comparison.md)：局部／全域影響、交互、分布及估計差異。
+- [硬條件、多目標與最佳性見證](constraint-optimization.md)：可行性、界限、不支配取捨及離散方案。
+- [符號等價、條件與證明](symbolic-equivalence.md)：定義域保留、受限表達式及形式證明的證據層。
+- 應用：[遊戲系統與數學](../game-systems/README.md)、[教育評量](../education-learning/README.md)、[資料視覺化](../data-visualization/README.md)。
+
+[返回知識索引](../README.md)｜[管理入口](../../management/README.md)

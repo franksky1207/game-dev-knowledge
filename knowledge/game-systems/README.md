@@ -9,6 +9,9 @@
 - [長期經濟、首達時間與策略韌性](economy-progression.md)
 - [連續產出與事件切點](deterministic-time.md)
 
+- [有意義的長期進展](meaningful-progression.md)
+- [資源網路與約束求解](resource-network-solving.md)
+
 ## 關聯知識與實驗
 
 - [穩定實體槽位](../rendering-vfx/stable-visual-slots.md)

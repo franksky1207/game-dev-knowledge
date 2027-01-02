@@ -21,6 +21,14 @@
 | STACK、Khan Perseus、ts-fsrs | 固定原碼、題目資料和評分、反解間隔模型 | [互動評量](../knowledge/education-learning/assessment-authority.md)、[複習](../knowledge/education-learning/retrieval-practice.md) |
 | D3、Vega、Vega-Lite | 固定原碼、刻度／標籤配置 | [資料視覺化](../knowledge/data-visualization/adaptive-labels.md) |
 | Automerge、Yjs、fast-check | 固定原碼、同步語義、模型式回歸與縮減 | [Local-first](../knowledge/data-reliability/local-first-and-convergence.md)、[模型式回歸](../knowledge/ai-engineering/model-based-regression.md) |
+| ink、Yarn Spinner | 語言編譯／執行狀態、故事單元和內容選擇 | [狀態式敘事](../knowledge/narrative-interaction/stateful-story-graphs.md) |
+| VS Code、AndroidX、Color.js、Material色彩 | 命令／復原、多面板、色域映射及語意色階 | [行動發現](../knowledge/ui-ux/action-discovery-and-reversibility.md)、[適應式面板](../knowledge/ui-ux/adaptive-pane-architecture.md)、[感知色彩](../knowledge/art-direction/perceptual-palette.md) |
+| Pannellum、Marzipano、React Spring | 環景及可中斷動態的原碼／舊版限制 | [環景](../knowledge/rendering-vfx/panorama-framing.md)、[動態](../knowledge/animation-game-feel/interruptible-motion.md) |
+| XState、Temporal、Ajv、Protobuf、Avro | 固定版本原碼、生命週期、重播及遷移 | [工作流](../knowledge/data-reliability/async-lifecycle-and-replay.md)、[資料演進](../knowledge/data-reliability/schema-evolution-and-migration.md) |
+| SWE-bench、tau2、REUSE | 代理工具合同、評分器、來源及檔案授權 | [代理驗收](../knowledge/ai-engineering/agent-task-evidence.md)、[產物來源](../knowledge/ai-engineering/artifact-provenance.md) |
+| Mindustry、Factorio Calculator | 科技路徑與帶迴路資源網路 | [長期進展](../knowledge/game-systems/meaningful-progression.md)、[資源網路](../knowledge/game-systems/resource-network-solving.md) |
+| JSXGraph、KaTeX、MathJax、MathLive、SymPy、Lean、Moodle、mirt | 數學圖文、符號與評量診斷的實作與界線 | [數學圖文](../knowledge/education-learning/math-visual-interaction.md)、[符號等價](../knowledge/mathematical-methods/symbolic-equivalence.md)、[題目診斷](../knowledge/education-learning/item-diagnostics.md) |
+| SALib、OR-Tools | 敏感度抽樣與離散求解器狀態、界限 | [敏感度](../knowledge/mathematical-methods/sensitivity-and-comparison.md)、[最佳化](../knowledge/mathematical-methods/constraint-optimization.md) |
 
 ## 成熟產品、開發者與官方工程方法
 
@@ -35,6 +43,9 @@
 | W3C Web Audio、Chrome、Unreal Engine、ITU-R | 播放、混音、自動化、聲部及真峰值 | [音訊生命週期](../knowledge/audio-design/audio-lifecycle.md) |
 | 1EdTech QTI、STACK相關文件 | 題目資料交換、評分模型、生成與回饋 | [互動評量](../knowledge/education-learning/assessment-authority.md) |
 | W3C IndexedDB／Web Locks、WHATWG Storage、SQLite | 原子交易、持久、同源鎖、備份 | [本機命令持久](../knowledge/data-reliability/atomic-command-persistence.md) |
+| Failbetter、Factorio FFF、Guild Wars 2、Valve、EA | 作者內容增長、跨系統路徑、節奏與實玩經驗 | [故事圖](../knowledge/narrative-interaction/stateful-story-graphs.md)、[進展](../knowledge/game-systems/meaningful-progression.md)、[節奏](../knowledge/player-experience/adaptive-pacing.md)、[體驗證據](../knowledge/player-experience/experience-evidence.md) |
+| CLReq、Unicode UAX 14、CSS Text／Color | 中文文字及配色標準與實際瀏覽器差異 | [繁中斷行](../knowledge/ui-ux/cjk-typography.md)、[感知色彩](../knowledge/art-direction/perceptual-palette.md) |
+| SPDX、SLSA、C2PA | 軟體及數位內容來源、版本／完整性、授權與信任區分 | [產物來歷](../knowledge/ai-engineering/artifact-provenance.md) |
 
 ## 學術研究與原始論文
 
@@ -49,6 +60,8 @@
 | Roediger、Karpicke、Butler、Cepeda、Rohrer等 | 提取、回饋、間隔、交錯練習；研究結果依學習情境 | [學習效果](../knowledge/education-learning/retrieval-practice.md) |
 | Kleppmann、Bailis、Balegas等 | Local-first、協調避免、守恆及bounded counter | [同步及不變條件](../knowledge/data-reliability/local-first-and-convergence.md) |
 | QuickCheck及後續測試方法 | 性質、生成器、模型、反例；不保證任意正確 | [模型式回歸](../knowledge/ai-engineering/model-based-regression.md) |
+| Saltelli等、Glasserman與Yao；Mavrotas、Bérubé等 | 全域敏感度、配對模擬與多目標最佳化 | [數學方法](../knowledge/mathematical-methods/README.md) |
+| HEART、長期A/B、心流及適應性研究 | 量測的代理、漏失及情境限制 | [體驗證據](../knowledge/player-experience/experience-evidence.md)、[節奏與難度](../knowledge/player-experience/adaptive-pacing.md) |
 
 本庫[隔離實驗](../experiments/README.md)是獨立自編證據，不等同外部實證、正式遊戲或真機結果。
 

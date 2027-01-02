@@ -1,0 +1,221 @@
+{
+  "browserVersion": "151.0.7922.34",
+  "tests": [
+    {
+      "viewport": [
+        1280,
+        900
+      ],
+      "layout": "stretch",
+      "circleRatio": 2.551929,
+      "rotationRatio": 1.99005,
+      "bodyOverflow": 0,
+      "labelBoundsOK": true,
+      "keyboardAnswer": "correct",
+      "numericInputAnswer": "correct",
+      "pointerAnswer": "correct",
+      "syntheticTouchAnswer": "correct",
+      "rotationPreserved": true,
+      "descriptionMatches": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1280,
+        900
+      ],
+      "layout": "equal",
+      "circleRatio": 1.0,
+      "rotationRatio": 1.0,
+      "bodyOverflow": 0,
+      "labelBoundsOK": true,
+      "keyboardAnswer": "correct",
+      "numericInputAnswer": "correct",
+      "pointerAnswer": "correct",
+      "syntheticTouchAnswer": "correct",
+      "rotationPreserved": true,
+      "descriptionMatches": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "layout": "stretch",
+      "circleRatio": 2.551929,
+      "rotationRatio": 1.99005,
+      "bodyOverflow": 0,
+      "labelBoundsOK": true,
+      "keyboardAnswer": "correct",
+      "numericInputAnswer": "correct",
+      "pointerAnswer": "correct",
+      "syntheticTouchAnswer": "correct",
+      "rotationPreserved": true,
+      "descriptionMatches": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "layout": "equal",
+      "circleRatio": 1.0,
+      "rotationRatio": 1.0,
+      "bodyOverflow": 0,
+      "labelBoundsOK": true,
+      "keyboardAnswer": "correct",
+      "numericInputAnswer": "correct",
+      "pointerAnswer": "correct",
+      "syntheticTouchAnswer": "correct",
+      "rotationPreserved": true,
+      "descriptionMatches": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "layout": "stretch",
+      "circleRatio": 0.930093,
+      "rotationRatio": 1.996622,
+      "bodyOverflow": 0,
+      "labelBoundsOK": true,
+      "keyboardAnswer": "correct",
+      "numericInputAnswer": "correct",
+      "pointerAnswer": "correct",
+      "syntheticTouchAnswer": "correct",
+      "rotationPreserved": true,
+      "descriptionMatches": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "layout": "equal",
+      "circleRatio": 1.0,
+      "rotationRatio": 1.0,
+      "bodyOverflow": 0,
+      "labelBoundsOK": true,
+      "keyboardAnswer": "correct",
+      "numericInputAnswer": "correct",
+      "pointerAnswer": "correct",
+      "syntheticTouchAnswer": "correct",
+      "rotationPreserved": true,
+      "descriptionMatches": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "layout": "stretch",
+      "circleRatio": 0.859375,
+      "rotationRatio": 2.402447,
+      "bodyOverflow": 0,
+      "labelBoundsOK": true,
+      "keyboardAnswer": "correct",
+      "numericInputAnswer": "correct",
+      "pointerAnswer": "correct",
+      "syntheticTouchAnswer": "correct",
+      "rotationPreserved": true,
+      "descriptionMatches": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "layout": "equal",
+      "circleRatio": 1.0,
+      "rotationRatio": 1.0,
+      "bodyOverflow": 0,
+      "labelBoundsOK": true,
+      "keyboardAnswer": "correct",
+      "numericInputAnswer": "correct",
+      "pointerAnswer": "correct",
+      "syntheticTouchAnswer": "correct",
+      "rotationPreserved": true,
+      "descriptionMatches": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "layout": "stretch",
+      "circleRatio": 1.996622,
+      "rotationRatio": 0.930093,
+      "bodyOverflow": 0,
+      "labelBoundsOK": true,
+      "keyboardAnswer": "correct",
+      "numericInputAnswer": "correct",
+      "pointerAnswer": "correct",
+      "syntheticTouchAnswer": "correct",
+      "rotationPreserved": true,
+      "descriptionMatches": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "layout": "equal",
+      "circleRatio": 1.0,
+      "rotationRatio": 1.0,
+      "bodyOverflow": 0,
+      "labelBoundsOK": true,
+      "keyboardAnswer": "correct",
+      "numericInputAnswer": "correct",
+      "pointerAnswer": "correct",
+      "syntheticTouchAnswer": "correct",
+      "rotationPreserved": true,
+      "descriptionMatches": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1024,
+        360
+      ],
+      "layout": "stretch",
+      "circleRatio": 2.688965,
+      "rotationRatio": 0.66192,
+      "bodyOverflow": 0,
+      "labelBoundsOK": true,
+      "keyboardAnswer": "correct",
+      "numericInputAnswer": "correct",
+      "pointerAnswer": "correct",
+      "syntheticTouchAnswer": "correct",
+      "rotationPreserved": true,
+      "descriptionMatches": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1024,
+        360
+      ],
+      "layout": "equal",
+      "circleRatio": 1.0,
+      "rotationRatio": 1.0,
+      "bodyOverflow": 0,
+      "labelBoundsOK": true,
+      "keyboardAnswer": "correct",
+      "numericInputAnswer": "correct",
+      "pointerAnswer": "correct",
+      "syntheticTouchAnswer": "correct",
+      "rotationPreserved": true,
+      "descriptionMatches": true,
+      "pageErrors": []
+    }
+  ]
+}

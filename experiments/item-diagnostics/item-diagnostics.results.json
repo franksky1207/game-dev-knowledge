@@ -1,0 +1,193 @@
+{
+  "scope": "synthetic counts and 2PL mathematical illustrations; no human data/model fit",
+  "same_item_different_composition": {
+    "A_within_stratum_rate": [
+      0.3,
+      0.8
+    ],
+    "B_within_stratum_rate": [
+      0.3,
+      0.8
+    ],
+    "A_counts": [
+      [
+        240,
+        800
+      ],
+      [
+        160,
+        200
+      ]
+    ],
+    "B_counts": [
+      [
+        60,
+        200
+      ],
+      [
+        640,
+        800
+      ]
+    ],
+    "A_raw": 0.4,
+    "B_raw": 0.7,
+    "A_standardized": 0.55,
+    "B_standardized": 0.55,
+    "MH_OR_A_over_B": 1.0
+  },
+  "reversed_raw_version_order": {
+    "A_within_stratum_rate": [
+      0.25,
+      0.75
+    ],
+    "B_within_stratum_rate": [
+      0.35,
+      0.85
+    ],
+    "A_counts": [
+      [
+        25,
+        100
+      ],
+      [
+        675,
+        900
+      ]
+    ],
+    "B_counts": [
+      [
+        315,
+        900
+      ],
+      [
+        85,
+        100
+      ]
+    ],
+    "A_raw": 0.7,
+    "B_raw": 0.4,
+    "A_standardized": 0.5,
+    "B_standardized": 0.6,
+    "MH_OR_A_over_B": 0.5789473684210527
+  },
+  "part_whole_correlation": {
+    "independent_random_like": {
+      "facility": 0.5,
+      "item_rest": 0.0,
+      "item_total": 0.3333333333333333
+    },
+    "positive": {
+      "facility": 0.5,
+      "item_rest": 0.565685424949238,
+      "item_total": 0.7443778346080286
+    },
+    "reversed_answer_key": {
+      "facility": 0.5,
+      "item_rest": -0.565685424949238,
+      "item_total": -0.24913643956121992
+    },
+    "all_correct": {
+      "facility": 1,
+      "item_rest": null,
+      "item_total": null
+    }
+  },
+  "wilson_95pct_intervals": {
+    "9/10": [
+      0.5958499732047615,
+      0.9821237869049271
+    ],
+    "90/100": [
+      0.8256343384950865,
+      0.9447708629393249
+    ],
+    "900/1000": [
+      0.8798480368046516,
+      0.9170905564069044
+    ]
+  },
+  "2PL_hypothetical_curves": {
+    "0.5": [
+      {
+        "theta": -2,
+        "probability": 0.2689414213699951,
+        "information": 0.04915298331037046
+      },
+      {
+        "theta": -1,
+        "probability": 0.3775406687981454,
+        "information": 0.058750928050398624
+      },
+      {
+        "theta": 0,
+        "probability": 0.5,
+        "information": 0.0625
+      },
+      {
+        "theta": 1,
+        "probability": 0.6224593312018546,
+        "information": 0.058750928050398624
+      },
+      {
+        "theta": 2,
+        "probability": 0.7310585786300049,
+        "information": 0.04915298331037046
+      }
+    ],
+    "1": [
+      {
+        "theta": -2,
+        "probability": 0.11920292202211755,
+        "information": 0.1049935854035065
+      },
+      {
+        "theta": -1,
+        "probability": 0.2689414213699951,
+        "information": 0.19661193324148185
+      },
+      {
+        "theta": 0,
+        "probability": 0.5,
+        "information": 0.25
+      },
+      {
+        "theta": 1,
+        "probability": 0.7310585786300049,
+        "information": 0.19661193324148185
+      },
+      {
+        "theta": 2,
+        "probability": 0.8807970779778823,
+        "information": 0.10499358540350662
+      }
+    ],
+    "2": [
+      {
+        "theta": -2,
+        "probability": 0.01798620996209156,
+        "information": 0.07065082485316447
+      },
+      {
+        "theta": -1,
+        "probability": 0.11920292202211755,
+        "information": 0.419974341614026
+      },
+      {
+        "theta": 0,
+        "probability": 0.5,
+        "information": 1.0
+      },
+      {
+        "theta": 1,
+        "probability": 0.8807970779778823,
+        "information": 0.41997434161402647
+      },
+      {
+        "theta": 2,
+        "probability": 0.9820137900379085,
+        "information": 0.07065082485316443
+      }
+    ]
+  },
+  "2PL_scale_shift_invariance_cases": 45
+}

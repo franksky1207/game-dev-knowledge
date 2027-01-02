@@ -1,0 +1,333 @@
+{
+  "version": 1,
+  "commands": [
+    {
+      "t": 0,
+      "target": 100
+    },
+    {
+      "t": 0.12,
+      "target": 0
+    },
+    {
+      "t": 0.205,
+      "target": 140
+    },
+    {
+      "t": 0.37,
+      "target": 60
+    },
+    {
+      "t": 0.55,
+      "target": 100
+    }
+  ],
+  "settings": {
+    "omega": 20,
+    "underdampedZeta": 0.65,
+    "criticalZeta": 1,
+    "tweenDurationMs": 280,
+    "sampleMs": 1,
+    "endSec": 1.5,
+    "restTolerancePosition": 1,
+    "restToleranceVelocity": 1
+  },
+  "results": {
+    "restart-tween": {
+      "transitions": [
+        {
+          "t": 0,
+          "target": 100,
+          "positionBefore": 0,
+          "velocityBefore": 0,
+          "positionAfter": 0,
+          "velocityAfter": 0,
+          "positionJump": 0,
+          "velocityJump": 0,
+          "waitingForReversal": false,
+          "reversalDelayMs": null,
+          "maxOutOfSegmentUnits": 0
+        },
+        {
+          "t": 0.12,
+          "target": 0,
+          "positionBefore": 39.358601,
+          "velocityBefore": 524.781341,
+          "positionAfter": 39.358601,
+          "velocityAfter": 0,
+          "positionJump": 0,
+          "velocityJump": 524.781341,
+          "waitingForReversal": true,
+          "reversalDelayMs": 0,
+          "maxOutOfSegmentUnits": 0
+        },
+        {
+          "t": 0.205,
+          "target": 140,
+          "positionBefore": 30.67943,
+          "velocityBefore": -178.3078,
+          "positionAfter": 30.67943,
+          "velocityAfter": 0,
+          "positionJump": 0,
+          "velocityJump": 178.3078,
+          "waitingForReversal": true,
+          "reversalDelayMs": 0,
+          "maxOutOfSegmentUnits": 0
+        },
+        {
+          "t": 0.37,
+          "target": 60,
+          "positionBefore": 99.825238,
+          "velocityBefore": 566.970976,
+          "positionAfter": 99.825238,
+          "velocityAfter": 0,
+          "positionJump": 0,
+          "velocityJump": 566.970976,
+          "waitingForReversal": true,
+          "reversalDelayMs": 0,
+          "maxOutOfSegmentUnits": 0
+        },
+        {
+          "t": 0.55,
+          "target": 100,
+          "positionBefore": 71.610857,
+          "velocityBefore": -195.933207,
+          "positionAfter": 71.610857,
+          "velocityAfter": 0,
+          "positionJump": 0,
+          "velocityJump": 195.933207,
+          "waitingForReversal": true,
+          "reversalDelayMs": 0,
+          "maxOutOfSegmentUnits": 0
+        }
+      ],
+      "maxPositionJump": 0,
+      "maxVelocityJump": 566.970976,
+      "maxOutOfSegmentUnits": 0,
+      "finalSettlementMs": 280,
+      "finalPosition": 100
+    },
+    "spring-underdamped": {
+      "transitions": [
+        {
+          "t": 0,
+          "target": 100,
+          "positionBefore": 0,
+          "velocityBefore": 0,
+          "positionAfter": 0,
+          "velocityAfter": 0,
+          "positionJump": 0,
+          "velocityJump": 0,
+          "waitingForReversal": false,
+          "reversalDelayMs": null,
+          "maxOutOfSegmentUnits": 0
+        },
+        {
+          "t": 0.12,
+          "target": 0,
+          "positionBefore": 87.859502,
+          "velocityBefore": 535.425721,
+          "positionAfter": 87.859502,
+          "velocityAfter": 535.425721,
+          "positionJump": 0,
+          "velocityJump": 0,
+          "waitingForReversal": true,
+          "reversalDelayMs": 13,
+          "maxOutOfSegmentUnits": 3.193142
+        },
+        {
+          "t": 0.205,
+          "target": 140,
+          "positionBefore": 43.157047,
+          "velocityBefore": -833.261506,
+          "positionAfter": 43.157047,
+          "velocityAfter": -833.261506,
+          "positionJump": 0,
+          "velocityJump": 0,
+          "waitingForReversal": true,
+          "reversalDelayMs": 17,
+          "maxOutOfSegmentUnits": 6.421165
+        },
+        {
+          "t": 0.37,
+          "target": 60,
+          "positionBefore": 139.591455,
+          "velocityBefore": 304.717422,
+          "positionAfter": 139.591455,
+          "velocityAfter": 304.717422,
+          "positionJump": 0,
+          "velocityJump": 0,
+          "waitingForReversal": true,
+          "reversalDelayMs": 9,
+          "maxOutOfSegmentUnits": 3.574013
+        },
+        {
+          "t": 0.55,
+          "target": 100,
+          "positionBefore": 56.307184,
+          "velocityBefore": -116.537774,
+          "positionAfter": 56.307184,
+          "velocityAfter": -116.537774,
+          "positionJump": 0,
+          "velocityJump": 0,
+          "waitingForReversal": true,
+          "reversalDelayMs": 7,
+          "maxOutOfSegmentUnits": 2.998097
+        }
+      ],
+      "maxPositionJump": 0,
+      "maxVelocityJump": 0,
+      "maxOutOfSegmentUnits": 6.421165,
+      "finalSettlementMs": 545,
+      "finalPosition": 99.99987
+    },
+    "spring-critical": {
+      "transitions": [
+        {
+          "t": 0,
+          "target": 100,
+          "positionBefore": 0,
+          "velocityBefore": 0,
+          "positionAfter": 0,
+          "velocityAfter": 0,
+          "positionJump": 0,
+          "velocityJump": 0,
+          "waitingForReversal": false,
+          "reversalDelayMs": null,
+          "maxOutOfSegmentUnits": 0
+        },
+        {
+          "t": 0.12,
+          "target": 0,
+          "positionBefore": 69.155896,
+          "velocityBefore": 435.446176,
+          "positionAfter": 69.155896,
+          "velocityAfter": 435.446176,
+          "positionJump": 0,
+          "velocityJump": 0,
+          "waitingForReversal": true,
+          "reversalDelayMs": 12,
+          "maxOutOfSegmentUnits": 2.410457
+        },
+        {
+          "t": 0.205,
+          "target": 140,
+          "positionBefore": 40.872487,
+          "velocityBefore": -485.228043,
+          "positionAfter": 40.872487,
+          "velocityAfter": -485.228043,
+          "positionJump": 0,
+          "velocityJump": 0,
+          "waitingForReversal": true,
+          "reversalDelayMs": 10,
+          "maxOutOfSegmentUnits": 2.23569
+        },
+        {
+          "t": 0.37,
+          "target": 60,
+          "positionBefore": 121.325649,
+          "velocityBefore": 282.467538,
+          "positionAfter": 121.325649,
+          "velocityAfter": 282.467538,
+          "positionJump": 0,
+          "velocityJump": 0,
+          "waitingForReversal": true,
+          "reversalDelayMs": 10,
+          "maxOutOfSegmentUnits": 1.241497
+        },
+        {
+          "t": 0.55,
+          "target": 100,
+          "positionBefore": 69.097219,
+          "velocityBefore": -140.713409,
+          "positionAfter": 69.097219,
+          "velocityAfter": -140.713409,
+          "positionJump": 0,
+          "velocityJump": 0,
+          "waitingForReversal": true,
+          "reversalDelayMs": 10,
+          "maxOutOfSegmentUnits": 0.613386
+        }
+      ],
+      "maxPositionJump": 0,
+      "maxVelocityJump": 0,
+      "maxOutOfSegmentUnits": 2.410457,
+      "finalSettlementMs": 440,
+      "finalPosition": 99.999996
+    },
+    "instant-reduced-motion": {
+      "transitions": [
+        {
+          "t": 0,
+          "target": 100,
+          "positionBefore": 0,
+          "velocityBefore": 0,
+          "positionAfter": 100,
+          "velocityAfter": 0,
+          "positionJump": 100,
+          "velocityJump": 0,
+          "waitingForReversal": false,
+          "reversalDelayMs": null,
+          "maxOutOfSegmentUnits": 0
+        },
+        {
+          "t": 0.12,
+          "target": 0,
+          "positionBefore": 100,
+          "velocityBefore": 0,
+          "positionAfter": 0,
+          "velocityAfter": 0,
+          "positionJump": 100,
+          "velocityJump": 0,
+          "waitingForReversal": false,
+          "reversalDelayMs": null,
+          "maxOutOfSegmentUnits": 0
+        },
+        {
+          "t": 0.205,
+          "target": 140,
+          "positionBefore": 0,
+          "velocityBefore": 0,
+          "positionAfter": 140,
+          "velocityAfter": 0,
+          "positionJump": 140,
+          "velocityJump": 0,
+          "waitingForReversal": false,
+          "reversalDelayMs": null,
+          "maxOutOfSegmentUnits": 0
+        },
+        {
+          "t": 0.37,
+          "target": 60,
+          "positionBefore": 140,
+          "velocityBefore": 0,
+          "positionAfter": 60,
+          "velocityAfter": 0,
+          "positionJump": 80,
+          "velocityJump": 0,
+          "waitingForReversal": false,
+          "reversalDelayMs": null,
+          "maxOutOfSegmentUnits": 0
+        },
+        {
+          "t": 0.55,
+          "target": 100,
+          "positionBefore": 60,
+          "velocityBefore": 0,
+          "positionAfter": 100,
+          "velocityAfter": 0,
+          "positionJump": 40,
+          "velocityJump": 0,
+          "waitingForReversal": false,
+          "reversalDelayMs": null,
+          "maxOutOfSegmentUnits": 0
+        }
+      ],
+      "maxPositionJump": 140,
+      "maxVelocityJump": 0,
+      "maxOutOfSegmentUnits": 0,
+      "finalSettlementMs": 0,
+      "finalPosition": 100
+    }
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "runtime": "v24.24.0",
+  "conditions": "explicitly scheduled promise completions, ignored abort signal; in-memory fake authority",
+  "tests": [
+    {
+      "scenario": "different",
+      "order": [
+        "old",
+        "new"
+      ],
+      "policy": "abort-only",
+      "final": "new",
+      "staleVisibleWrites": 1,
+      "events": [
+        {
+          "response": "old",
+          "epoch": 1,
+          "activeEpoch": 2,
+          "aborted": true,
+          "accepted": true,
+          "current": false
+        },
+        {
+          "response": "new",
+          "epoch": 2,
+          "activeEpoch": 2,
+          "aborted": false,
+          "accepted": true,
+          "current": true
+        }
+      ]
+    },
+    {
+      "scenario": "different",
+      "order": [
+        "new",
+        "old"
+      ],
+      "policy": "abort-only",
+      "final": "old",
+      "staleVisibleWrites": 1,
+      "events": [
+        {
+          "response": "new",
+          "epoch": 2,
+          "activeEpoch": 2,
+          "aborted": false,
+          "accepted": true,
+          "current": true
+        },
+        {
+          "response": "old",
+          "epoch": 1,
+          "activeEpoch": 2,
+          "aborted": true,
+          "accepted": true,
+          "current": false
+        }
+      ]
+    },
+    {
+      "scenario": "reopen-same",
+      "order": [
+        "old",
+        "new"
+      ],
+      "policy": "abort-only",
+      "final": "new",
+      "staleVisibleWrites": 1,
+      "events": [
+        {
+          "response": "old",
+          "epoch": 1,
+          "activeEpoch": 3,
+          "aborted": true,
+          "accepted": true,
+          "current": false
+        },
+        {
+          "response": "new",
+          "epoch": 3,
+          "activeEpoch": 3,
+          "aborted": false,
+          "accepted": true,
+          "current": true
+        }
+      ]
+    },
+    {
+      "scenario": "reopen-same",
+      "order": [
+        "new",
+        "old"
+      ],
+      "policy": "abort-only",
+      "final": "old",
+      "staleVisibleWrites": 1,
+      "events": [
+        {
+          "response": "new",
+          "epoch": 3,
+          "activeEpoch": 3,
+          "aborted": false,
+          "accepted": true,
+          "current": true
+        },
+        {
+          "response": "old",
+          "epoch": 1,
+          "activeEpoch": 3,
+          "aborted": true,
+          "accepted": true,
+          "current": false
+        }
+      ]
+    },
+    {
+      "scenario": "different",
+      "order": [
+        "old",
+        "new"
+      ],
+      "policy": "key",
+      "final": "new",
+      "staleVisibleWrites": 0,
+      "events": [
+        {
+          "response": "old",
+          "epoch": 1,
+          "activeEpoch": 2,
+          "aborted": true,
+          "accepted": false,
+          "current": false
+        },
+        {
+          "response": "new",
+          "epoch": 2,
+          "activeEpoch": 2,
+          "aborted": false,
+          "accepted": true,
+          "current": true
+        }
+      ]
+    },
+    {
+      "scenario": "different",
+      "order": [
+        "new",
+        "old"
+      ],
+      "policy": "key",
+      "final": "new",
+      "staleVisibleWrites": 0,
+      "events": [
+        {
+          "response": "new",
+          "epoch": 2,
+          "activeEpoch": 2,
+          "aborted": false,
+          "accepted": true,
+          "current": true
+        },
+        {
+          "response": "old",
+          "epoch": 1,
+          "activeEpoch": 2,
+          "aborted": true,
+          "accepted": false,
+          "current": false
+        }
+      ]
+    },
+    {
+      "scenario": "reopen-same",
+      "order": [
+        "old",
+        "new"
+      ],
+      "policy": "key",
+      "final": "new",
+      "staleVisibleWrites": 1,
+      "events": [
+        {
+          "response": "old",
+          "epoch": 1,
+          "activeEpoch": 3,
+          "aborted": true,
+          "accepted": true,
+          "current": false
+        },
+        {
+          "response": "new",
+          "epoch": 3,
+          "activeEpoch": 3,
+          "aborted": false,
+          "accepted": true,
+          "current": true
+        }
+      ]
+    },
+    {
+      "scenario": "reopen-same",
+      "order": [
+        "new",
+        "old"
+      ],
+      "policy": "key",
+      "final": "old",
+      "staleVisibleWrites": 1,
+      "events": [
+        {
+          "response": "new",
+          "epoch": 3,
+          "activeEpoch": 3,
+          "aborted": false,
+          "accepted": true,
+          "current": true
+        },
+        {
+          "response": "old",
+          "epoch": 1,
+          "activeEpoch": 3,
+          "aborted": true,
+          "accepted": true,
+          "current": false
+        }
+      ]
+    },
+    {
+      "scenario": "different",
+      "order": [
+        "old",
+        "new"
+      ],
+      "policy": "generation",
+      "final": "new",
+      "staleVisibleWrites": 0,
+      "events": [
+        {
+          "response": "old",
+          "epoch": 1,
+          "activeEpoch": 2,
+          "aborted": true,
+          "accepted": false,
+          "current": false
+        },
+        {
+          "response": "new",
+          "epoch": 2,
+          "activeEpoch": 2,
+          "aborted": false,
+          "accepted": true,
+          "current": true
+        }
+      ]
+    },
+    {
+      "scenario": "different",
+      "order": [
+        "new",
+        "old"
+      ],
+      "policy": "generation",
+      "final": "new",
+      "staleVisibleWrites": 0,
+      "events": [
+        {
+          "response": "new",
+          "epoch": 2,
+          "activeEpoch": 2,
+          "aborted": false,
+          "accepted": true,
+          "current": true
+        },
+        {
+          "response": "old",
+          "epoch": 1,
+          "activeEpoch": 2,
+          "aborted": true,
+          "accepted": false,
+          "current": false
+        }
+      ]
+    },
+    {
+      "scenario": "reopen-same",
+      "order": [
+        "old",
+        "new"
+      ],
+      "policy": "generation",
+      "final": "new",
+      "staleVisibleWrites": 0,
+      "events": [
+        {
+          "response": "old",
+          "epoch": 1,
+          "activeEpoch": 3,
+          "aborted": true,
+          "accepted": false,
+          "current": false
+        },
+        {
+          "response": "new",
+          "epoch": 3,
+          "activeEpoch": 3,
+          "aborted": false,
+          "accepted": true,
+          "current": true
+        }
+      ]
+    },
+    {
+      "scenario": "reopen-same",
+      "order": [
+        "new",
+        "old"
+      ],
+      "policy": "generation",
+      "final": "new",
+      "staleVisibleWrites": 0,
+      "events": [
+        {
+          "response": "new",
+          "epoch": 3,
+          "activeEpoch": 3,
+          "aborted": false,
+          "accepted": true,
+          "current": true
+        },
+        {
+          "response": "old",
+          "epoch": 1,
+          "activeEpoch": 3,
+          "aborted": true,
+          "accepted": false,
+          "current": false
+        }
+      ]
+    }
+  ],
+  "afterClose": {
+    "abortedSignal": true,
+    "uiIgnoredStaleResponse": true,
+    "committedReceipt": {
+      "id": "op1",
+      "after": 80,
+      "cost": 20
+    },
+    "creditsAfterRetry": 80,
+    "receiptCount": 1
+  }
+}

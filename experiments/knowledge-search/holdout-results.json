@@ -1,0 +1,1175 @@
+{
+  "files": 28,
+  "sections": 119,
+  "positive_queries": 12,
+  "negative_queries": 2,
+  "variants": {
+    "literal_file": {
+      "top1": 0,
+      "hit3": 1,
+      "mrr": 0.0278,
+      "recall5": 0.0833,
+      "neg_returned": 1,
+      "rows": [
+        {
+          "query": "同一筆扣款傳回逾時重試不可以扣兩次",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "兩台裝置離線各花80元如何防止超支",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/local-first-and-convergence"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "紀錄目前頁面多欄清單排序後原本選項焦點",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/interaction-continuity"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "根 css 變數繼承後覆寫主題失效",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/design-token-architecture"
+          ],
+          "results": [
+            "data-visualization/adaptive-labels",
+            "performance-resources/texture-representation-budgets",
+            "ui-ux/design-token-architecture",
+            "ai-engineering/model-based-regression",
+            "education-learning/assessment-authority"
+          ],
+          "first_section": 1,
+          "rank1_score": 2,
+          "rr": 0.3333333333333333,
+          "recall5": 1.0
+        },
+        {
+          "query": "滑鼠和觸控版上圖表標示碰撞必填有哪些位置",
+          "kind": "改寫",
+          "relevant": [
+            "data-visualization/adaptive-labels"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "CAST 一像素科學圖表線條畫質壓縮",
+          "kind": "改寫",
+          "relevant": [
+            "performance-resources/texture-representation-budgets"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "兩個場景音效同時播放切換音量不突變",
+          "kind": "改寫",
+          "relevant": [
+            "audio-design/audio-lifecycle"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "教學同時不同種類題目讓學童分辨解法",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/retrieval-practice"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "斜率倒數選項重複如何測出題目非法",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/assessment-authority"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "總體收益平均相同結果不同長尾等待",
+          "kind": "改寫",
+          "relevant": [
+            "game-systems/economy-progression"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "離線期間計算領取獎勵產率永久改變",
+          "kind": "改寫",
+          "relevant": [
+            "game-systems/deterministic-time"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "同一個真假負例先縮減命令用於模型回歸測試",
+          "kind": "改寫",
+          "relevant": [
+            "ai-engineering/model-based-regression"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "Hadoop MapReduce 編排工作節點",
+          "kind": "負例",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "n-gon 3D 網格拓樸四邊面轉換",
+          "kind": "負例",
+          "relevant": [],
+          "results": [
+            "audio-design/audio-lifecycle",
+            "rendering-vfx/procedural-effects"
+          ],
+          "first_section": 1,
+          "rank1_score": 1,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "bigram_file": {
+      "top1": 10,
+      "hit3": 11,
+      "mrr": 0.8958,
+      "recall5": 1.0,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "同一筆扣款傳回逾時重試不可以扣兩次",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [
+            "data-reliability/atomic-command-persistence",
+            "ai-engineering/model-based-regression",
+            "data-reliability/local-first-and-convergence",
+            "education-learning/assessment-authority",
+            "rendering-vfx/retained-rendering"
+          ],
+          "first_section": 1,
+          "rank1_score": 11.2623,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "兩台裝置離線各花80元如何防止超支",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/local-first-and-convergence"
+          ],
+          "results": [
+            "data-reliability/local-first-and-convergence",
+            "data-reliability/atomic-command-persistence",
+            "education-learning/retrieval-practice",
+            "rendering-vfx/procedural-effects",
+            "ui-ux/interaction-continuity"
+          ],
+          "first_section": 1,
+          "rank1_score": 12.1918,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "紀錄目前頁面多欄清單排序後原本選項焦點",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/interaction-continuity"
+          ],
+          "results": [
+            "ui-ux/interaction-continuity",
+            "ui-ux/taste-design-method",
+            "player-experience/long-term-experience",
+            "data-reliability/atomic-command-persistence",
+            "education-learning/assessment-authority"
+          ],
+          "first_section": 1,
+          "rank1_score": 13.2747,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "根 css 變數繼承後覆寫主題失效",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/design-token-architecture"
+          ],
+          "results": [
+            "ui-ux/design-token-architecture",
+            "rendering-vfx/retained-rendering",
+            "education-learning/assessment-authority",
+            "game-systems/deterministic-time",
+            "information-retrieval/lexical-retrieval"
+          ],
+          "first_section": 1,
+          "rank1_score": 19.1029,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "滑鼠和觸控版上圖表標示碰撞必填有哪些位置",
+          "kind": "改寫",
+          "relevant": [
+            "data-visualization/adaptive-labels"
+          ],
+          "results": [
+            "ui-ux/first-time-experience",
+            "data-visualization/adaptive-labels",
+            "ui-ux/interaction-continuity",
+            "game-systems/authoritative-events",
+            "rendering-vfx/retained-rendering"
+          ],
+          "first_section": 1,
+          "rank1_score": 10.5211,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "CAST 一像素科學圖表線條畫質壓縮",
+          "kind": "改寫",
+          "relevant": [
+            "performance-resources/texture-representation-budgets"
+          ],
+          "results": [
+            "performance-resources/texture-representation-budgets",
+            "data-visualization/adaptive-labels",
+            "art-direction/scene-led-interfaces",
+            "ui-ux/first-time-experience",
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "first_section": 1,
+          "rank1_score": 29.129,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "兩個場景音效同時播放切換音量不突變",
+          "kind": "改寫",
+          "relevant": [
+            "audio-design/audio-lifecycle"
+          ],
+          "results": [
+            "audio-design/audio-lifecycle",
+            "narrative-interaction/stage-data",
+            "art-direction/scene-led-interfaces",
+            "rendering-vfx/stable-visual-slots",
+            "ui-ux/interaction-continuity"
+          ],
+          "first_section": 1,
+          "rank1_score": 24.4096,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "教學同時不同種類題目讓學童分辨解法",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/retrieval-practice"
+          ],
+          "results": [
+            "education-learning/retrieval-practice",
+            "data-visualization/adaptive-labels",
+            "education-learning/assessment-authority",
+            "ui-ux/first-time-experience",
+            "animation-game-feel/simulation-presentation-time"
+          ],
+          "first_section": 1,
+          "rank1_score": 10.3163,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "斜率倒數選項重複如何測出題目非法",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/assessment-authority"
+          ],
+          "results": [
+            "education-learning/assessment-authority",
+            "education-learning/retrieval-practice",
+            "data-visualization/adaptive-labels",
+            "player-experience/long-term-experience",
+            "ui-ux/first-time-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 19.2025,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "總體收益平均相同結果不同長尾等待",
+          "kind": "改寫",
+          "relevant": [
+            "game-systems/economy-progression"
+          ],
+          "results": [
+            "game-systems/economy-progression",
+            "game-systems/deterministic-time",
+            "animation-game-feel/simulation-presentation-time",
+            "education-learning/retrieval-practice",
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "first_section": 1,
+          "rank1_score": 11.8045,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "離線期間計算領取獎勵產率永久改變",
+          "kind": "改寫",
+          "relevant": [
+            "game-systems/deterministic-time"
+          ],
+          "results": [
+            "game-systems/economy-progression",
+            "animation-game-feel/simulation-presentation-time",
+            "data-reliability/local-first-and-convergence",
+            "game-systems/deterministic-time",
+            "audio-design/audio-lifecycle"
+          ],
+          "first_section": 1,
+          "rank1_score": 9.6977,
+          "rr": 0.25,
+          "recall5": 1.0
+        },
+        {
+          "query": "同一個真假負例先縮減命令用於模型回歸測試",
+          "kind": "改寫",
+          "relevant": [
+            "ai-engineering/model-based-regression"
+          ],
+          "results": [
+            "ai-engineering/model-based-regression",
+            "narrative-interaction/stage-data",
+            "game-systems/deterministic-time",
+            "ai-engineering/multi-perspective-quality",
+            "data-reliability/atomic-command-persistence"
+          ],
+          "first_section": 1,
+          "rank1_score": 12.916,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "Hadoop MapReduce 編排工作節點",
+          "kind": "負例",
+          "relevant": [],
+          "results": [
+            "rendering-vfx/retained-rendering",
+            "rendering-vfx/stable-visual-slots",
+            "ui-ux/interaction-continuity",
+            "game-systems/deterministic-time",
+            "data-reliability/atomic-command-persistence"
+          ],
+          "first_section": 1,
+          "rank1_score": 4.7661,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "n-gon 3D 網格拓樸四邊面轉換",
+          "kind": "負例",
+          "relevant": [],
+          "results": [
+            "rendering-vfx/procedural-effects",
+            "game-systems/economy-progression",
+            "rendering-vfx/stable-visual-slots",
+            "information-retrieval/lexical-retrieval",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 1,
+          "rank1_score": 4.1453,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "bigram_section": {
+      "top1": 10,
+      "hit3": 11,
+      "mrr": 0.8958,
+      "recall5": 1.0,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "同一筆扣款傳回逾時重試不可以扣兩次",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [
+            "ai-engineering/model-based-regression",
+            "data-reliability/atomic-command-persistence",
+            "data-reliability/local-first-and-convergence",
+            "ai-engineering/multi-perspective-quality",
+            "rendering-vfx/retained-rendering"
+          ],
+          "first_section": 5,
+          "rank1_score": 13.9462,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "兩台裝置離線各花80元如何防止超支",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/local-first-and-convergence"
+          ],
+          "results": [
+            "data-reliability/local-first-and-convergence",
+            "data-reliability/atomic-command-persistence",
+            "education-learning/retrieval-practice",
+            "performance-resources/texture-representation-budgets",
+            "education-learning/assessment-authority"
+          ],
+          "first_section": 31,
+          "rank1_score": 10.43,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "紀錄目前頁面多欄清單排序後原本選項焦點",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/interaction-continuity"
+          ],
+          "results": [
+            "ui-ux/interaction-continuity",
+            "animation-game-feel/simulation-presentation-time",
+            "game-systems/deterministic-time",
+            "player-experience/long-term-experience",
+            "education-learning/assessment-authority"
+          ],
+          "first_section": 35,
+          "rank1_score": 17.1637,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "根 css 變數繼承後覆寫主題失效",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/design-token-architecture"
+          ],
+          "results": [
+            "ui-ux/design-token-architecture",
+            "rendering-vfx/retained-rendering",
+            "education-learning/assessment-authority",
+            "data-visualization/adaptive-labels",
+            "information-retrieval/lexical-retrieval"
+          ],
+          "first_section": 25,
+          "rank1_score": 22.0051,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "滑鼠和觸控版上圖表標示碰撞必填有哪些位置",
+          "kind": "改寫",
+          "relevant": [
+            "data-visualization/adaptive-labels"
+          ],
+          "results": [
+            "data-visualization/adaptive-labels",
+            "ui-ux/first-time-experience",
+            "ui-ux/interaction-continuity",
+            "game-systems/authoritative-events",
+            "rendering-vfx/retained-rendering"
+          ],
+          "first_section": 44,
+          "rank1_score": 10.9909,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "CAST 一像素科學圖表線條畫質壓縮",
+          "kind": "改寫",
+          "relevant": [
+            "performance-resources/texture-representation-budgets"
+          ],
+          "results": [
+            "performance-resources/texture-representation-budgets",
+            "data-visualization/adaptive-labels",
+            "performance-resources/procedural-vfx-ui",
+            "rendering-vfx/retained-rendering",
+            "ui-ux/first-time-experience"
+          ],
+          "first_section": 38,
+          "rank1_score": 33.5497,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "兩個場景音效同時播放切換音量不突變",
+          "kind": "改寫",
+          "relevant": [
+            "audio-design/audio-lifecycle"
+          ],
+          "results": [
+            "audio-design/audio-lifecycle",
+            "narrative-interaction/stage-data",
+            "art-direction/scene-led-interfaces",
+            "performance-resources/procedural-vfx-ui",
+            "education-learning/assessment-authority"
+          ],
+          "first_section": 3,
+          "rank1_score": 23.4054,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "教學同時不同種類題目讓學童分辨解法",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/retrieval-practice"
+          ],
+          "results": [
+            "education-learning/retrieval-practice",
+            "ui-ux/first-time-experience",
+            "education-learning/assessment-authority",
+            "ui-ux/interaction-continuity",
+            "animation-game-feel/simulation-presentation-time"
+          ],
+          "first_section": 7,
+          "rank1_score": 11.3208,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "斜率倒數選項重複如何測出題目非法",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/assessment-authority"
+          ],
+          "results": [
+            "education-learning/assessment-authority",
+            "education-learning/retrieval-practice",
+            "ai-engineering/model-based-regression",
+            "player-experience/long-term-experience",
+            "audio-design/audio-lifecycle"
+          ],
+          "first_section": 31,
+          "rank1_score": 21.949,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "總體收益平均相同結果不同長尾等待",
+          "kind": "改寫",
+          "relevant": [
+            "game-systems/economy-progression"
+          ],
+          "results": [
+            "game-systems/economy-progression",
+            "game-systems/deterministic-time",
+            "education-learning/retrieval-practice",
+            "ai-engineering/model-based-regression",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 9,
+          "rank1_score": 18.4531,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "離線期間計算領取獎勵產率永久改變",
+          "kind": "改寫",
+          "relevant": [
+            "game-systems/deterministic-time"
+          ],
+          "results": [
+            "animation-game-feel/simulation-presentation-time",
+            "game-systems/economy-progression",
+            "data-reliability/local-first-and-convergence",
+            "game-systems/deterministic-time",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 5,
+          "rank1_score": 13.8471,
+          "rr": 0.25,
+          "recall5": 1.0
+        },
+        {
+          "query": "同一個真假負例先縮減命令用於模型回歸測試",
+          "kind": "改寫",
+          "relevant": [
+            "ai-engineering/model-based-regression"
+          ],
+          "results": [
+            "ai-engineering/model-based-regression",
+            "ai-engineering/multi-perspective-quality",
+            "narrative-interaction/stage-data",
+            "data-reliability/local-first-and-convergence",
+            "ai-engineering/third-party-tools"
+          ],
+          "first_section": 17,
+          "rank1_score": 15.5182,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "Hadoop MapReduce 編排工作節點",
+          "kind": "負例",
+          "relevant": [],
+          "results": [
+            "rendering-vfx/retained-rendering",
+            "rendering-vfx/stable-visual-slots",
+            "ui-ux/interaction-continuity",
+            "data-reliability/local-first-and-convergence",
+            "game-systems/deterministic-time"
+          ],
+          "first_section": 5,
+          "rank1_score": 6.8239,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "n-gon 3D 網格拓樸四邊面轉換",
+          "kind": "負例",
+          "relevant": [],
+          "results": [
+            "game-systems/economy-progression",
+            "information-retrieval/lexical-retrieval",
+            "rendering-vfx/procedural-effects",
+            "rendering-vfx/stable-visual-slots",
+            "performance-resources/texture-representation-budgets"
+          ],
+          "first_section": 26,
+          "rank1_score": 4.696,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "bigram_section_title3": {
+      "top1": 10,
+      "hit3": 11,
+      "mrr": 0.8958,
+      "recall5": 1.0,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "同一筆扣款傳回逾時重試不可以扣兩次",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [
+            "ai-engineering/model-based-regression",
+            "data-reliability/atomic-command-persistence",
+            "animation-game-feel/simulation-presentation-time",
+            "data-reliability/local-first-and-convergence",
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "first_section": 5,
+          "rank1_score": 14.1473,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "兩台裝置離線各花80元如何防止超支",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/local-first-and-convergence"
+          ],
+          "results": [
+            "data-reliability/local-first-and-convergence",
+            "data-reliability/atomic-command-persistence",
+            "education-learning/retrieval-practice",
+            "performance-resources/texture-representation-budgets",
+            "education-learning/assessment-authority"
+          ],
+          "first_section": 31,
+          "rank1_score": 11.6293,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "紀錄目前頁面多欄清單排序後原本選項焦點",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/interaction-continuity"
+          ],
+          "results": [
+            "ui-ux/interaction-continuity",
+            "animation-game-feel/simulation-presentation-time",
+            "education-learning/assessment-authority",
+            "game-systems/deterministic-time",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 35,
+          "rank1_score": 18.2713,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "根 css 變數繼承後覆寫主題失效",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/design-token-architecture"
+          ],
+          "results": [
+            "ui-ux/design-token-architecture",
+            "rendering-vfx/retained-rendering",
+            "education-learning/assessment-authority",
+            "data-visualization/adaptive-labels",
+            "information-retrieval/lexical-retrieval"
+          ],
+          "first_section": 25,
+          "rank1_score": 22.379,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "滑鼠和觸控版上圖表標示碰撞必填有哪些位置",
+          "kind": "改寫",
+          "relevant": [
+            "data-visualization/adaptive-labels"
+          ],
+          "results": [
+            "data-visualization/adaptive-labels",
+            "ui-ux/first-time-experience",
+            "ui-ux/interaction-continuity",
+            "game-systems/authoritative-events",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 44,
+          "rank1_score": 11.5737,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "CAST 一像素科學圖表線條畫質壓縮",
+          "kind": "改寫",
+          "relevant": [
+            "performance-resources/texture-representation-budgets"
+          ],
+          "results": [
+            "performance-resources/texture-representation-budgets",
+            "data-visualization/adaptive-labels",
+            "performance-resources/procedural-vfx-ui",
+            "rendering-vfx/retained-rendering",
+            "ui-ux/first-time-experience"
+          ],
+          "first_section": 38,
+          "rank1_score": 33.991,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "兩個場景音效同時播放切換音量不突變",
+          "kind": "改寫",
+          "relevant": [
+            "audio-design/audio-lifecycle"
+          ],
+          "results": [
+            "audio-design/audio-lifecycle",
+            "narrative-interaction/stage-data",
+            "art-direction/scene-led-interfaces",
+            "performance-resources/procedural-vfx-ui",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 3,
+          "rank1_score": 23.6041,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "教學同時不同種類題目讓學童分辨解法",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/retrieval-practice"
+          ],
+          "results": [
+            "education-learning/retrieval-practice",
+            "ui-ux/first-time-experience",
+            "education-learning/assessment-authority",
+            "ui-ux/interaction-continuity",
+            "performance-resources/texture-representation-budgets"
+          ],
+          "first_section": 7,
+          "rank1_score": 11.8495,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "斜率倒數選項重複如何測出題目非法",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/assessment-authority"
+          ],
+          "results": [
+            "education-learning/assessment-authority",
+            "education-learning/retrieval-practice",
+            "ai-engineering/model-based-regression",
+            "player-experience/long-term-experience",
+            "audio-design/audio-lifecycle"
+          ],
+          "first_section": 31,
+          "rank1_score": 21.9799,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "總體收益平均相同結果不同長尾等待",
+          "kind": "改寫",
+          "relevant": [
+            "game-systems/economy-progression"
+          ],
+          "results": [
+            "game-systems/economy-progression",
+            "ai-engineering/model-based-regression",
+            "game-systems/deterministic-time",
+            "education-learning/retrieval-practice",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 9,
+          "rank1_score": 19.2685,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "離線期間計算領取獎勵產率永久改變",
+          "kind": "改寫",
+          "relevant": [
+            "game-systems/deterministic-time"
+          ],
+          "results": [
+            "animation-game-feel/simulation-presentation-time",
+            "game-systems/economy-progression",
+            "data-reliability/local-first-and-convergence",
+            "game-systems/deterministic-time",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 5,
+          "rank1_score": 14.3346,
+          "rr": 0.25,
+          "recall5": 1.0
+        },
+        {
+          "query": "同一個真假負例先縮減命令用於模型回歸測試",
+          "kind": "改寫",
+          "relevant": [
+            "ai-engineering/model-based-regression"
+          ],
+          "results": [
+            "ai-engineering/model-based-regression",
+            "ai-engineering/multi-perspective-quality",
+            "narrative-interaction/stage-data",
+            "data-reliability/local-first-and-convergence",
+            "data-reliability/atomic-command-persistence"
+          ],
+          "first_section": 17,
+          "rank1_score": 16.2008,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "Hadoop MapReduce 編排工作節點",
+          "kind": "負例",
+          "relevant": [],
+          "results": [
+            "rendering-vfx/retained-rendering",
+            "rendering-vfx/stable-visual-slots",
+            "ai-engineering/third-party-tools",
+            "education-learning/assessment-authority",
+            "ui-ux/interaction-continuity"
+          ],
+          "first_section": 5,
+          "rank1_score": 6.7884,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "n-gon 3D 網格拓樸四邊面轉換",
+          "kind": "負例",
+          "relevant": [],
+          "results": [
+            "game-systems/economy-progression",
+            "ui-ux/taste-design-method",
+            "information-retrieval/lexical-retrieval",
+            "rendering-vfx/procedural-effects",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 26,
+          "rank1_score": 4.7888,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "trigram_section_title3": {
+      "top1": 4,
+      "hit3": 5,
+      "mrr": 0.375,
+      "recall5": 0.4167,
+      "neg_returned": 1,
+      "rows": [
+        {
+          "query": "同一筆扣款傳回逾時重試不可以扣兩次",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [
+            "ai-engineering/model-based-regression"
+          ],
+          "first_section": 5,
+          "rank1_score": 3.994,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "兩台裝置離線各花80元如何防止超支",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/local-first-and-convergence"
+          ],
+          "results": [
+            "data-reliability/local-first-and-convergence",
+            "performance-resources/texture-representation-budgets",
+            "data-reliability/atomic-command-persistence",
+            "education-learning/assessment-authority",
+            "education-learning/retrieval-practice"
+          ],
+          "first_section": 31,
+          "rank1_score": 6.9996,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "紀錄目前頁面多欄清單排序後原本選項焦點",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/interaction-continuity"
+          ],
+          "results": [
+            "ui-ux/interaction-continuity",
+            "animation-game-feel/simulation-presentation-time"
+          ],
+          "first_section": 35,
+          "rank1_score": 4.4436,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "根 css 變數繼承後覆寫主題失效",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/design-token-architecture"
+          ],
+          "results": [
+            "education-learning/assessment-authority",
+            "ui-ux/design-token-architecture",
+            "game-systems/deterministic-time",
+            "game-systems/economy-progression",
+            "performance-resources/visual-quality-cost"
+          ],
+          "first_section": 59,
+          "rank1_score": 5.4671,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "滑鼠和觸控版上圖表標示碰撞必填有哪些位置",
+          "kind": "改寫",
+          "relevant": [
+            "data-visualization/adaptive-labels"
+          ],
+          "results": [
+            "ui-ux/first-time-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 3.627,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "CAST 一像素科學圖表線條畫質壓縮",
+          "kind": "改寫",
+          "relevant": [
+            "performance-resources/texture-representation-budgets"
+          ],
+          "results": [
+            "performance-resources/texture-representation-budgets"
+          ],
+          "first_section": 38,
+          "rank1_score": 29.8515,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "兩個場景音效同時播放切換音量不突變",
+          "kind": "改寫",
+          "relevant": [
+            "audio-design/audio-lifecycle"
+          ],
+          "results": [
+            "audio-design/audio-lifecycle",
+            "art-direction/scene-led-interfaces"
+          ],
+          "first_section": 33,
+          "rank1_score": 4.6447,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "教學同時不同種類題目讓學童分辨解法",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/retrieval-practice"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "斜率倒數選項重複如何測出題目非法",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/assessment-authority"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "總體收益平均相同結果不同長尾等待",
+          "kind": "改寫",
+          "relevant": [
+            "game-systems/economy-progression"
+          ],
+          "results": [
+            "ai-engineering/model-based-regression",
+            "game-systems/deterministic-time",
+            "ui-ux/taste-design-method",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 38,
+          "rank1_score": 11.4483,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "離線期間計算領取獎勵產率永久改變",
+          "kind": "改寫",
+          "relevant": [
+            "game-systems/deterministic-time"
+          ],
+          "results": [
+            "animation-game-feel/simulation-presentation-time"
+          ],
+          "first_section": 5,
+          "rank1_score": 8.6936,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "同一個真假負例先縮減命令用於模型回歸測試",
+          "kind": "改寫",
+          "relevant": [
+            "ai-engineering/model-based-regression"
+          ],
+          "results": [
+            "ui-ux/design-token-architecture",
+            "game-systems/authoritative-events",
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "first_section": 3,
+          "rank1_score": 5.8456,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "Hadoop MapReduce 編排工作節點",
+          "kind": "負例",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "n-gon 3D 網格拓樸四邊面轉換",
+          "kind": "負例",
+          "relevant": [],
+          "results": [
+            "information-retrieval/lexical-retrieval",
+            "rendering-vfx/procedural-effects",
+            "animation-game-feel/feedback-intensity",
+            "ui-ux/interaction-continuity",
+            "animation-game-feel/simulation-presentation-time"
+          ],
+          "first_section": 3,
+          "rank1_score": 4.099,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    }
+  }
+}

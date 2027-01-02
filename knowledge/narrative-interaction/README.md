@@ -6,6 +6,8 @@
 
 - [敘事演出資料與呈現責任分離](stage-data.md)
 
+- [狀態式故事圖與作者驗證](stateful-story-graphs.md)
+
 ## 關聯知識與實驗
 
 - [首次體驗與圖文問答](../ui-ux/first-time-experience.md)

@@ -1,0 +1,61 @@
+[
+  {
+    "case": "as_declared",
+    "accepted_by_local_integrity_gate": true,
+    "issues": []
+  },
+  {
+    "case": "body_changed",
+    "accepted_by_local_integrity_gate": false,
+    "issues": [
+      "digest raw"
+    ]
+  },
+  {
+    "case": "parent_changed_and_rehashed",
+    "accepted_by_local_integrity_gate": false,
+    "issues": [
+      "dependency-revision thumbnail->raw"
+    ]
+  },
+  {
+    "case": "missing_parent",
+    "accepted_by_local_integrity_gate": false,
+    "issues": [
+      "missing raw"
+    ]
+  },
+  {
+    "case": "unresolved_source",
+    "accepted_by_local_integrity_gate": false,
+    "issues": [
+      "unresolved-source raw"
+    ]
+  },
+  {
+    "case": "missing_rights",
+    "accepted_by_local_integrity_gate": false,
+    "issues": [
+      "rights-unreviewed raw"
+    ]
+  },
+  {
+    "case": "missing_review",
+    "accepted_by_local_integrity_gate": false,
+    "issues": [
+      "review-missing raw"
+    ]
+  },
+  {
+    "case": "cycle",
+    "accepted_by_local_integrity_gate": false,
+    "issues": [
+      "cycle bundle"
+    ]
+  },
+  {
+    "case": "fabricated_rights_string",
+    "accepted_by_local_integrity_gate": true,
+    "issues": []
+  }
+]
