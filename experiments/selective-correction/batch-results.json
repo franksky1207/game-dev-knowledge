@@ -1,0 +1,52 @@
+{
+  "scope": "Original deterministic recipe fixture; no users, network or external program",
+  "preview": {
+    "missing": 1,
+    "explicitAbsent": 1,
+    "already": 0,
+    "converted": 2,
+    "invalid": 1
+  },
+  "after": [
+    {
+      "id": "a",
+      "score": 42
+    },
+    {
+      "id": "b",
+      "score": null
+    },
+    {
+      "id": "c",
+      "score": 0
+    },
+    {
+      "id": "d",
+      "score": "absent"
+    },
+    {
+      "id": "e",
+      "score": "79x"
+    }
+  ],
+  "rerun": {
+    "missing": 1,
+    "explicitAbsent": 1,
+    "already": 2,
+    "converted": 0,
+    "invalid": 1
+  },
+  "dangerous": {
+    "emptyNumber": 0,
+    "partialInteger": 79,
+    "rowIndexTargetBefore": "a",
+    "rowIndexTargetAfter": "e"
+  },
+  "refused": {
+    "staleReorder": "stale-or-invalid-preview",
+    "incompatible": "incompatible-unit",
+    "duplicate": "duplicate-identity",
+    "lateAddition": "stale-or-invalid-preview",
+    "invalidSelection": "invalid-selection"
+  }
+}

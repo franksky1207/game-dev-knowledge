@@ -18,7 +18,7 @@
 
 ## 隔離實驗與反例（2027-01-03）
 
-[幾何判定實驗](../../experiments/geometry-predicates/check.py)僅Python標準庫，原創生成2560組刻意接近共線的有理數點（平移偏移量0、10⁴、10⁸、10¹²、10¹⁶共五組，每組512）；[結果](../../experiments/geometry-predicates/results.json)可重現。精確Fraction為作者語意的比較基準。一般float去求行列式符號，在五組分別出現103、196、240、304、327不一致；固定1e−9容差為132、141、240、304、327。數據不是隨機日常圖形的一般錯誤率，特意取極端及共線樣本暴露缺陷。另有三個反例：
+[幾何判定實驗](../../experiments/geometry-predicates/check.py)僅Python標準庫，原創生成2560組刻意接近共線的有理數點（平移偏移量1、10⁴、10⁸、10¹²、10¹⁶共五組，每組512）；[結果](../../experiments/geometry-predicates/results.json)可重現。精確Fraction為作者語意的比較基準。一般float去求行列式符號，在五組分別出現103、196、240、304、327不一致；固定1e−9容差為132、141、240、304、327。數據不是隨機日常圖形的一般錯誤率，特意取極端及共線樣本暴露缺陷。另有三個反例：
 
 - 單位圓的圓心距離 2±10⁻¹⁶，精確分別有兩交點或無交點，float把兩者皆判成相切。
 - A=(0,0)、B=(3,1)、C=(1,1/3)，精確共線；先把1/3編成float再轉Fraction，連精確運算亦報非共線。
@@ -34,3 +34,17 @@
 - 以[標籤布局](../data-visualization/adaptive-labels.md)區分固定錨點和可調標註，以[符號等價與定義域](symbolic-equivalence.md)的原始資料原則保留不可刪除的先決條件；[導航拓撲](navigation-topology.md)的拓撲契約也可借鑑。但教育判分的精確門檻、視覺吸附及遊戲碰撞容差仍各自有不同權威。
 
 來源查閱日期2027-01-03（官方文件頁與論文專案頁，未查外部原始碼或重用任何圖／程式）。所有新增文字及實驗為本庫自行綜合與推導。
+
+### Penrose 實碼補證：求解器收斂與硬條件通過不可畫等號
+
+固定 [penrose/penrose d46d92b7…](https://github.com/penrose/penrose/tree/d46d92b7b39c6ef6539a38e8a8f7472ebb5d0502)，[MIT授權](https://github.com/penrose/penrose/blob/d46d92b7b39c6ef6539a38e8a8f7472ebb5d0502/LICENSE)。實讀 [Optimizer.ts L5–30](https://github.com/penrose/penrose/blob/d46d92b7b39c6ef6539a38e8a8f7472ebb5d0502/packages/core/src/engine/Optimizer.ts#L5-L30) 的優化函數介面，將不等式正部違約平方乘有限權重加入目標；[L76–147](https://github.com/penrose/penrose/blob/d46d92b7b39c6ef6539a38e8a8f7472ebb5d0502/packages/core/src/engine/Optimizer.ts#L76-L147) 使用梯度範數、外層狀態差或能量差判收斂，[L243–282](https://github.com/penrose/penrose/blob/d46d92b7b39c6ef6539a38e8a8f7472ebb5d0502/packages/core/src/engine/Optimizer.ts#L243-L282) 外層至少兩輪，未收斂提升約束權重。這些是該固定版本的演算法特性，不是一般數學證明器的硬條件判定。
+
+自行推導反例：最小化 (x−1)² 且要求 x≤0，採平方懲罰 λmax(x,0)²。每個有限 λ 的最佳解 x=1/(1+λ)，仍大於0、必違反硬條件；λ越大越靠近0。即使梯度正好為零，或連續兩次的位移小，亦不足以宣告已合法。此反例只分析有限平方懲罰，不宣稱實跑Penrose會得到同一狀態。
+
+[Constraints.ts L194–223、L267–289](https://github.com/penrose/penrose/blob/d46d92b7b39c6ef6539a38e8a8f7472ebb5d0502/packages/core/src/lib/Constraints.ts#L194-L289) 的 overlap／disjoint沿用shapeDistance及近似包絡警告，包含形狀在一般 fallback [L401–412](https://github.com/penrose/penrose/blob/d46d92b7b39c6ef6539a38e8a8f7472ebb5d0502/packages/core/src/lib/Constraints.ts#L401-L412) 用形狀的外接盒檢驗並標記BBoxApproximationWarning。應用時可利用這類 warning 暴露視覺近似，不能把「bbox包含」當成任意凹多邊形的幾何包含證明；若模型真正只要求軸對齊文字盒不重疊，則可使用該盒作權威並獨立驗收。先前本庫點標籤分支搜尋的「無解」也只限其有限盒、候選及不變條件，不能誤報連續所有圖形無解。2027-01-03唯讀原始碼，未執行上游程式。
+
+### JavaScript 精確符號的真實契約及獨立數值交叉檢查
+
+[robust-predicates 3.0.3，固定4b3c742…](https://github.com/mourner/robust-predicates/tree/4b3c7422fd0ba299e0cff05e81374c211a746932)，[LICENSE](https://github.com/mourner/robust-predicates/blob/4b3c7422fd0ba299e0cff05e81374c211a746932/LICENSE)為Unlicense。實讀[src/orient2d.js](https://github.com/mourner/robust-predicates/blob/4b3c7422fd0ba299e0cff05e81374c211a746932/src/orient2d.js#L1-L64)：先以輸入差的乘積計算行列式及相對錯誤界，足夠確定就直接回傳；不確定才進入自適應展開，額外處理乘積、相減低位與剩餘誤差。[src/util.js](https://github.com/mourner/robust-predicates/blob/4b3c7422fd0ba299e0cff05e81374c211a746932/src/util.js)提供對二進位雙精度的數值常數及展開工具。注意此實作座標差交叉乘積的前後方向與本文使用的 (B−A)×(C−A)「向上為正的數學座標」約定相反；接入產品前必須以三個已知方向及屏幕Y軸反向的案例校驗，而非只比零與否。讀取原碼未執行或安裝該庫。
+
+對原2560組已知作者有理數，再以[獨立表示](../../experiments/geometry-predicates/verify-binary-input.py)求三點整數化後的均質行列式，由點的生成方式得真值 sign(dy)，三者一致。接著把實際轉碼的浮點用Fraction精確重建其二進位有理值、再次使用整數行列式，便可拆開「作者輸入轉碼後已改變關係」與「float自身運算不準」。[結果](../../experiments/geometry-predicates/binary-results.json)中五組輸入偏移的前者154/196/240/304/327，後者73/0/0/0/0（每組512）。在第一組59次float計算誤差甚至偶然恢復原本作者符號，不能把這種偶然正確當作可靠性。相對於二進位輸入的精確判定，即使完善，仍無法修復前一類154/196/240/304/327的輸入轉碼錯誤。這使資料契約的優先級明確：講義作者要保留精確資料／構造，而作業螢幕滑鼠點等若本來由雙精度輸入，才以該輸入的精確拓撲為合理契約。未測真實幾何資料之分布或上游庫實際執行表現。

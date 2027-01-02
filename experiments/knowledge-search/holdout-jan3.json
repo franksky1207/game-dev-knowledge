@@ -1,0 +1,16 @@
+[
+ {"query":"手指把卡片拖錯欄時怎樣避免已經執行？能否用點兩下完成移動","kind":"自然改寫","relevant":["ui-ux/interaction-continuity"]},
+ {"query":"網頁進度每秒刷新一百次，讀屏軟體不要每次都通知","kind":"自然改寫","relevant":["ui-ux/status-feedback"]},
+ {"query":"動畫還沒完就開啟減少動態偏好，結束事件沒發出如何清理","kind":"自然改寫","relevant":["animation-game-feel/interruptible-motion"]},
+ {"query":"瀏覽器舊的資源版本和新版本只有九個檔案不同，要不要把小檔案封成一包","kind":"情境","relevant":["performance-resources/resource-pack-transport"]},
+ {"query":"下載檔案的SHA一致，怎樣知道清單本身不是被替換或舊版","kind":"情境","relevant":["security-privacy/release-trust-boundary"]},
+ {"query":"網站資料毀損時，從另一個瀏覽器的下載備份真的還原存檔","kind":"情境","relevant":["data-reliability/web-origin-recovery"]},
+ {"query":"浮點算很接近共線三點及圓相切，如何知道交點是真的","kind":"自然改寫","relevant":["mathematical-methods/robust-geometric-construction"]},
+ {"query":"函數一條線畫過本來沒有定義的點，怎麼避免連錯","kind":"自然改寫","relevant":["education-learning/math-visual-interaction","mathematical-methods/symbolic-equivalence"]},
+ {"query":"圖片透明背景的邊緣變黑，縮小時旁邊圖塊的顏色跑進來","kind":"情境","relevant":["rendering-vfx/alpha-atlas-sampling"]},
+ {"query":"測試全部通過，卻可能用永遠回傳空集合的錯誤程式騙過測試","kind":"情境","relevant":["ai-engineering/oracle-quality"]},
+ {"query":"測試依賴曾讀過哪些檔案，新增原本不存在的檔案會漏掉嗎","kind":"情境","relevant":["ai-engineering/changed-impact-testing"]},
+ {"query":"將平方上標和普通數字統一轉成搜尋格式，原資料是否可能因此被覆蓋","kind":"跨領域","relevant":["security-privacy/text-identity-normalization"]},
+ {"query":"製作真空管擴大機的高壓變壓器繞線","kind":"無答案","relevant":[]},
+ {"query":"台灣房屋稅申報期限與自住稅率最新規定","kind":"無答案","relevant":[]}
+]

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Original deterministic toy interval union oracle comparison, no dependencies."""
-import json, random, sys
+import itertools, json, random, sys
 random.seed(317)
 def implementation(items, mode='baseline'):
     xs = [(a,b) for a,b in items if b>a or (mode=='zero' and a==b)]
@@ -81,4 +81,32 @@ summary={}
 for group,checks in groups.items():
     caught=[m for m in modes[1:-1] if any(k in res[m]['first_failed_case'] for k in checks)]
     summary[group]={'caught':caught,'survived':[m for m in modes[1:-1] if m not in caught]}
-print(json.dumps({'python':sys.version.split()[0],'seed':317,'cases':len(cases),'variants':res,'comparisons':summary,'invalid_relation_counterexample':invalid_mr,'proved_equivalent_variant':'equivalent-deduplicate'},ensure_ascii=False,indent=2))
+# Independent length oracle: exact finite inclusion-exclusion over nonempty subsets.
+# Distinct algorithm from sorted integer-cell oracle (no set of covered cells).
+def inclusion_exclusion(case):
+    answer=0
+    for n in range(1,len(case)+1):
+        for subset in itertools.combinations(case,n):
+            length=max(0,min(b for a,b in subset)-max(a for a,b in subset))
+            answer+=length if n%2 else -length
+    return answer
+def restricted_exhaustive(low,high):
+    universe=[(a,b) for a in range(low,high+1) for b in range(a,high+1)]
+    cases=[list(case) for n in range(4) for case in itertools.product(universe,repeat=n)]
+    # compare independently calculated length with canonical oracle
+    assert all(inclusion_exclusion(case)==oracle(case)[1] for case in cases)
+    misses={m:{'canonical':0,'length_only':0} for m in modes}
+    for case in cases:
+        expected=oracle(case)
+        length=inclusion_exclusion(case)
+        for m in modes:
+            actual=implementation(case,m)
+            if actual!=expected: misses[m]['canonical']+=1
+            if actual[1]!=length: misses[m]['length_only']+=1
+    return {'cases':len(cases),'domain':[low,high],'max_input_spans':3,'violations':misses}
+domains={'signed':restricted_exhaustive(-2,2),'nonnegative':restricted_exhaustive(0,4)}
+assert domains['signed']['violations']['drop-negative']['canonical']>0
+assert domains['nonnegative']['violations']['drop-negative']['canonical']==0
+assert domains['signed']['violations']['no-touch']['canonical']>0
+assert domains['signed']['violations']['no-touch']['length_only']==0
+print(json.dumps({'python':sys.version.split()[0],'seed':317,'cases':len(cases),'variants':res,'comparisons':summary,'invalid_relation_counterexample':invalid_mr,'proved_equivalent_variant':'equivalent-deduplicate','restricted_exhaustive':domains},ensure_ascii=False,indent=2))

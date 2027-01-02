@@ -63,3 +63,13 @@
 - 不因局部縮窄重新建立業務狀態。全局 pane 導航及目的地仍由上節狀態合約管理；容器查詢主要處理元件視覺投影，不能替代草稿、聲音、計時、交易、焦點及場景生命週期。
 
 [實際容器上下文補充試驗](../../experiments/container-context/README.md) 同一份帶80px以上摘要視覺與文字／按鈕的卡片，5種父容器請求寬度280、390、480、600、760px，3視口390/844/1280，對照 viewport >=520時轉雙欄、容器實際 inline-size >=480才轉雙欄，共每策略15個面板。結果：media query 有6/15窄容器被誤用雙欄，最小正文只66px，卻全部沒有水平溢出；container query 0/15誤用、最小正文254px。另測180px寬內容撐出的 inline-block，在無 containment 時外框182px；直接加 inline-size containment 時框2px、內容180px而溢出；由父提供182px寬後恢復正常。三視口一致。隔離測試為特定布局，非容器查詢全面勝出、也未量測真機效能；根據內容需求決定斷點，不固定使用480px。
+### 排版視口、實際可見視口及輸入法覆蓋不是同一件事
+
+2027-01-03 查閱 W3C [CSSOM View Module 2025-09-16 WD](https://www.w3.org/TR/2025/WD-cssom-view-1-20250916/)、[CSS Viewport Level 1](https://www.w3.org/TR/css-viewport/) 及 Chrome 官方 [Chrome 108 Android viewport 行為（2022）](https://developer.chrome.com/blog/viewport-resize-behavior)，源自標準草案與特定版本工程紀錄，並非所有瀏覽器及 WebView 當前行為保證；W3C [文件授權](https://www.w3.org/copyright/document-license/)。
+
+- 排版 viewport 對應一般 CSS 版面、固定控制及 Canvas 尺寸；VisualViewport 另提供 width/height、scale、offsetLeft/Top、pageLeft/Top。瀏覽器的縮放如放大鏡縮小真正可見區域，但不必改 CSS 排版尺寸；裝置旋轉、頁面縮放、軟鍵盤及瀏覽器工具列各可能有不同影響。不要把 window.innerHeight 或 100dvh 當成所有情境的當下可見高度。
+- 對需始終可及的少數輸入／狀態／返回控制，在合法情境觀測 VisualViewport resize/scroll（並依 page 座標與 layout offset 正確轉換），與普通 window resize 及 safe-area 分開，重新評估是否移動控制。若整個遊戲畫布因 visual zoom 重算，可能消除使用者放大效果或重置相機；避免把可及性縮放當成裝置旋轉。只在真正需要時調整少量覆層，不應用 visualViewport 反向縮放全部內容或搶走使用者捲動／放大選擇。調整時檢查縮放後控制本身的寬度是否仍能顯示，並與遮蔽、拇指範圍、閱讀方向、固定HUD做比較。
+- Chrome 108 Android 的官方行為是預設只縮 visual viewport，viewport meta interactive-widget 可要求其他行為（resizes-content / resizes-visual / overlays-content），這不是任意 Safari/iOS支援保證。近期 WebKit 追蹤 [336511](https://bugs.webkit.org/show_bug.cgi?id=336511) 特定 Home Screen web app 橫向鍵盤覆蓋案例是一份問題報告，不是本庫實測；不以 UA 名稱或 visualViewport 高度差單獨認定鍵盤開／關。無可信可視介面資訊的情況，保留可捲及可達的使用者控制、正常輸入與可恢復狀態，不靠禁止放大或固定 inset 解決。
+- 驗收分開正常視口、縮放、畫布旋轉、瀏覽器列、焦點及軟鍵盤、PWA獨立視窗、不同編輯區及真設備；測實際控制或文字在可見範圍內且業務狀態不變，不只問 DOM 有沒有 overflow。
+
+[隔離 Chromium 實驗](../../experiments/viewport-coordinate/README.md)：390×844下使用 CDP 將 page scale 2，innerWidth/Height、100dvh 場景仍390×844，visual 僅195×422；原排版底部固定按鈕 top=794（移出可見範圍），示範性視覺區域控制 bottom=422。只觸發 visual-resize，未有 window-resize。回復 scale 1 並改成844×390 時場景才對應新版面，兩種 resize 均出現。初始 offset 均0，沒驗平移或鍵盤、Safari、工具列、真設備；此為瀏覽器縮放座標與排版不同的真實反例，不構成全部行動覆層的單一最佳實作。

@@ -11,9 +11,19 @@
 
 **成熟來源（2027-01-03 查閱）**：[Pact How it works](https://docs.pact.io/getting_started/how_pact_works)以 mock provider 測實際 consumer 程式，再用產生的 interaction 契約重播給 local provider；[provider states](https://docs.pact.io/getting_started/provider_states)將必要狀態隔離建立，不用前案例成功才能執行後案例；[contract vs functional tests](https://docs.pact.io/consumer/contract_tests_not_functional_tests)明確區分訊息可相容與實際副作用；[writing consumer tests](https://docs.pact.io/consumer)指出可選欄位送錯名仍可能收到200，要檢查實際消費程式與必要讀回；[Can I Deploy](https://docs.pact.io/pact_broker/can_i_deploy)依真正已部署／已發布的版本及 verification matrix 檢查配對，不是只驗最新。文件為現行線上版本，未執行或安裝 Pact，未引用其程式、測例或聲稱具框架同等能力。可借鏡作本地輕量 fixture，不必為每個服務安裝 Broker。
 
+### 原始碼核對：setup 真的成功也是必要證據
+
+同日精讀 Pact JS 17.1.6 固定 master [7250081](https://github.com/pact-foundation/pact-js/tree/72500817bb4cfc129a3d963006b0a0696f37e45f)（[MIT LICENSE](https://github.com/pact-foundation/pact-js/blob/72500817bb4cfc129a3d963006b0a0696f37e45f/LICENSE)實查）：
+
+- [v3/pact.ts executeTest](https://github.com/pact-foundation/pact-js/blob/72500817bb4cfc129a3d963006b0a0696f37e45f/src/v3/pact.ts#L255-L327)建立 mock server、執行實際 consumer callback、檢查 mock mismatches 及 callback 例外，通過才寫 pact 檔，清除 server 並重設內部狀態；超出框架外的權威副作用仍不在這段檢查。
+- [v3/matchers.ts](https://github.com/pact-foundation/pact-js/blob/72500817bb4cfc129a3d963006b0a0696f37e45f/src/v3/matchers.ts#L50-L53) 的 like 是 type，integer 與 equal 分別發出整數與 equality matching rule。若整個物件外層用 type matcher，不能忘記需要精確的業務結果欄位；equal 可重設繼承的 matching rule（[L424-L427](https://github.com/pact-foundation/pact-js/blob/72500817bb4cfc129a3d963006b0a0696f37e45f/src/v3/matchers.ts#L424-L427)）。
+- [provider setupStates](https://github.com/pact-foundation/pact-js/blob/72500817bb4cfc129a3d963006b0a0696f37e45f/src/dsl/verifier/proxy/stateHandler/setupStates.ts#L21-L50)依字串尋找對應 handler、setup/teardown；沒有 handler 時 setup 只 log warn 並 resolve undefined。甚至 [stateHandler.ts](https://github.com/pact-foundation/pact-js/blob/72500817bb4cfc129a3d963006b0a0696f37e45f/src/dsl/verifier/proxy/stateHandler/stateHandler.ts#L20-L40) 這個 HTTP proxy 包裝 catch 錯誤時記錄錯誤而回200。另 [verifier.ts](https://github.com/pact-foundation/pact-js/blob/72500817bb4cfc129a3d963006b0a0696f37e45f/src/dsl/verifier/verifier.ts#L112-L146)把 before/after hooksState errors 記錄後使 verification 失敗。僅讀到 JS wrapper，未實際執行 FFI、整體 verifier 或測所有版本，不推論全部 setup errors 必被默默忽略；此處具體教訓是不要把 setup 回200、log沒讀或 response 偶然相符視為合法前置條件完成。
+
+因此驗收 fixture 除測輸出要驗明實際必要起始狀態和每案例 setup 的當次完成見證；確認隔離重置确實清除不應存在的舊收據，missing handler 或 callback error 應能被自己的 gate 明確拒絕，而非只相信測試框架狀態碼。這也是 AI工作者自行產生驗收場景時常被省略的部分。
+
 ## 實際 HTTP 隔離反例
 
-[原創 fixture 與結果](../../experiments/consumer-contract/README.md)：標準 Python HTTPServer 及真 loopback POST，5種 provider 實作、2種孤立 interaction （足額／不足）、一個提交及同 ID 重試／不同內容拒絕流程，總25次 HTTP。兩個 consumer 契約：old 必須有明確 status 和實際預期 balance，允許擴增欄位；new 另依賴 v2 及 amount。比較只看 whole response exact、型別和實際契約；另查服務端 ledger。
+[原創 fixture 與結果](../../experiments/consumer-contract/README.md)：標準 Python HTTPServer 及真 loopback POST，5種 provider 實作、2種孤立 interaction （足額／不足）、一個提交及同 ID 重試／不同內容拒絕流程，初輪25次 HTTP，另五個 setup 反例，共30次。兩個 consumer 契約：old 必須有明確 status 和實際預期 balance，允許擴增欄位；new 另依賴 v2 及 amount。比較只看 whole response exact、型別和實際契約；另查服務端 ledger。
 
 | Provider | 舊 consumer 實際契約 | 新 consumer 實際契約 | 新交易業務權威 |
 |---|---|---|---|
@@ -23,4 +33,4 @@
 | 刻意假回覆但不扣帳 | 兩個單次案例通過 | 兩個單次案例通過 | 失敗 |
 | 回傳金額錯、型別對 | 失敗 | 失敗 | 通過 |
 
-原版 exact 模式錯拒合理擴充，type-only 模式錯收金額偏離999的回傳；刻意假回覆在單次訊息契約通過但 ledger 不變，連續重試才會另外被 response 觀測抓到。對部署門禁仍要分別檢查 consumer 契約及真實 functional evidence。這些是自編服務與資料，不是 Pact 實際執行、沒有真正瀏覽器 client／跨網路版本發布，不能聲稱通過一般供應鏈、未見的 provider state 或正式產品。
+原版 exact 模式錯拒合理擴充，type-only 模式錯收金額偏離999的回傳；刻意假回覆在單次訊息契約通過但 ledger 不變，連續重試才會另外被 response 觀測抓到。對部署門禁仍要分別檢查 consumer 契約及真實 functional evidence。另五個 setup 反例，四個單次 response 碰巧相符（包含缺 setup 與遺留收據），只有一個具當次 setup 完成見證且起始狀態正確；此為 fixture 傳入的起始狀態可直接觀測，正式產品仍需獨立讀真 store 而不是信任 input arg。這些是自編服務與資料，不是 Pact 實際執行、沒有真正瀏覽器 client／跨網路版本發布，不能聲稱通過一般供應鏈、未見的 provider state 或正式產品。

@@ -1,0 +1,7 @@
+{
+  "total_combinations": 1058737,
+  "max_combinations": 82320,
+  "complete_cases": 96,
+  "all_case_cost_match": 100,
+  "witness_min_cost_match": 3
+}

@@ -54,7 +54,7 @@ def solve(options):
                 del chosen[i]
     visit(0,{},0)
     return best,nodes
-summary=Counter(); witnesses={}
+summary=Counter(); witnesses={}; case_results=[]
 for seed in range(100):
     r=random.Random(seed)
     points=[]
@@ -72,6 +72,7 @@ for seed in range(100):
     summary['greedy_all']+=len(g)==len(names)
     summary['constrained_greedy_all']+=len(m)==len(names)
     summary['exact_all']+=bool(f)
+    case_results.append({'seed':seed,'cost':sum(v[0] for v in f.values()) if f else None,'nodes':nodes})
     if f:
         boxes=[v[1] for v in f.values()]
         assert len(f)==len(names) and not any(overlap(b,c) for i,b in enumerate(boxes) for c in boxes[i+1:])
@@ -106,4 +107,4 @@ for ax,t,b in checks:
     assert got.x0>=lo[0]-.01 and got.y0>=lo[1]-.01 and got.x1<=hi[0]+.01 and got.y1<=hi[1]+.01
 summary['rendered_text_fit_checks']=len(checks)
 fig.savefig('comparison.png')
-print(json.dumps({'matplotlib':matplotlib.__version__,'seeds':100,'sizes':sizes,'summary':summary,'witnesses':witnesses},indent=2))
+print(json.dumps({'matplotlib':matplotlib.__version__,'seeds':100,'sizes':sizes,'summary':summary,'case_results':case_results,'witnesses':witnesses},indent=2))

@@ -22,8 +22,9 @@ class Provider:
         if self.mode in ('additive','lie','type-only-wrong','rename'):data.update(amount=amount,version=2)
         if self.mode=='rename':data['remaining']=data.pop('balance')
         return code,data
-def call(mode,initial,requests):
+def call(mode,initial,requests,seed_receipts=None):
     provider=Provider(mode,initial)
+    provider.receipts.update(seed_receipts or {})
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*_): pass
         def do_POST(self):
@@ -71,4 +72,24 @@ assert not matrix['rename']['old']
 assert matrix['lie']['old'] and matrix['lie']['new']
 assert not next(x for x in checks if x['provider']=='lie')['checks']['new']['functional']
 assert matrix['type-only-wrong']['shape-old'] and not matrix['type-only-wrong']['old']
-print(json.dumps({'matrix_interaction_examples':matrix,'actual_http_checks':checks},indent=2))
+# Independently observed provider precondition witness: success must be per-scenario,
+# not merely a matching response. A missing setup can coincidentally match old state.
+setup_cases=[]
+for label,actual_before,receipts,receipt_observed in [
+    ('fresh-correct',10,{},True),
+    ('missing-coincidence',10,{},False),
+    ('missing-stale-receipt',10,{'old-order':5},False),
+    ('wrong-initial',100,{},False),
+    ('callback-claims-ok-but-stale',10,{'old-order':5},True)
+]:
+    actual,authority=call('additive',actual_before,[('order',20)],receipts)
+    matched=verify(actual[0],(422,{'status':'insufficient','balance':10}),'old',20)
+    # This check observes pre-state inputs passed into isolated provider; a real implementation
+    # must independently read actual data store rather than trust fixture parameters.
+    pre_state_readback=(actual_before==10 and not receipts)
+    setup_cases.append({'scenario':label,'actual_before':{'balance':actual_before,'receipts':receipts},
+                        'setup_completion_witness':receipt_observed,'pre_state_readback':pre_state_readback,
+                        'matched_response':matched,'trusted_fixture':receipt_observed and pre_state_readback and matched})
+assert [s['trusted_fixture'] for s in setup_cases]==[True,False,False,False,False]
+assert sum(s['matched_response'] for s in setup_cases)==4
+print(json.dumps({'matrix_interaction_examples':matrix,'actual_http_checks':checks,'setup_negative_controls':setup_cases},indent=2))

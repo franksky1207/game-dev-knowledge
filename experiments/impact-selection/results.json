@@ -667,5 +667,35 @@
       "missed": 0,
       "surplus": 64
     }
-  }
+  },
+  "context_cases": [
+    {
+      "case": "context-only",
+      "actual_output": "narrow",
+      "changed_observable": true,
+      "positive_trace_selected": false,
+      "trace_plus_context_selected": true
+    },
+    {
+      "case": "active-edit",
+      "actual_output": "wide2",
+      "changed_observable": true,
+      "positive_trace_selected": true,
+      "trace_plus_context_selected": true
+    },
+    {
+      "case": "inactive-edit",
+      "actual_output": "wide",
+      "changed_observable": false,
+      "positive_trace_selected": false,
+      "trace_plus_context_selected": false
+    },
+    {
+      "case": "context-and-new-active",
+      "actual_output": "narrow2",
+      "changed_observable": true,
+      "positive_trace_selected": false,
+      "trace_plus_context_selected": true
+    }
+  ]
 }

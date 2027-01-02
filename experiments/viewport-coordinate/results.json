@@ -1,0 +1,126 @@
+[
+  {
+    "case": "baseline",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "docWidth": 390,
+    "docHeight": 844,
+    "visual": {
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "offsetLeft": 0,
+      "offsetTop": 0
+    },
+    "game": {
+      "left": 0,
+      "top": 0,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 844
+    },
+    "layout": {
+      "left": 0,
+      "top": 794,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 50
+    },
+    "overlay": {
+      "left": 0,
+      "top": 804,
+      "right": 160,
+      "bottom": 844,
+      "width": 160,
+      "height": 40
+    },
+    "events": []
+  },
+  {
+    "case": "pinch-scale-emulation",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "docWidth": 390,
+    "docHeight": 844,
+    "visual": {
+      "width": 195,
+      "height": 422,
+      "scale": 2,
+      "offsetLeft": 0,
+      "offsetTop": 0
+    },
+    "game": {
+      "left": 0,
+      "top": 0,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 844
+    },
+    "layout": {
+      "left": 0,
+      "top": 794,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 50
+    },
+    "overlay": {
+      "left": 0,
+      "top": 382,
+      "right": 160,
+      "bottom": 422,
+      "width": 160,
+      "height": 40
+    },
+    "events": [
+      "visual-resize"
+    ]
+  },
+  {
+    "case": "layout-resize-after-zoom-reset",
+    "innerWidth": 844,
+    "innerHeight": 390,
+    "docWidth": 844,
+    "docHeight": 390,
+    "visual": {
+      "width": 844,
+      "height": 390,
+      "scale": 1,
+      "offsetLeft": 0,
+      "offsetTop": 0
+    },
+    "game": {
+      "left": 0,
+      "top": 0,
+      "right": 844,
+      "bottom": 390,
+      "width": 844,
+      "height": 390
+    },
+    "layout": {
+      "left": 0,
+      "top": 340,
+      "right": 844,
+      "bottom": 390,
+      "width": 844,
+      "height": 50
+    },
+    "overlay": {
+      "left": 0,
+      "top": 350,
+      "right": 160,
+      "bottom": 390,
+      "width": 160,
+      "height": 40
+    },
+    "events": [
+      "visual-resize",
+      "visual-resize",
+      "window-resize",
+      "visual-resize"
+    ]
+  }
+]

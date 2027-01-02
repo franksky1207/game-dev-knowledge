@@ -550,5 +550,123 @@
     "sum_separate": 6,
     "union": 4
   },
-  "proved_equivalent_variant": "equivalent-deduplicate"
+  "proved_equivalent_variant": "equivalent-deduplicate",
+  "restricted_exhaustive": {
+    "signed": {
+      "cases": 3616,
+      "domain": [
+        -2,
+        2
+      ],
+      "max_input_spans": 3,
+      "violations": {
+        "baseline": {
+          "canonical": 0,
+          "length_only": 0
+        },
+        "zero": {
+          "canonical": 927,
+          "length_only": 0
+        },
+        "drop-negative": {
+          "canonical": 3031,
+          "length_only": 3031
+        },
+        "skip-sort": {
+          "canonical": 1063,
+          "length_only": 1063
+        },
+        "inclusive": {
+          "canonical": 3460,
+          "length_only": 3460
+        },
+        "no-touch": {
+          "canonical": 566,
+          "length_only": 0
+        },
+        "nested": {
+          "canonical": 322,
+          "length_only": 322
+        },
+        "empty": {
+          "canonical": 3460,
+          "length_only": 3460
+        },
+        "shift": {
+          "canonical": 3460,
+          "length_only": 0
+        },
+        "length-double": {
+          "canonical": 3460,
+          "length_only": 3460
+        },
+        "off-by-total": {
+          "canonical": 3460,
+          "length_only": 3460
+        },
+        "equivalent-deduplicate": {
+          "canonical": 0,
+          "length_only": 0
+        }
+      }
+    },
+    "nonnegative": {
+      "cases": 3616,
+      "domain": [
+        0,
+        4
+      ],
+      "max_input_spans": 3,
+      "violations": {
+        "baseline": {
+          "canonical": 0,
+          "length_only": 0
+        },
+        "zero": {
+          "canonical": 927,
+          "length_only": 0
+        },
+        "drop-negative": {
+          "canonical": 0,
+          "length_only": 0
+        },
+        "skip-sort": {
+          "canonical": 1063,
+          "length_only": 1063
+        },
+        "inclusive": {
+          "canonical": 3460,
+          "length_only": 3460
+        },
+        "no-touch": {
+          "canonical": 566,
+          "length_only": 0
+        },
+        "nested": {
+          "canonical": 322,
+          "length_only": 322
+        },
+        "empty": {
+          "canonical": 3460,
+          "length_only": 3460
+        },
+        "shift": {
+          "canonical": 3460,
+          "length_only": 0
+        },
+        "length-double": {
+          "canonical": 3460,
+          "length_only": 3460
+        },
+        "off-by-total": {
+          "canonical": 3460,
+          "length_only": 3460
+        },
+        "equivalent-deduplicate": {
+          "canonical": 0,
+          "length_only": 0
+        }
+      }
+    }
+  }
 }

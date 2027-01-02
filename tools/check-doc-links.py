@@ -13,7 +13,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 # Markdown used in the knowledge base: inline links/images and reference definitions.
-INLINE = re.compile(r'!?\[[^\]\n]*\]\((<[^>\n]+>|[^)\n]+)\)')
+INLINE = re.compile(r'!?\[[^\]\n]*\]\((<[^>\n]+>|(?:[^()\n]|\([^()\n]*\))+)\)')
 REFERENCE = re.compile(r'^\s{0,3}\[[^\]\n]+\]:\s*(<[^>\n]+>|\S+)', re.M)
 HEADING = re.compile(r'^#{1,6}\s+(.+?)\s*#*$', re.M)
 EXPLICIT = re.compile(r'<a\s+(?:[^>]*?\s+)?(?:name|id)\s*=\s*["\']([^"\']+)["\']', re.I)
@@ -40,12 +40,18 @@ def markdown_lines(text: str) -> str:
 def anchors(text: str) -> set[str]:
     result = set(EXPLICIT.findall(text))
     seen: Counter[str] = Counter()
+    emitted: set[str] = set()
     for value in HEADING.findall(text):
         title = re.sub(r'<[^>]+>', '', value).strip().lower()
         title = re.sub(r'[^\w\s-]', '', title).replace(' ', '-')
         n = seen[title]
-        seen[title] += 1
-        result.add(title if n == 0 else f'{title}-{n}')
+        candidate = title if n == 0 else f'{title}-{n}'
+        while candidate in emitted:
+            n += 1
+            candidate = f'{title}-{n}'
+        seen[title] = n + 1
+        emitted.add(candidate)
+        result.add(candidate)
     return result
 
 

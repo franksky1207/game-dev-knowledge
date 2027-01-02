@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "current-target",
+    "text": "舊場景已完成新場景已完成",
+    "trace": [
+      "publish 舊場景已完成",
+      "publish 新場景已完成"
+    ],
+    "focus": "memo"
+  },
+  {
+    "mode": "owner-fence",
+    "text": "新場景已完成",
+    "trace": [
+      "discard 舊場景已完成",
+      "publish 新場景已完成"
+    ],
+    "focus": "memo"
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "two_same_summaries": [
+    {
+      "n": [
+        2,
+        14
+      ],
+      "means": [
+        50,
+        80
+      ],
+      "equal_class_mean": 65,
+      "student_weighted_mean": 76.25,
+      "class_mean_z": [
+        -1.0,
+        1.0
+      ],
+      "student_z_of_class_mean": [
+        -1.8634486697738388,
+        0.26620695282483414
+      ],
+      "within_variance": 100.0,
+      "between_variance": 98.4375,
+      "total_variance": 198.4375
+    },
+    {
+      "n": [
+        2,
+        14
+      ],
+      "means": [
+        50,
+        80
+      ],
+      "equal_class_mean": 65,
+      "student_weighted_mean": 76.25,
+      "class_mean_z": [
+        -1.0,
+        1.0
+      ],
+      "student_z_of_class_mean": [
+        -2.632414105460476,
+        0.37605915792292516
+      ],
+      "within_variance": 1.0,
+      "between_variance": 98.4375,
+      "total_variance": 99.4375
+    }
+  ],
+  "class_temporal": [
+    {
+      "means": [
+        40,
+        50,
+        60
+      ],
+      "z": [
+        -1.224744871391589,
+        0.0,
+        1.224744871391589
+      ]
+    },
+    {
+      "means": [
+        60,
+        80,
+        100
+      ],
+      "z": [
+        -1.224744871391589,
+        0.0,
+        1.224744871391589
+      ]
+    },
+    {
+      "means": [
+        45,
+        80,
+        80
+      ],
+      "z": [
+        -1.4142135623730947,
+        0.7071067811865478,
+        0.7071067811865478
+      ]
+    }
+  ],
+  "equal_means_z": null
+}

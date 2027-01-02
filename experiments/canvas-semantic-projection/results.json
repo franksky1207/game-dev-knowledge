@@ -38,6 +38,9 @@
       "controls": [],
       "modal": true
     },
+    "restoredAX": null,
+    "restoredTab": null,
+    "restoredClick": null,
     "final": {
       "calls": [
         "a"
@@ -100,10 +103,47 @@
       ],
       "modal": true
     },
+    "restoredAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "restoredTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
+    "restoredClick": {
+      "calls": [
+        "a",
+        "a",
+        "b",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
     "final": {
       "calls": [
         "a",
         "a",
+        "b",
         "b"
       ],
       "focus": "before",
@@ -165,10 +205,47 @@
       ],
       "modal": true
     },
+    "restoredAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "restoredTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
+    "restoredClick": {
+      "calls": [
+        "a",
+        "a",
+        "b",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
     "final": {
       "calls": [
         "a",
         "a",
+        "b",
         "b"
       ],
       "focus": "before",
@@ -231,10 +308,47 @@
       ],
       "modal": true
     },
+    "restoredAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "restoredTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
+    "restoredClick": {
+      "calls": [
+        "a",
+        "a",
+        "b",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
     "final": {
       "calls": [
         "a",
         "a",
+        "b",
         "b"
       ],
       "focus": "before",
@@ -294,10 +408,47 @@
       "controls": [],
       "modal": true
     },
+    "restoredAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "restoredTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
+    "restoredClick": {
+      "calls": [
+        "a",
+        "a",
+        "b",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
     "final": {
       "calls": [
         "a",
         "a",
+        "b",
         "b"
       ],
       "focus": "before",
@@ -349,6 +500,9 @@
       "controls": [],
       "modal": true
     },
+    "restoredAX": null,
+    "restoredTab": null,
+    "restoredClick": null,
     "final": {
       "calls": [
         "a"
@@ -411,10 +565,47 @@
       ],
       "modal": true
     },
+    "restoredAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "restoredTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
+    "restoredClick": {
+      "calls": [
+        "a",
+        "a",
+        "b",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
     "final": {
       "calls": [
         "a",
         "a",
+        "b",
         "b"
       ],
       "focus": "before",
@@ -476,10 +667,47 @@
       ],
       "modal": true
     },
+    "restoredAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "restoredTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
+    "restoredClick": {
+      "calls": [
+        "a",
+        "a",
+        "b",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
     "final": {
       "calls": [
         "a",
         "a",
+        "b",
         "b"
       ],
       "focus": "before",
@@ -542,10 +770,47 @@
       ],
       "modal": true
     },
+    "restoredAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "restoredTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
+    "restoredClick": {
+      "calls": [
+        "a",
+        "a",
+        "b",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
     "final": {
       "calls": [
         "a",
         "a",
+        "b",
         "b"
       ],
       "focus": "before",
@@ -605,17 +870,56 @@
       "controls": [],
       "modal": true
     },
+    "restoredAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "restoredTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
+    "restoredClick": {
+      "calls": [
+        "a",
+        "a",
+        "b",
+        "b"
+      ],
+      "focus": "target-b",
+      "canvasFocus": "b",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    },
     "final": {
       "calls": [
         "a",
         "a",
+        "b",
         "b"
       ],
       "focus": "before",
       "canvasFocus": "",
       "rev": 2,
       "status": "前往西側書房",
-      "controls": [],
+      "controls": [
+        "target-b"
+      ],
       "modal": false
     }
   }

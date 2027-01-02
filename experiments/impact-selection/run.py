@@ -94,4 +94,25 @@ for s in ('static','trace-positive','conservative','full'):
 assert totals['conservative']['missed']==0
 assert totals['static']['missed']>0
 assert totals['trace-positive']['missed']>0
-print(json.dumps({'baseline':original,'evidence':evidence,'cases':rows,'totals':totals},indent=2,ensure_ascii=False))
+# Second fixture: non-file context is a dependency too. No global OS env mutation.
+context_rows=[]
+with tempfile.TemporaryDirectory() as td:
+    root=Path(td); files={'desktop.txt':'wide','mobile.txt':'narrow'}
+    def render(data,variant):
+        for p,v in data.items():(root/p).write_text(v)
+        io=IO(root); result=io.read(variant+'.txt')
+        return result,io.evidence()
+    baseline,trace=render(files,'desktop')
+    for label,variant,patch in [('context-only','mobile',{}),
+                                ('active-edit','desktop',{'desktop.txt':'wide2'}),
+                                ('inactive-edit','desktop',{'mobile.txt':'narrow2'}),
+                                ('context-and-new-active','mobile',{'mobile.txt':'narrow2'})]:
+        actual,_=render(files|patch,variant)
+        changed=set(patch)
+        positive_only=bool(changed&set(trace['files']))
+        contextual=positive_only or variant!='desktop'
+        context_rows.append({'case':label,'actual_output':actual,'changed_observable':actual!=baseline,
+                             'positive_trace_selected':positive_only,'trace_plus_context_selected':contextual})
+assert sum(r['changed_observable'] and not r['positive_trace_selected'] for r in context_rows)==2
+assert not any(r['changed_observable'] and not r['trace_plus_context_selected'] for r in context_rows)
+print(json.dumps({'baseline':original,'evidence':evidence,'cases':rows,'totals':totals,'context_cases':context_rows},indent=2,ensure_ascii=False))

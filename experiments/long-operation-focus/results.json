@@ -1,0 +1,120 @@
+[
+  {
+    "mode": "replace-controls",
+    "start": {
+      "phase": "downloading",
+      "progress": 0,
+      "storedSnapshot": 0,
+      "preserved": true,
+      "gen": 1,
+      "focus": ""
+    },
+    "paused": {
+      "phase": "paused",
+      "progress": 0,
+      "storedSnapshot": 0,
+      "preserved": true,
+      "gen": 1,
+      "focus": ""
+    },
+    "resumed": {
+      "phase": "downloading",
+      "progress": 25,
+      "storedSnapshot": 0,
+      "preserved": true,
+      "gen": 2,
+      "focus": "memo"
+    },
+    "background": {
+      "phase": "ready",
+      "progress": 100,
+      "storedSnapshot": 0,
+      "preserved": true,
+      "gen": 2,
+      "focus": "memo"
+    },
+    "confirmation": {
+      "phase": "ready",
+      "progress": 100,
+      "storedSnapshot": 0,
+      "preserved": true,
+      "gen": 2,
+      "focus": "keep"
+    },
+    "keep": {
+      "phase": "ready",
+      "progress": 100,
+      "storedSnapshot": 0,
+      "preserved": true,
+      "gen": 2,
+      "focus": "clear"
+    },
+    "cleared": {
+      "phase": "required",
+      "progress": 0,
+      "storedSnapshot": 0,
+      "preserved": true,
+      "gen": 3,
+      "focus": ""
+    }
+  },
+  {
+    "mode": "contextual-focus",
+    "start": {
+      "phase": "downloading",
+      "progress": 0,
+      "storedSnapshot": 0,
+      "preserved": true,
+      "gen": 1,
+      "focus": "pause"
+    },
+    "paused": {
+      "phase": "paused",
+      "progress": 0,
+      "storedSnapshot": 0,
+      "preserved": true,
+      "gen": 1,
+      "focus": "primary"
+    },
+    "resumed": {
+      "phase": "downloading",
+      "progress": 25,
+      "storedSnapshot": 0,
+      "preserved": true,
+      "gen": 2,
+      "focus": "memo"
+    },
+    "background": {
+      "phase": "ready",
+      "progress": 100,
+      "storedSnapshot": 0,
+      "preserved": true,
+      "gen": 2,
+      "focus": "memo"
+    },
+    "confirmation": {
+      "phase": "ready",
+      "progress": 100,
+      "storedSnapshot": 0,
+      "preserved": true,
+      "gen": 2,
+      "focus": "keep"
+    },
+    "keep": {
+      "phase": "ready",
+      "progress": 100,
+      "storedSnapshot": 0,
+      "preserved": true,
+      "gen": 2,
+      "focus": "clear"
+    },
+    "cleared": {
+      "phase": "required",
+      "progress": 0,
+      "storedSnapshot": 0,
+      "preserved": true,
+      "gen": 3,
+      "focus": "primary"
+    }
+  }
+]

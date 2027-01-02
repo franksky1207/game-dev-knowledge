@@ -517,5 +517,66 @@
         }
       }
     }
+  ],
+  "setup_negative_controls": [
+    {
+      "scenario": "fresh-correct",
+      "actual_before": {
+        "balance": 10,
+        "receipts": {}
+      },
+      "setup_completion_witness": true,
+      "pre_state_readback": true,
+      "matched_response": true,
+      "trusted_fixture": true
+    },
+    {
+      "scenario": "missing-coincidence",
+      "actual_before": {
+        "balance": 10,
+        "receipts": {}
+      },
+      "setup_completion_witness": false,
+      "pre_state_readback": true,
+      "matched_response": true,
+      "trusted_fixture": false
+    },
+    {
+      "scenario": "missing-stale-receipt",
+      "actual_before": {
+        "balance": 10,
+        "receipts": {
+          "old-order": 5
+        }
+      },
+      "setup_completion_witness": false,
+      "pre_state_readback": false,
+      "matched_response": true,
+      "trusted_fixture": false
+    },
+    {
+      "scenario": "wrong-initial",
+      "actual_before": {
+        "balance": 100,
+        "receipts": {}
+      },
+      "setup_completion_witness": false,
+      "pre_state_readback": false,
+      "matched_response": false,
+      "trusted_fixture": false
+    },
+    {
+      "scenario": "callback-claims-ok-but-stale",
+      "actual_before": {
+        "balance": 10,
+        "receipts": {
+          "old-order": 5
+        }
+      },
+      "setup_completion_witness": true,
+      "pre_state_readback": false,
+      "matched_response": true,
+      "trusted_fixture": false
+    }
   ]
 }

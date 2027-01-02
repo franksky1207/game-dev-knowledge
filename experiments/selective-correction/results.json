@@ -1,0 +1,95 @@
+{
+  "scope": "synchronous stable identity and per-field revision policy fixture; no sync protocol, not production persists, all events synthetic",
+  "cases": [
+    {
+      "case": "nonoverlap",
+      "snapshotRollbackLostOtherEdit": true,
+      "selective": "applied",
+      "values": {
+        "a": {
+          "title": "old A",
+          "score": 7
+        },
+        "b": {
+          "title": "old B",
+          "score": 10
+        },
+        "c": {
+          "title": "old C",
+          "score": 9
+        }
+      }
+    },
+    {
+      "case": "reorder",
+      "selective": "applied",
+      "order": [
+        "c",
+        "b",
+        "a"
+      ],
+      "values": {
+        "a": {
+          "title": "old A",
+          "score": 7
+        },
+        "b": {
+          "title": "old B",
+          "score": 8
+        },
+        "c": {
+          "title": "old C",
+          "score": 9
+        }
+      }
+    },
+    {
+      "case": "ABA-value-same-but-new-revision",
+      "oldValueEqualityWouldPass": true,
+      "selective": "conflict"
+    },
+    {
+      "case": "two-field-group-atomic-conflict",
+      "selective": "conflict",
+      "allUnchanged": true,
+      "values": {
+        "a": {
+          "title": "corrected A",
+          "score": 7
+        },
+        "b": {
+          "title": "remote B",
+          "score": 8
+        },
+        "c": {
+          "title": "old C",
+          "score": 9
+        }
+      }
+    },
+    {
+      "case": "deleted-target-not-resurrected",
+      "selective": "conflict",
+      "exists": false
+    },
+    {
+      "case": "redo-current-receipt-and-stale-guard",
+      "redo": "applied",
+      "staleRedo": "conflict",
+      "values": {
+        "a": {
+          "title": "new A",
+          "score": 7
+        },
+        "b": {
+          "title": "old B",
+          "score": 8
+        },
+        "c": {
+          "title": "old C",
+          "score": 9
+        }
+      }
+    }
+  ]
+}

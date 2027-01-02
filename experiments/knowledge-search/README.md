@@ -61,3 +61,13 @@ PYTHONDONTWRITEBYTECODE=1 python3 experiments/knowledge-search/fts5-probe.py
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 experiments/knowledge-search/rank-fusion.py
 ```
+
+### 78 正文新增主題獨立檢索組：自然需求改寫仍有落差
+
+獨立工作者先設12個新主題的自然繁中情境查詢及2個無答案查詢，再執行固定快照（78正文407分段）既有工具；先驗標註留在[題組](holdout-jan3.json)，並保存[完整排序](holdout-jan3-results.json)及[正文指紋](holdout-jan3-corpus.json)。不是使用者真人查找或人工相關性完整標註。既有帶標題3倍權重的bigram章節法首筆8/12、前三9/12、Recall@5 .9167、MRR .7361；兩個無答案均有候選。所需正文存在但「下載檔案的SHA一致，怎樣知道清單本身不是被替換或舊版」沒有進前五；改寫成「清冊簽名可信 版本回退 metadata」才首筆命中。其餘三個近失題重新用「拖曳 取消提交 pointercapture 單點替代」、「資源封包 member hash Range 增量」、「正規化搜尋鍵 NFKC 身分 主鍵」，均首筆命中。這些二次查詢為觀察後人工／AI重寫，不能計入首輪測試結果或泛化成功率。以專業別名、英文原稱、問題索引以及必要上下文再查比盲目套相似度更有價值；沒有擬合權重或拒答閾值，沒有修改工具。
+
+固定重現：
+
+```sh
+python3 tools/search-knowledge.py --ref 88c82e247ec8fda5c9e8acdecb9ce5a25c62b346 --evaluate experiments/knowledge-search/holdout-jan3.json
+```

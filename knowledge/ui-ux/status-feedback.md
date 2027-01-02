@@ -24,3 +24,26 @@
 [程式、條件與原始資料](../../experiments/status-channel/README.md) 使用自製進度事件0–100、合法失敗與過期回呼。Chromium Accessibility.getFullAXTree 確認 progressbar 值31、status polite、alert assertive、備註輸入仍聚焦。每次更新通知共104次（首段101次），里程碑策略8次（首段5次）；兩者最終真實數值與錯誤一致，舊世代無寫入。僅比較 DOM通知寫入密度及最終 AX 語意；非發聲次數、真人可用性、端到端助讀器或裝置耗時實驗。實際驗收需在不同瀏覽器、語音輸出及真實 AT 觀察確切結果、打斷程度及能否查閱細節。
 
 關聯：[焦點連續性與事件所有權](interaction-continuity.md)｜[Game Feel回饋強度](../animation-game-feel/feedback-intensity.md)｜[資源版本一致性](../performance-resources/web-release-cache-consistency.md)。
+
+### 長時作業的控制權交接與儲存／進度真值
+
+下載、匯入、備份、離線同步等介面，先提供可理解的狀態機而非單一百分比。區分等待、下載/處理、暫停、驗證、完成、失敗、清除及更新；進入門禁必須依權威完成及有效版本，而不是進度條滿了或請求返回。必要且具真實恢復能力的操作才提供，失敗應交代可重用成果、恢復手段與是否仍能安全使用舊版本。資源驗證、版本鎖、實際刪除界線另見[資源版本及快取一致性](../performance-resources/web-release-cache-consistency.md)。
+
+- 可重用已驗證邏輯資源、實際下載本次網路量、已驗證檔案數、實際儲存使用、解碼記憶體、版本與完整性是不同量綱；內容去重、多版本保留、部分中斷及瀏覽器記錄開銷更不能混為同一 MB。只在真正量測時呈現實際儲存值；若掃描過昂貴，低頻快照可標「上次檢查」並註明時間，正在量測／未有讀值顯示未知，而非以0冒充真值。可用進度應即時根據權威已完成資料更新，不因調整測量頻率而失真。
+- 切換作業狀態時按鍵可能被隱藏或替換。使用鍵盤觸發開始後，若開始從 DOM 可互動集合移除，將焦點移至明確、可操作的暫停／進度；暫停後移至繼續；清除確認預設保留資料，取消後回到原清除入口，成功後返回合法起點。若背景工作完成時使用者正在編輯或讀其他區，不搶焦點，以狀態通知交流；避免未確認就將焦點放到破壞性按鈕。若可維持同一穩定控制 ID 且語意明確更佳，勿為每次 progress render 重建按鈕。
+- 清除下載的範圍、保留資料及下一步先描述，特別是會再次增加資料流量或影響其他正在使用的頁面。確認不是安全證明，底層仍須驗證操作權、版本及其他存活頁面隔離；過期世代的進度或錯誤回呼不可在清除、重新開始或其他工作接管後寫入新狀態。
+- 可及性驗收可在鍵盤使用者觸發、普通指標、背景更新、切換焦點、重試、取消、模態及跨頁資源使用時，對照真實 domain phase、progress、舊回呼及 focus。正式資源安全另外驗證實際資料（包括物理儲存、網路、版本與真孤立資料），不可用 UI 代理欄位代替。
+
+[小型隔離 Chromium 測試](../../experiments/long-operation-focus/README.md)：相同開始／暫停、背景完成、確認保留及清除流程。只是隱藏控制的方案使開始、暫停、確認清除後焦點都落 BODY；有條件焦點交接策略各落暫停／繼續／開始，背景完成兩者都保留備註輸入。取消確認都回清除入口。過期世代的合成進度99被拒，合法新作業25、確認完成100。僅焦點及狀態邏輯隔離測試，沒有真正下載／儲存，storedSnapshot=0為刻意示例不代表實際物理容量，更不表示任何正式產品有該缺陷。
+
+### 成熟通知器：React Aria 與延遲掛載的生命週期
+
+2027-01-03 透過唯讀 GitHub 檔案取得 [React Spectrum 5b5b089cd856dbf76a2b893fb75a588fb381838c LiveAnnouncer.tsx](https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/packages/react-aria/src/live-announcer/LiveAnnouncer.tsx)，檔案 blob SHA 90637487aa16f9448226f0df1b7f9d28e1fb4dde，Apache-2.0（檔案原始碼授權首段）。同一版本的 [焦點與事件研究](interaction-continuity.md) 已查授權。未安裝、執行或複製外部程式。
+
+- [L26–53](https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/packages/react-aria/src/live-announcer/LiveAnnouncer.tsx#L26-L53) 首次建立 global announcer 後會延遲100ms才加入訊息，註解指出 Safari 太快掛入時曾不穩定，測試模式則跳過等待。這是該框架的觀察與相容策略，非所有瀏覽器應強制等待100ms，也不應用延遲完成通知掩蓋其餘同步問題。
+- [L83–122](https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/packages/react-aria/src/live-announcer/LiveAnnouncer.tsx#L83-L122) 直接建獨立 visually-hidden DOM 根節點，polite/assertive 各一個 role=log，aria-relevant additions。隱藏視覺不能等同 display:none 或 aria-hidden（否則訊息可能不可及）。[L132–166](https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/packages/react-aria/src/live-announcer/LiveAnnouncer.tsx#L132-L166) 新增訊息子節點，支援文字與 aria-labelledby引用，逾時移除；清除一類／全部日誌採 replaceChildren（支援 Trusted Types 情境）。短生命通知與可重新讀取的持久狀態仍分開。
+- [L56–73](https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/packages/react-aria/src/live-announcer/LiveAnnouncer.tsx#L56-L73) 提供 clear/destroy。專案[歷史討論 #4915](https://github.com/adobe/react-spectrum/discussions/4915) 記錄獨立 DOM 通知器在測試間殘留；處理掛載、解除與測試隔離是必要設計，不將該歷史問題視為現版全部未修正。另 [#8328](https://github.com/adobe/react-spectrum/issues/8328) 記錄表單輸入有焦點時動態錯誤未必可靠發聲，正是必須分開驗證 DOM、AX 及實際 AT 的原因。
+
+由此衍生的**應用層**契約：若通知需要等待 DOM attach，在等待前捕獲業務 owner 或世代，離場、清除或重新建立後核對；僅確認目前有某個 announcer 已接到 DOM 不等於舊訊息仍合法。例如來源 A 提交通知、暫未掛入，來源切換 B，若晚回呼只依現用容器寫入，可能將 A 的完成誤報給 B。框架的全域通用公告有正當跨頁用途，不應把所有通知都綁死場景；有意義的跨場景事件需明確登記持續 owner，而非場景解除一律取消。
+
+[自製 Chromium 反例](../../experiments/announcement-owner/README.md)：延遲30ms後只確認目前容器已掛入，舊及新兩則都出現在同一新 log 中；capture owner＋世代核對只留下新公告，皆未移走原焦點。未執行 React Aria 本身，不將抽象反例稱作該固定版 bug；未做真人 AT 發聲。採用通用公告器前仍應依產品情境確定優先級、老化、已讀及世代隔離。

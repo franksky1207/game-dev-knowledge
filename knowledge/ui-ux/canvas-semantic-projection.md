@@ -35,6 +35,8 @@
 此處關鍵反例為 native dialog 正常限制 Tab，但 canvas fallback 在被測 Chromium AX tree 仍有背景按鈕，直接在 canvas 設 inert 亦未排除；等待100ms再讀仍一致。語意節點暫卸可消除 AX 投影，但須重建及焦點復原成本；同頁 DOM 本例維持較簡單的語意生命週期。無證據證明實際 AT 會聚焦該漏出按鈕，不能視為所有 Chromium 版本或跨平台缺陷。未以碰巧的瀏覽器差異直接制定所有產品介面架構；AX tree 不等同真人使用螢幕閱讀器。本實驗也未測完整遊戲時間限制、WebGL或多人玩法，不能宣稱複雜遊戲已可及。
 
 驗收仍需以真實裝置及輔助技術測進入、設定、遊玩、關閉、視窗切換、相機變換、旋轉、背景活動、遊戲內狀態、未知資訊與相同規則；按適用玩法比較聲音、語音、視覺及替代輸入，避免用全量文字列表淹沒遊戲美術及重要決策。
+
+獨立複核補強：初次測試只檢查 Esc 後焦點返回，尚不足以保證 close callback 已重接語意控制；已等待模態解除且合法書房控制存在，重讀其 AX 節點，再 Tab、Enter 執行同一合法 ID。修正後兩視口10案例全數重跑符合。這揭示語意恢復、DOM 元件聚焦及視窗關閉為不同觀察切點，不用單一焦點成功當作全部恢復。
 ### 成熟 Canvas 框架對照：PixiJS v8.14.0 的 DOM 代理
 
 2027-01-03 確實唯讀取得 [PixiJS v8.14.0 commit 4cfcbc08446c1cc2480f00124474e892dd6a4e4b](https://github.com/pixijs/pixijs/tree/4cfcbc08446c1cc2480f00124474e892dd6a4e4b) 的 [AccessibilitySystem.ts](https://github.com/pixijs/pixijs/blob/4cfcbc08446c1cc2480f00124474e892dd6a4e4b/src/accessibility/AccessibilitySystem.ts)，MIT 授權同 [既有渲染研究](../rendering-vfx/retained-rendering.md)，未安裝或執行框架。這不是自行實驗的 fallback DOM 路線，而是實際框架透過外部圖層與事件代理承接無障礙操作。

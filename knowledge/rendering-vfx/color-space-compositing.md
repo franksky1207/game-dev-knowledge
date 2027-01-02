@@ -30,11 +30,24 @@ RGBA8 是 UNORM 數值格式，framebuffer encoding 通常為 LINEAR；其內部
 
 黑白兩 texel 端點在 sRGB 與線性相同，測 midpoint 表面上看不出 input texture flag 錯誤，只有中灰揭露「未解碼顏色」或「把數值當顏色」的 bug。對 SRGB framebuffer、半透明中灰，shader 先解碼後乘 alpha（byte128）再 ONE blend 得93；encoded premultiply 後再解碼（byte64）得64；獨立預算 linear multiply 再 encode byte92 的正確預乘來源，ONE blend 得92。93 vs 92 的一碼差是此8-bit資料的量化／實作，未以精準相等作規範 oracle。
 
-Canvas2D 此環境預設上下文半透明白疊黑實測128，不能把 WebGL2 sRGB FBO 的 blend 結果外推瀏覽器所有呈現 API。CSS 用實際擷取101×40 screenshot，四條黑白漸層 midpoint x50：
+Canvas2D 此環境預設上下文半透明白疊黑實測128，不能把 WebGL2 sRGB FBO 的 blend 結果外推瀏覽器所有呈現 API。另一項真實 roundtrip 將同樣 RGB(123,37,209) 且 alpha byte 分別 0、1、5、128、255 的五像素以 putImageData 寫入再 getImageData 讀回：RGB 分別 (0,0,0)、(0,0,255)、(102,51,204)、(124,38,209)、(123,37,209)，alpha 仍相同。這符合 WHATWG Canvas2D 預乘及有限精度轉換可能有損的契約。不可用 display canvas 做需要保留透明像素 RGB 的素材邊緣提煉，或當作 packed data texture 的無損傳輸。若確實需要保留四通道數值，要直接保留／解碼原始資料 buffer，驗證上傳和 readback 的完整通道數據；展示 Canvas 可以另行衍生，不回寫數值權威。
+
+再驗證三種 upload 來源（RGBA8，單一像素 123,37,209,5，無 blending、無顏色轉換、直接 shader sample）：
+
+| 來源 | UNPACK_PREMULTIPLY false 的 RGBA | true 的 RGBA |
+|---|---|---|
+| typed bytes texImage2D | 123,37,209,5 | 2,0,4,5 |
+| ImageData | 123,37,209,5 | 2,1,4,5 |
+| ImageBitmap 建立 none | 123,37,209,5 | 123,37,209,5 |
+| ImageBitmap 建立 premultiply | 2,1,4,5 | 2,1,4,5 |
+
+八路皆實際 WebGL 無錯誤；typed 2D 也受 flag 影響，與 ImageData 量化差一碼。ImageBitmap 則如規範將自身建立時的選項作為權威，後續 WebGL flag 在此路徑不改變值；所以同一 texture metadata 不足以保證不同 asset loader/upload API 的數值一致。WebGL2 規範對 PBO upload 與 3D/array typed-data upload 的 true flag 另有 INVALID_OPERATION 限制；本輪再實際驗證 2D PBO offset upload 與 texImage3D typed array→2D texture array upload：true 均得到 GL_INVALID_OPERATION(1282)，false 均零錯誤。此為明確預期的錯誤反例，測試讀取並記錄後恢復旗標，非未處理執行錯誤。實作需對已預乘資料避免再次相乘、避免 state leak，在切回其他來源時重設必要旗標。CSS 用實際擷取101×40 screenshot，四條黑白漸層 midpoint x50：
 - 預設 legacy black→white：128
 - explicit in srgb：128
 - explicit in srgb-linear：188
 - explicit in oklab：99
+
+結合 mip 與透明色彩的實際失敗案例：兩相鄰 texel 分別 RGBA (128,64,0,128) 及 (0,128,255,64)。以 SRGB8_ALPHA8 upload、generateMipmap 後採明確 LOD1，再 ONE blend 至 sRGB FBO 黑底。正確參考先解碼線性色、各乘相應 alpha，再平均兩個貢獻後編碼；它給 RGB(66,56,99)。實際直接對 straight 資料產生 mip 後 shader 乘 alpha 得 (57,63,120)，顏色偏藍；預先乘在 encoded bytes 再交 sRGB shader 得 (44,32,44)，顯著變暗；先線性預乘、再編碼進 texture 得 (66,57,99)，與參考只差1碼。這是真合成與 mip 交互反例，證明修正 alpha blend factor 而不修正預乘時點或 transfer 仍會偏色。仍需圖集隔離以避免不同 cell 的來源被混入，不能以此修復跨格。
 
 CSS.supports 四者皆通過，實際 pixel results 驗證 interpolation space 差異；截圖不代表外部顯示設備物理測量。二者亦不可混同：CSS gradient 插值指定色彩空間，不必然改變後續 overlay alpha composition。可用漸層顏色設計原型的真畫面左右並排測，不靠色盤名稱判斷；blend contract 變更前用 screenshot 差異、透明細節、低亮度與高亮度、不同背景、低端設備及色彩 profile 實驗，維持既有產品藝術方向。不要要求所有美術重製，不把隔離數值當效能或人眼最優證明。
 
@@ -42,4 +55,5 @@ CSS.supports 四者皆通過，實際 pixel results 驗證 interpolation space �
 
 - [W3C CSS Color 4 CR Draft 2026-12-04](https://www.w3.org/TR/2026/CRD-css-color-4-20261204/) 色彩空間、transfer、色彩插值及 alpha；W3C 文件授權依頁尾。
 - [Khronos WebGL 2.0](https://registry.khronos.org/webgl/specs/latest/2.0/) 及 [固定2.0.0](https://registry.khronos.org/webgl/specs/2.0.0/)：framebuffer、紋理格式、readPixels、pixel upload 等；[OpenGL ES 3.2 spec](https://registry.khronos.org/OpenGL/specs/es/3.2/es_spec_3.2.pdf) §15.2 blending and conversion、framebuffer attachment color encoding；本實驗 WebGL2 OpenGL ES3.0 路徑，ES3.2 文件作概念交叉參照，實際行為以測試為準。規範著作權依原頁。
+- WHATWG [HTML Canvas](https://html.spec.whatwg.org/multipage/canvas.html)（living standard，2027-01-03查閱），pixel manipulation／premultiplied alpha；文件授權依站點。
 - W3C [Compositing and Blending Level 1 2024](https://www.w3.org/TR/2024/CRD-compositing-1-20240321/) source-over、預乘。未安裝或執行第三方專案。

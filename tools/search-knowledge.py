@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dependency-free exploratory lexical search (not a semantic answer engine)."""
-import argparse, collections, json, math, re, subprocess, unicodedata
+import argparse, collections, hashlib, json, math, re, subprocess, unicodedata
 from pathlib import Path
 
 CJK = r"\u3400-\u9fff\uf900-\ufaff\U00020000-\U0003134f"
@@ -115,18 +115,41 @@ def evaluate(pairs, queries):
         results[name]=dict(top1=sum(x["rr"]==1 for x in pos),hit3=sum(x["rr"]>=1/3 for x in pos),mrr=round(sum(x["rr"] for x in pos)/len(pos),4),recall5=round(sum(x["recall5"] for x in pos)/len(pos),4),neg_returned=sum(bool(x["results"]) for x in neg),rows=rows)
     return dict(files=len(docs),sections=len(sect),positive_queries=sum(bool(q["relevant"]) for q in queries),negative_queries=sum(not q["relevant"] for q in queries),variants=results)
 
+def evidence_excerpt(source, matched_line, query, max_lines):
+    """Return an exact source line window, not generated or normalized prose."""
+    lines=source.splitlines()
+    start=max(0, min(len(lines)-1, matched_line-1))
+    if not lines: return 0,0,[]
+    # Use the same fence-aware section boundaries as retrieval.
+    stop=next((c["line"]-1 for c in chunks("source",source) if c["line"]>matched_line),len(lines))
+    qt=set(tokens(query))
+    # Focus on lexical overlap. This scores raw lines, not answerability.
+    best=max(range(start,stop),key=lambda i:(len(qt & set(tokens(body_clean(lines[i])))), -i))
+    first=max(start,min(best-max_lines//2,stop-max_lines))
+    last=min(stop,first+max_lines)
+    return first+1,last,lines[first:last]
+
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument("query",nargs="?"); ap.add_argument("--repo",type=Path,default=Path.cwd()); ap.add_argument("--ref"); ap.add_argument("--evaluate",type=Path); ap.add_argument("--limit",type=int,default=5)
+    ap=argparse.ArgumentParser(); ap.add_argument("query",nargs="?"); ap.add_argument("--repo",type=Path,default=Path.cwd()); ap.add_argument("--ref"); ap.add_argument("--evaluate",type=Path); ap.add_argument("--limit",type=int,default=5); ap.add_argument("--evidence-lines",type=int,default=0,help="Show exact bounded source line windows for candidates (not a generated answer).")
     a=ap.parse_args()
     if not 1<=a.limit<=50: ap.error("limit must be 1..50")
+    if not 0<=a.evidence_lines<=20: ap.error("evidence-lines must be 0..20")
     pairs=corpus(a.repo,a.ref)
     if a.evaluate:
         print(json.dumps(evaluate(pairs,json.loads(a.evaluate.read_text(encoding="utf-8"))),ensure_ascii=False,indent=2))
     elif a.query:
+        sources=dict(pairs)
         for score,d in BM25([c for p,s in pairs for c in chunks(p,s)],title_weight=3).rank(a.query,a.limit):
             qt=set(tokens(a.query)); dt=set(tokens(body_clean(d["text"])+ " " + d["heading"]))
             coverage=len(qt&dt)/max(1,len(qt))
             print(f"{score:6.3f} overlap={coverage:.0%} knowledge/{d['path']}.md:{d['line']} {d['heading']}")
+            if a.evidence_lines:
+                source=sources[d['path']]
+                lo,hi,excerpt=evidence_excerpt(source,d['line'],a.query,a.evidence_lines)
+                # This is a decoded UTF-8 text fingerprint; not a git blob SHA.
+                digest=hashlib.sha256(source.encode("utf-8")).hexdigest()
+                print(f"  exact source window {lo}–{hi} / text SHA256 {digest}")
+                for i,line in enumerate(excerpt,lo):print(f"  {i:5d} | {line}")
         print("Lexical candidates only; verify cited sections and source evidence. A match does not establish an answer.")
     else: ap.error("supply a query or --evaluate")
 if __name__=="__main__": main()

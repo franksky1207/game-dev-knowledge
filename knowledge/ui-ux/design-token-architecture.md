@@ -51,3 +51,15 @@
 - 組合驗證：context 的設計值與實際 CSS／Canvas 繪製值一致；無 undefined、環、同名 collisions 或斷鏈；元件被移到 overlay/portal、巢狀 theme、切換資料／視窗後仍正確。
 - 逐步使用同一合法資料，桌機、手機、文字放大、輸入、主題、密度與重複操作的實際畫面和可讀性驗收。靜態配對的對比數字不能代替複雜美術背後的像素比較，見[場景主導介面](../art-direction/scene-led-interfaces.md)。
 - 同名 token 的含意若要變更，是設計與相容性改動，需遷移與實際驗證；不直接讓系統依每次研究或 AI 建議偷偷改寫既有正式視覺語言。
+
+### 系統高對比並非一般深色主題：可見焦點與非色彩線索
+
+2027-01-03 查閱 [CSS Color Adjustment Level 1 2025-12-16 CR](https://www.w3.org/TR/2025/CR-css-color-adjust-1-20251216/) 及 W3C [WCAG 2.2 1.4.11 非文字對比](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast)、[C40 雙色焦點](https://www.w3.org/WAI/WCAG22/Techniques/css/C40.html)、[2.4.13 焦點外觀](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance)（AAA等級），[文件授權](https://www.w3.org/copyright/document-license/)。Forced-colors 是系統使用者有限色盤偏好，與 dark mode、作者選擇高對比主題、單純隨藝術背景改變色彩不同。
+
+- Forced-colors 下瀏覽器會改用系統色，box-shadow、text-shadow 會被取消；純霓虹發光焦點、陰影邊界、背景色表示已選取可能消失。保留具語意可辨識的邊界、文字／圖形或標記、可見焦點圈，使用 @media (forced-colors:active) 的 CanvasText、ButtonText、Highlight 等系統色及適當線寬；不應在各情境都 outline:none 且只留下 shadow。真正的圖片、美術、視覺化不硬性套上有限色盤，可局部保留並給語意及必要辨識替代；forced-color-adjust:none 不應作為一般全站保護配色美感的捷徑。
+- 雙色焦點可適配多種實心背景；圖片、漸層、多色邊界後仍需檢查實際像素及焦點區域。色相差值不能單獨代表完成、危險、罕見、選取、禁止或正負等狀態；狀態文字／圖形／形狀及原生語意都須保留。高對比不表示要把普通美術改成工程用黑白外觀；以使用者偏好與各種遊戲資訊的用途做適當投影。
+- 驗收不只是 CSS 宣告存在：真頁面 Tab 焦點、系統強制色、深淺色、不同情境背景、長文字、瀏覽器實際渲染、焦點顏色與鄰近背景、以及非色彩線索能否辨識。
+
+[隔離 Chromium 實證](../../experiments/forced-colors/README.md)：深淺方案 × 普通／強制色，共四種設定，兩種焦點策略8張實圖。強制色下單 shadow 之 focus 已定位但 computed shadow=none、outline=none，目視確實失去焦點；採雙色焦點且強制色改用系統色 outline 的控制保留2px 外圈。只色塊的狀態變成不可辨識的原背景；明確文字與形狀仍可見。未驗真 Windows 系統所有自訂色盤、真人視力、每一像素對比、產品完整合規，僅能作設計代幣及狀態投影的反例證據。
+
+成熟實作對照：2027-01-03 唯讀 GitHub 實取 React Spectrum 固定 [5b5b089 ActionButton.tsx L108–224](https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/packages/%40react-spectrum/s2/src/ActionButton.tsx#L108-L224)，blob fb9021dbe7cfa43cebb9c5300e701471f6296751、Apache-2.0。普通設計代幣有 baseColor、深淺及 selected/disabled 等不同分支；此元件使用 forcedColorAdjust:none，但明確自行以 ButtonFace/ButtonText、Highlight/HighlightText、GrayText 對應強制色的各個狀態，icon currentColor，focus outline Highlight，而不是拒絕使用者色盤以保護美感。這是特定元件自負完整強制色映射責任，不是建議整站 opt-out；實查原碼但未執行框架，仍要測語意、所有狀態及實際可見邊界。

@@ -1,0 +1,45 @@
+{
+  "seed": 17,
+  "groups": {
+    "0": {
+      "n": 512,
+      "original_input_changed_sign": 154,
+      "binary_determinant_wrong": 73,
+      "both_errors": 65,
+      "arithmetic_error_restores_original_sign_accidentally": 59,
+      "naive_vs_original": 103
+    },
+    "4": {
+      "n": 512,
+      "original_input_changed_sign": 196,
+      "binary_determinant_wrong": 0,
+      "both_errors": 0,
+      "arithmetic_error_restores_original_sign_accidentally": 0,
+      "naive_vs_original": 196
+    },
+    "8": {
+      "n": 512,
+      "original_input_changed_sign": 240,
+      "binary_determinant_wrong": 0,
+      "both_errors": 0,
+      "arithmetic_error_restores_original_sign_accidentally": 0,
+      "naive_vs_original": 240
+    },
+    "12": {
+      "n": 512,
+      "original_input_changed_sign": 304,
+      "binary_determinant_wrong": 0,
+      "both_errors": 0,
+      "arithmetic_error_restores_original_sign_accidentally": 0,
+      "naive_vs_original": 304
+    },
+    "16": {
+      "n": 512,
+      "original_input_changed_sign": 327,
+      "binary_determinant_wrong": 0,
+      "both_errors": 0,
+      "arithmetic_error_restores_original_sign_accidentally": 0,
+      "naive_vs_original": 327
+    }
+  }
+}

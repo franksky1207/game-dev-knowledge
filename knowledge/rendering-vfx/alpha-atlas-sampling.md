@@ -15,7 +15,7 @@
 
 預乘資料應使用對應的 source ONE、destination ONE_MINUS_SRC_ALPHA 混合；straight data 在濾波後採 SRC_ALPHA 與 ONE_MINUS_SRC_ALPHA 混合時，要理解其邊界條件。如有獨立 alpha 合成，需分別配置 alpha blend factors；不能直接把顏色因子當所有 RGBA 通道的通用答案。GPU 運算與 CSS 的合成仍需明確色彩空間；本實驗固定未做 sRGB 線性化的 UNORM 顏色；非判定人眼亮度或色差的依據；[線性光與顯示編碼實證](color-space-compositing.md)另驗證 sRGB FBO、特定 texture upload、透明中灰及 CSS 漸層。
 
-WebGL 區分 context premultipliedAlpha（canvas 到頁面合成）及 UNPACK_PREMULTIPLY_ALPHA_WEBGL（特定 DOM 資料上傳）。ImageBitmap 的 unpack 選項須由建立時指定；typed uint8 資料需自行提供符合契約的值。不可把 context alpha 或單一 shader 旗標當整條管線保證。已預乘資料再次乘 alpha 會暗邊，未預乘資料以 ONE 因子混合則可能太亮、越界截斷。Godot 4.5 的 AtlasTexture filter_clip、以及 image importer Fix Alpha Border／Premult Alpha 代表不同層的處理，不是同一個修正開關。邊緣色彩延伸可改善簡單純色輪廓，但不能通用修正混色半透明、所有縮圖、所有濾波器及錯誤 blend。原素材應保留；繪製衍生圖可依資源契約轉換，避免反覆有損重編。
+WebGL 區分 context premultipliedAlpha（canvas 到頁面合成）及 UNPACK_PREMULTIPLY_ALPHA_WEBGL（特定 DOM 資料上傳）。ImageBitmap 的 unpack 選項須由建立時指定；typed uint8 資料須明確控制 unpack flag 與自身是否已預乘，WebGL2 2D typed byte upload 也會受該 flag 影響（[色彩實驗](color-space-compositing.md)實測）。WebGL2 3D/array 或 PBO 對這類 flag 另有限制。不可把 context alpha 或單一 shader 旗標當整條管線保證。已預乘資料再次乘 alpha 會暗邊，未預乘資料以 ONE 因子混合則可能太亮、越界截斷。Godot 4.5 的 AtlasTexture filter_clip、以及 image importer Fix Alpha Border／Premult Alpha 代表不同層的處理，不是同一個修正開關。邊緣色彩延伸可改善簡單純色輪廓，但不能通用修正混色半透明、所有縮圖、所有濾波器及錯誤 blend。原素材應保留；繪製衍生圖可依資源契約轉換，避免反覆有損重編。
 
 ## 圖集的範圍、降採樣及成本
 
@@ -42,6 +42,24 @@ WebGL 區分 context premultipliedAlpha（canvas 到頁面合成）及 UNPACK_PR
 | .46 | 0 | 46 | 87 | 107 | 128 |
 
 即使 level 0 UV 在自身紅區完全合法，距離邊界越近、LOD 越粗，藍通道越顯著。最粗層全圖平均，即中心也無法避免。將同樣紅藍資料改置於二個 8×16 的 WebGL2 texture-array layer，生成 mip 同樣指定 LOD0–4，以相對紅區座標 .5、.75、.92 取第0層，15 個輸出均為紅(255,0,0)，沒有藍通道污染。這是適用於尺寸相同素材的獨立層方案實證，未證明實際記憶體或效能一定優於 atlas；同樣尺寸下因每層 mip 的最低 1×1 存在，理論 texel 總數會略異，實際 GPU allocation 依硬體與格式。這是實際像素因果反例，不是自動 mip 選擇、真正動畫、實際材質壓縮或不同 GPU 結果。尤其白底截斷可能遮掩未預乘誤用（黑底才顯著），因此驗收至少要用亮、暗、彩色背景，縮小／放大、動畫切格、次像素位移與多種 DPR 檢查。真正 mip/壓縮素材、實際 GPU、真機長時間成本另驗。效能與格式選擇參照[紋理表示與資源預算](../performance-resources/texture-representation-budgets.md)；可在素材建置驗收附四尺寸及雙底縮覽和邊界代表圖，不用單一 PNG/PSNR 指標認定真實呈現。
+
+## 實際成熟 renderer 的責任分離
+
+固定 PixiJS v8.14.0 [4cfcbc0](https://github.com/pixijs/pixijs/tree/4cfcbc08446c1cc2480f00124474e892dd6a4e4b)，[MIT](https://github.com/pixijs/pixijs/blob/4cfcbc08446c1cc2480f00124474e892dd6a4e4b/LICENSE)（與既有[保留式渲染](retained-rendering.md)同版）。此次由固定 commit 的 GitHub 原碼頁實讀，未安裝／執行框架：
+
+- [TextureSource.ts](https://github.com/pixijs/pixijs/blob/4cfcbc08446c1cc2480f00124474e892dd6a4e4b/src/rendering/renderers/shared/texture/sources/TextureSource.ts) 分離 format、resolution、alphaMode、mipLevelCount、autoGenerateMipmaps 等欄位，預設上傳預乘、單 mip、不自動產生；該版文件不鼓勵反覆更新的 RenderTexture 無條件產生 mip。
+- [GlTextureSystem.ts](https://github.com/pixijs/pixijs/blob/4cfcbc08446c1cc2480f00124474e892dd6a4e4b/src/rendering/renderers/gl/texture/GlTextureSystem.ts) 上傳 path 依 alphaMode 選擇 WebGL unpack premultiply，依 uploadMethodId 分流，只有允許且多層 mip 時產生整張底層 texture mipmap。這說明預乘 metadata 與實際 bytes、圖集 UV 和獨立層必須相容；不是宣稱該旗標對所有 DOM、ImageBitmap、壓縮或 typed byte 一律生效。
+- [getAdjustedBlendModeBlend.ts](https://github.com/pixijs/pixijs/blob/4cfcbc08446c1cc2480f00124474e892dd6a4e4b/src/rendering/renderers/shared/state/getAdjustedBlendModeBlend.ts)、[mapWebGLBlendModesToPixi.ts](https://github.com/pixijs/pixijs/blob/4cfcbc08446c1cc2480f00124474e892dd6a4e4b/src/rendering/renderers/gl/state/mapWebGLBlendModesToPixi.ts) 對 no-premultiply-alpha 資料選非預乘對應模式，正常 PMA 用 ONE，NPM 的 RGB 使用 SRC_ALPHA 且 alpha factors 獨立。[Batcher.ts](https://github.com/pixijs/pixijs/blob/4cfcbc08446c1cc2480f00124474e892dd6a4e4b/src/rendering/batcher/shared/Batcher.ts) 遇調整後 blend mode 或 topology 變換則結束原 batch，即使紋理可重用也不能合成同一狀態。由此可推得混用資源契約可能降低相容批次，不是量測 draw call 或效能結論。
+
+| 現況症狀 | 最小驗收及改善方向 |
+|---|---|
+| 固定位置亮暗底的輪廓顏色不對 | 取樣、alpha、顏色空間先隔離；不直接重製圖片。檢查透明像素與半透明中灰，確認合成前的資料契約。 |
+| 只在縮放或某些格線出現鄰接顏色 | 固定 UV 掃描本格中心／邊緣和代表 LOD，確認鄰格是否被濾入；依需求使用 guard、獨立 mip、限制 LOD 或在平台支援時 layer array。 |
+| 只有運動中附掛件抖動或精細邊緣跳動 | 保留同一份圖集與混合模式，固定畫面速度比較 fractional 與共同父/獨立取整。見[像素相位](pixel-phase-stability.md)。縮放位置及實際 backing size 均固定後才追查 mip / shader。 |
+| 縮放造成尖角鈍化或極細線失去厚度 | 查看是否缺少原分辨率／適合形狀表示；[距離場](distance-field-shapes.md)能改善部分放大，不可當所有尺寸和圖種的唯一方案。 |
+| 低端裝置高畫質成本過大 | 先維持色彩、alpha、實際玩法幾何和原始素材；針對衍生圖及非必要裝飾選擇性改 sampling/LOD、比較真實畫面及記憶體、GPU/CPU，而不是全域禁止濾波或把素材全降尺寸。 |
+
+最小應用資料契約只需要能表達色彩／資料用途、顏色 transfer、alpha 形式與上傳轉換、邊界及 mip policy、sprite frame/guard、投影倍率/渲染取整策略（非 collision state）。先保留既有美術並用小樣本定位哪一段真正失敗；無 mip、無縮放且無跨界的固定圖像不必為通用框架而全量重編。不同 backend/版本或 package metadata 不等於實際 bytes 經過正確處理，應以 runtime 像素和實際資源量對照。
 
 ## 來源（規範／官方文件，未安裝外部套件）
 

@@ -1,0 +1,29 @@
+{
+  "browser": "151.0.7922.34",
+  "viewport": [
+    390,
+    844
+  ],
+  "independent": {
+    "notice": "已復原，其他項目的變更保留",
+    "a": "a\told A\t7",
+    "b": "b\told B\t10",
+    "order": [
+      "c",
+      "b",
+      "a"
+    ]
+  },
+  "conflict": {
+    "notice": "未復原，其他作者已修改 B 名稱；所有資料保持不變",
+    "before": [
+      "a\tcorrected A\t7",
+      "b\tremote B\t10"
+    ],
+    "after": [
+      "a\tcorrected A\t7",
+      "b\tremote B\t10"
+    ]
+  },
+  "errors": []
+}

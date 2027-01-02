@@ -1,0 +1,11 @@
+{
+  "sympy": "1.14.0",
+  "cases": 311,
+  "boundary_cases": 197,
+  "root_count": {
+    "1": 161,
+    "0": 139,
+    "2": 11
+  },
+  "mismatch": 0
+}

@@ -1,0 +1,1191 @@
+{
+  "files": 78,
+  "sections": 407,
+  "positive_queries": 12,
+  "negative_queries": 2,
+  "variants": {
+    "literal_file": {
+      "top1": 0,
+      "hit3": 0,
+      "mrr": 0.0,
+      "recall5": 0.0,
+      "neg_returned": 0,
+      "rows": [
+        {
+          "query": "手指把卡片拖錯欄時怎樣避免已經執行？能否用點兩下完成移動",
+          "kind": "自然改寫",
+          "relevant": [
+            "ui-ux/interaction-continuity"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "網頁進度每秒刷新一百次，讀屏軟體不要每次都通知",
+          "kind": "自然改寫",
+          "relevant": [
+            "ui-ux/status-feedback"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "動畫還沒完就開啟減少動態偏好，結束事件沒發出如何清理",
+          "kind": "自然改寫",
+          "relevant": [
+            "animation-game-feel/interruptible-motion"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "瀏覽器舊的資源版本和新版本只有九個檔案不同，要不要把小檔案封成一包",
+          "kind": "情境",
+          "relevant": [
+            "performance-resources/resource-pack-transport"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "下載檔案的SHA一致，怎樣知道清單本身不是被替換或舊版",
+          "kind": "情境",
+          "relevant": [
+            "security-privacy/release-trust-boundary"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "網站資料毀損時，從另一個瀏覽器的下載備份真的還原存檔",
+          "kind": "情境",
+          "relevant": [
+            "data-reliability/web-origin-recovery"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "浮點算很接近共線三點及圓相切，如何知道交點是真的",
+          "kind": "自然改寫",
+          "relevant": [
+            "mathematical-methods/robust-geometric-construction"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "函數一條線畫過本來沒有定義的點，怎麼避免連錯",
+          "kind": "自然改寫",
+          "relevant": [
+            "education-learning/math-visual-interaction",
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "圖片透明背景的邊緣變黑，縮小時旁邊圖塊的顏色跑進來",
+          "kind": "情境",
+          "relevant": [
+            "rendering-vfx/alpha-atlas-sampling"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "測試全部通過，卻可能用永遠回傳空集合的錯誤程式騙過測試",
+          "kind": "情境",
+          "relevant": [
+            "ai-engineering/oracle-quality"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "測試依賴曾讀過哪些檔案，新增原本不存在的檔案會漏掉嗎",
+          "kind": "情境",
+          "relevant": [
+            "ai-engineering/changed-impact-testing"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "將平方上標和普通數字統一轉成搜尋格式，原資料是否可能因此被覆蓋",
+          "kind": "跨領域",
+          "relevant": [
+            "security-privacy/text-identity-normalization"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "製作真空管擴大機的高壓變壓器繞線",
+          "kind": "無答案",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "台灣房屋稅申報期限與自住稅率最新規定",
+          "kind": "無答案",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "bigram_file": {
+      "top1": 8,
+      "hit3": 8,
+      "mrr": 0.7167,
+      "recall5": 0.875,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "手指把卡片拖錯欄時怎樣避免已經執行？能否用點兩下完成移動",
+          "kind": "自然改寫",
+          "relevant": [
+            "ui-ux/interaction-continuity"
+          ],
+          "results": [
+            "document-publishing/assessment-print-layout",
+            "art-direction/scene-led-interfaces",
+            "ui-ux/adaptive-pane-architecture",
+            "ai-engineering/model-based-regression",
+            "ui-ux/interaction-continuity"
+          ],
+          "first_section": 1,
+          "rank1_score": 10.2545,
+          "rr": 0.2,
+          "recall5": 1.0
+        },
+        {
+          "query": "網頁進度每秒刷新一百次，讀屏軟體不要每次都通知",
+          "kind": "自然改寫",
+          "relevant": [
+            "ui-ux/status-feedback"
+          ],
+          "results": [
+            "ui-ux/status-feedback",
+            "ai-engineering/changed-impact-testing",
+            "animation-game-feel/simulation-presentation-time",
+            "game-systems/deterministic-time",
+            "mathematical-methods/agent-based-simulation"
+          ],
+          "first_section": 1,
+          "rank1_score": 10.0279,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "動畫還沒完就開啟減少動態偏好，結束事件沒發出如何清理",
+          "kind": "自然改寫",
+          "relevant": [
+            "animation-game-feel/interruptible-motion"
+          ],
+          "results": [
+            "animation-game-feel/interruptible-motion",
+            "rendering-vfx/procedural-effects",
+            "performance-resources/procedural-vfx-ui",
+            "ui-ux/taste-design-method",
+            "performance-resources/web-release-cache-consistency"
+          ],
+          "first_section": 1,
+          "rank1_score": 25.3827,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "瀏覽器舊的資源版本和新版本只有九個檔案不同，要不要把小檔案封成一包",
+          "kind": "情境",
+          "relevant": [
+            "performance-resources/resource-pack-transport"
+          ],
+          "results": [
+            "performance-resources/web-release-cache-consistency",
+            "ai-engineering/artifact-provenance",
+            "ai-engineering/consumer-contract-versions",
+            "security-privacy/release-trust-boundary",
+            "performance-resources/resource-pack-transport"
+          ],
+          "first_section": 1,
+          "rank1_score": 18.0097,
+          "rr": 0.2,
+          "recall5": 1.0
+        },
+        {
+          "query": "下載檔案的SHA一致，怎樣知道清單本身不是被替換或舊版",
+          "kind": "情境",
+          "relevant": [
+            "security-privacy/release-trust-boundary"
+          ],
+          "results": [
+            "ui-ux/status-feedback",
+            "performance-resources/web-release-cache-consistency",
+            "data-reliability/schema-evolution-and-migration",
+            "ai-engineering/model-based-regression",
+            "data-reliability/web-origin-recovery"
+          ],
+          "first_section": 1,
+          "rank1_score": 14.4512,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "網站資料毀損時，從另一個瀏覽器的下載備份真的還原存檔",
+          "kind": "情境",
+          "relevant": [
+            "data-reliability/web-origin-recovery"
+          ],
+          "results": [
+            "data-reliability/web-origin-recovery",
+            "security-privacy/bounded-import-and-data-minimization",
+            "performance-resources/web-release-cache-consistency",
+            "data-reliability/schema-evolution-and-migration",
+            "data-reliability/atomic-command-persistence"
+          ],
+          "first_section": 1,
+          "rank1_score": 19.9741,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "浮點算很接近共線三點及圓相切，如何知道交點是真的",
+          "kind": "自然改寫",
+          "relevant": [
+            "mathematical-methods/robust-geometric-construction"
+          ],
+          "results": [
+            "mathematical-methods/robust-geometric-construction",
+            "education-learning/math-visual-interaction",
+            "player-experience/experience-evidence",
+            "mathematical-methods/symbolic-equivalence",
+            "data-reliability/web-origin-recovery"
+          ],
+          "first_section": 1,
+          "rank1_score": 34.1934,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "函數一條線畫過本來沒有定義的點，怎麼避免連錯",
+          "kind": "自然改寫",
+          "relevant": [
+            "education-learning/math-visual-interaction",
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "results": [
+            "education-learning/math-visual-interaction",
+            "mathematical-methods/robust-geometric-construction",
+            "player-experience/exploration-wayfinding",
+            "education-learning/constrained-assembly",
+            "ui-ux/cjk-typography"
+          ],
+          "first_section": 1,
+          "rank1_score": 13.4217,
+          "rr": 1.0,
+          "recall5": 0.5
+        },
+        {
+          "query": "圖片透明背景的邊緣變黑，縮小時旁邊圖塊的顏色跑進來",
+          "kind": "情境",
+          "relevant": [
+            "rendering-vfx/alpha-atlas-sampling"
+          ],
+          "results": [
+            "rendering-vfx/alpha-atlas-sampling",
+            "rendering-vfx/panorama-framing",
+            "rendering-vfx/distance-field-shapes",
+            "art-direction/perceptual-palette",
+            "art-direction/scene-led-interfaces"
+          ],
+          "first_section": 1,
+          "rank1_score": 18.8873,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "測試全部通過，卻可能用永遠回傳空集合的錯誤程式騙過測試",
+          "kind": "情境",
+          "relevant": [
+            "ai-engineering/oracle-quality"
+          ],
+          "results": [
+            "ai-engineering/oracle-quality",
+            "mathematical-methods/symbolic-equivalence",
+            "education-learning/constrained-assembly",
+            "ai-engineering/agent-task-evidence",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 1,
+          "rank1_score": 26.2494,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "測試依賴曾讀過哪些檔案，新增原本不存在的檔案會漏掉嗎",
+          "kind": "情境",
+          "relevant": [
+            "ai-engineering/changed-impact-testing"
+          ],
+          "results": [
+            "ai-engineering/changed-impact-testing",
+            "security-privacy/bounded-import-and-data-minimization",
+            "data-visualization/simultaneous-comparison",
+            "game-systems/content-composition-contracts",
+            "data-reliability/schema-evolution-and-migration"
+          ],
+          "first_section": 1,
+          "rank1_score": 25.6365,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "將平方上標和普通數字統一轉成搜尋格式，原資料是否可能因此被覆蓋",
+          "kind": "跨領域",
+          "relevant": [
+            "security-privacy/text-identity-normalization"
+          ],
+          "results": [
+            "data-reliability/schema-evolution-and-migration",
+            "mathematical-methods/symbolic-equivalence",
+            "data-reliability/web-origin-recovery",
+            "ui-ux/action-discovery-and-reversibility",
+            "security-privacy/text-identity-normalization"
+          ],
+          "first_section": 1,
+          "rank1_score": 15.631,
+          "rr": 0.2,
+          "recall5": 1.0
+        },
+        {
+          "query": "製作真空管擴大機的高壓變壓器繞線",
+          "kind": "無答案",
+          "relevant": [],
+          "results": [
+            "game-systems/procedural-content-diversity",
+            "game-systems/meaningful-progression",
+            "ui-ux/first-time-experience",
+            "game-systems/resource-network-solving",
+            "ai-engineering/changed-impact-testing"
+          ],
+          "first_section": 1,
+          "rank1_score": 6.7186,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "台灣房屋稅申報期限與自住稅率最新規定",
+          "kind": "無答案",
+          "relevant": [],
+          "results": [
+            "performance-resources/web-release-cache-consistency",
+            "game-systems/resource-network-solving",
+            "ui-ux/cjk-typography",
+            "security-privacy/release-trust-boundary",
+            "game-systems/meaningful-progression"
+          ],
+          "first_section": 1,
+          "rank1_score": 7.6443,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "bigram_section": {
+      "top1": 8,
+      "hit3": 8,
+      "mrr": 0.7083,
+      "recall5": 0.8333,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "手指把卡片拖錯欄時怎樣避免已經執行？能否用點兩下完成移動",
+          "kind": "自然改寫",
+          "relevant": [
+            "ui-ux/interaction-continuity"
+          ],
+          "results": [
+            "document-publishing/assessment-print-layout",
+            "ai-engineering/model-based-regression",
+            "data-reliability/schema-evolution-and-migration",
+            "ui-ux/interaction-continuity",
+            "player-experience/exploration-wayfinding"
+          ],
+          "first_section": 27,
+          "rank1_score": 11.616,
+          "rr": 0.25,
+          "recall5": 1.0
+        },
+        {
+          "query": "網頁進度每秒刷新一百次，讀屏軟體不要每次都通知",
+          "kind": "自然改寫",
+          "relevant": [
+            "ui-ux/status-feedback"
+          ],
+          "results": [
+            "ui-ux/status-feedback",
+            "rendering-vfx/panorama-framing",
+            "ai-engineering/changed-impact-testing",
+            "game-systems/deterministic-time",
+            "ui-ux/interaction-continuity"
+          ],
+          "first_section": 22,
+          "rank1_score": 12.994,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "動畫還沒完就開啟減少動態偏好，結束事件沒發出如何清理",
+          "kind": "自然改寫",
+          "relevant": [
+            "animation-game-feel/interruptible-motion"
+          ],
+          "results": [
+            "animation-game-feel/interruptible-motion",
+            "rendering-vfx/procedural-effects",
+            "ui-ux/taste-design-method",
+            "ui-ux/interaction-continuity",
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "first_section": 55,
+          "rank1_score": 36.6624,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "瀏覽器舊的資源版本和新版本只有九個檔案不同，要不要把小檔案封成一包",
+          "kind": "情境",
+          "relevant": [
+            "performance-resources/resource-pack-transport"
+          ],
+          "results": [
+            "performance-resources/web-release-cache-consistency",
+            "ai-engineering/artifact-provenance",
+            "security-privacy/release-trust-boundary",
+            "ai-engineering/consumer-contract-versions",
+            "ui-ux/status-feedback"
+          ],
+          "first_section": 42,
+          "rank1_score": 18.8242,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "下載檔案的SHA一致，怎樣知道清單本身不是被替換或舊版",
+          "kind": "情境",
+          "relevant": [
+            "security-privacy/release-trust-boundary"
+          ],
+          "results": [
+            "data-reliability/web-origin-recovery",
+            "performance-resources/web-release-cache-consistency",
+            "data-reliability/schema-evolution-and-migration",
+            "performance-resources/asset-readiness-prefetch",
+            "ui-ux/interaction-continuity"
+          ],
+          "first_section": 15,
+          "rank1_score": 15.3874,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "網站資料毀損時，從另一個瀏覽器的下載備份真的還原存檔",
+          "kind": "情境",
+          "relevant": [
+            "data-reliability/web-origin-recovery"
+          ],
+          "results": [
+            "data-reliability/web-origin-recovery",
+            "performance-resources/web-release-cache-consistency",
+            "security-privacy/bounded-import-and-data-minimization",
+            "data-reliability/atomic-command-persistence",
+            "data-reliability/schema-evolution-and-migration"
+          ],
+          "first_section": 1,
+          "rank1_score": 23.2478,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "浮點算很接近共線三點及圓相切，如何知道交點是真的",
+          "kind": "自然改寫",
+          "relevant": [
+            "mathematical-methods/robust-geometric-construction"
+          ],
+          "results": [
+            "mathematical-methods/robust-geometric-construction",
+            "education-learning/math-visual-interaction",
+            "art-direction/procedural-visual-language",
+            "player-experience/experience-evidence",
+            "player-experience/exploration-wayfinding"
+          ],
+          "first_section": 19,
+          "rank1_score": 33.1937,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "函數一條線畫過本來沒有定義的點，怎麼避免連錯",
+          "kind": "自然改寫",
+          "relevant": [
+            "education-learning/math-visual-interaction",
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "results": [
+            "education-learning/math-visual-interaction",
+            "ui-ux/cjk-typography",
+            "player-experience/exploration-wayfinding",
+            "game-systems/deterministic-time",
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "first_section": 73,
+          "rank1_score": 18.7333,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "圖片透明背景的邊緣變黑，縮小時旁邊圖塊的顏色跑進來",
+          "kind": "情境",
+          "relevant": [
+            "rendering-vfx/alpha-atlas-sampling"
+          ],
+          "results": [
+            "rendering-vfx/alpha-atlas-sampling",
+            "rendering-vfx/panorama-framing",
+            "art-direction/perceptual-palette",
+            "art-direction/scene-led-interfaces",
+            "performance-resources/texture-representation-budgets"
+          ],
+          "first_section": 5,
+          "rank1_score": 17.4223,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "測試全部通過，卻可能用永遠回傳空集合的錯誤程式騙過測試",
+          "kind": "情境",
+          "relevant": [
+            "ai-engineering/oracle-quality"
+          ],
+          "results": [
+            "ai-engineering/oracle-quality",
+            "mathematical-methods/symbolic-equivalence",
+            "ai-engineering/artifact-provenance",
+            "ai-engineering/agent-task-evidence",
+            "data-reliability/local-first-and-convergence"
+          ],
+          "first_section": 14,
+          "rank1_score": 29.5189,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "測試依賴曾讀過哪些檔案，新增原本不存在的檔案會漏掉嗎",
+          "kind": "情境",
+          "relevant": [
+            "ai-engineering/changed-impact-testing"
+          ],
+          "results": [
+            "ai-engineering/changed-impact-testing",
+            "data-visualization/simultaneous-comparison",
+            "data-reliability/schema-evolution-and-migration",
+            "security-privacy/bounded-import-and-data-minimization",
+            "mathematical-methods/constraint-optimization"
+          ],
+          "first_section": 20,
+          "rank1_score": 36.5406,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "將平方上標和普通數字統一轉成搜尋格式，原資料是否可能因此被覆蓋",
+          "kind": "跨領域",
+          "relevant": [
+            "security-privacy/text-identity-normalization"
+          ],
+          "results": [
+            "data-reliability/web-origin-recovery",
+            "mathematical-methods/symbolic-equivalence",
+            "data-reliability/schema-evolution-and-migration",
+            "security-privacy/text-identity-normalization",
+            "player-experience/experience-evidence"
+          ],
+          "first_section": 23,
+          "rank1_score": 21.3841,
+          "rr": 0.25,
+          "recall5": 1.0
+        },
+        {
+          "query": "製作真空管擴大機的高壓變壓器繞線",
+          "kind": "無答案",
+          "relevant": [],
+          "results": [
+            "game-systems/meaningful-progression",
+            "game-systems/procedural-content-diversity",
+            "game-systems/resource-network-solving",
+            "rendering-vfx/retained-rendering",
+            "ai-engineering/changed-impact-testing"
+          ],
+          "first_section": 15,
+          "rank1_score": 7.1816,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "台灣房屋稅申報期限與自住稅率最新規定",
+          "kind": "無答案",
+          "relevant": [],
+          "results": [
+            "performance-resources/web-release-cache-consistency",
+            "information-retrieval/lexical-retrieval",
+            "game-systems/resource-network-solving",
+            "game-systems/meaningful-progression",
+            "security-privacy/release-trust-boundary"
+          ],
+          "first_section": 7,
+          "rank1_score": 9.8188,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "bigram_section_title3": {
+      "top1": 8,
+      "hit3": 9,
+      "mrr": 0.7361,
+      "recall5": 0.9167,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "手指把卡片拖錯欄時怎樣避免已經執行？能否用點兩下完成移動",
+          "kind": "自然改寫",
+          "relevant": [
+            "ui-ux/interaction-continuity"
+          ],
+          "results": [
+            "ai-engineering/model-based-regression",
+            "document-publishing/assessment-print-layout",
+            "data-reliability/schema-evolution-and-migration",
+            "ui-ux/interaction-continuity",
+            "player-experience/exploration-wayfinding"
+          ],
+          "first_section": 26,
+          "rank1_score": 12.9071,
+          "rr": 0.25,
+          "recall5": 1.0
+        },
+        {
+          "query": "網頁進度每秒刷新一百次，讀屏軟體不要每次都通知",
+          "kind": "自然改寫",
+          "relevant": [
+            "ui-ux/status-feedback"
+          ],
+          "results": [
+            "ui-ux/status-feedback",
+            "rendering-vfx/panorama-framing",
+            "game-systems/deterministic-time",
+            "ai-engineering/changed-impact-testing",
+            "ui-ux/interaction-continuity"
+          ],
+          "first_section": 22,
+          "rank1_score": 13.4534,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "動畫還沒完就開啟減少動態偏好，結束事件沒發出如何清理",
+          "kind": "自然改寫",
+          "relevant": [
+            "animation-game-feel/interruptible-motion"
+          ],
+          "results": [
+            "animation-game-feel/interruptible-motion",
+            "rendering-vfx/procedural-effects",
+            "ui-ux/taste-design-method",
+            "ui-ux/interaction-continuity",
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "first_section": 55,
+          "rank1_score": 41.5224,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "瀏覽器舊的資源版本和新版本只有九個檔案不同，要不要把小檔案封成一包",
+          "kind": "情境",
+          "relevant": [
+            "performance-resources/resource-pack-transport"
+          ],
+          "results": [
+            "performance-resources/web-release-cache-consistency",
+            "ai-engineering/artifact-provenance",
+            "performance-resources/resource-pack-transport",
+            "ai-engineering/consumer-contract-versions",
+            "data-reliability/atomic-command-persistence"
+          ],
+          "first_section": 42,
+          "rank1_score": 18.9798,
+          "rr": 0.3333333333333333,
+          "recall5": 1.0
+        },
+        {
+          "query": "下載檔案的SHA一致，怎樣知道清單本身不是被替換或舊版",
+          "kind": "情境",
+          "relevant": [
+            "security-privacy/release-trust-boundary"
+          ],
+          "results": [
+            "data-reliability/web-origin-recovery",
+            "performance-resources/web-release-cache-consistency",
+            "ai-engineering/model-based-regression",
+            "data-reliability/schema-evolution-and-migration",
+            "performance-resources/asset-readiness-prefetch"
+          ],
+          "first_section": 15,
+          "rank1_score": 15.4452,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "網站資料毀損時，從另一個瀏覽器的下載備份真的還原存檔",
+          "kind": "情境",
+          "relevant": [
+            "data-reliability/web-origin-recovery"
+          ],
+          "results": [
+            "data-reliability/web-origin-recovery",
+            "performance-resources/web-release-cache-consistency",
+            "data-reliability/atomic-command-persistence",
+            "security-privacy/bounded-import-and-data-minimization",
+            "data-reliability/schema-evolution-and-migration"
+          ],
+          "first_section": 1,
+          "rank1_score": 23.4272,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "浮點算很接近共線三點及圓相切，如何知道交點是真的",
+          "kind": "自然改寫",
+          "relevant": [
+            "mathematical-methods/robust-geometric-construction"
+          ],
+          "results": [
+            "mathematical-methods/robust-geometric-construction",
+            "education-learning/math-visual-interaction",
+            "player-experience/experience-evidence",
+            "art-direction/procedural-visual-language",
+            "player-experience/exploration-wayfinding"
+          ],
+          "first_section": 19,
+          "rank1_score": 33.0701,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "函數一條線畫過本來沒有定義的點，怎麼避免連錯",
+          "kind": "自然改寫",
+          "relevant": [
+            "education-learning/math-visual-interaction",
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "results": [
+            "education-learning/math-visual-interaction",
+            "player-experience/exploration-wayfinding",
+            "ui-ux/cjk-typography",
+            "game-systems/deterministic-time",
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "first_section": 73,
+          "rank1_score": 19.7026,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "圖片透明背景的邊緣變黑，縮小時旁邊圖塊的顏色跑進來",
+          "kind": "情境",
+          "relevant": [
+            "rendering-vfx/alpha-atlas-sampling"
+          ],
+          "results": [
+            "rendering-vfx/alpha-atlas-sampling",
+            "rendering-vfx/panorama-framing",
+            "art-direction/perceptual-palette",
+            "art-direction/scene-led-interfaces",
+            "rendering-vfx/color-space-compositing"
+          ],
+          "first_section": 5,
+          "rank1_score": 17.2641,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "測試全部通過，卻可能用永遠回傳空集合的錯誤程式騙過測試",
+          "kind": "情境",
+          "relevant": [
+            "ai-engineering/oracle-quality"
+          ],
+          "results": [
+            "ai-engineering/oracle-quality",
+            "mathematical-methods/symbolic-equivalence",
+            "ai-engineering/agent-task-evidence",
+            "ai-engineering/artifact-provenance",
+            "performance-resources/observability-and-tail-latency"
+          ],
+          "first_section": 14,
+          "rank1_score": 30.188,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "測試依賴曾讀過哪些檔案，新增原本不存在的檔案會漏掉嗎",
+          "kind": "情境",
+          "relevant": [
+            "ai-engineering/changed-impact-testing"
+          ],
+          "results": [
+            "ai-engineering/changed-impact-testing",
+            "data-visualization/simultaneous-comparison",
+            "data-reliability/schema-evolution-and-migration",
+            "security-privacy/bounded-import-and-data-minimization",
+            "performance-resources/texture-representation-budgets"
+          ],
+          "first_section": 20,
+          "rank1_score": 36.8448,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "將平方上標和普通數字統一轉成搜尋格式，原資料是否可能因此被覆蓋",
+          "kind": "跨領域",
+          "relevant": [
+            "security-privacy/text-identity-normalization"
+          ],
+          "results": [
+            "data-reliability/web-origin-recovery",
+            "mathematical-methods/symbolic-equivalence",
+            "data-reliability/schema-evolution-and-migration",
+            "security-privacy/text-identity-normalization",
+            "performance-resources/texture-representation-budgets"
+          ],
+          "first_section": 23,
+          "rank1_score": 23.1767,
+          "rr": 0.25,
+          "recall5": 1.0
+        },
+        {
+          "query": "製作真空管擴大機的高壓變壓器繞線",
+          "kind": "無答案",
+          "relevant": [],
+          "results": [
+            "game-systems/meaningful-progression",
+            "game-systems/procedural-content-diversity",
+            "game-systems/resource-network-solving",
+            "rendering-vfx/retained-rendering",
+            "ai-engineering/changed-impact-testing"
+          ],
+          "first_section": 15,
+          "rank1_score": 7.1461,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "台灣房屋稅申報期限與自住稅率最新規定",
+          "kind": "無答案",
+          "relevant": [],
+          "results": [
+            "performance-resources/web-release-cache-consistency",
+            "information-retrieval/lexical-retrieval",
+            "game-systems/resource-network-solving",
+            "game-systems/meaningful-progression",
+            "security-privacy/release-trust-boundary"
+          ],
+          "first_section": 7,
+          "rank1_score": 9.7797,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "trigram_section_title3": {
+      "top1": 6,
+      "hit3": 6,
+      "mrr": 0.5208,
+      "recall5": 0.5833,
+      "neg_returned": 1,
+      "rows": [
+        {
+          "query": "手指把卡片拖錯欄時怎樣避免已經執行？能否用點兩下完成移動",
+          "kind": "自然改寫",
+          "relevant": [
+            "ui-ux/interaction-continuity"
+          ],
+          "results": [
+            "document-publishing/assessment-print-layout",
+            "data-reliability/local-first-and-convergence"
+          ],
+          "first_section": 27,
+          "rank1_score": 7.0387,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "網頁進度每秒刷新一百次，讀屏軟體不要每次都通知",
+          "kind": "自然改寫",
+          "relevant": [
+            "ui-ux/status-feedback"
+          ],
+          "results": [
+            "rendering-vfx/panorama-framing",
+            "ai-engineering/changed-impact-testing"
+          ],
+          "first_section": 19,
+          "rank1_score": 12.0013,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "動畫還沒完就開啟減少動態偏好，結束事件沒發出如何清理",
+          "kind": "自然改寫",
+          "relevant": [
+            "animation-game-feel/interruptible-motion"
+          ],
+          "results": [
+            "animation-game-feel/interruptible-motion",
+            "performance-resources/procedural-vfx-ui",
+            "ui-ux/taste-design-method",
+            "rendering-vfx/procedural-effects"
+          ],
+          "first_section": 55,
+          "rank1_score": 16.2419,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "瀏覽器舊的資源版本和新版本只有九個檔案不同，要不要把小檔案封成一包",
+          "kind": "情境",
+          "relevant": [
+            "performance-resources/resource-pack-transport"
+          ],
+          "results": [
+            "security-privacy/release-trust-boundary",
+            "ui-ux/status-feedback",
+            "ai-engineering/consumer-contract-versions",
+            "performance-resources/resource-pack-transport",
+            "performance-resources/web-release-cache-consistency"
+          ],
+          "first_section": 1,
+          "rank1_score": 13.2057,
+          "rr": 0.25,
+          "recall5": 1.0
+        },
+        {
+          "query": "下載檔案的SHA一致，怎樣知道清單本身不是被替換或舊版",
+          "kind": "情境",
+          "relevant": [
+            "security-privacy/release-trust-boundary"
+          ],
+          "results": [
+            "ui-ux/status-feedback",
+            "ai-engineering/agent-task-evidence",
+            "performance-resources/asset-readiness-prefetch",
+            "rendering-vfx/retained-rendering",
+            "ui-ux/interaction-continuity"
+          ],
+          "first_section": 5,
+          "rank1_score": 8.8768,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "網站資料毀損時，從另一個瀏覽器的下載備份真的還原存檔",
+          "kind": "情境",
+          "relevant": [
+            "data-reliability/web-origin-recovery"
+          ],
+          "results": [
+            "data-reliability/web-origin-recovery",
+            "performance-resources/web-release-cache-consistency",
+            "ai-engineering/model-based-regression",
+            "security-privacy/bounded-import-and-data-minimization",
+            "document-publishing/assessment-print-layout"
+          ],
+          "first_section": 1,
+          "rank1_score": 10.6129,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "浮點算很接近共線三點及圓相切，如何知道交點是真的",
+          "kind": "自然改寫",
+          "relevant": [
+            "mathematical-methods/robust-geometric-construction"
+          ],
+          "results": [
+            "mathematical-methods/robust-geometric-construction",
+            "player-experience/experience-evidence"
+          ],
+          "first_section": 19,
+          "rank1_score": 11.8781,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "函數一條線畫過本來沒有定義的點，怎麼避免連錯",
+          "kind": "自然改寫",
+          "relevant": [
+            "education-learning/math-visual-interaction",
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "results": [
+            "ui-ux/cjk-typography",
+            "game-systems/deterministic-time",
+            "education-learning/constrained-assembly",
+            "game-systems/content-composition-contracts"
+          ],
+          "first_section": 3,
+          "rank1_score": 10.4965,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "圖片透明背景的邊緣變黑，縮小時旁邊圖塊的顏色跑進來",
+          "kind": "情境",
+          "relevant": [
+            "rendering-vfx/alpha-atlas-sampling"
+          ],
+          "results": [
+            "rendering-vfx/alpha-atlas-sampling",
+            "rendering-vfx/panorama-framing",
+            "art-direction/perceptual-palette"
+          ],
+          "first_section": 20,
+          "rank1_score": 6.5427,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "測試全部通過，卻可能用永遠回傳空集合的錯誤程式騙過測試",
+          "kind": "情境",
+          "relevant": [
+            "ai-engineering/oracle-quality"
+          ],
+          "results": [
+            "ai-engineering/oracle-quality",
+            "ai-engineering/artifact-provenance",
+            "document-publishing/assessment-print-layout",
+            "mathematical-methods/symbolic-equivalence",
+            "performance-resources/observability-and-tail-latency"
+          ],
+          "first_section": 14,
+          "rank1_score": 23.8413,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "測試依賴曾讀過哪些檔案，新增原本不存在的檔案會漏掉嗎",
+          "kind": "情境",
+          "relevant": [
+            "ai-engineering/changed-impact-testing"
+          ],
+          "results": [
+            "ai-engineering/changed-impact-testing",
+            "data-reliability/schema-evolution-and-migration",
+            "data-visualization/simultaneous-comparison",
+            "ui-ux/action-discovery-and-reversibility",
+            "mathematical-methods/constraint-optimization"
+          ],
+          "first_section": 20,
+          "rank1_score": 16.8535,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "將平方上標和普通數字統一轉成搜尋格式，原資料是否可能因此被覆蓋",
+          "kind": "跨領域",
+          "relevant": [
+            "security-privacy/text-identity-normalization"
+          ],
+          "results": [
+            "data-reliability/web-origin-recovery",
+            "data-reliability/schema-evolution-and-migration",
+            "mathematical-methods/symbolic-equivalence",
+            "ai-engineering/agent-task-evidence",
+            "data-reliability/atomic-command-persistence"
+          ],
+          "first_section": 23,
+          "rank1_score": 15.3541,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "製作真空管擴大機的高壓變壓器繞線",
+          "kind": "無答案",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "台灣房屋稅申報期限與自住稅率最新規定",
+          "kind": "無答案",
+          "relevant": [],
+          "results": [
+            "performance-resources/web-release-cache-consistency"
+          ],
+          "first_section": 7,
+          "rank1_score": 6.7912,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    }
+  }
+}

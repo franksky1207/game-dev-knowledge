@@ -53,3 +53,21 @@
 此為單一記憶體演示，查詢用簡單文字 includes，不測檢索排名；故障與外部改動為人工注入，不是多頁或多人真實同步，undo 比對座標快照也不代表已建成通用 transaction 或資料合併。未做實際 IME、真人首次探索及快捷鍵學習時間。介面是否應加入命令搜尋，必須看真正功能規模、熟練者頻率與操作價值，不能只因研究了 VS Code 就強制所有遊戲有命令面板。
 
 關聯：[首次體驗、可發現性](first-time-experience.md)｜[自適應多面板](adaptive-pane-architecture.md)｜[焦點連續性](interaction-continuity.md)。
+
+### 結構化資料：選擇性復原不應以整個文件的版本拒絕所有合法操作
+
+對專業文字、表格、圖層、結構資料、AI批次校正等編輯器，Undo 的意圖常是「取消我剛才改的這一組」，而不是「把整份文件和其他作者全部退回過去」。除非業務明確要求全文件恢復，先記錄可辨識的結構ID、每個預期值及版本／寫入因果、反向操作；非相關欄位、次序及其他人的變更應保留。相同欄位若已被另一作者改動，即使最終值與當時相同（ABA），也不能憑字面相等認定可安全覆蓋。以欄位或動作依賴的最小有效 scope 判斷，而非全域改版即一律拒絕；跨欄位公式、階段遷移、唯一ID或權威守恆等需擴大 scope。已刪除物件、不同語義新版欄位或復原會重新發動外部行為時，不能把它們當成普通文字操作。
+
+**成熟實碼（2027-01-03唯讀核對，未安裝／執行套件）：** [ProseMirror history 1.5.0](https://github.com/ProseMirror/prosemirror-history/tree/445409bc99c88550c2312f5610829ecb25105a5f)、[MIT](https://github.com/ProseMirror/prosemirror-history/blob/445409bc99c88550c2312f5610829ecb25105a5f/LICENSE) 的 [src/history.ts](https://github.com/ProseMirror/prosemirror-history/blob/445409bc99c88550c2312f5610829ecb25105a5f/src/history.ts) 以 done/undone Branch 保存 invert step、position map與 selection bookmark；addTransform 依當步文件產生逆操作，popEvent 用映射更新舊逆操作的位置後試套用，不能套用的步驟不直接寫回舊全文。addToHistory:false 的非歷史變更仍用 addMaps 保留映射；collab rebase 另有 rebased，快速相鄰編輯分組、closeHistory可斷組、branch compress保存有限歷史。原始 [test/test-history.ts](https://github.com/ProseMirror/prosemirror-history/blob/445409bc99c88550c2312f5610829ecb25105a5f/test/test-history.ts)含非history插入、替換及刪除對undo的定點案例。其位置重映射及可跳過失效step語義不等同商業交易的全組成功承諾。另 [Yjs 固定預發行程式](https://github.com/yjs/yjs/blob/6f37fde1837f6c6957df155b640165abf00ea456/src/utils/UndoManager.js) (14.0.0-rc.31, MIT，見[離線同步原碼版本](../data-reliability/local-first-and-convergence.md)) 以scope、trackedOrigins、captureTimeout、stopCapturing區分來源及群組，支援stack-item事件；不能把應用任意origin metadata視為安全授權。兩個案例的歷史深度、分組時間配置是實作品質選擇，不是玩家或編輯器須採的固定值。
+
+**自主校正契約：** 預覽顯示來源、舊值／修訂值、受影響物件及範圍；接受校正才產生正式變更收據，一組不可分割修改先核對全部條件、再於同一權威transaction寫入。若有同欄衝突，以明確提示保留現在狀態，允許使用者重新比較資料、選擇合併或新修訂，而不是靜默執行其餘欄位。重做應檢查上次復原的新收據，不再使用先前已過期的寫入票據。可逆局部編輯不須每次增加無意義確認；跨業務權威的實質改變另遵守[版本遷移](../data-reliability/schema-evolution-and-migration.md)、[快照及恢復契約](../data-reliability/web-origin-recovery.md)。歷史收據可保存意圖與來源線索供追查，但不應保存不必要私人草稿或推定AI校正必對；仍須實證資料及作者評估。
+
+[原創選擇性校正模型與實際瀏覽器操作](../../experiments/selective-correction/README.md)：6組同步資料案例檢查非重疊復原、重排、ABA、群組衝突、刪除及redo過期；額外在390×844真Chromium點擊校正、獨立B分數修改＋重排、復原，A還原、B與新順序保留；兩列校正中B其後被改，單次復原提示受影響B名稱且兩列保持不變。這是自編模型與真畫面操作，不是ProseMirror/Yjs執行驗證、正式協作演算法、真人UX或跨頁交易驗收。
+
+#### 一次性人工校正與可重放清理配方的差異
+
+[OpenRefine 3.10-SNAPSHOT 固定0236f91](https://github.com/OpenRefine/OpenRefine/tree/0236f9106bfceec143d0f0769b8cbd4391046af3)（[BSD-3-Clause](https://github.com/OpenRefine/OpenRefine/blob/0236f9106bfceec143d0f0769b8cbd4391046af3/LICENSE.txt)，2027-01-03唯讀，非建議正式版本）[ApplyOperationsCommand.java L89–144](https://github.com/OpenRefine/OpenRefine/blob/0236f9106bfceec143d0f0769b8cbd4391046af3/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java#L89-L144)先驗配方、依明確對應重新命名欄位、避免內部欄位撞名、檢查必要與新增欄位，然後依序佇列操作並區分仍pending；這不代表執行期每步均成功或全配方原子rollback。[MassEditOperation.java](https://github.com/OpenRefine/OpenRefine/blob/0236f9106bfceec143d0f0769b8cbd4391046af3/main/src/com/google/refine/operations/cell/MassEditOperation.java)定義表達式、fromBlank、fromError及to值，另有欄位依賴與改名重寫機制。[官方 Undo/Redo 與歷史提取](https://openrefine.org/docs/manual/running)、[匯出文件](https://openrefine.org/docs/manual/exporting)說明原專案保留操作歷史，可選擇提取/重用適當操作，清理結果與可能保留原值及歷史的project archive應區分用途。未安裝或執行OpenRefine。
+
+對資料清理與AI校正，建議分開儲存可重用、帶型別單位／適用條件的規則，以及僅適用已確認資料ID的人工修正。相同列號與欄位名稱並不能證明是同一資料或同一單位；先確認欄位語義、資料身分、缺失與錯誤狀態、重複值及實際影響範圍。預覽除before/after，也應列「已符合」「可修正」「保留缺失／特殊狀態」「需人工檢查」，允許正確的合法子集合；正式權威資料不應把不明值自動改為0或為配方通過直接丟棄。提交前重檢預覽版本及資格，若業務規則依整個資料集，採保守全資料fingerprint或有效依賴驗證；純獨立列改動可用上一段較細scope避免無謂拒絕，但須重新確認實際欄位／列是否仍合法。專案歷史或配方也可能包含原始值、私密資料及操作證據；即使畫面內容已清理也不能把含歷史之備份當已匿名資料。
+
+[同一校正隔離實驗的配方模型](../../experiments/selective-correction/README.md#可重複資料清理配方-vs-一次性校正)5筆虛構值：空欄保留為缺失null、明確缺席保留、0保留為0、42類正確字串轉型、79x等非法字串留待確認；寬鬆Number/parseInt會把空值誤轉0、79x誤轉79。重跑已合法轉型的資料沒有新增轉型，同名不同單位、重複ID、預覽後插列/重排及錯誤列選取均拒絕；重新預覽重排資料仍命中穩定ID。這是原創小型確定性模型，不是全域資料清理、正式學生成績或可上線的匯入權威。
