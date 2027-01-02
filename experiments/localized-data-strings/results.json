@@ -1,0 +1,437 @@
+[
+  {
+    "bidi": [
+      {
+        "id": "plain",
+        "logical": "學員 سامر: 3 件",
+        "name": {
+          "left": 100.671875,
+          "right": 149.671875,
+          "top": 27
+        },
+        "number": {
+          "left": 74.25,
+          "right": 87.984375,
+          "top": 27
+        }
+      },
+      {
+        "id": "isolated",
+        "logical": "學員 سامر: 3 件",
+        "name": {
+          "left": 74.25,
+          "right": 123.25,
+          "top": 102
+        },
+        "number": {
+          "left": 135.9375,
+          "right": 149.671875,
+          "top": 102
+        }
+      },
+      {
+        "id": "hebrew",
+        "logical": "資料 שלום - 12 項",
+        "name": {
+          "left": 121.9375,
+          "right": 171.28125,
+          "top": 172
+        },
+        "number": {
+          "left": 74.25,
+          "right": 101.71875,
+          "top": 172
+        }
+      },
+      {
+        "id": "hebrew-isolated",
+        "logical": "資料 שלום - 12 項",
+        "name": {
+          "left": 74.25,
+          "right": 123.59375,
+          "top": 231
+        },
+        "number": {
+          "left": 143.8125,
+          "right": 171.28125,
+          "top": 231
+        }
+      }
+    ],
+    "format": [
+      {
+        "locale": "zh-TW",
+        "resolved": {
+          "locale": "zh-TW",
+          "numberingSystem": "latn",
+          "style": "decimal",
+          "minimumIntegerDigits": 1,
+          "minimumFractionDigits": 1,
+          "maximumFractionDigits": 1,
+          "useGrouping": "auto",
+          "notation": "standard",
+          "signDisplay": "auto",
+          "roundingIncrement": 1,
+          "roundingMode": "halfExpand",
+          "roundingPriority": "auto",
+          "trailingZeroDisplay": "auto"
+        },
+        "n": 12345.6,
+        "native": "12,345.6",
+        "parts": [
+          {
+            "type": "integer",
+            "value": "12"
+          },
+          {
+            "type": "group",
+            "value": ","
+          },
+          {
+            "type": "integer",
+            "value": "345"
+          },
+          {
+            "type": "decimal",
+            "value": "."
+          },
+          {
+            "type": "fraction",
+            "value": "6"
+          }
+        ],
+        "naive": 12345.6,
+        "parseFloat": 12,
+        "plural": [
+          {
+            "value": 0,
+            "category": "other"
+          },
+          {
+            "value": 1,
+            "category": "other"
+          },
+          {
+            "value": 2,
+            "category": "other"
+          },
+          {
+            "value": 3,
+            "category": "other"
+          },
+          {
+            "value": 11,
+            "category": "other"
+          },
+          {
+            "value": 1.1,
+            "category": "other"
+          }
+        ]
+      },
+      {
+        "locale": "en-US",
+        "resolved": {
+          "locale": "en-US",
+          "numberingSystem": "latn",
+          "style": "decimal",
+          "minimumIntegerDigits": 1,
+          "minimumFractionDigits": 1,
+          "maximumFractionDigits": 1,
+          "useGrouping": "auto",
+          "notation": "standard",
+          "signDisplay": "auto",
+          "roundingIncrement": 1,
+          "roundingMode": "halfExpand",
+          "roundingPriority": "auto",
+          "trailingZeroDisplay": "auto"
+        },
+        "n": 12345.6,
+        "native": "12,345.6",
+        "parts": [
+          {
+            "type": "integer",
+            "value": "12"
+          },
+          {
+            "type": "group",
+            "value": ","
+          },
+          {
+            "type": "integer",
+            "value": "345"
+          },
+          {
+            "type": "decimal",
+            "value": "."
+          },
+          {
+            "type": "fraction",
+            "value": "6"
+          }
+        ],
+        "naive": 12345.6,
+        "parseFloat": 12,
+        "plural": [
+          {
+            "value": 0,
+            "category": "other"
+          },
+          {
+            "value": 1,
+            "category": "one"
+          },
+          {
+            "value": 2,
+            "category": "other"
+          },
+          {
+            "value": 3,
+            "category": "other"
+          },
+          {
+            "value": 11,
+            "category": "other"
+          },
+          {
+            "value": 1.1,
+            "category": "other"
+          }
+        ]
+      },
+      {
+        "locale": "de-DE",
+        "resolved": {
+          "locale": "de-DE",
+          "numberingSystem": "latn",
+          "style": "decimal",
+          "minimumIntegerDigits": 1,
+          "minimumFractionDigits": 1,
+          "maximumFractionDigits": 1,
+          "useGrouping": "auto",
+          "notation": "standard",
+          "signDisplay": "auto",
+          "roundingIncrement": 1,
+          "roundingMode": "halfExpand",
+          "roundingPriority": "auto",
+          "trailingZeroDisplay": "auto"
+        },
+        "n": 12345.6,
+        "native": "12.345,6",
+        "parts": [
+          {
+            "type": "integer",
+            "value": "12"
+          },
+          {
+            "type": "group",
+            "value": "."
+          },
+          {
+            "type": "integer",
+            "value": "345"
+          },
+          {
+            "type": "decimal",
+            "value": ","
+          },
+          {
+            "type": "fraction",
+            "value": "6"
+          }
+        ],
+        "naive": 12.3456,
+        "parseFloat": 12.345,
+        "plural": [
+          {
+            "value": 0,
+            "category": "other"
+          },
+          {
+            "value": 1,
+            "category": "one"
+          },
+          {
+            "value": 2,
+            "category": "other"
+          },
+          {
+            "value": 3,
+            "category": "other"
+          },
+          {
+            "value": 11,
+            "category": "other"
+          },
+          {
+            "value": 1.1,
+            "category": "other"
+          }
+        ]
+      },
+      {
+        "locale": "ar-EG",
+        "resolved": {
+          "locale": "ar-EG",
+          "numberingSystem": "arab",
+          "style": "decimal",
+          "minimumIntegerDigits": 1,
+          "minimumFractionDigits": 1,
+          "maximumFractionDigits": 1,
+          "useGrouping": "auto",
+          "notation": "standard",
+          "signDisplay": "auto",
+          "roundingIncrement": 1,
+          "roundingMode": "halfExpand",
+          "roundingPriority": "auto",
+          "trailingZeroDisplay": "auto"
+        },
+        "n": 12345.6,
+        "native": "١٢٬٣٤٥٫٦",
+        "parts": [
+          {
+            "type": "integer",
+            "value": "١٢"
+          },
+          {
+            "type": "group",
+            "value": "٬"
+          },
+          {
+            "type": "integer",
+            "value": "٣٤٥"
+          },
+          {
+            "type": "decimal",
+            "value": "٫"
+          },
+          {
+            "type": "fraction",
+            "value": "٦"
+          }
+        ],
+        "naive": null,
+        "parseFloat": null,
+        "plural": [
+          {
+            "value": 0,
+            "category": "zero"
+          },
+          {
+            "value": 1,
+            "category": "one"
+          },
+          {
+            "value": 2,
+            "category": "two"
+          },
+          {
+            "value": 3,
+            "category": "few"
+          },
+          {
+            "value": 11,
+            "category": "many"
+          },
+          {
+            "value": 1.1,
+            "category": "other"
+          }
+        ]
+      },
+      {
+        "locale": "hi-IN",
+        "resolved": {
+          "locale": "hi-IN",
+          "numberingSystem": "latn",
+          "style": "decimal",
+          "minimumIntegerDigits": 1,
+          "minimumFractionDigits": 1,
+          "maximumFractionDigits": 1,
+          "useGrouping": "auto",
+          "notation": "standard",
+          "signDisplay": "auto",
+          "roundingIncrement": 1,
+          "roundingMode": "halfExpand",
+          "roundingPriority": "auto",
+          "trailingZeroDisplay": "auto"
+        },
+        "n": 12345.6,
+        "native": "12,345.6",
+        "parts": [
+          {
+            "type": "integer",
+            "value": "12"
+          },
+          {
+            "type": "group",
+            "value": ","
+          },
+          {
+            "type": "integer",
+            "value": "345"
+          },
+          {
+            "type": "decimal",
+            "value": "."
+          },
+          {
+            "type": "fraction",
+            "value": "6"
+          }
+        ],
+        "naive": 12345.6,
+        "parseFloat": 12,
+        "plural": [
+          {
+            "value": 0,
+            "category": "one"
+          },
+          {
+            "value": 1,
+            "category": "one"
+          },
+          {
+            "value": 2,
+            "category": "other"
+          },
+          {
+            "value": 3,
+            "category": "other"
+          },
+          {
+            "value": 11,
+            "category": "other"
+          },
+          {
+            "value": 1.1,
+            "category": "other"
+          }
+        ]
+      }
+    ],
+    "rounded": [
+      {
+        "locale": "en-US",
+        "original": 0.99,
+        "formatted": "1",
+        "originalCategory": "other",
+        "roundedCategory": "one"
+      },
+      {
+        "locale": "de-DE",
+        "original": 0.99,
+        "formatted": "1",
+        "originalCategory": "other",
+        "roundedCategory": "one"
+      },
+      {
+        "locale": "ar-EG",
+        "original": 0.99,
+        "formatted": "١",
+        "originalCategory": "other",
+        "roundedCategory": "one"
+      }
+    ]
+  }
+]

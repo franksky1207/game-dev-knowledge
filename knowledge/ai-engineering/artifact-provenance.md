@@ -27,3 +27,13 @@
 - 在必要發布邊界核對本機實際檔案、輸出manifest、原始commit、建置資產完整、版本讀回及權限適用；若來源缺少、hash錯誤、父版本變化、審查無效或遞迴循環，先標示待重驗。依產品風險選使用者核對或外部簽章；僅用無簽章單機清單不應宣稱防供應鏈攻擊或具有法律證明。證據及資料欄位也需避免公開可被利用的私密內容。
 
 [原創合成manifest檢查](../../experiments/provenance-check/README.md)九個案例中，7個資料不一致／缺審查狀態等拒絕，正常及偽造但格式完整的授權字串兩者皆通過。後者是刻意保留的信任反例：本機檢查不能認定權利人授權，也無法從雜湊找出有意偽造的完整資料鏈。未做簽章、第三方合規、正式作品或真實資產審查。和[第三方工具採納](third-party-tools.md)、[代理任務證據](agent-task-evidence.md)互補：檢查工具結果及資料來歷，仍不代替人類裁決。
+
+## 來源定位與文件修正的版本漂移
+
+AI摘要、教育教材勘誤、研究引用、共編評論若只保存頁碼／行號／字元範圍，文件一旦插字、換序或改版便可能把引用或校正指向錯誤段落。[W3C Web Annotation Data Model 2017 REC](https://www.w3.org/TR/2017/REC-annotation-model-20170223/) 區分 source/state 與 selector；TextQuoteSelector 提供 exact、prefix、suffix，有相同文字時可借上下文區分；TextPositionSelector賴特定正規化文字流及起訖code point位置，易受內容改版影響，應搭配可定位版本的State。文字引用也要最小化：不要為可追溯性而將使用者整份私人文件、未授權內容或註解上下文公開保存。
+
+實讀[Hypothesis client 固定1c9d82c](https://github.com/hypothesis/client/tree/1c9d82c8beed244d42cb2f685ae17fdf4824ad70)（[BSD-2-Clause](https://github.com/hypothesis/client/blob/1c9d82c8beed244d42cb2f685ae17fdf4824ad70/LICENSE)，2027-01-03查閱，未執行/安裝）的 [anchoring/html.ts](https://github.com/hypothesis/client/blob/1c9d82c8beed244d42cb2f685ae17fdf4824ad70/src/annotator/anchoring/html.ts)：依序先嘗試range、position，若同時有exact quote則比對其所選文字，再退至quote或媒體時間；[types.ts](https://github.com/hypothesis/client/blob/1c9d82c8beed244d42cb2f685ae17fdf4824ad70/src/annotator/anchoring/types.ts) 以rendered文字讀取exact與32字元左右上下文、配對後轉回raw text位置。這是以閱讀／註解重定位為目的，不等於能授權AI直接覆寫最新正式資料或保證每一次重複文字定位唯一；該固定原碼的文字表示需另結合實際標準與DOM/瀏覽器相容性核對。
+
+自行整合：引用票據保留來源URI/commit/內容hash、穩定段落或資料ID、必要上下文、明確位置單位及實際來源版本。內容更新後應區分「同版本且精確驗證」「版本已變但有唯一可檢查候選」「多重歧義」「失去來源／無匹配」；對新版本的語義校訂，要重新閱讀並確認相關上下文，候選唯一不等於原判斷必然仍適用。段落消失不默默移到別頁同一句；可呈現原版及候選並標示當前修正未執行。JS string length/index用UTF-16 code units，Unicode code point及使用者看到的grapheme cluster皆不同；文字正規化（合字、換行、HTML文字節點與PDF文字流）必須有明確映射，不可把固定字數當成通用offset。長文及中文數學符號等須以實際呈現與讀回驗證。
+
+[原創定位反例](../../experiments/annotation-anchor/README.md)：繁中加emoji「正確資料」位置為UTF-16 11、code point 9、grapheme 8，誤把9當JS索引會選出「標：正確」；重排保留stable ID及段落hash仍命中，插字後一候選需要確認，重複上下文為兩候選、換字、改上下文及刪原段均拒絕自動重定位。它是原創字串與資料定位模型，不是實測Hypothesis、PDF、HTML或正式資料修改。與[選擇性復原及校正](../ui-ux/action-discovery-and-reversibility.md)互補，不能用過去引用證據代替當下執行權限與資料版本。

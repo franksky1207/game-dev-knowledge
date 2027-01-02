@@ -1,0 +1,42 @@
+{
+  "public_zip_readback_canary": [],
+  "teacher_zip_readback_canary": [
+    "media/solution.svg",
+    "teacher/triangle-a"
+  ],
+  "misclassified_zip_canary": [
+    "media/triangle-a.svg"
+  ],
+  "public_files": [
+    "facts/triangle-a",
+    "media/triangle-a.svg",
+    "question/triangle-a"
+  ],
+  "teacher_files": [
+    "facts/triangle-a",
+    "media/solution.svg",
+    "media/triangle-a.svg",
+    "question/triangle-a",
+    "teacher/triangle-a"
+  ],
+  "naive_all_leak": [
+    "teacher/triangle-a",
+    "media/solution.svg",
+    "debug/render-input.json"
+  ],
+  "misclassified_svg_leak_despite_valid_scope_and_hash": [
+    "media/triangle-a.svg"
+  ],
+  "fault_rejections": {
+    "transitive_teacher_asset": "unapproved transitive dependency",
+    "cycle": "cycle",
+    "missing": "missing dependency",
+    "digest_changed": "payload changed",
+    "fact_changed_stale_diagram": "stale fact revision",
+    "renamed_identity": "stable identifier mismatch"
+  },
+  "stable_id": "triangle-a",
+  "old_revision": "0bc15ae9f2f3cf21f829806d42b7dd75247cbc5b292894ede09fe2689bd75f9d",
+  "new_revision": "5bc3449767f5ad84e501d40085206ec589aa84e4b2fc39bb187700ffd0eba45a",
+  "source_fact_changed_under_same_id": true
+}

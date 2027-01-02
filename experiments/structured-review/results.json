@@ -1,0 +1,121 @@
+{
+  "gitVersion": "git version 2.56.1",
+  "scope": "synthetic structured-document model with manual ancestor and stable IDs; actual local git merge-file on temporary files; not a CRDT or authoritative database",
+  "rows": [
+    {
+      "case": "rename-move-reorder-stable-identity",
+      "preview": "verified-source",
+      "applied": "例題：修訂資料。",
+      "preservedPath": "new/path",
+      "preservedOrder": [
+        "p2",
+        "p1"
+      ]
+    },
+    {
+      "case": "candidate-review-stale-then-fresh",
+      "first": "review-candidate",
+      "stale": "blocked",
+      "fresh": "review-candidate",
+      "preservedNewText": "這是新版。例題：修訂資料。再補一段"
+    },
+    {
+      "case": "ambiguous-or-copied-document",
+      "p": {
+        "state": "ambiguous",
+        "count": 2
+      },
+      "wrongDoc": "blocked",
+      "untouched": true
+    },
+    {
+      "case": "fieldwise-disjoint-merge",
+      "audit": {
+        "selected": {},
+        "changed": [
+          {
+            "id": "p1",
+            "field": "max",
+            "before": 10,
+            "after": 11,
+            "source": "incoming",
+            "expectedRevision": 2
+          }
+        ],
+        "revisionByBlock": {
+          "p1": 3
+        }
+      },
+      "values": {
+        "p1": {
+          "text": "我的編輯",
+          "min": 1,
+          "max": 11
+        },
+        "p2": {
+          "text": "備註：正確資料。",
+          "min": 1,
+          "max": 10
+        }
+      }
+    },
+    {
+      "case": "unresolved-group-stale-choice-repreview",
+      "unresolved": "unresolved",
+      "stale": "blocked",
+      "audit": {
+        "selected": {
+          "p1:text": "keep-current"
+        },
+        "changed": [
+          {
+            "id": "p2",
+            "field": "max",
+            "before": 10,
+            "after": 12,
+            "source": "incoming",
+            "expectedRevision": 3
+          }
+        ],
+        "revisionByBlock": {
+          "p2": 4
+        }
+      },
+      "values": {
+        "p1": {
+          "text": "我的編輯",
+          "min": 1,
+          "max": 10
+        },
+        "p2": {
+          "text": "備註：正確資料。",
+          "min": 2,
+          "max": 12
+        }
+      },
+      "exportSeparation": {
+        "finalOnlyHasDecisions": false,
+        "auditHasDecisions": true
+      }
+    },
+    {
+      "case": "disjoint-fields-broken-invariant",
+      "r": {
+        "state": "invariant-conflict",
+        "id": "p1"
+      },
+      "unchanged": true
+    },
+    {
+      "case": "real-git-text-merge-comparison",
+      "compactConflict": {
+        "status": 1,
+        "out": "<<<<<<< LOCAL\n{\"title\":\"new\",\"score\":7}\n=======\n{\"title\":\"old\",\"score\":8}\n>>>>>>> INCOMING\n"
+      },
+      "invariantMerge": {
+        "status": 0,
+        "out": "min=8\nlabel=x\nmax=5\n"
+      }
+    }
+  ]
+}

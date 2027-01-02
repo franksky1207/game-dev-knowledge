@@ -47,6 +47,8 @@
 | WHATWG HTML、UI Events、Microsoft XAG、Unicode UAX15/UTS39 | 2027-01-03：Canvas語意、輸入所有權、識別及正規化 | [Canvas](../knowledge/ui-ux/canvas-semantic-projection.md)、[輸入](../knowledge/ui-ux/interaction-continuity.md)、[文字身分](../knowledge/security-privacy/text-identity-normalization.md) |
 | SQLite、IndexedDB、Playwright、STACK、SymPy、Godot、Unity、Khronos | 2027-01-03：程序中斷、外部備份、逐步解方程、像素相位及色彩合成，詳正式主題 | [命令](../knowledge/data-reliability/atomic-command-persistence.md)、[外部恢復](../knowledge/data-reliability/web-origin-recovery.md)、[逐步推理](../knowledge/mathematical-methods/symbolic-equivalence.md)、[像素](../knowledge/rendering-vfx/pixel-phase-stability.md)、[合成](../knowledge/rendering-vfx/color-space-compositing.md) |
 
+| Fluent、Unicode UAX29、ECMA-402、Hypothesis、VS Code Merge、PreTeXt、pyperf、Web Audio、FFmpeg | 2027-01-03：字素、跨語格式、相對錨點、三方修訂、角色版本、效能與聲音回饋；來源版本及授權見正文 | [互動文字](../knowledge/ui-ux/cjk-typography.md)、[修訂](../knowledge/ui-ux/action-discovery-and-reversibility.md)、[引用](../knowledge/ai-engineering/artifact-provenance.md)、[出版](../knowledge/document-publishing/structured-document-conversion.md)、[效能](../knowledge/performance-resources/paired-performance-regression.md)、[音訊](../knowledge/audio-design/audio-lifecycle.md) |
+
 ## 成熟產品、開發者與官方工程方法
 
 | 原始來源 | 查閱項目（2027-01-02） | 主要知識 |

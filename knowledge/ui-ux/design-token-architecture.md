@@ -45,13 +45,6 @@
 
 環、缺失、型別錯誤均被自製簡化 parser 拒絕。真畫面對照確認暗色、對比及觸控密度不只屬抽象規格：舊 alias 的深色文字在深色底實際很難辨識，觸控高度仍留36px而非48px。其失敗情境只限實驗使用的巢狀 CSS 作用域及將底色直接引用原始變數的故意混合對照；不能宣稱根設定適用於所有情境都會失敗。數值是設計測試素材，不是正式樣式、WCAG 完整驗收或真人操作證明。也未量測大型 token 效能與包體、漸層、色彩管理、真機／輔助技術。
 
-## 實務驗收與設計限制
-
-- 先列可辨識的語意用途、配對、狀態，避免無用途的幾千個代幣；給真正有差異的元件擴充角色，不能因「統一設計」消除合理風格。
-- 組合驗證：context 的設計值與實際 CSS／Canvas 繪製值一致；無 undefined、環、同名 collisions 或斷鏈；元件被移到 overlay/portal、巢狀 theme、切換資料／視窗後仍正確。
-- 逐步使用同一合法資料，桌機、手機、文字放大、輸入、主題、密度與重複操作的實際畫面和可讀性驗收。靜態配對的對比數字不能代替複雜美術背後的像素比較，見[場景主導介面](../art-direction/scene-led-interfaces.md)。
-- 同名 token 的含意若要變更，是設計與相容性改動，需遷移與實際驗證；不直接讓系統依每次研究或 AI 建議偷偷改寫既有正式視覺語言。
-
 ### 系統高對比並非一般深色主題：可見焦點與非色彩線索
 
 2027-01-03 查閱 [CSS Color Adjustment Level 1 2025-12-16 CR](https://www.w3.org/TR/2025/CR-css-color-adjust-1-20251216/) 及 W3C [WCAG 2.2 1.4.11 非文字對比](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast)、[C40 雙色焦點](https://www.w3.org/WAI/WCAG22/Techniques/css/C40.html)、[2.4.13 焦點外觀](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance)（AAA等級），[文件授權](https://www.w3.org/copyright/document-license/)。Forced-colors 是系統使用者有限色盤偏好，與 dark mode、作者選擇高對比主題、單純隨藝術背景改變色彩不同。
@@ -63,3 +56,10 @@
 [隔離 Chromium 實證](../../experiments/forced-colors/README.md)：深淺方案 × 普通／強制色，共四種設定，兩種焦點策略8張實圖。強制色下單 shadow 之 focus 已定位但 computed shadow=none、outline=none，目視確實失去焦點；採雙色焦點且強制色改用系統色 outline 的控制保留2px 外圈。只色塊的狀態變成不可辨識的原背景；明確文字與形狀仍可見。未驗真 Windows 系統所有自訂色盤、真人視力、每一像素對比、產品完整合規，僅能作設計代幣及狀態投影的反例證據。
 
 成熟實作對照：2027-01-03 唯讀 GitHub 實取 React Spectrum 固定 [5b5b089 ActionButton.tsx L108–224](https://github.com/adobe/react-spectrum/blob/5b5b089cd856dbf76a2b893fb75a588fb381838c/packages/%40react-spectrum/s2/src/ActionButton.tsx#L108-L224)，blob fb9021dbe7cfa43cebb9c5300e701471f6296751、Apache-2.0。普通設計代幣有 baseColor、深淺及 selected/disabled 等不同分支；此元件使用 forcedColorAdjust:none，但明確自行以 ButtonFace/ButtonText、Highlight/HighlightText、GrayText 對應強制色的各個狀態，icon currentColor，focus outline Highlight，而不是拒絕使用者色盤以保護美感。這是特定元件自負完整強制色映射責任，不是建議整站 opt-out；實查原碼但未執行框架，仍要測語意、所有狀態及實際可見邊界。
+
+## 實務驗收與設計限制
+
+- 先列可辨識的語意用途、配對、狀態，避免無用途的幾千個代幣；給真正有差異的元件擴充角色，不能因「統一設計」消除合理風格。
+- 組合驗證：context 的設計值與實際 CSS／Canvas 繪製值一致；無 undefined、環、同名 collisions 或斷鏈；元件被移到 overlay/portal、巢狀 theme、切換資料／視窗後仍正確。
+- 逐步使用同一合法資料，桌機、手機、文字放大、輸入、主題、密度與重複操作的實際畫面和可讀性驗收。靜態配對的對比數字不能代替複雜美術背後的像素比較，見[場景主導介面](../art-direction/scene-led-interfaces.md)。
+- 同名 token 的含意若要變更，是設計與相容性改動，需遷移與實際驗證；不直接讓系統依每次研究或 AI 建議偷偷改寫既有正式視覺語言。

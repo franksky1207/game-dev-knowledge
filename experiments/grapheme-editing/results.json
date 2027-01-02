@@ -1,0 +1,214 @@
+[
+  {
+    "rows": [
+      {
+        "source": "𠮷田",
+        "units": 3,
+        "points": 2,
+        "bytes": 7,
+        "segments": [
+          {
+            "segment": "𠮷",
+            "index": 0
+          },
+          {
+            "segment": "田",
+            "index": 2
+          }
+        ],
+        "unit": "\ud842",
+        "point": "𠮷",
+        "cluster": "𠮷",
+        "unitCodes": [
+          55362
+        ],
+        "pointCodes": [
+          134071
+        ],
+        "width": 20
+      },
+      {
+        "source": "é秋",
+        "units": 3,
+        "points": 3,
+        "bytes": 6,
+        "segments": [
+          {
+            "segment": "é",
+            "index": 0
+          },
+          {
+            "segment": "秋",
+            "index": 2
+          }
+        ],
+        "unit": "e",
+        "point": "e",
+        "cluster": "é",
+        "unitCodes": [
+          101
+        ],
+        "pointCodes": [
+          101
+        ],
+        "width": 11.279983520507812
+      },
+      {
+        "source": "👩🏽‍🚀光",
+        "units": 8,
+        "points": 5,
+        "bytes": 18,
+        "segments": [
+          {
+            "segment": "👩🏽‍🚀",
+            "index": 0
+          },
+          {
+            "segment": "光",
+            "index": 7
+          }
+        ],
+        "unit": "\ud83d",
+        "point": "👩",
+        "cluster": "👩🏽‍🚀",
+        "unitCodes": [
+          55357
+        ],
+        "pointCodes": [
+          128105
+        ],
+        "width": 25
+      },
+      {
+        "source": "🇹🇼海",
+        "units": 5,
+        "points": 3,
+        "bytes": 11,
+        "segments": [
+          {
+            "segment": "🇹🇼",
+            "index": 0
+          },
+          {
+            "segment": "海",
+            "index": 4
+          }
+        ],
+        "unit": "\ud83c",
+        "point": "🇹",
+        "cluster": "🇹🇼",
+        "unitCodes": [
+          55356
+        ],
+        "pointCodes": [
+          127481
+        ],
+        "width": 25
+      },
+      {
+        "source": "가가",
+        "units": 3,
+        "points": 3,
+        "bytes": 9,
+        "segments": [
+          {
+            "segment": "가",
+            "index": 0
+          },
+          {
+            "segment": "가",
+            "index": 1
+          }
+        ],
+        "unit": "가",
+        "point": "가",
+        "cluster": "가",
+        "unitCodes": [
+          44032
+        ],
+        "pointCodes": [
+          44032
+        ],
+        "width": 18
+      },
+      {
+        "source": "क्‍ष水",
+        "units": 5,
+        "points": 5,
+        "bytes": 15,
+        "segments": [
+          {
+            "segment": "क्‍ष",
+            "index": 0
+          },
+          {
+            "segment": "水",
+            "index": 4
+          }
+        ],
+        "unit": "क",
+        "point": "क",
+        "cluster": "क्‍ष",
+        "unitCodes": [
+          2325
+        ],
+        "pointCodes": [
+          2325
+        ],
+        "width": 24
+      },
+      {
+        "source": "á̧藍",
+        "units": 4,
+        "points": 4,
+        "bytes": 8,
+        "segments": [
+          {
+            "segment": "á̧",
+            "index": 0
+          },
+          {
+            "segment": "藍",
+            "index": 3
+          }
+        ],
+        "unit": "a",
+        "point": "a",
+        "cluster": "á̧",
+        "unitCodes": [
+          97
+        ],
+        "pointCodes": [
+          97
+        ],
+        "width": 11.219985961914062
+      }
+    ],
+    "singleClusterWidths": [
+      {
+        "text": "i",
+        "width": 5.1599884033203125,
+        "clusters": 1
+      },
+      {
+        "text": "W",
+        "width": 18.5999755859375,
+        "clusters": 1
+      },
+      {
+        "text": "學",
+        "width": 20,
+        "clusters": 1
+      },
+      {
+        "text": "é",
+        "width": 11.279983520507812,
+        "clusters": 1
+      }
+    ],
+    "limited": "👩🏽",
+    "normalBefore": "👩🏽‍🚀光",
+    "normalOne": "👩🏽‍🚀",
+    "normalTwo": ""
+  }
+]

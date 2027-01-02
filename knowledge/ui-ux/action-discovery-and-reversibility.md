@@ -41,19 +41,6 @@
 
 同一個使用者意圖可能牽涉多個底層步驟（例如對齊多個物件、套用樣式到一組物件）；Undo 以完整使用者意圖分組，不讓使用者撤銷底層每一像素變更。每項操作應能清楚說明動作及對象，不靠內部 ID 文案。若新操作後的 undo 無法保證不影響其他已改動資料，拒絕或採符合產品設計的補償／合併提示。UI 不能因「資料目前看似相同」就假裝已檢查真正版本與寫入；跨資料源需要明確的版本／來源／鎖定合約。
 
-## 隔離實證：同一命令、顯式執行與復原
-
-[自製創作工具](../../experiments/command-workflow/README.md) 以2個合成圖形、可見 toolbar、searchable command dialog、Ctrl+K、群組復原／重做為樣本，實測桌機1280×900、390×844、844×390，三輪各12個記錄狀態，無 JS error。
-
-- toolbar 右移與 command palette 右移都調同一 handler、各生一次歷史；方向鍵預覽、ESC 取消皆不寫資料。
-- 對齊兩物件是一個歷史步；undo 還原完整對齊前座標、redo 還原對齊後，新的合法編輯清掉先前 redo。
-- 模擬較慢「刪除」查詢後立即改「移動」，晚查詢被 generation 檢查丟棄，候選只剩目前命令。
-- 模擬其他來源改變資料版本後，過期 command ticket 拒絕；上一筆 undo 的資料前提不同亦拒絕，沒有覆蓋其他來源結果。
-
-此為單一記憶體演示，查詢用簡單文字 includes，不測檢索排名；故障與外部改動為人工注入，不是多頁或多人真實同步，undo 比對座標快照也不代表已建成通用 transaction 或資料合併。未做實際 IME、真人首次探索及快捷鍵學習時間。介面是否應加入命令搜尋，必須看真正功能規模、熟練者頻率與操作價值，不能只因研究了 VS Code 就強制所有遊戲有命令面板。
-
-關聯：[首次體驗、可發現性](first-time-experience.md)｜[自適應多面板](adaptive-pane-architecture.md)｜[焦點連續性](interaction-continuity.md)。
-
 ### 結構化資料：選擇性復原不應以整個文件的版本拒絕所有合法操作
 
 對專業文字、表格、圖層、結構資料、AI批次校正等編輯器，Undo 的意圖常是「取消我剛才改的這一組」，而不是「把整份文件和其他作者全部退回過去」。除非業務明確要求全文件恢復，先記錄可辨識的結構ID、每個預期值及版本／寫入因果、反向操作；非相關欄位、次序及其他人的變更應保留。相同欄位若已被另一作者改動，即使最終值與當時相同（ABA），也不能憑字面相等認定可安全覆蓋。以欄位或動作依賴的最小有效 scope 判斷，而非全域改版即一律拒絕；跨欄位公式、階段遷移、唯一ID或權威守恆等需擴大 scope。已刪除物件、不同語義新版欄位或復原會重新發動外部行為時，不能把它們當成普通文字操作。
@@ -71,3 +58,26 @@
 對資料清理與AI校正，建議分開儲存可重用、帶型別單位／適用條件的規則，以及僅適用已確認資料ID的人工修正。相同列號與欄位名稱並不能證明是同一資料或同一單位；先確認欄位語義、資料身分、缺失與錯誤狀態、重複值及實際影響範圍。預覽除before/after，也應列「已符合」「可修正」「保留缺失／特殊狀態」「需人工檢查」，允許正確的合法子集合；正式權威資料不應把不明值自動改為0或為配方通過直接丟棄。提交前重檢預覽版本及資格，若業務規則依整個資料集，採保守全資料fingerprint或有效依賴驗證；純獨立列改動可用上一段較細scope避免無謂拒絕，但須重新確認實際欄位／列是否仍合法。專案歷史或配方也可能包含原始值、私密資料及操作證據；即使畫面內容已清理也不能把含歷史之備份當已匿名資料。
 
 [同一校正隔離實驗的配方模型](../../experiments/selective-correction/README.md#可重複資料清理配方-vs-一次性校正)5筆虛構值：空欄保留為缺失null、明確缺席保留、0保留為0、42類正確字串轉型、79x等非法字串留待確認；寬鬆Number/parseInt會把空值誤轉0、79x誤轉79。重跑已合法轉型的資料沒有新增轉型，同名不同單位、重複ID、預覽後插列/重排及錯誤列選取均拒絕；重新預覽重排資料仍命中穩定ID。這是原創小型確定性模型，不是全域資料清理、正式學生成績或可上線的匯入權威。
+
+#### 三方比較：保留目前、接納修訂或重新校正
+
+[VS Code 官方 Merge Editor](https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts)同時展示目前、傳入及合併結果，必要時回查base及未解決數。實讀 [VS Code 固定3d82c900](https://github.com/microsoft/vscode/tree/3d82c900b387d9694f7bdc6ebda7218fb334b910)、MIT，[mergeEditorModel.ts](https://github.com/microsoft/vscode/blob/3d82c900b387d9694f7bdc6ebda7218fb334b910/src/vs/workbench/contrib/mergeEditor/browser/model/mergeEditorModel.ts#L53-L147)由base至兩來源的diff導出修改範圍與未處理數；[L211–277](https://github.com/microsoft/vscode/blob/3d82c900b387d9694f7bdc6ebda7218fb334b910/src/vs/workbench/contrib/mergeEditor/browser/model/mergeEditorModel.ts#L211-L277) reset明確區分單側、相同變更及雙側不同（後者回base、unhandled）。[modifiedBaseRange.ts](https://github.com/microsoft/vscode/blob/3d82c900b387d9694f7bdc6ebda7218fb334b910/src/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.ts#L69-L176) 判斷可組合範圍、嘗試細粒度合成、追蹤實際接納狀態。原碼唯讀查閱，未安裝／執行VS Code。成熟文字合併流程可借鏡但不能視其文字無衝突即代表結構資料符合業務約束。
+
+結構化修訂若有可靠共同祖先：某欄位只一方變更可保留，雙方成為相同值可辨識為已達成而非重複改動，雙方不同則明示原始／目前／建議，不擅自覆蓋使用者目前成果。對於取消作者原有操作、同值ABA、刪除/復活或安全規則，不能把一般狀態值相等當成作者因果等價。合併無直接文字衝突也可能破壞跨欄位、關聯、唯一ID或資料守恆，需要按業務驗證。真 Git 2.56.1 的 [merge-file -p](https://git-scm.com/docs/git-merge-file)隔離實例：同一行JSON各改不同欄位仍報文字衝突（exit1），反之兩行min/max各自合法改動，合併exit0卻得到min=8/max=5（非法）。應依結構的語義依賴選較精準比較層，而非靠行號、欄位差異數量或文字merge結果保證合法。
+
+與[跨版本引用](../ai-engineering/artifact-provenance.md)一起應用時，文件title、路徑、排列是可變表示；若穩定文件/段落身份和原內容證據仍有效，可驗證後繼續操作，不能任意綁死於舊行號。若來源內容已變而文字仍唯一匹配，顯示是重定位候選，更新比較後由使用者確認；候選有歧義、錯文件、來源已刪除時禁止直接套用。已選過的建議綁定當前來源、目標及全部合法依賴版本，提交前重新核對，在新改動出現時保持目前資料，更新預覽並明確要求重新比較，不能重用過期radio決策。呈現其他可安全變更的實際範圍/值，未解決的正式群組不得靜默部分寫入。成功後才保留正式決策收據，必要欄位、前後值、來源及預期/新revision；匯出目前結果不附不必要的完整歷史，另在適當授權下提供可稽核備份。
+
+[原創三方校正實證](../../experiments/structured-review/README.md)7組合成結構及真正git文字合併正反例；真Chromium 390×844及1280×900各執行比較→選建議→模擬後續編輯→拒絕陳舊選擇，資料不變、清除舊選取、顯示最新原文→明確選擇保留目前文字→同批另一項合法備註上限10→12完成，外來補註保留，兩視口0 JS錯誤及0橫向溢出。模型以可信記憶體內票據及同步提交呈現，不是正式CRDT、真多人、持久化、真人UX、VS Code實境或實機驗收；正式產品需相同事務內驗證所有依賴與授權再提交，不以fixture代替。
+
+## 隔離實證：同一命令、顯式執行與復原
+
+[自製創作工具](../../experiments/command-workflow/README.md) 以2個合成圖形、可見 toolbar、searchable command dialog、Ctrl+K、群組復原／重做為樣本，實測桌機1280×900、390×844、844×390，三輪各12個記錄狀態，無 JS error。
+
+- toolbar 右移與 command palette 右移都調同一 handler、各生一次歷史；方向鍵預覽、ESC 取消皆不寫資料。
+- 對齊兩物件是一個歷史步；undo 還原完整對齊前座標、redo 還原對齊後，新的合法編輯清掉先前 redo。
+- 模擬較慢「刪除」查詢後立即改「移動」，晚查詢被 generation 檢查丟棄，候選只剩目前命令。
+- 模擬其他來源改變資料版本後，過期 command ticket 拒絕；上一筆 undo 的資料前提不同亦拒絕，沒有覆蓋其他來源結果。
+
+此為單一記憶體演示，查詢用簡單文字 includes，不測檢索排名；故障與外部改動為人工注入，不是多頁或多人真實同步，undo 比對座標快照也不代表已建成通用 transaction 或資料合併。未做實際 IME、真人首次探索及快捷鍵學習時間。介面是否應加入命令搜尋，必須看真正功能規模、熟練者頻率與操作價值，不能只因研究了 VS Code 就強制所有遊戲有命令面板。
+
+關聯：[首次體驗、可發現性](first-time-experience.md)｜[自適應多面板](adaptive-pane-architecture.md)｜[焦點連續性](interaction-continuity.md)。

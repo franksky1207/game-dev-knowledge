@@ -10,6 +10,8 @@
 - [畫面品質與成本共同驗收](visual-quality-cost.md)
 - [可觀測性、追蹤及長尾延遲](observability-and-tail-latency.md)
 
+- [成對效能回歸與量測干擾](paired-performance-regression.md)
+
 ### 資源表示與就緒
 
 - [傳輸、解碼及 GPU 紋理](texture-representation-budgets.md)

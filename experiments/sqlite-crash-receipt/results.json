@@ -481,5 +481,55 @@
       ],
       "integrity": "ok"
     }
-  }
+  },
+  "competing_processes": [
+    {
+      "first_writer": "commit",
+      "unsafe_stale_precheck": false,
+      "second_observed_lock": "SQLITE_BUSY",
+      "second_effect": "replayed",
+      "final": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "first_writer": "kill",
+      "unsafe_stale_precheck": false,
+      "second_observed_lock": "SQLITE_BUSY",
+      "second_effect": "created",
+      "final": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "first_writer": "commit",
+      "unsafe_stale_precheck": true,
+      "second_observed_lock": "SQLITE_BUSY",
+      "second_effect": "stale-double-debit",
+      "final": {
+        "balance": 60,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    }
+  ]
 }

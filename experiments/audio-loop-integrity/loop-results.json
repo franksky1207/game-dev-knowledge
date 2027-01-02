@@ -1,0 +1,87 @@
+{
+  "sampleRate": 48000,
+  "calibrationHz": 500,
+  "result": {
+    "4800": {
+      "regularJump": 0.01308062579484009,
+      "regularSecondDiff": 0.0008564293384552002,
+      "edges": [
+        {
+          "boundary": 4800,
+          "last": -0.013080625794827938,
+          "first": 0,
+          "jump": 0.013080625794827938,
+          "secondDifferenceMax": 0.00005601346492767334
+        },
+        {
+          "boundary": 9600,
+          "last": -0.013080625794827938,
+          "first": 0,
+          "jump": 0.013080625794827938,
+          "secondDifferenceMax": 0.00005601346492767334
+        },
+        {
+          "boundary": 14400,
+          "last": -0.013080625794827938,
+          "first": 0,
+          "jump": 0.013080625794827938,
+          "secondDifferenceMax": 0.00005601346492767334
+        }
+      ]
+    },
+    "4824": {
+      "regularJump": 0.01308062579484009,
+      "regularSecondDiff": 0.0008564293384552002,
+      "edges": [
+        {
+          "boundary": 4824,
+          "last": 0.19957178831100464,
+          "first": 0,
+          "jump": 0.19957178831100464,
+          "secondDifferenceMax": 0.21265241410583258
+        },
+        {
+          "boundary": 9648,
+          "last": 0.19957178831100464,
+          "first": 0,
+          "jump": 0.19957178831100464,
+          "secondDifferenceMax": 0.21265241410583258
+        },
+        {
+          "boundary": 14472,
+          "last": 0.19957178831100464,
+          "first": 0,
+          "jump": 0.19957178831100464,
+          "secondDifferenceMax": 0.21265241410583258
+        }
+      ]
+    },
+    "4848": {
+      "regularJump": 0.01308062579484009,
+      "regularSecondDiff": 0.0008564293384552002,
+      "edges": [
+        {
+          "boundary": 4848,
+          "last": 0.013080625794827938,
+          "first": 0,
+          "jump": 0.013080625794827938,
+          "secondDifferenceMax": 0.026161251589655876
+        },
+        {
+          "boundary": 9696,
+          "last": 0.013080625794827938,
+          "first": 0,
+          "jump": 0.013080625794827938,
+          "secondDifferenceMax": 0.026161251589655876
+        },
+        {
+          "boundary": 14544,
+          "last": 0.013080625794827938,
+          "first": 0,
+          "jump": 0.013080625794827938,
+          "secondDifferenceMax": 0.026161251589655876
+        }
+      ]
+    }
+  }
+}

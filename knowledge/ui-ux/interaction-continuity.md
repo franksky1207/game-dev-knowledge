@@ -47,12 +47,6 @@
 
 測試也核對複合版本篩選後重新進入仍處於23、End 導航至末項01、焦點目標在列表與 viewport 內；沒有水平頁面溢出或 JS error。此為合成控制場景，不是所有自然語意清單都會失焦：對照故意完整替換 DOM 且未修復 opener；使用 keyed DOM、普通列表與 ID 焦點管理也能解決。不證明 roving grid 的真人操作效率、所有 AT 語意或行動裝置原生手勢正確。單一 Tab 的好處與箭頭操作、學習成本一起評估；靜態閱讀材料仍不必 grid 化。
 
-## 驗收清單
-
-從真實使用者流程開始，保留操作意圖 ID、焦點 ID、可見目標、開啟／關閉視窗、執行命令與權威結果；測試排序、篩選、更新、刪除、返回、快速連點、分頁切換、尺寸切換、捲動、Escape、按下後移開／取消及無 hover。使用鍵盤、滑鼠、觸控及必要的實機輔助技術分開驗收，不用自動化生成的焦點序列冒充真人理解或可及性完整合規。
-
-標準與模式來源（2027-01-02讀取）：[WAI APG 鍵盤界面](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/)、[Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/)、[Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)、[WCAG 2.2](https://www.w3.org/TR/WCAG22/)。APG 模式是可重用參考，實際支援、瀏覽器與 AT 行為仍須驗證；不將符合單一條文視為完整合規。
-
 ## 拖曳不是唯一移動方式：取消、目的地及等價命令
 
 2027-01-03 查閱：[WCAG 2.2 2.5.7 說明](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements)、[G219 單點替代](https://www.w3.org/WAI/WCAG22/Techniques/general/G219)、[2.5.2 取消指標操作](https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation)、[G210 取消拖放](https://www.w3.org/WAI/WCAG22/Techniques/general/G210)、[Pointer Events Level 3](https://www.w3.org/TR/pointerevents3/)；WCAG 固定版 2.2 Recommendation 名目（非所有技術頁面固定版本），W3C 文件授權見[文件授權](https://www.w3.org/copyright/document-license/)，本庫僅自行提煉，未複製原文或程式。拖曳移動與指定路徑手勢為不同條件；鍵盤等價不取代單點指標替代。原生 UA 捲動或真正屬於玩法本質的拖曳依規格分別判斷，不將例外擴大到一般整理、選擇與表單。
@@ -75,3 +69,19 @@
 - 在 owner 卸載、視窗失焦、進模態、背景或取消時釋放舊暫態，不能期待 keyup 一定落在同一頁／目標。無效作用域不處理或吞掉文字按鍵；命令已消費才考慮 preventDefault，不隨意干擾輔助技術、正常表單。
 
 [隔離 Chromium 組字實測](../../experiments/input-ownership/README.md)：CDP 進入注音合成「ㄓㄨㄥ」後 Enter 仍 isComposing=true，beforeinput insertLineBreak 卻為 false；模擬提交「中文」後輸入 w，真正文字仍是「中文w」。未分類全域處理器在進入遊戲前誤觸5次、含重複遊戲鍵共7次；正確 owner/scoped 條件前0、後1次且失焦沒有 held key。此 CDP compositionend 的 isTrusted=false，非真 OS 注音或其他語系／聲音輔助輸入驗收；保存原始證據並應在支援平台重新驗實際組字、取消、焦點轉移與改鍵。
+
+### 有效命中範圍不等於 CSS 宣告、幾何矩形或畫面圖示
+
+W3C [WCAG2.2 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum) 與 [2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) 之正式條文與說明（2027-01-03查閱）：24×24 CSS px的最低條件包含間隔、等價入口、原生及本質性等例外，44×44為加強級一般條件；不同功能相互重疊部分不可當作兩個控制各自足夠面積，同一命令的可點區域另依實際用途判斷。間隔例外依小控制bbox中心半徑12 CSS px圓與其他小目標圓／實際其他目標的關係，並非兩個 target 各有隨意24px margin。不能只把按鈕 width/height 開發票據當作驗收。
+
+- CSS width/height 與 getBoundingClientRect 可因 transform、clip、父層遮擋、overflow、z-order、透明浮層或細邊界產生差異。先以實際可見/可操作範圍驗證、區分邊界與內部；以 document.elementFromPoint 診斷畫面座標命中者、必要時 elementsFromPoint 找出遮擋來源。參考 W3C [CSSOM View 2025-09-16 WD](https://www.w3.org/TR/2025/WD-cssom-view-1-20250916/)（該規格未完全規定 hit testing 算法細節），[文件授權](https://www.w3.org/copyright/document-license/)。
+- 視覺圖示與 hit area 可分離；裝飾可採 pointer-events:none 但不得蓋住重要資訊，也不能讓互動控制假透明而被穿透。固定HUD、浮層、多頁狀態、視角縮放及剪裁尤應注意，點中心一次不足以證明整個操作區。互動項的重疊或相鄰可先從不同視口檢查幾何，再取多點實際指標命中及操作結果；Canvas 類自行比對權威空間幾何與DOM覆層。
+- 以一組取樣點診斷可操作性比純矩形檢查有用，但取樣網格不等於精確幾何或實際手指大小、觸控 UA 的 target adjustment，也不能直接證明 WCAG 合規。重要費用、破壞性操作或高頻控制應另驗近邊界誤觸、衝突、拖動取消與拇指可達。
+
+[Chromium 隔離證據](../../experiments/hit-area-occlusion/README.md)：原創5種樣本固定CSS 44×44。實際 1 CSS px 中心取樣：裸按鈕1936/1936、另一互動重疊1012/1936（924命中另按鈕）、非互動遮罩 pointer-events:none 保持1936/1936、被父容器切成24高1056/1936、transform scale .5 的 bbox22×22，484/484（原始樣式仍44×44）。重疊與透明裝飾的同相對座標真鼠標點擊分別執行另一按鈕及原按鈕。樣本中邊緣命中數與理想連續面積可能有1px取整差，保留實測不擬合。未測真觸控、真人成功率、瀏覽器差異或實際玩家介面。
+
+## 驗收清單
+
+從真實使用者流程開始，保留操作意圖 ID、焦點 ID、可見目標、開啟／關閉視窗、執行命令與權威結果；測試排序、篩選、更新、刪除、返回、快速連點、分頁切換、尺寸切換、捲動、Escape、按下後移開／取消及無 hover。使用鍵盤、滑鼠、觸控及必要的實機輔助技術分開驗收，不用自動化生成的焦點序列冒充真人理解或可及性完整合規。
+
+標準與模式來源（2027-01-02讀取）：[WAI APG 鍵盤界面](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/)、[Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/)、[Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)、[WCAG 2.2](https://www.w3.org/TR/WCAG22/)。APG 模式是可重用參考，實際支援、瀏覽器與 AT 行為仍須驗證；不將符合單一條文視為完整合規。

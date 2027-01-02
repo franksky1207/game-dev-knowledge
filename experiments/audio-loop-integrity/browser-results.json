@@ -1,0 +1,48 @@
+{
+  "44100": {
+    "wav": {
+      "samples": 44099,
+      "sampleRate": 44100,
+      "channels": 1
+    },
+    "m4a": {
+      "samples": 44099,
+      "sampleRate": 44100,
+      "channels": 1,
+      "bestDelay": 0,
+      "differentialCorrelation": 0.7962419879727669,
+      "extraAfterExpected": 0
+    },
+    "aac": {
+      "samples": 45158,
+      "sampleRate": 44100,
+      "channels": 1,
+      "bestDelay": 941,
+      "differentialCorrelation": 0.732798170142306,
+      "extraAfterExpected": 118
+    }
+  },
+  "48000": {
+    "wav": {
+      "samples": 48000,
+      "sampleRate": 48000,
+      "channels": 1
+    },
+    "m4a": {
+      "samples": 48000,
+      "sampleRate": 48000,
+      "channels": 1,
+      "bestDelay": 0,
+      "differentialCorrelation": 0.706083215678178,
+      "extraAfterExpected": 0
+    },
+    "aac": {
+      "samples": 49152,
+      "sampleRate": 48000,
+      "channels": 1,
+      "bestDelay": 1024,
+      "differentialCorrelation": 0.706083215678178,
+      "extraAfterExpected": 128
+    }
+  }
+}

@@ -23,3 +23,15 @@
 [原創繁中合成文檔](../../experiments/document-roundtrip/README.md)用本機Pandoc3.1.11.1同一Markdown生成DOCX及MathML HTML，讀回AST及ZIP內實際XML。DOCX讀回2標題、2數學、1表、1腳注、1張合成圖及巢狀清單等11類節點數一致；實際OOXML含 bookmark、internal hyperlink、Office Math及媒體／腳註part。但DOCX讀回AST時原本自訂標題ID `proof-chapter` 被轉成「第一章推理」、連結仍是 `#proof-chapter`；**Word原始package裡的bookmark和hyperlink其實一致**，破壞出現在讀回中間結構後，不能據此宣稱Word內連結失效。HTML roundtrip將文件標題和腳註轉為一般區塊及超連結（Header2→3、Note1→0、Link2→4），可見節點數不同不一定是實際資訊遺失，須檢查語意等價及目標格式。
 
 兩次重跑結構性數據逐位元一致。此實驗未測實際Word/Office渲染器、PDF版面、多頁書或記憶體壓測，不能泛化到大文檔或任意MathML。實用驗收可從原始AST與目標文件的標準XML/DOM檢查可核對要素，追蹤參照的指向、數學等價（不僅字串）、圖文與實際資料、腳註、表格列序／合併及閱讀順序，再在真目標閱讀器抽看版面及人工操作，尤其繁中與長程閱讀。若支援再轉換，應回原始權威而非把一次匯出內容當新母檔。發現落差保留重現及限制，不擅自改原本的合法文件內容。
+
+## 多版本教材：穩定題號、私有解答、產物依賴三個契約
+
+成熟開源教材工具 [PreTeXt](https://pretextbook.org/doc/guide/html/private-solutions-file.html) 的設計避免在不同書版重複創作全文。題幹、提示、答案、解析、可互動元件及圖形來源可分開描述；生成靜態圖與印刷、網頁、互動版則由轉換流程處理。[官方圖形資產說明](https://pretextbook.org/doc/guide/html/processing-images-pretext.html)支持由作者的圖形程式來源生成所需格式；[互動題官方文件](https://pretextbook.org/doc/guide/html/topic-interactive-exercises.html)建議對Runestone元件、版本及文件使用穩定識別，而非編排位置推得的暫時ID。這亦適用大型練習題庫、教學影片腳本和遊戲敘事創作：穩定身分、題目語意版本、不同媒體的衍生關聯分工，不以頁碼或目前檔名作唯一主要識別。
+
+固定 [PreTeXt 43a8ca7…](https://github.com/PreTeXtBook/pretext/tree/43a8ca7b9985824cd66759f7c90b07e8530a038c)，實讀XSL前置組裝[pretext-assembly.xsl L783–846](https://github.com/PreTeXtBook/pretext/blob/43a8ca7b9985824cd66759f7c90b07e8530a038c/xsl/pretext-assembly.xsl#L783-L846)依出版設定讀獨立私有檔，用解答 ref 匹配 exercise/task 的 xml:id，追加提示、答案及解析。該組裝段不比對題目內容digest；官方文件也提醒題幹修改後應同步更新私有解答。因此穩定ID用於連接不等於證明題圖、答案與本次修訂相符。針對正式輸出另設來源事實摘要、生成器及資源版本、衍生依賴摘要，[產物追溯](../ai-engineering/artifact-provenance.md)的失效檢查可以直接重用。源碼檔頭GPLv3或更新版；其他書籍／媒體各依個別授權，此處無重用原碼或教材。
+
+另查 [publisher-variables.xsl L451–603](https://github.com/PreTeXtBook/pretext/blob/43a8ca7b9985824cd66759f7c90b07e8530a038c/xsl/publisher-variables.xsl#L451-L603) 的可見性開關是控制某位置的文本出現，不同解答列表有其他控制；無效yes/no設定可能警告後回預設可見。[pretext-solution-manual-latex.xsl L124–209](https://github.com/PreTeXtBook/pretext/blob/43a8ca7b9985824cd66759f7c90b07e8530a038c/xsl/pretext-solution-manual-latex.xsl#L124-L209)依組件設定生成解答手冊。因而不能只關一處「顯示答案」就當作保密邊界。官方私有來源指南也預警不要把私有答案檔誤推公開Git；對本機即時自我評分的練習頁，答案或判分資料在客戶端可能是合法功能所需，但不能稱該輸出是保密考試版。
+
+**具版別作用域的傳遞依賴**：教材公開輸出以類型及已授權用途的根節點開始，只納入可公開的必需內容、圖及資料；查看所有傳遞依賴是否都具適當用途及版本。生成資產、描述／metadata、快取、原始計算表、生成source map、靜態互動結果、解答手冊均為審查範圍；不可直接拷貝整個生成目錄後只藏幾個解答按鈕。輸出須分別檢查關鍵引用、被引用題目／事實版本、封裝成品的完整內容；作用域分類本身仍需獨立審核。結合[用途最小化](../security-privacy/bounded-import-and-data-minimization.md)及[紙本評量](assessment-print-layout.md)對學生版、教師版分流，而不把此過程誤認為已完成正式測驗安全。
+
+[本庫隔離實驗](../../experiments/edition-dependency-projection/README.md)以一題的穩定ID、兩直角邊事實、公開及解答SVG、教師解析及生成debug資料建立版本依賴；學生根閉包只取3成員，教師根5成員，全部複製有3含解答合成標記成員。以真正ZIP輸出後回讀內容驗證。六個注入錯誤（跨角色間接依賴、循環、漏列依賴、payload hash不符、同ID修改事實後沿用舊圖、內外ID錯誤）均安全拒絕。另故意在公開SVG desc內藏測試標記，更新digest且維持公開scope，結構驗證完全通過但ZIP回讀可見標記；這是重要失敗反例，證明完整性與授權欄位無法代替內容語意審查。實驗的簡易全題事實digest適合小模型；大型內容可依真實依賴子圖建立精細版本，清楚指定生成器、共用字體、外部圖等建置輸入，不為一個無關修訂重做全書。不把字串canary掃描當一般答案或秘密偵測器，也未處理任意圖像的視覺洩漏、實際PreTeXt建置、安全隔離或完整LMS評分。2027-01-03查閱官方文件及固定源碼，未安裝執行PreTeXt；實驗為原創標準庫實碼。

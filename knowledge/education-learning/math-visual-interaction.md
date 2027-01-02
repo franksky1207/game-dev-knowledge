@@ -50,11 +50,6 @@ Perseus 的 [`use-draggable.ts`](https://github.com/Khan/perseus/blob/8f505194cd
 
 首輪透明SVG手柄觸控拖曳實際出現pointercancel，位置不更新；改用同步座標的局部透明HTML命中區，該區禁止捲動手勢、非命中區不全域禁手勢，再加原生數字及按鍵替代。12場景重新通過Chromium滑鼠、CDP合成觸控、按鍵、數字及旋轉后模型保留。截圖也暴露另一取捨：等比例版短橫式圖形區保留左右空白且控制需垂直捲動，並未全面解決小螢幕UX，未驗所有標籤互撞及近距幾何。對可閱讀性應比較顯示區在實際實作中的安排，不用拉伸重要幾何填滿畫面。
 
-## 來源、授權及限制
-
-2027-01-02查閱。JSXGraph 1.14.4 [package](https://github.com/jsxgraph/jsxgraph/blob/b9e4ea3ccdea20f3b2433ccbd8258f7e603e7c5b/package.json)為MIT或LGPL-3.0-or-later雙授權；KaTeX 0.19.8 [LICENSE](https://github.com/KaTeX/KaTeX/blob/4b17ac0ef1737398e62fd3946dccb0c23f39dfe0/LICENSE)為MIT；MathJax 4.1.2 [LICENSE](https://github.com/mathjax/MathJax-src/blob/df47dee9b6f0dac7f677cd3784da3445f2a28270/LICENSE) Apache-2.0；MathLive 0.112.1 [package](https://github.com/arnog/mathlive/blob/94a552714057e5a2fb2325f5105812be7ba6f67e/package.json)記載MIT（此次另嘗試取得根LICENSE路徑404，正式導入仍須查看完整授權與相關字型、依賴）。Perseus固定SHA MIT已核對。引用設計原理與源碼位置，未安裝或執行上述外部程式；本庫原型完全獨立、無外部內容或題庫。真實Safari/Android/報讀器、教育成效、實際教材匯出及遊戲整合未驗證。
-
-
 ## 作者圖可畫出，不代表題目有唯一答案
 
 [OpenStax Algebra and Trigonometry 2e §10.1](https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-1-non-right-triangles-law-of-sines) 的SSA三角形說明了同一組兩邊與非夾角可以有0、1或2種形狀；反正弦的主值不足以枚舉另一個可能角。更一般地，單一合法圖就是存在性見證，並不能證明唯一性、題目沒有贅解、所有條件必要、或答案列表完整。
@@ -85,3 +80,7 @@ $$(x-bc)^2=a^2-b^2s^2.$$
 [本庫隔離實驗](../../experiments/function-domain-plot/README.md)，使用既有 Matplotlib 3.10.8，四組原創函數生成實際[比較圖](../../experiments/function-domain-plot/comparison.png)。11點直接折線讓極點、空點及跳躍三種各出現一條錯誤跨切分點線段；固定Δy>3限制消除了極點跨線，卻仍錯畫空點、跳躍，並把真正連續的60(x−0.17)全部10條線段刪光。明確定義域分支及端點標記的三個斷例跨切點線段全0、連續線保留全部10段。實驗中的斷點由作者明確提供而非自動尋找；分段圖用較密取樣，不是效能公平比較或通用解析算法。已目視實際成圖；無真實學生、印表、輔具或正式產品驗收。查閱2027-01-03，未執行Wolfram或Sage，Matplotlib本機既有套件；未複製教材或來源圖。
 
 本機實碼補查：Matplotlib 3.10.8 的 [Line2D.recache](https://github.com/matplotlib/matplotlib/blob/v3.10.8/lib/matplotlib/lines.py#L686)、[cbook._to_unmasked_float_array](https://github.com/matplotlib/matplotlib/blob/v3.10.8/lib/matplotlib/cbook.py#L1347) 將mask轉NaN再組浮點路徑；[Path.iter_segments](https://github.com/matplotlib/matplotlib/blob/v3.10.8/lib/matplotlib/path.py#L367)、[Path.cleaned](https://github.com/matplotlib/matplotlib/blob/v3.10.8/lib/matplotlib/path.py#L490) 在remove_nans開啟後由清理器採MOVETO跳過缺失處。其子範圍優化會為搜尋用x擷取索引另建插值數組，不能因此以為渲染頂點皆應被插值：[原始碼行為隔離驗證](../../experiments/function-domain-plot/path-results.json)用實際Path.iter_segments(remove_nans=True,simplify=False)比較，NaN／mask均2 MOVETO、0 LINETO；刪樣本則1 MOVETO、1 LINETO；兩側支各兩點加斷點後2 MOVETO、2 LINETO。這是實際清理路徑指令交叉證據，與前一實驗原始有限頂點的比較互補；不驗證其他瀏覽器或所有轉換／插值模式。來源為本機套件原碼及版本對應連結，未下載安裝。
+
+## 來源、授權及限制
+
+2027-01-02查閱。JSXGraph 1.14.4 [package](https://github.com/jsxgraph/jsxgraph/blob/b9e4ea3ccdea20f3b2433ccbd8258f7e603e7c5b/package.json)為MIT或LGPL-3.0-or-later雙授權；KaTeX 0.19.8 [LICENSE](https://github.com/KaTeX/KaTeX/blob/4b17ac0ef1737398e62fd3946dccb0c23f39dfe0/LICENSE)為MIT；MathJax 4.1.2 [LICENSE](https://github.com/mathjax/MathJax-src/blob/df47dee9b6f0dac7f677cd3784da3445f2a28270/LICENSE) Apache-2.0；MathLive 0.112.1 [package](https://github.com/arnog/mathlive/blob/94a552714057e5a2fb2325f5105812be7ba6f67e/package.json)記載MIT（此次另嘗試取得根LICENSE路徑404，正式導入仍須查看完整授權與相關字型、依賴）。Perseus固定SHA MIT已核對。引用設計原理與源碼位置，未安裝或執行上述外部程式；本庫原型完全獨立、無外部內容或題庫。真實Safari/Android/報讀器、教育成效、實際教材匯出及遊戲整合未驗證。

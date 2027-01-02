@@ -1,0 +1,71 @@
+{
+  "runner": "Playwright Test",
+  "exit": 1,
+  "stats": {
+    "expected": 1,
+    "skipped": 1,
+    "unexpected": 1,
+    "flaky": 1
+  },
+  "tests": [
+    {
+      "name": "stable",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "workerIndex": 0
+        }
+      ]
+    },
+    {
+      "name": "first-failure-then-pass",
+      "outcome": "flaky",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "failed",
+          "workerIndex": 0
+        },
+        {
+          "retry": 1,
+          "status": "passed",
+          "workerIndex": 1
+        }
+      ]
+    },
+    {
+      "name": "always-fail",
+      "outcome": "unexpected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "failed",
+          "workerIndex": 1
+        },
+        {
+          "retry": 1,
+          "status": "failed",
+          "workerIndex": 2
+        },
+        {
+          "retry": 2,
+          "status": "failed",
+          "workerIndex": 3
+        }
+      ]
+    },
+    {
+      "name": "not-executed",
+      "outcome": "skipped",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "skipped",
+          "workerIndex": -1
+        }
+      ]
+    }
+  ]
+}

@@ -46,6 +46,31 @@ def worker(db,sync,split,stage):
     result=command(c,split=split,hit=hit)
     print(result,flush=True)
     c.close()
+def competitor(db,unsafe=False):
+    c=conn(db)
+    # Wrong variant reads idempotency before owning the write transaction.
+    stale_missing=c.execute("SELECT amount FROM receipt WHERE id='order'").fetchone() is None
+    c.execute('PRAGMA busy_timeout=0')
+    try:
+        c.execute('BEGIN IMMEDIATE')
+    except sqlite3.OperationalError as e:
+        if e.sqlite_errorcode!=sqlite3.SQLITE_BUSY:raise
+    else:
+        c.execute('ROLLBACK');raise RuntimeError('expected active writer lock')
+    print('locked',flush=True)
+    if sys.stdin.readline()!='continue\n':raise RuntimeError('competitor barrier closed')
+    c.execute('PRAGMA busy_timeout=2000')
+    if unsafe and stale_missing:
+        c.execute('BEGIN IMMEDIATE')
+        c.execute('UPDATE account SET balance=balance-20')
+        c.execute("INSERT OR IGNORE INTO receipt VALUES('order',20)")
+        c.execute('COMMIT');print('stale-double-debit',flush=True)
+    else: print(command(c),flush=True)
+    c.close()
+def wait_marker(p,expected):
+    if not select.select([p.stdout],[],[],5)[0]:raise RuntimeError('barrier timeout')
+    marker=p.stdout.readline().strip()
+    if marker!=expected:raise RuntimeError(f'expected {expected}, saw {marker}')
 def call(db,sync,split,stage):
     p=subprocess.Popen([sys.executable,__file__,'worker',str(db),sync,str(int(split)),stage],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
     try:
@@ -62,7 +87,9 @@ def resume(db,sync):
     c=conn(db,sync); result=command(c); same=command(c); mismatch=command(c,99); c.close()
     return [result,same,mismatch]
 if len(sys.argv)>1:
-    worker(sys.argv[2],sys.argv[3],bool(int(sys.argv[4])),sys.argv[5]);sys.exit()
+    if sys.argv[1]=='compete':competitor(sys.argv[2],sys.argv[3]=='1')
+    else:worker(sys.argv[2],sys.argv[3],bool(int(sys.argv[4])),sys.argv[5])
+    sys.exit()
 rows=[]
 with tempfile.TemporaryDirectory() as td:
     root=Path(td)
@@ -78,6 +105,27 @@ with tempfile.TemporaryDirectory() as td:
                 assert after['balance']==80 and len(after['receipts'])==1
             assert replay[1:]==['replayed','mismatch']
             assert before['integrity']==after['integrity']=='ok'
+    competing=[]
+    for first_action,unsafe in [('commit',False),('kill',False),('commit',True)]:
+        db=root/f'compete-{first_action}-{int(unsafe)}.db';setup(db,'WAL','FULL')
+        p=call(db,'FULL',False,'debit')
+        q=subprocess.Popen([sys.executable,__file__,'compete',str(db),str(int(unsafe))],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+        try:
+            wait_marker(q,'locked')  # observed genuine SQLITE_BUSY from separate process.
+            if first_action=='commit':
+                output,err=p.communicate('continue\n',timeout=5)
+                assert p.returncode==0 and output.strip()=='created'
+            else:chop(p)
+            output,err=q.communicate('continue\n',timeout=5)
+            assert q.returncode==0
+            second=output.strip()
+            assert second==('stale-double-debit' if unsafe else ('replayed' if first_action=='commit' else 'created'))
+            actual=state(db)
+            assert actual['balance']==(60 if unsafe else 80) and len(actual['receipts'])==1
+            competing.append({'first_writer':first_action,'unsafe_stale_precheck':unsafe,'second_observed_lock':'SQLITE_BUSY','second_effect':second,'final':actual})
+        finally:
+            for proc in (p,q):
+                if proc.poll() is None:proc.kill();proc.communicate(timeout=5)
     # backup while writer remains open and committed WAL frames are not checkpointed
     db=root/'live.db';setup(db,'WAL','FULL')
     p=call(db,'FULL',False,'commit')
@@ -90,4 +138,4 @@ with tempfile.TemporaryDirectory() as td:
         assert copy_result['naive_main_only']['balance']==100
         assert copy_result['backup_api']==copy_result['source_live']
     finally:chop(p)
-print(json.dumps({'sqlite':sqlite3.sqlite_version,'python':sys.version.split()[0],'cases':rows,'backup_live_wal':copy_result},indent=2))
+print(json.dumps({'sqlite':sqlite3.sqlite_version,'python':sys.version.split()[0],'cases':rows,'backup_live_wal':copy_result,'competing_processes':competing},indent=2))

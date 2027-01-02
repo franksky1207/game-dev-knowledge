@@ -32,3 +32,26 @@
 負例值得保留：即使一般正文保留 strict、只允許長識別碼內切割，120／180px、16px 字級的樣本也會讓長識別碼恰好占滿最後一行，下一行以「，」開始。原型維持原文字串，把技術碼最後四個 ASCII 字元與逗號放入同一短原子，該兩案例改善；真正產品可優先用獨立標籤／資料欄，無須對所有內容自動套此例外。也確知全域 aggressive 雖零溢出，仍切開「24／120 項」「1:08:09」「Game Feel」等重要原子並出現標點違反；僅用 DOM 溢出檢查會錯過這些問題。
 
 有限測試不是 Unicode／CLReq 規格完整 validator；字型、瀏覽器、系統內建 CJK 渲染、特殊文字、注音、圈註、多行截短、數學排版與真人閱讀偏好另驗。樣本不是任何正式產品，也不表示150個真實手機測試。與[自適應多面板](adaptive-pane-architecture.md)交叉使用可避免為了維持整體原子而被迫縮字或拓寬整個頁面。
+
+## 跨文字方向的資料字串、在地數字與完整句意
+
+繁中產品也會同時顯示外語專名、玩家自訂名稱、檔案、數字、版本及不同文字方向；字串值與視覺排序、語言與文字方向、數值真值與格式化都不是同一件事。2027-01-03 查閱 W3C [Inline bidi markup](https://www.w3.org/International/articles/inline-bidi-markup/)、固定 [Internationalization Best Practices 2026-07-16 NOTE](https://www.w3.org/TR/2026/NOTE-international-specs-20260716/) 與 [ECMA-402 2026](https://tc39.es/ecma402/2026/)；前兩者與數字API用法為標準／官方說明，非現行產品實證，W3C[文件授權](https://www.w3.org/copyright/document-license/)。
+
+- 內容方向與外層段落分開：對方向未知的名稱或外來文字使用 bdi 或 dir=auto 使其不意外重排後續數字或標點。單一名稱的 first-strong 可能不可靠，如先以 Latin 品牌開頭的 RTL 描述，已知內容方向時用明確 dir。HTML語意另附正確 lang；語言不等於方向，不把整個繁中外文姓名硬做反向。純文字場景不能標記HTML時才依標準使用 FSI/LRI/RLI 到 PDI 的配對，保留原資料字串、隔離符僅為呈現；絕不從複製後顯示字串或使用者名稱推斷真正 ID。無障礙名稱應保留文字順序及意義，不只是符合美術排版，仍要用實際 AT 驗各語音。
+- 完整句子交由本地化規格（含參數、選擇、必要複數或語序），不要把固定片段串接為所有語言的同一順序；不要把詞彙名稱本身當唯一 ID。拼接的富文字部位應有類型與安全標記，不能無條件 innerHTML 注入翻譯或使用者內容（[受限匯入](../security-privacy/bounded-import-and-data-minimization.md)）。
+- 權威數字及單位保持 machine data；Intl.NumberFormat 負責顯示，formatToParts 可幫助安全分離次序不同的符號、分群、數字及單位。顯示格式不可直接反向 parseFloat、移除逗號，否則在不同地區有錯值或 NaN。輸入如果允許多地區格式，明確 locale、符號／分群文法及完整檢查，若有歧義要求確認或保存原始輸入與合法機器值，不能猜。
+- 某些語言的複數選擇與顯示精度相關；在以顯示值描述的訊息，複數類別及數值格式應一致；若正式規則需依原始數值（例如未達100%門檻），不能依顯示取整宣告100%完成。近門檻的小差異在資料計算與顯示精度上另明確契約；標籤與單位不得被語序切換抹除。
+
+成熟實作：[Project Fluent fluent.js 9a925d2a38b893be735ff4429be8ad62132a204d](https://github.com/projectfluent/fluent.js/tree/9a925d2a38b893be735ff4429be8ad62132a204d) 固定來源，2027-01-03透過GitHub實讀，[Apache-2.0授權](https://github.com/projectfluent/fluent.js/blob/9a925d2a38b893be735ff4429be8ad62132a204d/LICENSE)。[bundle.ts L48–79](https://github.com/projectfluent/fluent.js/blob/9a925d2a38b893be735ff4429be8ad62132a204d/fluent-bundle/src/bundle.ts#L48-L79) configurable useIsolating 預設 true、同bundle依地區使用Intl；[resolver.ts L52–79](https://github.com/projectfluent/fluent.js/blob/9a925d2a38b893be735ff4429be8ad62132a204d/fluent-bundle/src/resolver.ts#L52-L79) 先數字精確相等匹配，若用選擇類別則 Intl.PluralRules 取 selector.opts，故格式設定會進語法選擇。[L307–350](https://github.com/projectfluent/fluent.js/blob/9a925d2a38b893be735ff4429be8ad62132a204d/fluent-bundle/src/resolver.ts#L307-L350) 複合pattern才在 interpolation 外加入 FSI/PDI，並限制 placeable 展開、檢測循環；[bundle.ts L165–211](https://github.com/projectfluent/fluent.js/blob/9a925d2a38b893be735ff4429be8ad62132a204d/fluent-bundle/src/bundle.ts#L165-L211) formatPattern錯誤依呼叫方式可以收集、或拋出，不可把顯示補救結果當翻譯有效性。未安裝／執行該框架，選擇成熟工具仍需依專案規模、語系、授權、追溯資料及安全需求。
+
+[原創隔離實證](../../experiments/localized-data-strings/README.md)：同一邏輯繁中與阿拉伯／希伯來名字字串，單 span 讓數字在畫面出現在名字之前，bdi 使名稱在前、數字在後，目視與文字 range位置一致。五地區格式12345.6，de-DE 為12.345,6、ar-EG 為١٢٬٣٤٥٫٦；直接刪逗號再 Number 分別得到12.3456及NaN，非原值。0.99顯示到整數1時，en-US/de-DE/ar-EG用未取整的plural other，採相同精度的PluralRules 成 one。均為 Chromium 本版 Intl 與文字排版，未實測真人語音、完整多語翻譯、各地區所有數字用法、實際RTL全版或製品合規。
+
+### 字數、UTF-8容量、文字簇與實際排版寬度
+
+2027-01-03 查閱 Unicode [UAX #29 rev49](https://www.unicode.org/reports/tr29/tr29-49.html)（[Unicode Terms](https://www.unicode.org/copyright.html)），[ECMA-402 2026 Segmenter](https://tc39.es/ecma402/2026/) 以及 WHATWG [表單長度](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html)；[MDN maxlength](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/maxlength) 明確記載 UTF-16 code unit。Unicode extended grapheme cluster 是人所感知字元的有用近似，不是每種語言、字型、編輯情境的完美單位。
+
+- 區分資料容量（UTF-8 bytes）、JavaScript UTF-16 code units、Unicode code points、文字簇（grapheme clusters）、實際文字寬度。byte與計算量上限屬安全及儲存約束，不能拿固定字元數替代；對使用者顯示名稱、角色、長篇內容的字數提示宜依產品的可感知文字單位及語系，而非 s.length。若同時有兩種限制應清楚呈現並合法驗證，不能沉默截斷修改名稱或密碼。
+- JS slice(0,n) 可能切開 surrogate pair；Array.from、for...of 依 code point 仍可能切掉音標、音節組合、emoji膚色、ZWJ、地區旗幟等文字簇。適當時以 Intl.Segmenter(granularity:grapheme) 做候選裁切或換行／計數；功能依瀏覽器實作及 locale 支援，無支援時不盲目以 code unit 截去使用者資料。文字簇數目也不能預測像素寬度，UI截斷應測量實際字型、內容方向、可讀性及必要時完整名稱入口。
+- 優先不破壞原生編輯、IME、選擇及復原；原生 maxlength 以 code units 限制，並非直接適用「最多幾個可感知字元」的產品文案。需要不同單位時在合理的完整輸入節點（例如組字完成／提交）計數並清楚呈現限制；不可每個 provisional composition 事件搶先截值或破壞剪貼簿。實際伺服器／資料入口仍須驗證 UTF-8 長度、合法性與資源上限，不能只靠前端顯示。
+
+[隔離 Chromium 實測](../../experiments/grapheme-editing/README.md) 七組繁中／組合音標／emoji／旗幟／韓文／天城文混排。𠮷田 length=3、code points=2、UTF8=7 bytes，slice首位孤立 surrogate；👩🏽‍🚀光 8 units、5 points、18 bytes但2簇，🇹🇼海 3 points／2簇；原生 maxlength=4 在本次 insertText 輸入👩🏽‍🚀光實際保留👩🏽，形成不同意義的顯示。未限制的正常 input Backspace 依序去掉光及整個emoji。20px system-ui 的 i/W/學/e加音標皆1簇，Canvas實測寬5.16/18.60/20/11.28px。真瀏覽器截圖及程式，但不是 OS 真輸入法／真手機／真人可用性或所有 Unicode 版本行為驗收；輸入、顯示、資料安全需各自驗證。

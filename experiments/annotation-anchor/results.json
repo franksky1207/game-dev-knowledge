@@ -1,0 +1,50 @@
+{
+  "scope": "Original structured-block model, exact quotes and context only; no fuzzy matching, external annotation libraries or automatic correction",
+  "ticket": {
+    "id": "b",
+    "fingerprint": "b69ee073afbdc76aa47adab661a380c1dcab565697075c37907e20fd45485990",
+    "start": 9,
+    "end": 13,
+    "exact": "正確資料",
+    "prefix": "目標：",
+    "suffix": "；已確認"
+  },
+  "cases": {
+    "same": {
+      "status": "same-revision",
+      "id": "b",
+      "start": 9
+    },
+    "reordered": {
+      "status": "same-revision",
+      "id": "b",
+      "start": 9
+    },
+    "inserted": {
+      "status": "review-candidate",
+      "id": "b",
+      "start": 16
+    },
+    "repeated": {
+      "status": "ambiguous",
+      "candidates": 2
+    },
+    "changedQuote": {
+      "status": "unlocated",
+      "candidates": 0
+    },
+    "deletedBlock": {
+      "status": "source-missing"
+    },
+    "changedContext": {
+      "status": "unlocated",
+      "candidates": 0
+    }
+  },
+  "unicode": {
+    "utf16Offset": 11,
+    "codePointOffset": 9,
+    "rawWrong": "標：正確",
+    "graphemeOffset": 8
+  }
+}

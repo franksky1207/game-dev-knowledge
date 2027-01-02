@@ -48,11 +48,6 @@ Lean是依賴類型理論的證明助手。相較CAS求值及化簡，若要驗�
 
 當領域有限、簡單可獨立核查，先用精確代數、窮舉與性質測試，未必值得引進完整定理證明工具。對難以逐案評估且高價值的不變量、一般定理或AI產出證明，再研究是否值得形式化。兩種技術的成本、覆蓋和錯誤類型不同，不能以「AI證明成功」宣稱產品全部正確。
 
-## 來源／證據限制
-
-2027-01-02查閱。SymPy 1.14.0使用本機既有安裝（BSD授權 metadata），讀本地對應源碼、參考[官方版本原始碼](https://github.com/sympy/sympy/tree/sympy-1.14.0)；外部授權依其正式發布套件及依賴，未下載安裝。Lean 固定來源b0a109a97213947ddbff1a49fe18e8f1b3e1a0f2，[Apache-2.0](https://github.com/leanprover/lean4/blob/b0a109a97213947ddbff1a49fe18e8f1b3e1a0f2/LICENSE)，官方Theorem Proving in Lean 4讀到4.33.0說明文字，不將固定HEAD當成同發布版本。本輪只閱讀source、未安裝或執行Lean、未驗證形式化定理。自建實驗有小型定義域、文法及多項式限制；不涵蓋任意變數多項式、複數分支、超越函數、一般證明及正式不可信輸入隔離。
-
-
 ## 逐步解方程的有向關係與可教學回饋
 
 現有等價檢驗應延伸為逐步推理而非只核對終點。原程式在當前指定域的解集 E、下一步解集 F；比較兩個差集 F∖E 及 E∖F 是否已證為空，可分：
@@ -76,3 +71,7 @@ Lean是依賴類型理論的證明助手。相較CAS求值及化簡，若要驗�
 固定[maths/moodle-qtype_stack 0197b14…](https://github.com/maths/moodle-qtype_stack/tree/0197b1406fd37f5faf6374677a4753fdccfaa68a)，[version.php](https://github.com/maths/moodle-qtype_stack/blob/0197b1406fd37f5faf6374677a4753fdccfaa68a/version.php) plugin version 2026111800、程式檔頭標明GPLv3或更新版。實際核對 [assessment.mac L2010–2045](https://github.com/maths/moodle-qtype_stack/blob/0197b1406fd37f5faf6374677a4753fdccfaa68a/stack/maxima/assessment.mac#L2010-L2045)：保留原始式副本給自然域顯示，另外準備多項式正規型和求解式；[L2103–2130](https://github.com/maths/moodle-qtype_stack/blob/0197b1406fd37f5faf6374677a4753fdccfaa68a/stack/maxima/assessment.mac#L2103-L2130) 首先比較正規求解結果，再借多項式及不同根的因子形式說明同根的特殊情形；[L2153–2191](https://github.com/maths/moodle-qtype_stack/blob/0197b1406fd37f5faf6374677a4753fdccfaa68a/stack/maxima/assessment.mac#L2153-L2191) 對可比較集合，依包含方向分成兩種不同蘊含符號。自然域在[L2501–2516](https://github.com/maths/moodle-qtype_stack/blob/0197b1406fd37f5faf6374677a4753fdccfaa68a/stack/maxima/assessment.mac#L2501-L2516) 依設定控制顯示；不能把自然域標註當已強制最終解集不擴域。
 
 [學生輸入類別](https://github.com/maths/moodle-qtype_stack/blob/0197b1406fd37f5faf6374677a4753fdccfaa68a/stack/input/equiv/equiv.class.php#L41-L52) 的 hideequiv／hidedomain及 assume_pos／assume_real 是各自設定；[實際測試](https://github.com/maths/moodle-qtype_stack/blob/0197b1406fd37f5faf6374677a4753fdccfaa68a/tests/input_equiv_test.php#L431-L484) 固定案例證明啟用正數假設影響蘊含診斷。整段評定[L2550–2571](https://github.com/maths/moodle-qtype_stack/blob/0197b1406fd37f5faf6374677a4753fdccfaa68a/stack/maxima/assessment.mac#L2550-L2571) 依各步結果求合取並有unknown特殊政策；明確區分產品評分政策與數學診斷，不把本庫合成原型的unknown處理宣稱等於上游既有政策。這是唯讀固定版本的實碼／測試內容觀察，沒有執行Maxima、Moodle或其測試。2027-01-03。
+
+## 來源／證據限制
+
+2027-01-02查閱。SymPy 1.14.0使用本機既有安裝（BSD授權 metadata），讀本地對應源碼、參考[官方版本原始碼](https://github.com/sympy/sympy/tree/sympy-1.14.0)；外部授權依其正式發布套件及依賴，未下載安裝。Lean 固定來源b0a109a97213947ddbff1a49fe18e8f1b3e1a0f2，[Apache-2.0](https://github.com/leanprover/lean4/blob/b0a109a97213947ddbff1a49fe18e8f1b3e1a0f2/LICENSE)，官方Theorem Proving in Lean 4讀到4.33.0說明文字，不將固定HEAD當成同發布版本。本輪只閱讀source、未安裝或執行Lean、未驗證形式化定理。自建實驗有小型定義域、文法及多項式限制；不涵蓋任意變數多項式、複數分支、超越函數、一般證明及正式不可信輸入隔離。

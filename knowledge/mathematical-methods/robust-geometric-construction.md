@@ -26,15 +26,6 @@
 
 這些是原創有理數／float反例，不是Shewchuk、CGAL或Penrose執行結果；未安裝或運行其程式，未測效能、真人閱讀及正式產品。Python任意精度仍有成本；限制作者數字位數、構造深度及輸入量，不能把精確算術當不可信輸入沙箱。
 
-## 作者工具的驗收管線
-
-- 用型別資料記錄命名的點、線、圓、構造、自由度、精確值及合法分支，由同一資料生成圖、文字、解答；原始預設和目前探索狀態分開。
-- 在作者提交時逐一核對每個硬條件（包括不重合、不共線、非零分母及有向分支）。近似或超出可證範圍的構造須標示證據狀態，不能一律核准。
-- 邊界及反例：整體平移、旋轉或等比例縮放應保留關係（反射時有向符號反轉）；同心圓、內外相切、三點共線、越過退化點、極短邊、同名標註及縮小閱讀；同一反例用不同視口／印刷輸出查看。
-- 以[標籤布局](../data-visualization/adaptive-labels.md)區分固定錨點和可調標註，以[符號等價與定義域](symbolic-equivalence.md)的原始資料原則保留不可刪除的先決條件；[導航拓撲](navigation-topology.md)的拓撲契約也可借鑑。但教育判分的精確門檻、視覺吸附及遊戲碰撞容差仍各自有不同權威。
-
-來源查閱日期2027-01-03（官方文件頁與論文專案頁，未查外部原始碼或重用任何圖／程式）。所有新增文字及實驗為本庫自行綜合與推導。
-
 ### Penrose 實碼補證：求解器收斂與硬條件通過不可畫等號
 
 固定 [penrose/penrose d46d92b7…](https://github.com/penrose/penrose/tree/d46d92b7b39c6ef6539a38e8a8f7472ebb5d0502)，[MIT授權](https://github.com/penrose/penrose/blob/d46d92b7b39c6ef6539a38e8a8f7472ebb5d0502/LICENSE)。實讀 [Optimizer.ts L5–30](https://github.com/penrose/penrose/blob/d46d92b7b39c6ef6539a38e8a8f7472ebb5d0502/packages/core/src/engine/Optimizer.ts#L5-L30) 的優化函數介面，將不等式正部違約平方乘有限權重加入目標；[L76–147](https://github.com/penrose/penrose/blob/d46d92b7b39c6ef6539a38e8a8f7472ebb5d0502/packages/core/src/engine/Optimizer.ts#L76-L147) 使用梯度範數、外層狀態差或能量差判收斂，[L243–282](https://github.com/penrose/penrose/blob/d46d92b7b39c6ef6539a38e8a8f7472ebb5d0502/packages/core/src/engine/Optimizer.ts#L243-L282) 外層至少兩輪，未收斂提升約束權重。這些是該固定版本的演算法特性，不是一般數學證明器的硬條件判定。
@@ -47,4 +38,13 @@
 
 [robust-predicates 3.0.3，固定4b3c742…](https://github.com/mourner/robust-predicates/tree/4b3c7422fd0ba299e0cff05e81374c211a746932)，[LICENSE](https://github.com/mourner/robust-predicates/blob/4b3c7422fd0ba299e0cff05e81374c211a746932/LICENSE)為Unlicense。實讀[src/orient2d.js](https://github.com/mourner/robust-predicates/blob/4b3c7422fd0ba299e0cff05e81374c211a746932/src/orient2d.js#L1-L64)：先以輸入差的乘積計算行列式及相對錯誤界，足夠確定就直接回傳；不確定才進入自適應展開，額外處理乘積、相減低位與剩餘誤差。[src/util.js](https://github.com/mourner/robust-predicates/blob/4b3c7422fd0ba299e0cff05e81374c211a746932/src/util.js)提供對二進位雙精度的數值常數及展開工具。注意此實作座標差交叉乘積的前後方向與本文使用的 (B−A)×(C−A)「向上為正的數學座標」約定相反；接入產品前必須以三個已知方向及屏幕Y軸反向的案例校驗，而非只比零與否。讀取原碼未執行或安裝該庫。
 
-對原2560組已知作者有理數，再以[獨立表示](../../experiments/geometry-predicates/verify-binary-input.py)求三點整數化後的均質行列式，由點的生成方式得真值 sign(dy)，三者一致。接著把實際轉碼的浮點用Fraction精確重建其二進位有理值、再次使用整數行列式，便可拆開「作者輸入轉碼後已改變關係」與「float自身運算不準」。[結果](../../experiments/geometry-predicates/binary-results.json)中五組輸入偏移的前者154/196/240/304/327，後者73/0/0/0/0（每組512）。在第一組59次float計算誤差甚至偶然恢復原本作者符號，不能把這種偶然正確當作可靠性。相對於二進位輸入的精確判定，即使完善，仍無法修復前一類154/196/240/304/327的輸入轉碼錯誤。這使資料契約的優先級明確：講義作者要保留精確資料／構造，而作業螢幕滑鼠點等若本來由雙精度輸入，才以該輸入的精確拓撲為合理契約。未測真實幾何資料之分布或上游庫實際執行表現。
+對原2560組已知作者有理數，再以[獨立表示](../../experiments/geometry-predicates/verify-binary-input.py)求三點整數化後的均質行列式，由點的生成方式得真值 sign(dy)，三者一致。接著把實際轉碼的浮點用Fraction精確重建其二進位有理值、再次使用整數行列式，便可拆開「作者輸入轉碼後已改變關係」與「float自身運算不準」。[結果](../../experiments/geometry-predicates/binary-results.json)中五組輸入偏移的前者154/196/240/304/327，後者73/0/0/0/0（每組512）。在第一組59次float計算誤差甚至偶然恢復原本作者符號，不能把這種偶然正確當作可靠性。相對於二進位輸入的精確判定，即使完善，仍無法修復前一類154/196/240/304/327的輸入轉碼錯誤。這使資料契約的優先級明確：講義作者要保留精確資料／構造，而作業螢幕滑鼠點等若本來由雙精度輸入，才以該輸入的精確拓撲為合理契約。未測真實幾何資料之分布或上游庫實際執行表現。雙精度乘積在極端量級仍可能下溢／溢位（例如 1e−170 平方為0、1e170 平方為無限），本實驗不涵蓋任意浮點極限；需先檢查有限值與合理尺度。
+
+## 作者工具的驗收管線
+
+- 用型別資料記錄命名的點、線、圓、構造、自由度、精確值及合法分支，由同一資料生成圖、文字、解答；原始預設和目前探索狀態分開。
+- 在作者提交時逐一核對每個硬條件（包括不重合、不共線、非零分母及有向分支）。近似或超出可證範圍的構造須標示證據狀態，不能一律核准。
+- 邊界及反例：整體平移、旋轉或等比例縮放應保留關係（反射時有向符號反轉）；同心圓、內外相切、三點共線、越過退化點、極短邊、同名標註及縮小閱讀；同一反例用不同視口／印刷輸出查看。
+- 以[標籤布局](../data-visualization/adaptive-labels.md)區分固定錨點和可調標註，以[符號等價與定義域](symbolic-equivalence.md)的原始資料原則保留不可刪除的先決條件；[導航拓撲](navigation-topology.md)的拓撲契約也可借鑑。但教育判分的精確門檻、視覺吸附及遊戲碰撞容差仍各自有不同權威。
+
+來源查閱日期2027-01-03（官方文件頁與論文專案頁，未查外部原始碼或重用任何圖／程式）。所有新增文字及實驗為本庫自行綜合與推導。

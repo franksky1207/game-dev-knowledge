@@ -42,6 +42,8 @@ SQLite 的 rollback journal 或 WAL 都有交易原子提交機制；WAL 追加�
 
 **重要反例：** 所有資料庫 integrity_check 都是 ok，兩組拆交易仍造成實際業務金額不一致，證明物理完整性不是業務原子性。另一真實對照：WAL FULL writer 已 commit 且仍存活、autocheckpoint關閉，來源80與1收據；只複製主 db 讀回100與0收據，但 integrity_check 仍 ok；backup API 讀回80與1收據且與當前來源相符。完整驗收需保留一致快照的業務狀態、版本與收據，不單比「檔案存在／能打開」。
 
+再補**真實兩進程爭鎖三案例**：第一進程在 BEGIN IMMEDIATE 後已扣額但未提交，第二進程以 busy_timeout=0 真正取得 SQLITE_BUSY（明確 IPC barrier，不猜時間），再依第一進程提交或死亡放行。正確策略第二次取得寫交易後才重新查收據：第一提交則 replay，第一死亡則 create，兩者最終都80／1收據。反例讓第二進程在持有寫交易前記住舊的「無收據」，第一提交後第二仍照舊決策扣款，再 INSERT OR IGNORE 重複收據；結果60／1收據，integrity仍ok。即使有單寫者鎖、UNIQUE id 及「沒有重複收據」都不足以證明業務只結算一次。條件檢查、權威變更、同 ID 內容一致與收據必須在同交易正確順序內；如果任一步收據 insert conflict，應確認現況並防止先前扣額留下。SQLite 官方 [Transaction](https://www.sqlite.org/lang_transaction.html)、[Isolation](https://www.sqlite.org/isolation.html)、[ON CONFLICT](https://www.sqlite.org/lang_conflict.html)分別確認 BEGIN IMMEDIATE 可能遇現有寫者、WAL read snapshot 與 IGNORE 跳過違反約束的列不撤銷所有前述語句。實驗只是一寫者兩進程的真爭鎖定點，沒有宣稱跨網路分散式服務或所有存檔並行保證。
+
 SQLite [原子提交與 crash test](https://sqlite.org/atomiccommit.html)、[測試策略](https://www.sqlite.org/testing.html)說明其 VFS 能模擬不完整寫入、亂序及斷電型損毀；本庫未實作這些測試替身，不把 kill subprocess 冒充真斷電。官方 [PRAGMA synchronous](https://www.sqlite.org/pragma.html#pragma_synchronous)提示 WAL NORMAL 與 FULL 在失去 OS／裝置電源時的耐久保證不同；兩者此實驗均抵抗應用死亡，並無測量寫入耗時、斷電損失或推導裝置的最佳設定。Python [Connection.backup](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup)明定其他 client 可同時存取下備份；本實驗為 commit 完成後存活但尚未 checkpoint 的見證，不是持續高頻並行寫入壓測。SQLite 程式為 public domain，外部官方文檔及 Python API 文件查閱 2027-01-03，只提煉程式契約。
 
 
