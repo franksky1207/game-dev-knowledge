@@ -1,0 +1,2415 @@
+{
+  "files": 13,
+  "sections": 30,
+  "positive_queries": 27,
+  "negative_queries": 3,
+  "variants": {
+    "literal_file": {
+      "top1": 9,
+      "hit3": 12,
+      "mrr": 0.3889,
+      "recall5": 0.4444,
+      "neg_returned": 0,
+      "rows": [
+        {
+          "query": "HUD 局部襯底",
+          "kind": "keyword",
+          "relevant": [
+            "art-direction/scene-led-interfaces"
+          ],
+          "results": [
+            "art-direction/scene-led-interfaces",
+            "ai-engineering/multi-perspective-quality",
+            "performance-resources/visual-quality-cost",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 1,
+          "rank1_score": 2,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "方便新手第一次完成目標",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "遊戲操作看不懂怎樣引導",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "shader 粒子 軌跡",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/procedural-effects"
+          ],
+          "results": [
+            "rendering-vfx/procedural-effects",
+            "performance-resources/procedural-vfx-ui",
+            "game-systems/authoritative-events",
+            "performance-resources/visual-quality-cost",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 1,
+          "rank1_score": 3,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "多人召喚實體擠成一團而且換位置",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "碰撞分離",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "傳統遊戲數值和畫面分開管理",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "遊戲越華麗越好玩嗎",
+          "kind": "paraphrase",
+          "relevant": [
+            "animation-game-feel/feedback-intensity",
+            "player-experience/long-term-experience"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "game feel juiciness",
+          "kind": "keyword",
+          "relevant": [
+            "animation-game-feel/feedback-intensity"
+          ],
+          "results": [
+            "animation-game-feel/feedback-intensity",
+            "player-experience/long-term-experience",
+            "art-direction/scene-led-interfaces",
+            "rendering-vfx/procedural-effects",
+            "ui-ux/first-time-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 3,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "長期遊玩自主勝任",
+          "kind": "keyword",
+          "relevant": [
+            "player-experience/long-term-experience"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "故事人物入場換背景播放聲音",
+          "kind": "paraphrase",
+          "relevant": [
+            "narrative-interaction/stage-data"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "Ren'Py ATL layeredimage",
+          "kind": "keyword",
+          "relevant": [
+            "narrative-interaction/stage-data"
+          ],
+          "results": [
+            "narrative-interaction/stage-data"
+          ],
+          "first_section": 1,
+          "rank1_score": 2,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "WebGL 場景外停止繪製",
+          "kind": "paraphrase",
+          "relevant": [
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "results": [
+            "performance-resources/procedural-vfx-ui",
+            "performance-resources/visual-quality-cost",
+            "rendering-vfx/procedural-effects"
+          ],
+          "first_section": 1,
+          "rank1_score": 1,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "手機 p95 frame-time",
+          "kind": "keyword",
+          "relevant": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [
+            "performance-resources/procedural-vfx-ui",
+            "performance-resources/visual-quality-cost",
+            "animation-game-feel/feedback-intensity",
+            "art-direction/scene-led-interfaces",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 1,
+          "rank1_score": 3,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "will-change compositor",
+          "kind": "keyword",
+          "relevant": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "first_section": 1,
+          "rank1_score": 2,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "AI 多視角比較原型和正式結果",
+          "kind": "paraphrase",
+          "relevant": [
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "results": [
+            "ai-engineering/multi-perspective-quality",
+            "ai-engineering/third-party-tools",
+            "animation-game-feel/feedback-intensity",
+            "game-systems/authoritative-events",
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "first_section": 1,
+          "rank1_score": 1,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "外部 AI 工具安裝授權依賴",
+          "kind": "paraphrase",
+          "relevant": [
+            "ai-engineering/third-party-tools"
+          ],
+          "results": [
+            "ai-engineering/multi-perspective-quality",
+            "ai-engineering/third-party-tools",
+            "performance-resources/procedural-vfx-ui",
+            "player-experience/long-term-experience",
+            "rendering-vfx/procedural-effects"
+          ],
+          "first_section": 1,
+          "rank1_score": 2,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "Taste Skill Design Principles Project Goals",
+          "kind": "keyword",
+          "relevant": [
+            "ui-ux/taste-design-method"
+          ],
+          "results": [
+            "ui-ux/taste-design-method",
+            "ai-engineering/third-party-tools",
+            "performance-resources/procedural-vfx-ui",
+            "animation-game-feel/feedback-intensity",
+            "game-systems/authoritative-events"
+          ],
+          "first_section": 1,
+          "rank1_score": 6,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "共用版面是否看起來像網站",
+          "kind": "paraphrase",
+          "relevant": [
+            "art-direction/scene-led-interfaces",
+            "ui-ux/taste-design-method"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "玩家可以讀圖又不會洩漏答案",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "固定位置",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "不隨畫面閃爍改變遮罩透明度",
+          "kind": "paraphrase",
+          "relevant": [
+            "art-direction/scene-led-interfaces"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "長期資源累積怎麼檢查",
+          "kind": "paraphrase",
+          "relevant": [
+            "performance-resources/procedural-vfx-ui",
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "多維",
+          "kind": "short",
+          "relevant": [
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "results": [
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "first_section": 1,
+          "rank1_score": 1,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "授權",
+          "kind": "short",
+          "relevant": [
+            "ai-engineering/third-party-tools"
+          ],
+          "results": [
+            "ai-engineering/multi-perspective-quality",
+            "ai-engineering/third-party-tools",
+            "art-direction/scene-led-interfaces",
+            "game-systems/authoritative-events",
+            "narrative-interaction/stage-data"
+          ],
+          "first_section": 1,
+          "rank1_score": 1,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "保留避免活動成果重複結算",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "離線 CRDT tombstone merge",
+          "kind": "negative",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "傅立葉快速變換 FFT",
+          "kind": "negative",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "金融債券存續期間",
+          "kind": "negative",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "與其他玩家關係感和選擇自由",
+          "kind": "paraphrase",
+          "relevant": [
+            "player-experience/long-term-experience"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        }
+      ]
+    },
+    "bigram_file": {
+      "top1": 23,
+      "hit3": 24,
+      "mrr": 0.8796,
+      "recall5": 0.9074,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "HUD 局部襯底",
+          "kind": "keyword",
+          "relevant": [
+            "art-direction/scene-led-interfaces"
+          ],
+          "results": [
+            "art-direction/scene-led-interfaces",
+            "performance-resources/visual-quality-cost",
+            "ai-engineering/multi-perspective-quality",
+            "ui-ux/taste-design-method",
+            "rendering-vfx/procedural-effects"
+          ],
+          "first_section": 1,
+          "rank1_score": 8.321,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "方便新手第一次完成目標",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [
+            "ui-ux/first-time-experience",
+            "player-experience/long-term-experience",
+            "ai-engineering/multi-perspective-quality",
+            "rendering-vfx/procedural-effects",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 1,
+          "rank1_score": 16.171,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "遊戲操作看不懂怎樣引導",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [
+            "ui-ux/first-time-experience",
+            "player-experience/long-term-experience",
+            "art-direction/scene-led-interfaces",
+            "rendering-vfx/stable-visual-slots",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 1,
+          "rank1_score": 3.3749,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "shader 粒子 軌跡",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/procedural-effects"
+          ],
+          "results": [
+            "rendering-vfx/procedural-effects",
+            "performance-resources/visual-quality-cost",
+            "performance-resources/procedural-vfx-ui",
+            "game-systems/authoritative-events",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 1,
+          "rank1_score": 6.5051,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "多人召喚實體擠成一團而且換位置",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [
+            "game-systems/authoritative-events",
+            "rendering-vfx/stable-visual-slots",
+            "art-direction/scene-led-interfaces",
+            "player-experience/long-term-experience",
+            "narrative-interaction/stage-data"
+          ],
+          "first_section": 1,
+          "rank1_score": 10.23,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "碰撞分離",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [
+            "rendering-vfx/stable-visual-slots",
+            "game-systems/authoritative-events",
+            "rendering-vfx/procedural-effects",
+            "narrative-interaction/stage-data",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 1,
+          "rank1_score": 3.5934,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "傳統遊戲數值和畫面分開管理",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events"
+          ],
+          "results": [
+            "ai-engineering/third-party-tools",
+            "ui-ux/taste-design-method",
+            "narrative-interaction/stage-data",
+            "art-direction/scene-led-interfaces",
+            "performance-resources/visual-quality-cost"
+          ],
+          "first_section": 1,
+          "rank1_score": 2.85,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "遊戲越華麗越好玩嗎",
+          "kind": "paraphrase",
+          "relevant": [
+            "animation-game-feel/feedback-intensity",
+            "player-experience/long-term-experience"
+          ],
+          "results": [
+            "player-experience/long-term-experience",
+            "ui-ux/taste-design-method",
+            "art-direction/scene-led-interfaces",
+            "ui-ux/first-time-experience",
+            "ai-engineering/third-party-tools"
+          ],
+          "first_section": 1,
+          "rank1_score": 2.6594,
+          "rr": 1.0,
+          "recall5": 0.5
+        },
+        {
+          "query": "game feel juiciness",
+          "kind": "keyword",
+          "relevant": [
+            "animation-game-feel/feedback-intensity"
+          ],
+          "results": [
+            "animation-game-feel/feedback-intensity",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 8.9757,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "長期遊玩自主勝任",
+          "kind": "keyword",
+          "relevant": [
+            "player-experience/long-term-experience"
+          ],
+          "results": [
+            "player-experience/long-term-experience",
+            "animation-game-feel/feedback-intensity",
+            "ai-engineering/multi-perspective-quality",
+            "ui-ux/first-time-experience",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 1,
+          "rank1_score": 9.8728,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "故事人物入場換背景播放聲音",
+          "kind": "paraphrase",
+          "relevant": [
+            "narrative-interaction/stage-data"
+          ],
+          "results": [
+            "narrative-interaction/stage-data",
+            "art-direction/scene-led-interfaces",
+            "player-experience/long-term-experience",
+            "animation-game-feel/feedback-intensity",
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "first_section": 1,
+          "rank1_score": 10.3116,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "Ren'Py ATL layeredimage",
+          "kind": "keyword",
+          "relevant": [
+            "narrative-interaction/stage-data"
+          ],
+          "results": [
+            "narrative-interaction/stage-data"
+          ],
+          "first_section": 1,
+          "rank1_score": 7.6132,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "WebGL 場景外停止繪製",
+          "kind": "paraphrase",
+          "relevant": [
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "results": [
+            "performance-resources/procedural-vfx-ui",
+            "performance-resources/visual-quality-cost",
+            "player-experience/long-term-experience",
+            "rendering-vfx/procedural-effects",
+            "game-systems/authoritative-events"
+          ],
+          "first_section": 1,
+          "rank1_score": 4.6661,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "手機 p95 frame-time",
+          "kind": "keyword",
+          "relevant": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [
+            "performance-resources/visual-quality-cost",
+            "performance-resources/procedural-vfx-ui",
+            "ui-ux/taste-design-method",
+            "animation-game-feel/feedback-intensity",
+            "art-direction/scene-led-interfaces"
+          ],
+          "first_section": 1,
+          "rank1_score": 8.8665,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "will-change compositor",
+          "kind": "keyword",
+          "relevant": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "first_section": 1,
+          "rank1_score": 8.7091,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "AI 多視角比較原型和正式結果",
+          "kind": "paraphrase",
+          "relevant": [
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "results": [
+            "ai-engineering/multi-perspective-quality",
+            "ai-engineering/third-party-tools",
+            "performance-resources/procedural-vfx-ui",
+            "performance-resources/visual-quality-cost",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 1,
+          "rank1_score": 6.4469,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "外部 AI 工具安裝授權依賴",
+          "kind": "paraphrase",
+          "relevant": [
+            "ai-engineering/third-party-tools"
+          ],
+          "results": [
+            "ai-engineering/third-party-tools",
+            "rendering-vfx/procedural-effects",
+            "narrative-interaction/stage-data",
+            "ai-engineering/multi-perspective-quality",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 7.6061,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "Taste Skill Design Principles Project Goals",
+          "kind": "keyword",
+          "relevant": [
+            "ui-ux/taste-design-method"
+          ],
+          "results": [
+            "ui-ux/taste-design-method",
+            "ai-engineering/third-party-tools",
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "first_section": 1,
+          "rank1_score": 11.9735,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "共用版面是否看起來像網站",
+          "kind": "paraphrase",
+          "relevant": [
+            "art-direction/scene-led-interfaces",
+            "ui-ux/taste-design-method"
+          ],
+          "results": [
+            "ui-ux/taste-design-method",
+            "rendering-vfx/procedural-effects",
+            "art-direction/scene-led-interfaces",
+            "performance-resources/procedural-vfx-ui",
+            "ai-engineering/third-party-tools"
+          ],
+          "first_section": 1,
+          "rank1_score": 6.0184,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "玩家可以讀圖又不會洩漏答案",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [
+            "ui-ux/first-time-experience",
+            "player-experience/long-term-experience",
+            "rendering-vfx/stable-visual-slots",
+            "game-systems/authoritative-events",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 1,
+          "rank1_score": 8.7079,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "固定位置",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [
+            "ui-ux/taste-design-method",
+            "art-direction/scene-led-interfaces",
+            "game-systems/authoritative-events",
+            "rendering-vfx/stable-visual-slots",
+            "ui-ux/first-time-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 3.4818,
+          "rr": 0.25,
+          "recall5": 1.0
+        },
+        {
+          "query": "不隨畫面閃爍改變遮罩透明度",
+          "kind": "paraphrase",
+          "relevant": [
+            "art-direction/scene-led-interfaces"
+          ],
+          "results": [
+            "performance-resources/visual-quality-cost",
+            "art-direction/scene-led-interfaces",
+            "narrative-interaction/stage-data",
+            "rendering-vfx/procedural-effects",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 5.1975,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "長期資源累積怎麼檢查",
+          "kind": "paraphrase",
+          "relevant": [
+            "performance-resources/procedural-vfx-ui",
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [
+            "performance-resources/visual-quality-cost",
+            "player-experience/long-term-experience",
+            "performance-resources/procedural-vfx-ui",
+            "ai-engineering/multi-perspective-quality",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 1,
+          "rank1_score": 5.6461,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "多維",
+          "kind": "short",
+          "relevant": [
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "results": [
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "first_section": 1,
+          "rank1_score": 3.3057,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "授權",
+          "kind": "short",
+          "relevant": [
+            "ai-engineering/third-party-tools"
+          ],
+          "results": [
+            "ai-engineering/third-party-tools",
+            "game-systems/authoritative-events",
+            "narrative-interaction/stage-data",
+            "ai-engineering/multi-perspective-quality",
+            "art-direction/scene-led-interfaces"
+          ],
+          "first_section": 1,
+          "rank1_score": 0.899,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "保留避免活動成果重複結算",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events"
+          ],
+          "results": [
+            "ui-ux/taste-design-method",
+            "ai-engineering/third-party-tools",
+            "player-experience/long-term-experience",
+            "performance-resources/procedural-vfx-ui",
+            "art-direction/scene-led-interfaces"
+          ],
+          "first_section": 1,
+          "rank1_score": 4.3903,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "離線 CRDT tombstone merge",
+          "kind": "negative",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "傅立葉快速變換 FFT",
+          "kind": "negative",
+          "relevant": [],
+          "results": [
+            "narrative-interaction/stage-data",
+            "ui-ux/taste-design-method",
+            "performance-resources/procedural-vfx-ui",
+            "rendering-vfx/procedural-effects",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 1,
+          "rank1_score": 3.204,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "金融債券存續期間",
+          "kind": "negative",
+          "relevant": [],
+          "results": [
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 1,
+          "rank1_score": 3.3328,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "與其他玩家關係感和選擇自由",
+          "kind": "paraphrase",
+          "relevant": [
+            "player-experience/long-term-experience"
+          ],
+          "results": [
+            "player-experience/long-term-experience",
+            "ai-engineering/multi-perspective-quality",
+            "rendering-vfx/stable-visual-slots",
+            "ui-ux/first-time-experience",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 1,
+          "rank1_score": 8.8435,
+          "rr": 1.0,
+          "recall5": 1.0
+        }
+      ]
+    },
+    "bigram_section": {
+      "top1": 24,
+      "hit3": 25,
+      "mrr": 0.9012,
+      "recall5": 0.9074,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "HUD 局部襯底",
+          "kind": "keyword",
+          "relevant": [
+            "art-direction/scene-led-interfaces"
+          ],
+          "results": [
+            "art-direction/scene-led-interfaces",
+            "performance-resources/visual-quality-cost",
+            "ai-engineering/multi-perspective-quality",
+            "ui-ux/taste-design-method",
+            "rendering-vfx/procedural-effects"
+          ],
+          "first_section": 15,
+          "rank1_score": 10.8306,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "方便新手第一次完成目標",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [
+            "ui-ux/first-time-experience",
+            "player-experience/long-term-experience",
+            "ui-ux/taste-design-method",
+            "ai-engineering/multi-perspective-quality",
+            "rendering-vfx/procedural-effects"
+          ],
+          "first_section": 1,
+          "rank1_score": 17.1957,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "遊戲操作看不懂怎樣引導",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [
+            "ui-ux/first-time-experience",
+            "player-experience/long-term-experience",
+            "rendering-vfx/stable-visual-slots",
+            "art-direction/scene-led-interfaces",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 1,
+          "rank1_score": 3.726,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "shader 粒子 軌跡",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/procedural-effects"
+          ],
+          "results": [
+            "rendering-vfx/procedural-effects",
+            "performance-resources/procedural-vfx-ui",
+            "performance-resources/visual-quality-cost",
+            "rendering-vfx/stable-visual-slots",
+            "game-systems/authoritative-events"
+          ],
+          "first_section": 9,
+          "rank1_score": 6.7153,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "多人召喚實體擠成一團而且換位置",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [
+            "game-systems/authoritative-events",
+            "rendering-vfx/stable-visual-slots",
+            "art-direction/scene-led-interfaces",
+            "player-experience/long-term-experience",
+            "narrative-interaction/stage-data"
+          ],
+          "first_section": 9,
+          "rank1_score": 8.6912,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "碰撞分離",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [
+            "rendering-vfx/stable-visual-slots",
+            "game-systems/authoritative-events",
+            "rendering-vfx/procedural-effects",
+            "animation-game-feel/feedback-intensity",
+            "narrative-interaction/stage-data"
+          ],
+          "first_section": 5,
+          "rank1_score": 3.4224,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "傳統遊戲數值和畫面分開管理",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events"
+          ],
+          "results": [
+            "ai-engineering/third-party-tools",
+            "ui-ux/taste-design-method",
+            "art-direction/scene-led-interfaces",
+            "narrative-interaction/stage-data",
+            "performance-resources/visual-quality-cost"
+          ],
+          "first_section": 10,
+          "rank1_score": 4.512,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "遊戲越華麗越好玩嗎",
+          "kind": "paraphrase",
+          "relevant": [
+            "animation-game-feel/feedback-intensity",
+            "player-experience/long-term-experience"
+          ],
+          "results": [
+            "player-experience/long-term-experience",
+            "art-direction/scene-led-interfaces",
+            "ui-ux/taste-design-method",
+            "ui-ux/first-time-experience",
+            "ai-engineering/third-party-tools"
+          ],
+          "first_section": 1,
+          "rank1_score": 2.6392,
+          "rr": 1.0,
+          "recall5": 0.5
+        },
+        {
+          "query": "game feel juiciness",
+          "kind": "keyword",
+          "relevant": [
+            "animation-game-feel/feedback-intensity"
+          ],
+          "results": [
+            "animation-game-feel/feedback-intensity",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 10.1215,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "長期遊玩自主勝任",
+          "kind": "keyword",
+          "relevant": [
+            "player-experience/long-term-experience"
+          ],
+          "results": [
+            "player-experience/long-term-experience",
+            "animation-game-feel/feedback-intensity",
+            "rendering-vfx/stable-visual-slots",
+            "art-direction/scene-led-interfaces",
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "first_section": 1,
+          "rank1_score": 11.5374,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "故事人物入場換背景播放聲音",
+          "kind": "paraphrase",
+          "relevant": [
+            "narrative-interaction/stage-data"
+          ],
+          "results": [
+            "narrative-interaction/stage-data",
+            "art-direction/scene-led-interfaces",
+            "player-experience/long-term-experience",
+            "performance-resources/procedural-vfx-ui",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 1,
+          "rank1_score": 11.3546,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "Ren'Py ATL layeredimage",
+          "kind": "keyword",
+          "relevant": [
+            "narrative-interaction/stage-data"
+          ],
+          "results": [
+            "narrative-interaction/stage-data"
+          ],
+          "first_section": 1,
+          "rank1_score": 7.1853,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "WebGL 場景外停止繪製",
+          "kind": "paraphrase",
+          "relevant": [
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "results": [
+            "performance-resources/procedural-vfx-ui",
+            "performance-resources/visual-quality-cost",
+            "rendering-vfx/procedural-effects",
+            "player-experience/long-term-experience",
+            "game-systems/authoritative-events"
+          ],
+          "first_section": 5,
+          "rank1_score": 5.0062,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "手機 p95 frame-time",
+          "kind": "keyword",
+          "relevant": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [
+            "performance-resources/visual-quality-cost",
+            "performance-resources/procedural-vfx-ui",
+            "ui-ux/taste-design-method",
+            "rendering-vfx/stable-visual-slots",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 1,
+          "rank1_score": 10.8632,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "will-change compositor",
+          "kind": "keyword",
+          "relevant": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "first_section": 1,
+          "rank1_score": 9.2215,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "AI 多視角比較原型和正式結果",
+          "kind": "paraphrase",
+          "relevant": [
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "results": [
+            "ai-engineering/multi-perspective-quality",
+            "performance-resources/procedural-vfx-ui",
+            "ai-engineering/third-party-tools",
+            "performance-resources/visual-quality-cost",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 1,
+          "rank1_score": 8.9828,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "外部 AI 工具安裝授權依賴",
+          "kind": "paraphrase",
+          "relevant": [
+            "ai-engineering/third-party-tools"
+          ],
+          "results": [
+            "ai-engineering/third-party-tools",
+            "rendering-vfx/procedural-effects",
+            "narrative-interaction/stage-data",
+            "ai-engineering/multi-perspective-quality",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 5,
+          "rank1_score": 13.3004,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "Taste Skill Design Principles Project Goals",
+          "kind": "keyword",
+          "relevant": [
+            "ui-ux/taste-design-method"
+          ],
+          "results": [
+            "ui-ux/taste-design-method",
+            "ai-engineering/third-party-tools",
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "first_section": 8,
+          "rank1_score": 16.2181,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "共用版面是否看起來像網站",
+          "kind": "paraphrase",
+          "relevant": [
+            "art-direction/scene-led-interfaces",
+            "ui-ux/taste-design-method"
+          ],
+          "results": [
+            "ui-ux/taste-design-method",
+            "rendering-vfx/procedural-effects",
+            "performance-resources/procedural-vfx-ui",
+            "art-direction/scene-led-interfaces",
+            "ai-engineering/third-party-tools"
+          ],
+          "first_section": 8,
+          "rank1_score": 4.7569,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "玩家可以讀圖又不會洩漏答案",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [
+            "ui-ux/first-time-experience",
+            "game-systems/authoritative-events",
+            "player-experience/long-term-experience",
+            "rendering-vfx/stable-visual-slots",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 1,
+          "rank1_score": 9.9459,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "固定位置",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [
+            "ui-ux/taste-design-method",
+            "art-direction/scene-led-interfaces",
+            "rendering-vfx/stable-visual-slots",
+            "game-systems/authoritative-events",
+            "rendering-vfx/procedural-effects"
+          ],
+          "first_section": 27,
+          "rank1_score": 4.4684,
+          "rr": 0.3333333333333333,
+          "recall5": 1.0
+        },
+        {
+          "query": "不隨畫面閃爍改變遮罩透明度",
+          "kind": "paraphrase",
+          "relevant": [
+            "art-direction/scene-led-interfaces"
+          ],
+          "results": [
+            "art-direction/scene-led-interfaces",
+            "performance-resources/visual-quality-cost",
+            "rendering-vfx/procedural-effects",
+            "narrative-interaction/stage-data",
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "first_section": 15,
+          "rank1_score": 7.2708,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "長期資源累積怎麼檢查",
+          "kind": "paraphrase",
+          "relevant": [
+            "performance-resources/procedural-vfx-ui",
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [
+            "performance-resources/visual-quality-cost",
+            "performance-resources/procedural-vfx-ui",
+            "player-experience/long-term-experience",
+            "ai-engineering/multi-perspective-quality",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 1,
+          "rank1_score": 6.4729,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "多維",
+          "kind": "short",
+          "relevant": [
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "results": [
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "first_section": 1,
+          "rank1_score": 2.3652,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "授權",
+          "kind": "short",
+          "relevant": [
+            "ai-engineering/third-party-tools"
+          ],
+          "results": [
+            "ai-engineering/third-party-tools",
+            "performance-resources/procedural-vfx-ui",
+            "game-systems/authoritative-events",
+            "rendering-vfx/procedural-effects",
+            "narrative-interaction/stage-data"
+          ],
+          "first_section": 5,
+          "rank1_score": 1.6076,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "保留避免活動成果重複結算",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events"
+          ],
+          "results": [
+            "ai-engineering/third-party-tools",
+            "ui-ux/taste-design-method",
+            "player-experience/long-term-experience",
+            "rendering-vfx/procedural-effects",
+            "art-direction/scene-led-interfaces"
+          ],
+          "first_section": 10,
+          "rank1_score": 6.0558,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "離線 CRDT tombstone merge",
+          "kind": "negative",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "傅立葉快速變換 FFT",
+          "kind": "negative",
+          "relevant": [],
+          "results": [
+            "narrative-interaction/stage-data",
+            "performance-resources/procedural-vfx-ui",
+            "ui-ux/taste-design-method",
+            "rendering-vfx/procedural-effects",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 1,
+          "rank1_score": 3.0835,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "金融債券存續期間",
+          "kind": "negative",
+          "relevant": [],
+          "results": [
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 39,
+          "rank1_score": 3.0025,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "與其他玩家關係感和選擇自由",
+          "kind": "paraphrase",
+          "relevant": [
+            "player-experience/long-term-experience"
+          ],
+          "results": [
+            "player-experience/long-term-experience",
+            "ui-ux/first-time-experience",
+            "ai-engineering/multi-perspective-quality",
+            "rendering-vfx/stable-visual-slots",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 1,
+          "rank1_score": 11.0363,
+          "rr": 1.0,
+          "recall5": 1.0
+        }
+      ]
+    },
+    "bigram_section_title3": {
+      "top1": 24,
+      "hit3": 25,
+      "mrr": 0.9012,
+      "recall5": 0.9074,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "HUD 局部襯底",
+          "kind": "keyword",
+          "relevant": [
+            "art-direction/scene-led-interfaces"
+          ],
+          "results": [
+            "art-direction/scene-led-interfaces",
+            "performance-resources/visual-quality-cost",
+            "ai-engineering/multi-perspective-quality",
+            "ui-ux/taste-design-method",
+            "rendering-vfx/procedural-effects"
+          ],
+          "first_section": 15,
+          "rank1_score": 11.8041,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "方便新手第一次完成目標",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [
+            "ui-ux/first-time-experience",
+            "player-experience/long-term-experience",
+            "ai-engineering/multi-perspective-quality",
+            "ui-ux/taste-design-method",
+            "rendering-vfx/procedural-effects"
+          ],
+          "first_section": 1,
+          "rank1_score": 17.5864,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "遊戲操作看不懂怎樣引導",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [
+            "ui-ux/first-time-experience",
+            "player-experience/long-term-experience",
+            "art-direction/scene-led-interfaces",
+            "rendering-vfx/stable-visual-slots",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 1,
+          "rank1_score": 3.9319,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "shader 粒子 軌跡",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/procedural-effects"
+          ],
+          "results": [
+            "rendering-vfx/procedural-effects",
+            "performance-resources/procedural-vfx-ui",
+            "performance-resources/visual-quality-cost",
+            "rendering-vfx/stable-visual-slots",
+            "game-systems/authoritative-events"
+          ],
+          "first_section": 9,
+          "rank1_score": 6.8912,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "多人召喚實體擠成一團而且換位置",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [
+            "game-systems/authoritative-events",
+            "rendering-vfx/stable-visual-slots",
+            "art-direction/scene-led-interfaces",
+            "player-experience/long-term-experience",
+            "narrative-interaction/stage-data"
+          ],
+          "first_section": 9,
+          "rank1_score": 10.8328,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "碰撞分離",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [
+            "rendering-vfx/stable-visual-slots",
+            "game-systems/authoritative-events",
+            "rendering-vfx/procedural-effects",
+            "narrative-interaction/stage-data",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 1,
+          "rank1_score": 4.1368,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "傳統遊戲數值和畫面分開管理",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events"
+          ],
+          "results": [
+            "ai-engineering/third-party-tools",
+            "ui-ux/taste-design-method",
+            "art-direction/scene-led-interfaces",
+            "narrative-interaction/stage-data",
+            "performance-resources/visual-quality-cost"
+          ],
+          "first_section": 10,
+          "rank1_score": 4.5212,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "遊戲越華麗越好玩嗎",
+          "kind": "paraphrase",
+          "relevant": [
+            "animation-game-feel/feedback-intensity",
+            "player-experience/long-term-experience"
+          ],
+          "results": [
+            "player-experience/long-term-experience",
+            "art-direction/scene-led-interfaces",
+            "ui-ux/taste-design-method",
+            "ui-ux/first-time-experience",
+            "ai-engineering/third-party-tools"
+          ],
+          "first_section": 1,
+          "rank1_score": 2.7061,
+          "rr": 1.0,
+          "recall5": 0.5
+        },
+        {
+          "query": "game feel juiciness",
+          "kind": "keyword",
+          "relevant": [
+            "animation-game-feel/feedback-intensity"
+          ],
+          "results": [
+            "animation-game-feel/feedback-intensity",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 11.3792,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "長期遊玩自主勝任",
+          "kind": "keyword",
+          "relevant": [
+            "player-experience/long-term-experience"
+          ],
+          "results": [
+            "player-experience/long-term-experience",
+            "animation-game-feel/feedback-intensity",
+            "rendering-vfx/stable-visual-slots",
+            "art-direction/scene-led-interfaces",
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "first_section": 1,
+          "rank1_score": 12.1306,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "故事人物入場換背景播放聲音",
+          "kind": "paraphrase",
+          "relevant": [
+            "narrative-interaction/stage-data"
+          ],
+          "results": [
+            "narrative-interaction/stage-data",
+            "art-direction/scene-led-interfaces",
+            "player-experience/long-term-experience",
+            "performance-resources/procedural-vfx-ui",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 1,
+          "rank1_score": 11.6588,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "Ren'Py ATL layeredimage",
+          "kind": "keyword",
+          "relevant": [
+            "narrative-interaction/stage-data"
+          ],
+          "results": [
+            "narrative-interaction/stage-data"
+          ],
+          "first_section": 1,
+          "rank1_score": 7.4431,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "WebGL 場景外停止繪製",
+          "kind": "paraphrase",
+          "relevant": [
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "results": [
+            "performance-resources/procedural-vfx-ui",
+            "performance-resources/visual-quality-cost",
+            "rendering-vfx/procedural-effects",
+            "player-experience/long-term-experience",
+            "game-systems/authoritative-events"
+          ],
+          "first_section": 5,
+          "rank1_score": 5.0131,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "手機 p95 frame-time",
+          "kind": "keyword",
+          "relevant": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [
+            "performance-resources/visual-quality-cost",
+            "performance-resources/procedural-vfx-ui",
+            "ui-ux/taste-design-method",
+            "rendering-vfx/stable-visual-slots",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 1,
+          "rank1_score": 10.9476,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "will-change compositor",
+          "kind": "keyword",
+          "relevant": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "first_section": 1,
+          "rank1_score": 9.3116,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "AI 多視角比較原型和正式結果",
+          "kind": "paraphrase",
+          "relevant": [
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "results": [
+            "ai-engineering/multi-perspective-quality",
+            "performance-resources/procedural-vfx-ui",
+            "ai-engineering/third-party-tools",
+            "performance-resources/visual-quality-cost",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 1,
+          "rank1_score": 9.3729,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "外部 AI 工具安裝授權依賴",
+          "kind": "paraphrase",
+          "relevant": [
+            "ai-engineering/third-party-tools"
+          ],
+          "results": [
+            "ai-engineering/third-party-tools",
+            "rendering-vfx/procedural-effects",
+            "narrative-interaction/stage-data",
+            "ai-engineering/multi-perspective-quality",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 5,
+          "rank1_score": 13.2293,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "Taste Skill Design Principles Project Goals",
+          "kind": "keyword",
+          "relevant": [
+            "ui-ux/taste-design-method"
+          ],
+          "results": [
+            "ui-ux/taste-design-method",
+            "ai-engineering/third-party-tools",
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "first_section": 8,
+          "rank1_score": 16.9803,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "共用版面是否看起來像網站",
+          "kind": "paraphrase",
+          "relevant": [
+            "art-direction/scene-led-interfaces",
+            "ui-ux/taste-design-method"
+          ],
+          "results": [
+            "ui-ux/taste-design-method",
+            "rendering-vfx/procedural-effects",
+            "performance-resources/procedural-vfx-ui",
+            "art-direction/scene-led-interfaces",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 8,
+          "rank1_score": 4.5958,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "玩家可以讀圖又不會洩漏答案",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [
+            "ui-ux/first-time-experience",
+            "game-systems/authoritative-events",
+            "player-experience/long-term-experience",
+            "rendering-vfx/stable-visual-slots",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 1,
+          "rank1_score": 10.1409,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "固定位置",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [
+            "ui-ux/taste-design-method",
+            "art-direction/scene-led-interfaces",
+            "rendering-vfx/stable-visual-slots",
+            "game-systems/authoritative-events",
+            "ui-ux/first-time-experience"
+          ],
+          "first_section": 27,
+          "rank1_score": 4.4342,
+          "rr": 0.3333333333333333,
+          "recall5": 1.0
+        },
+        {
+          "query": "不隨畫面閃爍改變遮罩透明度",
+          "kind": "paraphrase",
+          "relevant": [
+            "art-direction/scene-led-interfaces"
+          ],
+          "results": [
+            "art-direction/scene-led-interfaces",
+            "performance-resources/visual-quality-cost",
+            "rendering-vfx/procedural-effects",
+            "narrative-interaction/stage-data",
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "first_section": 15,
+          "rank1_score": 7.5328,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "長期資源累積怎麼檢查",
+          "kind": "paraphrase",
+          "relevant": [
+            "performance-resources/procedural-vfx-ui",
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [
+            "performance-resources/visual-quality-cost",
+            "player-experience/long-term-experience",
+            "performance-resources/procedural-vfx-ui",
+            "ai-engineering/multi-perspective-quality",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 1,
+          "rank1_score": 6.5362,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "多維",
+          "kind": "short",
+          "relevant": [
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "results": [
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "first_section": 1,
+          "rank1_score": 4.2315,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "授權",
+          "kind": "short",
+          "relevant": [
+            "ai-engineering/third-party-tools"
+          ],
+          "results": [
+            "ai-engineering/third-party-tools",
+            "performance-resources/procedural-vfx-ui",
+            "game-systems/authoritative-events",
+            "narrative-interaction/stage-data",
+            "rendering-vfx/procedural-effects"
+          ],
+          "first_section": 5,
+          "rank1_score": 1.5879,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "保留避免活動成果重複結算",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events"
+          ],
+          "results": [
+            "ai-engineering/third-party-tools",
+            "ui-ux/taste-design-method",
+            "player-experience/long-term-experience",
+            "rendering-vfx/procedural-effects",
+            "art-direction/scene-led-interfaces"
+          ],
+          "first_section": 10,
+          "rank1_score": 6.0685,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "離線 CRDT tombstone merge",
+          "kind": "negative",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "傅立葉快速變換 FFT",
+          "kind": "negative",
+          "relevant": [],
+          "results": [
+            "narrative-interaction/stage-data",
+            "performance-resources/procedural-vfx-ui",
+            "ui-ux/taste-design-method",
+            "rendering-vfx/procedural-effects",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 1,
+          "rank1_score": 3.2071,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "金融債券存續期間",
+          "kind": "negative",
+          "relevant": [],
+          "results": [
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 39,
+          "rank1_score": 2.9713,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "與其他玩家關係感和選擇自由",
+          "kind": "paraphrase",
+          "relevant": [
+            "player-experience/long-term-experience"
+          ],
+          "results": [
+            "player-experience/long-term-experience",
+            "ui-ux/first-time-experience",
+            "ai-engineering/multi-perspective-quality",
+            "rendering-vfx/stable-visual-slots",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 1,
+          "rank1_score": 11.3216,
+          "rr": 1.0,
+          "recall5": 1.0
+        }
+      ]
+    },
+    "trigram_section_title3": {
+      "top1": 16,
+      "hit3": 16,
+      "mrr": 0.5926,
+      "recall5": 0.5556,
+      "neg_returned": 0,
+      "rows": [
+        {
+          "query": "HUD 局部襯底",
+          "kind": "keyword",
+          "relevant": [
+            "art-direction/scene-led-interfaces"
+          ],
+          "results": [
+            "art-direction/scene-led-interfaces",
+            "performance-resources/visual-quality-cost",
+            "ai-engineering/multi-perspective-quality",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 15,
+          "rank1_score": 9.1031,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "方便新手第一次完成目標",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [
+            "ui-ux/first-time-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 18.0819,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "遊戲操作看不懂怎樣引導",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "shader 粒子 軌跡",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/procedural-effects"
+          ],
+          "results": [
+            "rendering-vfx/procedural-effects",
+            "performance-resources/visual-quality-cost"
+          ],
+          "first_section": 9,
+          "rank1_score": 4.4022,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "多人召喚實體擠成一團而且換位置",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [
+            "game-systems/authoritative-events"
+          ],
+          "first_section": 9,
+          "rank1_score": 7.4676,
+          "rr": 1.0,
+          "recall5": 0.5
+        },
+        {
+          "query": "碰撞分離",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "傳統遊戲數值和畫面分開管理",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "遊戲越華麗越好玩嗎",
+          "kind": "paraphrase",
+          "relevant": [
+            "animation-game-feel/feedback-intensity",
+            "player-experience/long-term-experience"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "game feel juiciness",
+          "kind": "keyword",
+          "relevant": [
+            "animation-game-feel/feedback-intensity"
+          ],
+          "results": [
+            "animation-game-feel/feedback-intensity",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 11.337,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "長期遊玩自主勝任",
+          "kind": "keyword",
+          "relevant": [
+            "player-experience/long-term-experience"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "故事人物入場換背景播放聲音",
+          "kind": "paraphrase",
+          "relevant": [
+            "narrative-interaction/stage-data"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "Ren'Py ATL layeredimage",
+          "kind": "keyword",
+          "relevant": [
+            "narrative-interaction/stage-data"
+          ],
+          "results": [
+            "narrative-interaction/stage-data"
+          ],
+          "first_section": 1,
+          "rank1_score": 7.4025,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "WebGL 場景外停止繪製",
+          "kind": "paraphrase",
+          "relevant": [
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "results": [
+            "performance-resources/procedural-vfx-ui",
+            "rendering-vfx/procedural-effects",
+            "performance-resources/visual-quality-cost"
+          ],
+          "first_section": 12,
+          "rank1_score": 2.1918,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "手機 p95 frame-time",
+          "kind": "keyword",
+          "relevant": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [
+            "performance-resources/visual-quality-cost",
+            "performance-resources/procedural-vfx-ui",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 1,
+          "rank1_score": 9.5941,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "will-change compositor",
+          "kind": "keyword",
+          "relevant": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "first_section": 1,
+          "rank1_score": 9.2771,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "AI 多視角比較原型和正式結果",
+          "kind": "paraphrase",
+          "relevant": [
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "results": [
+            "ai-engineering/multi-perspective-quality",
+            "performance-resources/procedural-vfx-ui",
+            "performance-resources/visual-quality-cost",
+            "ai-engineering/third-party-tools",
+            "ui-ux/taste-design-method"
+          ],
+          "first_section": 1,
+          "rank1_score": 5.5721,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "外部 AI 工具安裝授權依賴",
+          "kind": "paraphrase",
+          "relevant": [
+            "ai-engineering/third-party-tools"
+          ],
+          "results": [
+            "ai-engineering/third-party-tools",
+            "ui-ux/taste-design-method",
+            "ai-engineering/multi-perspective-quality",
+            "ui-ux/first-time-experience",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 5,
+          "rank1_score": 2.177,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "Taste Skill Design Principles Project Goals",
+          "kind": "keyword",
+          "relevant": [
+            "ui-ux/taste-design-method"
+          ],
+          "results": [
+            "ui-ux/taste-design-method",
+            "ai-engineering/third-party-tools",
+            "performance-resources/procedural-vfx-ui"
+          ],
+          "first_section": 8,
+          "rank1_score": 17.0538,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "共用版面是否看起來像網站",
+          "kind": "paraphrase",
+          "relevant": [
+            "art-direction/scene-led-interfaces",
+            "ui-ux/taste-design-method"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "玩家可以讀圖又不會洩漏答案",
+          "kind": "paraphrase",
+          "relevant": [
+            "ui-ux/first-time-experience"
+          ],
+          "results": [
+            "ui-ux/first-time-experience",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 2.1474,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "固定位置",
+          "kind": "keyword",
+          "relevant": [
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "不隨畫面閃爍改變遮罩透明度",
+          "kind": "paraphrase",
+          "relevant": [
+            "art-direction/scene-led-interfaces"
+          ],
+          "results": [
+            "art-direction/scene-led-interfaces",
+            "performance-resources/visual-quality-cost",
+            "narrative-interaction/stage-data"
+          ],
+          "first_section": 15,
+          "rank1_score": 3.9666,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "長期資源累積怎麼檢查",
+          "kind": "paraphrase",
+          "relevant": [
+            "performance-resources/procedural-vfx-ui",
+            "performance-resources/visual-quality-cost"
+          ],
+          "results": [
+            "performance-resources/visual-quality-cost"
+          ],
+          "first_section": 1,
+          "rank1_score": 6.1847,
+          "rr": 1.0,
+          "recall5": 0.5
+        },
+        {
+          "query": "多維",
+          "kind": "short",
+          "relevant": [
+            "ai-engineering/multi-perspective-quality"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "授權",
+          "kind": "short",
+          "relevant": [
+            "ai-engineering/third-party-tools"
+          ],
+          "results": [
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 5,
+          "rank1_score": 3.0924,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "保留避免活動成果重複結算",
+          "kind": "paraphrase",
+          "relevant": [
+            "game-systems/authoritative-events"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "離線 CRDT tombstone merge",
+          "kind": "negative",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "傅立葉快速變換 FFT",
+          "kind": "negative",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "金融債券存續期間",
+          "kind": "negative",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "與其他玩家關係感和選擇自由",
+          "kind": "paraphrase",
+          "relevant": [
+            "player-experience/long-term-experience"
+          ],
+          "results": [
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 2.3358,
+          "rr": 1.0,
+          "recall5": 1.0
+        }
+      ]
+    }
+  }
+}

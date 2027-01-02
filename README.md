@@ -26,6 +26,7 @@ Long-term cross-domain knowledge base for development, research and creation
 | [遊戲系統與數學](knowledge/game-systems/README.md) | 權威事件、判定與呈現責任 |
 | [敘事與互動內容](knowledge/narrative-interaction/README.md) | 舞台、人物、音訊、資料驅動演出 |
 | [效能與資源](knowledge/performance-resources/README.md) | 程序化效果及界面效能、品質與成本共同驗收 |
+| [資訊檢索與知識工程](knowledge/information-retrieval/README.md) | 混合中文／英數檢索、分段定位及證據查找 |
 | [AI開發工程](knowledge/ai-engineering/README.md) | 第三方工具安全採納、多維品質及盲點發現 |
 
 ## 研修與管理入口

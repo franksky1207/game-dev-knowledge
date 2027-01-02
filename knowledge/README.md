@@ -12,6 +12,7 @@
 | [遊戲系統與數學](game-systems/README.md) | 戰鬥、養成、數學模型、程序化生成、事件權威與視覺代理；以目前已有主題為準。（1個主題） |
 | [遊戲設計與玩家心理](player-experience/README.md) | 自主、勝任、關係、世界感、趣味與長期體驗。（1個主題） |
 | [效能與資源](performance-resources/README.md) | 載入、快取、壓縮、記憶體、網頁／手機效能及品質取捨。（2個主題） |
+| [資訊檢索與知識工程](information-retrieval/README.md) | 中文／英數詞彙檢索、分段取證與搜尋品質。（1個主題） |
 | [AI開發工程](ai-engineering/README.md) | AI工作流程、測試、量產、第三方工具與品質控制。（2個主題） |
 
 
