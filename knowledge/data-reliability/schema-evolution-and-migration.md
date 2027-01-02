@@ -77,3 +77,13 @@
 內容hash是其中一種版本證據，但必須先確定**在哪一層、以何種型別正規化**。同樣JSON資料的原始bytes、語意物件、可交換的canonical bytes有不同承諾。[RFC8785 JCS](https://www.rfc-editor.org/rfc/rfc8785.html)（2027-01-03查閱）在I-JSON基礎上規範可簽署的序列化／屬性排序，數值仍受IEEE754 double範圍精度限制，Unicode canonicalization也不是對字串自動NFC；[RFC7493 I-JSON](https://www.rfc-editor.org/rfc/rfc7493.html)建議超出可互通精度以字串代表。測Node既有環境（原創一行定點比對）：JSON.parse讀9007199254740992及9007199254740993後兩者均為9007199254740992，JSON.stringify和SHA相同；把兩數以字串保留則不同。物件換key順序，原JSON.stringify hash可不同；'e'+combining acute與既成é也有不同bytes。可重現：對兩個上述JSON字串parse後比較序列化；對{ x:1,y:2 }與{ y:2,x:1 }直接stringify比對。不是執行JCS工具或密碼協定，不自行以sort_keys宣稱標準合規；只能說明hash鏈前若已丟型別精度，hash無法救回原資料。此外，字串保留精確數值也不代表能直接拿來運算，計算時要明定單位及精度，不以輸出文本推定量綱。
 
 最小成本驗收以一組合法往返＋一組容易誤判的實際反例為起點，按風險擴大；每種前述目的的獨立不變條件均有責任，不為形式一致要求每次所有資料執行完整測試。可重用的證據路徑集中於[知識文件結構比較及試算表型別](../document-publishing/structured-document-conversion.md)、[來源定位與權威追溯](../ai-engineering/artifact-provenance.md)、[選擇性校正和三方比較](../ui-ux/action-discovery-and-reversibility.md)、[部分修訂及原子命令](atomic-command-persistence.md)及[空儲存恢復](web-origin-recovery.md)。需要來歷、缺失原因、正確性或復原的不同情境，按問題讀相關節點，不把每次知識提煉全部抄入同一份規格。
+
+### 多檔資料集：實體 schema 相容不等於資料語意一致
+
+跨年度研究、長期事件表或資料庫匯出至欄式檔案時，常見的危險不是檔案無法開啟，而是不同生產版本被無聲地讀入同一個看似合法的表。Apache Parquet 的[邏輯型別](https://parquet.apache.org/docs/file-format/types/logicaltypes/)可描述 decimal 精度/小數位及 timestamp 等物理數值的解釋，但自訂業務單位（元／分、秒／毫秒）、觀測定義、事件類型、資料來源版本、欄位語意演進仍需額外契約。具相同整數型別或相同欄名的欄位不保證可相加。
+
+本機 pyarrow 25.0.1（Apache-2.0，2027-01-03實讀 `pyarrow/dataset.py` 的 `_filesystem_dataset` 交由 FileSystemDatasetFactory.finish(schema)，以及 `unify_schemas` 內建API契約）之統一 schema 採欄名合併、預設拒絕不相容型別、繼承第一個同名欄之 metadata；[Arrow dataset 官方文件](https://arrow.apache.org/docs/16.1/python/dataset.html)亦說明預設依首檔推斷，指定schema可避免推斷。Apache Iceberg [規格](https://iceberg.apache.org/spec/)另使用持久欄位ID支援演進，並規範存入Parquet field ID；這是表管理契約，不是裸Parquet／任意Arrow dataset讀取自動遵循Iceberg規則的保證。
+
+[隔離實證](../../experiments/columnar-schema-lineage/README.md)：pyarrow25.0.1 實際寫讀三個合成Parquet、4筆資料。舊版檔案排第一時新版 note 欄消失；反轉順序出現 note。指定完整schema雖不漏欄，但「來源無欄」與「來源有欄、值為null」均投影成null。普通 schema.equals 不比metadata；統一同名int64金額欄時先遇到的單位標註獲保留，反轉輸入則反轉單位，仍成功讀取，混合原始值不當加總503（明確換算為分才可能是800）。本實驗按每檔來源版本嚴格核對 schema+metadata，拒絕冒用同版本的異單位欄，保留來源欄位不存在／觀測null／實際值狀態；safe cast 確實拒絕整數溢位與decimal精度損失，但單位相容性仍需領域契約判斷。兩次結果位元一致，未使用Iceberg、正式資料或大規模資料集。
+
+因此：先取各檔固定版本及 schema 證據，再以明確的規則轉為目標表，而非以首檔、最新檔或寬鬆型別聯集代替正式遷移。欄位重新命名要使用穩定ID或已裁決對照，不能靠相似欄名猜測；同名欄語意改變應重新定義版本。保存必要原始欄存在性及不同缺值原因，避免一次投影後無法回復。只比較業務所需 metadata（不把無意義生成器差異當領域衝突）；未列已知生產版本、未知單位、無法無損轉換需阻擋或另製候選，不能默默丟欄/補0。正式發布前核對觀測成員與[分母口徑](../data-visualization/simultaneous-comparison.md)，而非只驗證資料能讀取或 schema 結構相同。

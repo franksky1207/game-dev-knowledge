@@ -1,0 +1,1293 @@
+{
+  "version": "tesseract 5.5.0",
+  "model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "truth": [
+    [
+      "Question A",
+      "Compute x² + y²",
+      "Token 0O1l",
+      "Value −3.5"
+    ],
+    [
+      "Question B",
+      "Read μ = 3",
+      "Ratio 1/2",
+      "Token l1O0"
+    ]
+  ],
+  "cases": [
+    {
+      "label": "whole_psm3",
+      "words": [
+        {
+          "text": "Question",
+          "confidence": 96.291,
+          "x": 50.0,
+          "y": 60.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "A",
+          "confidence": 96.291,
+          "x": 187.0,
+          "y": 61.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Question",
+          "confidence": 93.097,
+          "x": 530.0,
+          "y": 60.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "B",
+          "confidence": 92.566,
+          "x": 670.0,
+          "y": 61.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Compute",
+          "confidence": 96.704,
+          "x": 50.0,
+          "y": 136.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "x?",
+          "confidence": 95.685,
+          "x": 190.0,
+          "y": 136.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "+",
+          "confidence": 93.246,
+          "x": 230.0,
+          "y": 139.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "y?",
+          "confidence": 75.778,
+          "x": 262.0,
+          "y": 136.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "Read",
+          "confidence": 95.788,
+          "x": 531.0,
+          "y": 135.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "up",
+          "confidence": 38.492,
+          "x": 612.0,
+          "y": 141.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "=",
+          "confidence": 83.827,
+          "x": 641.0,
+          "y": 145.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "3",
+          "confidence": 83.827,
+          "x": 673.0,
+          "y": 136.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "Token",
+          "confidence": 92.593,
+          "x": 48.0,
+          "y": 210.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "O0O1I",
+          "confidence": 29.303,
+          "x": 142.0,
+          "y": 210.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "Ratio",
+          "confidence": 96.851,
+          "x": 531.0,
+          "y": 210.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "1/2",
+          "confidence": 96.818,
+          "x": 615.0,
+          "y": 211.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "Value",
+          "confidence": 92.911,
+          "x": 48.0,
+          "y": 285.0,
+          "column": 0,
+          "line_key": [
+            "2",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "—3.5",
+          "confidence": 84.098,
+          "x": 140.0,
+          "y": 286.0,
+          "column": 0,
+          "line_key": [
+            "2",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Token",
+          "confidence": 95.033,
+          "x": 528.0,
+          "y": 285.0,
+          "column": 1,
+          "line_key": [
+            "2",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "1100",
+          "confidence": 84.761,
+          "x": 623.0,
+          "y": 285.0,
+          "column": 1,
+          "line_key": [
+            "2",
+            "1",
+            "1"
+          ]
+        }
+      ],
+      "column_switches": 7,
+      "text": "Question A Question B Compute x? + y? Read up = 3 Token O0O1I Ratio 1/2 Value —3.5 Token 1100",
+      "exact_critical_tokens": {
+        "x²": false,
+        "y²": false,
+        "0O1l": false,
+        "−3.5": false,
+        "μ": false,
+        "1/2": true,
+        "l1O0": false
+      },
+      "confidence_median": 93.097
+    },
+    {
+      "label": "whole_psm6",
+      "words": [
+        {
+          "text": "Question",
+          "confidence": 96.291,
+          "x": 50.0,
+          "y": 60.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "A",
+          "confidence": 96.291,
+          "x": 187.0,
+          "y": 61.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Question",
+          "confidence": 93.097,
+          "x": 530.0,
+          "y": 60.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "B",
+          "confidence": 92.566,
+          "x": 670.0,
+          "y": 61.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Compute",
+          "confidence": 96.704,
+          "x": 50.0,
+          "y": 136.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "x?",
+          "confidence": 95.685,
+          "x": 190.0,
+          "y": 136.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "+",
+          "confidence": 93.246,
+          "x": 230.0,
+          "y": 139.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "y?",
+          "confidence": 75.778,
+          "x": 262.0,
+          "y": 136.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "Read",
+          "confidence": 95.788,
+          "x": 531.0,
+          "y": 135.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "up",
+          "confidence": 38.492,
+          "x": 612.0,
+          "y": 141.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "=",
+          "confidence": 83.827,
+          "x": 641.0,
+          "y": 145.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "3",
+          "confidence": 83.827,
+          "x": 673.0,
+          "y": 136.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "Token",
+          "confidence": 96.391,
+          "x": 48.0,
+          "y": 210.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "0011",
+          "confidence": 67.629,
+          "x": 142.0,
+          "y": 210.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "Ratio",
+          "confidence": 95.177,
+          "x": 531.0,
+          "y": 210.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "1/2",
+          "confidence": 96.876,
+          "x": 615.0,
+          "y": 211.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "Value",
+          "confidence": 91.682,
+          "x": 48.0,
+          "y": 285.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "2",
+            "1"
+          ]
+        },
+        {
+          "text": "—3.5",
+          "confidence": 78.416,
+          "x": 140.0,
+          "y": 286.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "2",
+            "1"
+          ]
+        },
+        {
+          "text": "Token",
+          "confidence": 95.583,
+          "x": 528.0,
+          "y": 285.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "2",
+            "1"
+          ]
+        },
+        {
+          "text": "1100",
+          "confidence": 83.672,
+          "x": 623.0,
+          "y": 285.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "2",
+            "1"
+          ]
+        }
+      ],
+      "column_switches": 7,
+      "text": "Question A Question B Compute x? + y? Read up = 3 Token 0011 Ratio 1/2 Value —3.5 Token 1100",
+      "exact_critical_tokens": {
+        "x²": false,
+        "y²": false,
+        "0O1l": false,
+        "−3.5": false,
+        "μ": false,
+        "1/2": true,
+        "l1O0": false
+      },
+      "confidence_median": 93.246
+    },
+    {
+      "label": "whole_psm11",
+      "words": [
+        {
+          "text": "Question",
+          "confidence": 96.291,
+          "x": 50.0,
+          "y": 60.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "A",
+          "confidence": 96.291,
+          "x": 187.0,
+          "y": 61.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Question",
+          "confidence": 93.097,
+          "x": 530.0,
+          "y": 60.0,
+          "column": 1,
+          "line_key": [
+            "2",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "B",
+          "confidence": 92.566,
+          "x": 670.0,
+          "y": 61.0,
+          "column": 1,
+          "line_key": [
+            "2",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Compute",
+          "confidence": 96.377,
+          "x": 50.0,
+          "y": 136.0,
+          "column": 0,
+          "line_key": [
+            "3",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "x?",
+          "confidence": 95.037,
+          "x": 190.0,
+          "y": 136.0,
+          "column": 0,
+          "line_key": [
+            "3",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "+",
+          "confidence": 93.249,
+          "x": 230.0,
+          "y": 139.0,
+          "column": 0,
+          "line_key": [
+            "3",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "y?",
+          "confidence": 91.833,
+          "x": 262.0,
+          "y": 136.0,
+          "column": 0,
+          "line_key": [
+            "3",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Read",
+          "confidence": 95.788,
+          "x": 531.0,
+          "y": 135.0,
+          "column": 1,
+          "line_key": [
+            "4",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "up",
+          "confidence": 38.492,
+          "x": 612.0,
+          "y": 141.0,
+          "column": 1,
+          "line_key": [
+            "4",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "=",
+          "confidence": 83.827,
+          "x": 641.0,
+          "y": 145.0,
+          "column": 1,
+          "line_key": [
+            "4",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "3",
+          "confidence": 83.827,
+          "x": 673.0,
+          "y": 136.0,
+          "column": 1,
+          "line_key": [
+            "4",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Token",
+          "confidence": 92.593,
+          "x": 48.0,
+          "y": 210.0,
+          "column": 0,
+          "line_key": [
+            "5",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "O0O1I",
+          "confidence": 29.303,
+          "x": 142.0,
+          "y": 210.0,
+          "column": 0,
+          "line_key": [
+            "5",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Ratio",
+          "confidence": 96.851,
+          "x": 531.0,
+          "y": 210.0,
+          "column": 1,
+          "line_key": [
+            "6",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "1/2",
+          "confidence": 96.818,
+          "x": 615.0,
+          "y": 211.0,
+          "column": 1,
+          "line_key": [
+            "6",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Value",
+          "confidence": 92.911,
+          "x": 48.0,
+          "y": 285.0,
+          "column": 0,
+          "line_key": [
+            "7",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "—3.5",
+          "confidence": 84.098,
+          "x": 140.0,
+          "y": 286.0,
+          "column": 0,
+          "line_key": [
+            "7",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Token",
+          "confidence": 95.033,
+          "x": 528.0,
+          "y": 285.0,
+          "column": 1,
+          "line_key": [
+            "8",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "1100",
+          "confidence": 84.761,
+          "x": 623.0,
+          "y": 285.0,
+          "column": 1,
+          "line_key": [
+            "8",
+            "1",
+            "1"
+          ]
+        }
+      ],
+      "column_switches": 7,
+      "text": "Question A Question B Compute x? + y? Read up = 3 Token O0O1I Ratio 1/2 Value —3.5 Token 1100",
+      "exact_critical_tokens": {
+        "x²": false,
+        "y²": false,
+        "0O1l": false,
+        "−3.5": false,
+        "μ": false,
+        "1/2": true,
+        "l1O0": false
+      },
+      "confidence_median": 93.097
+    },
+    {
+      "label": "known_regions_scale1",
+      "words": [
+        {
+          "text": "Question",
+          "confidence": 96.291,
+          "x": 50.0,
+          "y": 60.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "A",
+          "confidence": 96.291,
+          "x": 187.0,
+          "y": 61.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Compute",
+          "confidence": 96.377,
+          "x": 50.0,
+          "y": 136.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "x?",
+          "confidence": 95.037,
+          "x": 190.0,
+          "y": 136.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "+",
+          "confidence": 93.249,
+          "x": 230.0,
+          "y": 139.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "y?",
+          "confidence": 91.833,
+          "x": 262.0,
+          "y": 136.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "Token",
+          "confidence": 96.391,
+          "x": 48.0,
+          "y": 210.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "0011",
+          "confidence": 67.629,
+          "x": 142.0,
+          "y": 210.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "Value",
+          "confidence": 91.682,
+          "x": 48.0,
+          "y": 285.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "4"
+          ]
+        },
+        {
+          "text": "—3.5",
+          "confidence": 78.416,
+          "x": 140.0,
+          "y": 286.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "4"
+          ]
+        },
+        {
+          "text": "Question",
+          "confidence": 93.097,
+          "x": 530.0,
+          "y": 60.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "B",
+          "confidence": 92.566,
+          "x": 670.0,
+          "y": 61.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Read",
+          "confidence": 95.788,
+          "x": 531.0,
+          "y": 135.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "up",
+          "confidence": 38.492,
+          "x": 612.0,
+          "y": 141.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "=",
+          "confidence": 83.827,
+          "x": 641.0,
+          "y": 145.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "3",
+          "confidence": 83.827,
+          "x": 673.0,
+          "y": 136.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "Ratio",
+          "confidence": 95.177,
+          "x": 531.0,
+          "y": 210.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "1/2",
+          "confidence": 96.876,
+          "x": 615.0,
+          "y": 211.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "Token",
+          "confidence": 95.583,
+          "x": 528.0,
+          "y": 285.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "2",
+            "1"
+          ]
+        },
+        {
+          "text": "1100",
+          "confidence": 83.672,
+          "x": 623.0,
+          "y": 285.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "2",
+            "1"
+          ]
+        }
+      ],
+      "column_switches": 1,
+      "text": "Question A Compute x? + y? Token 0011 Value —3.5 Question B Read up = 3 Ratio 1/2 Token 1100",
+      "exact_critical_tokens": {
+        "x²": false,
+        "y²": false,
+        "0O1l": false,
+        "−3.5": false,
+        "μ": false,
+        "1/2": true,
+        "l1O0": false
+      },
+      "confidence_median": 93.249
+    },
+    {
+      "label": "known_regions_scale0.45",
+      "words": [
+        {
+          "text": "Question",
+          "confidence": 94.656,
+          "x": 48.89,
+          "y": 60.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "A",
+          "confidence": 91.631,
+          "x": 186.67,
+          "y": 60.0,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Compute",
+          "confidence": 70.875,
+          "x": 48.89,
+          "y": 135.56,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "x?",
+          "confidence": 90.027,
+          "x": 191.11,
+          "y": 135.56,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "+",
+          "confidence": 90.027,
+          "x": 231.11,
+          "y": 137.78,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "y?",
+          "confidence": 90.174,
+          "x": 262.22,
+          "y": 135.56,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "Token",
+          "confidence": 87.824,
+          "x": 46.67,
+          "y": 208.89,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "0011",
+          "confidence": 87.631,
+          "x": 142.22,
+          "y": 208.89,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "Value",
+          "confidence": 93.291,
+          "x": 48.89,
+          "y": 284.44,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "4"
+          ]
+        },
+        {
+          "text": "-3.5",
+          "confidence": 67.407,
+          "x": 140.0,
+          "y": 286.67,
+          "column": 0,
+          "line_key": [
+            "1",
+            "1",
+            "4"
+          ]
+        },
+        {
+          "text": "Question",
+          "confidence": 93.305,
+          "x": 528.89,
+          "y": 60.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "B",
+          "confidence": 93.175,
+          "x": 668.89,
+          "y": 60.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "text": "Read",
+          "confidence": 79.354,
+          "x": 531.11,
+          "y": 135.56,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "y=",
+          "confidence": 3.675,
+          "x": 611.11,
+          "y": 140.0,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "3",
+          "confidence": 3.675,
+          "x": 673.33,
+          "y": 135.56,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "text": "Ratio",
+          "confidence": 88.216,
+          "x": 531.11,
+          "y": 211.11,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "1/2",
+          "confidence": 88.216,
+          "x": 615.56,
+          "y": 211.11,
+          "column": 1,
+          "line_key": [
+            "1",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "text": "Token",
+          "confidence": 95.08,
+          "x": 526.67,
+          "y": 284.44,
+          "column": 1,
+          "line_key": [
+            "1",
+            "2",
+            "1"
+          ]
+        },
+        {
+          "text": "1100",
+          "confidence": 87.783,
+          "x": 622.22,
+          "y": 284.44,
+          "column": 1,
+          "line_key": [
+            "1",
+            "2",
+            "1"
+          ]
+        }
+      ],
+      "column_switches": 1,
+      "text": "Question A Compute x? + y? Token 0011 Value -3.5 Question B Read y= 3 Ratio 1/2 Token 1100",
+      "exact_critical_tokens": {
+        "x²": false,
+        "y²": false,
+        "0O1l": false,
+        "−3.5": false,
+        "μ": false,
+        "1/2": true,
+        "l1O0": false
+      },
+      "confidence_median": 88.216
+    }
+  ]
+}

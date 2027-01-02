@@ -1,0 +1,142 @@
+{
+  "browser": "151.0.7922.34",
+  "samples": [
+    {
+      "mode": "auto",
+      "before": {
+        "target": true,
+        "scroll": 0,
+        "hidden": null
+      },
+      "axBefore": [
+        {
+          "role": "heading",
+          "name": "稀有章節識別碼 QKX7632"
+        },
+        {
+          "role": "StaticText",
+          "name": "稀有章節識別碼 QKX7632"
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "稀有章節識別碼 QKX7632"
+        }
+      ],
+      "find": true,
+      "afterFind": {
+        "scroll": 1315,
+        "selected": "QKX7632",
+        "events": [],
+        "hidden": null
+      },
+      "anchor": {
+        "scroll": 1315,
+        "events": [],
+        "hidden": null,
+        "actionVisible": 758.8125,
+        "active": ""
+      },
+      "axAfter": [
+        {
+          "role": "heading",
+          "name": "稀有章節識別碼 QKX7632"
+        },
+        {
+          "role": "StaticText",
+          "name": "稀有章節識別碼 QKX7632"
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "稀有章節識別碼 QKX7632"
+        }
+      ]
+    },
+    {
+      "mode": "hidden",
+      "before": {
+        "target": true,
+        "scroll": 0,
+        "hidden": null
+      },
+      "axBefore": [],
+      "find": false,
+      "afterFind": {
+        "scroll": 0,
+        "selected": "",
+        "events": [],
+        "hidden": null
+      },
+      "anchor": {
+        "scroll": 1175,
+        "events": [],
+        "hidden": null,
+        "actionVisible": 898.8125,
+        "active": ""
+      },
+      "axAfter": []
+    },
+    {
+      "mode": "until-found",
+      "before": {
+        "target": true,
+        "scroll": 0,
+        "hidden": "until-found"
+      },
+      "axBefore": [],
+      "find": true,
+      "afterFind": {
+        "scroll": 1175,
+        "selected": "",
+        "events": [],
+        "hidden": "until-found"
+      },
+      "anchor": {
+        "scroll": 1315,
+        "events": [
+          "beforematch"
+        ],
+        "hidden": null,
+        "actionVisible": 758.8125,
+        "active": ""
+      },
+      "axAfter": [
+        {
+          "role": "heading",
+          "name": "稀有章節識別碼 QKX7632"
+        },
+        {
+          "role": "StaticText",
+          "name": "稀有章節識別碼 QKX7632"
+        },
+        {
+          "role": "InlineTextBox",
+          "name": "稀有章節識別碼 QKX7632"
+        }
+      ]
+    },
+    {
+      "mode": "detached",
+      "before": {
+        "target": false,
+        "scroll": 0,
+        "hidden": null
+      },
+      "axBefore": [],
+      "find": false,
+      "afterFind": {
+        "scroll": 0,
+        "selected": "",
+        "events": [],
+        "hidden": null
+      },
+      "anchor": {
+        "scroll": 0,
+        "events": [],
+        "hidden": null,
+        "actionVisible": null,
+        "active": "jump"
+      },
+      "axAfter": []
+    }
+  ]
+}

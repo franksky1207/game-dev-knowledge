@@ -1,0 +1,89 @@
+{
+  "SQLite": "3.55.0",
+  "seed": 20270103,
+  "datasets": 8,
+  "predicates": [
+    "x>1",
+    "x=y",
+    "x BETWEEN 0 AND 2",
+    "x IN (1,NULL)",
+    "NOT (x=0)"
+  ],
+  "counts": {
+    "tlp_valid": 40,
+    "python_truth": 40,
+    "missing_null": 32,
+    "distinct_union": 35,
+    "norec_like_valid": 40,
+    "count_predicate_wrong": 28,
+    "plan_equal": 40,
+    "different_plan": 40,
+    "update_match": 40
+  },
+  "first_counterexamples": {
+    "missing_null": {
+      "case": 0,
+      "predicate": "x>1",
+      "expected_rows": 22,
+      "actual_rows": 18
+    },
+    "distinct_union": {
+      "case": 0,
+      "predicate": "x>1",
+      "expected_rows": 22,
+      "actual_rows": 10
+    },
+    "count_predicate_wrong": {
+      "case": 0,
+      "predicate": "x>1",
+      "expected": 7,
+      "actual": 18
+    },
+    "plan_example": {
+      "case": 0,
+      "predicate": "x>1",
+      "indexed": [
+        [
+          3,
+          0,
+          203,
+          "SEARCH t USING INDEX idx_x (x>?)"
+        ]
+      ],
+      "not_indexed": [
+        [
+          2,
+          0,
+          216,
+          "SCAN t"
+        ]
+      ]
+    }
+  },
+  "bag_counterexample": {
+    "left": [
+      [
+        "a"
+      ],
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "right": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "same_count_and_distinct": true,
+    "same_bag": false
+  }
+}

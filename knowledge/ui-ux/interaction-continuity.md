@@ -85,3 +85,14 @@ W3C [WCAG2.2 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-mini
 從真實使用者流程開始，保留操作意圖 ID、焦點 ID、可見目標、開啟／關閉視窗、執行命令與權威結果；測試排序、篩選、更新、刪除、返回、快速連點、分頁切換、尺寸切換、捲動、Escape、按下後移開／取消及無 hover。使用鍵盤、滑鼠、觸控及必要的實機輔助技術分開驗收，不用自動化生成的焦點序列冒充真人理解或可及性完整合規。
 
 標準與模式來源（2027-01-02讀取）：[WAI APG 鍵盤界面](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/)、[Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/)、[Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)、[WCAG 2.2](https://www.w3.org/TR/WCAG22/)。APG 模式是可重用參考，實際支援、瀏覽器與 AT 行為仍須驗證；不將符合單一條文視為完整合規。
+
+## 大量內容延後渲染，不可同時消除可查找性
+
+長文件、知識清單、作品細節或大量任務如果只用 viewport 內 DOM 虛擬化，瀏覽器原生搜尋與章節定位可能看不見未掛載內容；但不一定要一律禁止虛擬化。2027-01-03 讀取 [CSS Contain 2](https://www.w3.org/TR/css-contain-2/) 與 [HTML hidden 契約](https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute)、[Chrome官方指引](https://developer.chrome.com/docs/modern-web-guidance/guides/performance/defer-rendering-heavy-content)。區分：
+
+- 全文已合法可讀，只需節省離屏繪製：優先評估 `content-visibility:auto` 與合理 `contain-intrinsic-size`（估計及記憶尺寸），應比直接卸載 DOM 更接近文件閱讀契約。實際瀏覽器的AX、鍵盤順序與螢幕閱讀器路徑仍須驗證，不能因規範預期而保證所有AT。
+- 合法折疊內容：原生 `details` 或具能力檢測的 `hidden=until-found` 可提供搜尋／片段定位連動揭露；後者仍有生成盒，不能再套使其不可揭露的 display:none/contents/inline。自訂箭頭、ARIA與開合狀態需隨揭露事件同步；不支援時提供可操作的應用搜尋結果與展開方式。不得用於原本不應揭露的權限資料／答案。
+- 確需大量資料窗口化：保留整個合法讀取集合的索引與穩定ID，應用搜尋獨立於目前DOM。選結果後先載入/掛載該目標、展開祖先、等待正確位置與焦點，再顯示成功。瀏覽器原生 Ctrl+F 未必能涵蓋全部；明確提供全內容查找，不能只檢索畫面上的十幾列。穩定位置與結果文字參考[選取映射](../document-publishing/interactive-document-state.md)、[正規化檢索](../information-retrieval/lexical-retrieval.md)。
+- `content-visibility:hidden`、hidden 及直接卸載有不同語意於操作失效、離屏效能、合法內容保留與真實權限；CSS不是保密或授權邊界。
+
+[隔離操作與實圖](../../experiments/content-discoverability/README.md) 實跑 Chromium 390×844 四種方法：離屏 auto 初始AX有標題、腳本 window.find 真正選取文字且 anchor 能抵達；hidden 原生片段只捲到空容器，無內容；until-found 原始AX無標題，實點 fragment 觸發 beforematch 並揭露、回復AX；DOM未掛載連 fragment 目標也不存在。until-found 的 window.find() 回 true 卻未揭露/選取，顯示不能用腳本代理搜尋成功來宣稱實際原生 Find-in-Page通過。這是行為反例而非效能量測或完整AT認證。真正比較大量列表時亦須測搜尋結果排序、重新篩選、回到先前閱讀位置、深連結及切換視窗大小後的目標識別，以及估計高度是否造成捲動跳躍。

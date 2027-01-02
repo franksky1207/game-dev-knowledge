@@ -1,0 +1,67 @@
+{
+  "true_target_value": "3/4",
+  "estimators": {
+    "correct_propensity_correct_reward": {
+      "DM": "3/4",
+      "IPS": "3/4",
+      "DR": "3/4"
+    },
+    "correct_propensity_incorrect_reward": {
+      "DM": "1/2",
+      "IPS": "3/4",
+      "DR": "3/4"
+    },
+    "incorrect_propensity_correct_reward": {
+      "DM": "3/4",
+      "IPS": "9/16",
+      "DR": "3/4"
+    },
+    "incorrect_propensity_incorrect_reward": {
+      "DM": "1/2",
+      "IPS": "9/16",
+      "DR": "11/16"
+    }
+  },
+  "exact_trajectory_enumeration": [
+    {
+      "H": 1,
+      "terminal_mean": "1",
+      "terminal_variance": "1",
+      "early_trajectory_variance": "1",
+      "early_prefix_variance": "1"
+    },
+    {
+      "H": 2,
+      "terminal_mean": "1",
+      "terminal_variance": "3",
+      "early_trajectory_variance": "3",
+      "early_prefix_variance": "1"
+    },
+    {
+      "H": 5,
+      "terminal_mean": "1",
+      "terminal_variance": "31",
+      "early_trajectory_variance": "31",
+      "early_prefix_variance": "1"
+    },
+    {
+      "H": 10,
+      "terminal_mean": "1",
+      "terminal_variance": "1023",
+      "early_trajectory_variance": "1023",
+      "early_prefix_variance": "1"
+    },
+    {
+      "H": 12,
+      "terminal_mean": "1",
+      "terminal_variance": "4095",
+      "early_trajectory_variance": "4095",
+      "early_prefix_variance": "1"
+    }
+  ],
+  "horizon_20_10000_trajectories": {
+    "expected_target_matches": 0.0095367431640625,
+    "probability_no_matches": 0.9905085828504243,
+    "exact_terminal_IS_variance_per_trajectory": 1048575
+  }
+}

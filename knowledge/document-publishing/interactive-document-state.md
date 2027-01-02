@@ -39,3 +39,15 @@
 建議契約：優先解析可理解、被允許的格式（標題、段、清單、表、嵌入公式等），放入合法結構／標準樣式而非原始網站CSS。保留語意及順序，格式不相容時有明確純文字退路或局部警示；使用者可選擇純文字，而不是猜測他想無條件保留所有視覺排版。已知工具來源 metadata 也不能直接授權資料、內容版本或作者權限；貼上視為新的編輯意圖，以實際當下版本、合法選取與一次可理解的復原步完成。外部網址、圖、檔案、追蹤資料與自訂程式內容需獨立安全驗證，未支援時可保留安全文字或提示，絕不無條件插 raw HTML。安全資料處理見[受限匯入](../security-privacy/bounded-import-and-data-minimization.md)；完整來源、檢查與作者權威不能由「貼上成功」證明。
 
 [隔離 Chromium 實測](../../experiments/structured-paste/README.md)：自製 DataTransfer/合成 ClipboardEvent（isTrusted=false 非真OS剪貼簿）含5個文字block、有標題／粗體／清單、外來假 owner/approval metadata 及未採用元素。以小型獨立資料投影保留標題／段／兩清單項／段及粗體，純文字明確全部轉5段；兩次各一筆 model變更，均不把外部屬性或結構外 script／連結目標帶入編輯器。這個原型僅驗已知樣本，故意未支援複雜樹、表、圖片、網址、公式、undo、跨頁與真實剪貼簿，不是HTML安全性測試或可供生產的sanitizer。
+
+## 可回到原文的變更複核，不只紅綠兩欄
+
+2027-01-03 查閱 VS Code [正式差異檢視文件](https://code.visualstudio.com/docs/sourcecontrol/staging-commits) 及實際讀取 [3d82c900b387d9694f7bdc6ebda7218fb334b910 的 accessibleDiffViewer.ts](https://github.com/microsoft/vscode/blob/3d82c900b387d9694f7bdc6ebda7218fb334b910/src/vs/editor/browser/widget/diffEditor/components/accessibleDiffViewer.ts)，[MIT授權](https://github.com/microsoft/vscode/blob/3d82c900b387d9694f7bdc6ebda7218fb334b910/LICENSE.txt)。原始碼證據，未安裝或執行VS Code，也未測真人使用者。
+
+- 正式文件描述寬時雙欄、窄時改為同欄；另一個可及差異檢視提供單一閱讀順序與鍵盤移動。源碼 [L447–509](https://github.com/microsoft/vscode/blob/3d82c900b387d9694f7bdc6ebda7218fb334b910/src/vs/editor/browser/widget/diffEditor/components/accessibleDiffViewer.ts#L447-L509) 以 list/listitem 提供變更區塊序號、總數、前後行範圍和變更數量，不能只讀出視覺中的符號。
+- [L633–653](https://github.com/microsoft/vscode/blob/3d82c900b387d9694f7bdc6ebda7218fb334b910/src/vs/editor/browser/widget/diffEditor/components/accessibleDiffViewer.ts#L633-L653) 為空行、原文不變但行號移動、新增及刪除提供不同標籤，保存前後行位置。對非程式作者可用自然語言「新增／移除」，不預設讀者懂 +/- 或 Git header。不能只靠背景顏色；高對比環境亦需可辨。
+- [L404–439](https://github.com/microsoft/vscode/blob/3d82c900b387d9694f7bdc6ebda7218fb334b910/src/vs/editor/browser/widget/diffEditor/components/accessibleDiffViewer.ts#L404-L439) 的方向鍵在此檢視內移動，Esc離開、Enter／Space回到選定原文；[L217–239](https://github.com/microsoft/vscode/blob/3d82c900b387d9694f7bdc6ebda7218fb334b910/src/vs/editor/browser/widget/diffEditor/components/accessibleDiffViewer.ts#L217-L239) 明確將刪除指向舊版位置，其他行則指向新版。這是重要區別：不能只把已刪除文字的位置套用到新版並跳錯目標。也不將所有變更行加入一般頁面Tab序列。
+
+設計取捨：一般作者可能需要的是「段落前後、刪掉哪個限制、加入哪個例外」，不是逐字數十個小色塊。先顯示變更摘要及區塊，保留完整原文與前後版本定位；可折疊未變更區域，但不得因相同標題或重複句使定位失去身分。純閱讀複核、局部接受、選擇合併及實際提交是不同動作。使用者選擇「查看差異」不等同批准套用，且比較來源必須指明是已確認版本、自己草稿或他人修改。
+
+做產品驗收時，以同一實際變更集比較寬雙欄、窄同欄、鍵盤／高對比及可及單序列，覆蓋插入段落使後方行號全部移位、刪除無對應新行、相同內容兩處、長段落、版本在複核期間更新。要求特定區塊仍可定位並回到正確版本物件；重新比較時保留意圖，不依原畫面索引冒充同一變更。可與本頁選取映射前段的穩定位置契約共用，並結合[未確認草稿與復原](../ui-ux/optimistic-intent-recovery.md)處理遠端變更。上述是由成熟原碼推導的驗收方向，尚不是對新原型或正式產品的通過證據。

@@ -33,3 +33,15 @@
 - Glasserman與Yao 1992 [Some Guidelines and Guarantees for Common Random Numbers](https://business.columbia.edu/faculty/research/some-guidelines-and-guarantees-common-random-numbers)提供共同亂數適用條件的理論研究，強調事件時序、單調性與連續性；非每一模型有理論保證。授權為論文原出版規範，非可直接重用原程式。
 
 實務上先列目的及合法場景；小模型能解析或有限枚舉時優先建立獨立見證；有高昂成本才做設計抽樣、預算敏感度和可階段停止的運算。保存模型版本、參數來源／分布、seed、情境配對、樣本量、局部與全域觀察及未覆蓋交互；報告實際效應與不確定性，而非只輸出排序。結合[長期經濟首達時間](../game-systems/economy-progression.md)、[事件切點與離線精度](../game-systems/deterministic-time.md)及[多維品質證據](../ai-engineering/multi-perspective-quality.md)，並保持數值模型與真正行為、視覺、趣味、教育成效的證據區隔。
+
+## 分批、並行與增量統計：合併摘要不是直接合併顯示值
+
+研究量測、效能監控及多批資料分析常無法保留整個原始資料於記憶體。先選定能組合的中間狀態，再由它產生顯示值。平均值保存總和與計數；比例保存分子、分母與排除條件；最小/最大及固定相同邊界直方圖可按其規則合併。平均值本身、分片百分比、分片中位數等一般不可等權直接平均，且局部摘要過度精簡後可能欠缺重建全體所需資訊。近似分位數需要有明示誤差條件的相容sketch或保留足夠原始值，不把分片中位數平均當全體中位數。
+
+[Chan、Golub、LeVeque 1983變異數算法及數值誤差研究](https://www.cs.yale.edu/publications/techreports/tr222.pdf)比較一次平方差、雙遍歷及穩健更新法。適合分片合併的狀態為(n, μ, M₂)，其中M₂=Σ(x−μ)²。兩片A、B均非空，δ=μB−μA、n=nA+nB，合併μ=μA+δ·nB/n，M₂=M₂A+M₂B+δ²·nA·nB/n；母體變異數M₂/n，樣本變異數M₂/(n−1)，分母不足不產生合法值。此式可用分組均值與偏差平方展開驗證，前提仍為不重疊且同觀測口徑，不能把同批重試重覆累加。線上演算法保存狀態可節省記憶體，但各序列、不同分片及合併樹形成不同浮點取整順序，穩健不代表位元一致。
+
+NumPy[2.3 sum](https://numpy.org/doc/2.3/reference/generated/numpy.sum.html)及[cumsum](https://numpy.org/doc/2.3/reference/generated/numpy.cumsum.html)說明累加精度、整數溢位及不同演算法可能得到不同浮點結果；本機CPython3.12.16 `statistics.py` 第208行起 `_ss` 以輸入的精確比例與整數部分累積、最後用 Fraction取得結果，故公式即使對浮點直接算有抵消問題，改為精確有理運算仍成立。這是所讀版本的實作，非所有語言統計函式保證。
+
+[隔離實驗](../../experiments/mergeable-metrics/README.md)用4096筆合成大共同位置10^12、小幅波動且輸入可由binary64精確表示的整數：確切母體變異數738480103/16777216≈44.016844213，直接平方差得0；雙遍歷、stdlib pvariance、NumPy2.3.5 var與此例參考值一致。自行實作的局部(n, μ, M₂)摘要，分片1/17/256/4096及順/逆向合併8案最大絕對誤差約2.613e−5，17分片改順序也有細微差異。另3個float64同成員重排sum為0/1，math.fsum得1；兩筆int64加總溢位為負、Python任意精度整數得到正確值。兩組各3分片中位數同為5/10/20，且各片均3筆，合併後中位數卻6/10，證明單靠數量及中位數無法重建全體分位。第二次同環境重跑輸出一致；未推演跨硬體、任意資料的誤差界線、統計代表性或效能。
+
+正式驗收應先定義哪些結果要求精確（資源帳、筆數、ID、等級門檻等，使用足夠範圍的整數/精確十進位及明確轉換），哪些估計允許有證據的誤差容限（量測摘要、浮點科學計算等）。記錄單位、dtype、算法版本、資料分片及合併樹、ddof、缺值及成員口徑，避免將格式一致當數值一致。若要求跨執行一致，固定順序／演算法並用具代表性的高精度見證檢查，必要時測試邊界及不同分片，不預先宣稱跨平台位元可重現。與[來源分母與比較](../data-visualization/simultaneous-comparison.md)及[數值語意](quantity-semantics.md)合用。

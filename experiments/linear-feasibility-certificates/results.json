@@ -1,0 +1,695 @@
+{
+  "scipy": "1.17.0",
+  "highs": "1.8.0",
+  "cases": [
+    {
+      "exp": 5,
+      "scale": 1,
+      "tolerance": 1e-07,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 5,
+      "scale": 1,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 5,
+      "scale": 1000,
+      "tolerance": 1e-07,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 5,
+      "scale": 1000,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 5,
+      "scale": 1000000,
+      "tolerance": 1e-07,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 5,
+      "scale": 1000000,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 6,
+      "scale": 1,
+      "tolerance": 1e-07,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 6,
+      "scale": 1,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 6,
+      "scale": 1000,
+      "tolerance": 1e-07,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 6,
+      "scale": 1000,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 6,
+      "scale": 1000000,
+      "tolerance": 1e-07,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 6,
+      "scale": 1000000,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 7,
+      "scale": 1,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/10000000"
+    },
+    {
+      "exp": 7,
+      "scale": 1,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 7,
+      "scale": 1000,
+      "tolerance": 1e-07,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 7,
+      "scale": 1000,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 7,
+      "scale": 1000000,
+      "tolerance": 1e-07,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 7,
+      "scale": 1000000,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 8,
+      "scale": 1,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/100000000"
+    },
+    {
+      "exp": 8,
+      "scale": 1,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 8,
+      "scale": 1000,
+      "tolerance": 1e-07,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 8,
+      "scale": 1000,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 8,
+      "scale": 1000000,
+      "tolerance": 1e-07,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 8,
+      "scale": 1000000,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 9,
+      "scale": 1,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/1000000000"
+    },
+    {
+      "exp": 9,
+      "scale": 1,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 9,
+      "scale": 1000,
+      "tolerance": 1e-07,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 9,
+      "scale": 1000,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 9,
+      "scale": 1000000,
+      "tolerance": 1e-07,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 9,
+      "scale": 1000000,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 10,
+      "scale": 1,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/10000000000"
+    },
+    {
+      "exp": 10,
+      "scale": 1,
+      "tolerance": 1e-10,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/10000000000"
+    },
+    {
+      "exp": 10,
+      "scale": 1000,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/10000000000"
+    },
+    {
+      "exp": 10,
+      "scale": 1000,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 10,
+      "scale": 1000000,
+      "tolerance": 1e-07,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 10,
+      "scale": 1000000,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 11,
+      "scale": 1,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/100000000000"
+    },
+    {
+      "exp": 11,
+      "scale": 1,
+      "tolerance": 1e-10,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/100000000000"
+    },
+    {
+      "exp": 11,
+      "scale": 1000,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/100000000000"
+    },
+    {
+      "exp": 11,
+      "scale": 1000,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 11,
+      "scale": 1000000,
+      "tolerance": 1e-07,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 11,
+      "scale": 1000000,
+      "tolerance": 1e-10,
+      "solver_status": 2,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": null,
+      "normalized_max_violation": null
+    },
+    {
+      "exp": 16,
+      "scale": 1,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/10000000000000000"
+    },
+    {
+      "exp": 16,
+      "scale": 1,
+      "tolerance": 1e-10,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/10000000000000000"
+    },
+    {
+      "exp": 16,
+      "scale": 1000,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/10000000000000000"
+    },
+    {
+      "exp": 16,
+      "scale": 1000,
+      "tolerance": 1e-10,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/10000000000000000"
+    },
+    {
+      "exp": 16,
+      "scale": 1000000,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/10000000000000000"
+    },
+    {
+      "exp": 16,
+      "scale": 1000000,
+      "tolerance": 1e-10,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": true,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/10000000000000000"
+    },
+    {
+      "exp": 17,
+      "scale": 1,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": false,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/100000000000000000"
+    },
+    {
+      "exp": 17,
+      "scale": 1,
+      "tolerance": 1e-10,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": false,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/100000000000000000"
+    },
+    {
+      "exp": 17,
+      "scale": 1000,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": false,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/100000000000000000"
+    },
+    {
+      "exp": 17,
+      "scale": 1000,
+      "tolerance": 1e-10,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": false,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/100000000000000000"
+    },
+    {
+      "exp": 17,
+      "scale": 1000000,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": false,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/100000000000000000"
+    },
+    {
+      "exp": 17,
+      "scale": 1000000,
+      "tolerance": 1e-10,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": false,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/100000000000000000"
+    },
+    {
+      "exp": 18,
+      "scale": 1,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": false,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/1000000000000000000"
+    },
+    {
+      "exp": 18,
+      "scale": 1,
+      "tolerance": 1e-10,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": false,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/1000000000000000000"
+    },
+    {
+      "exp": 18,
+      "scale": 1000,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": false,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/1000000000000000000"
+    },
+    {
+      "exp": 18,
+      "scale": 1000,
+      "tolerance": 1e-10,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": false,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/1000000000000000000"
+    },
+    {
+      "exp": 18,
+      "scale": 1000000,
+      "tolerance": 1e-07,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": false,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/1000000000000000000"
+    },
+    {
+      "exp": 18,
+      "scale": 1000000,
+      "tolerance": 1e-10,
+      "solver_status": 0,
+      "authored_certificate_valid": true,
+      "binary_certificate_valid": false,
+      "returned_authored_valid": false,
+      "normalized_max_violation": "1/1000000000000000000"
+    }
+  ],
+  "summary": {
+    "1,1e-07": {
+      "solver_status_0_exponents": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18
+      ],
+      "authored_infeasible_but_binary_feasible": [
+        17,
+        18
+      ]
+    },
+    "1000,1e-07": {
+      "solver_status_0_exponents": [
+        10,
+        11,
+        16,
+        17,
+        18
+      ],
+      "authored_infeasible_but_binary_feasible": [
+        17,
+        18
+      ]
+    },
+    "1000000,1e-07": {
+      "solver_status_0_exponents": [
+        16,
+        17,
+        18
+      ],
+      "authored_infeasible_but_binary_feasible": [
+        17,
+        18
+      ]
+    },
+    "1,1e-10": {
+      "solver_status_0_exponents": [
+        10,
+        11,
+        16,
+        17,
+        18
+      ],
+      "authored_infeasible_but_binary_feasible": [
+        17,
+        18
+      ]
+    },
+    "1000,1e-10": {
+      "solver_status_0_exponents": [
+        16,
+        17,
+        18
+      ],
+      "authored_infeasible_but_binary_feasible": [
+        17,
+        18
+      ]
+    },
+    "1000000,1e-10": {
+      "solver_status_0_exponents": [
+        16,
+        17,
+        18
+      ],
+      "authored_infeasible_but_binary_feasible": [
+        17,
+        18
+      ]
+    }
+  },
+  "feasible_control": {
+    "false_certificate_rejected": true,
+    "exact_witness": true,
+    "solver_status": 0
+  },
+  "integer_vs_real": {
+    "LP_status": 0,
+    "LP_witness": "1/2",
+    "MIP_status": 2,
+    "LP_farkas_certificate_possible": false,
+    "integer_reason": "2x even, cannot equal 1"
+  }
+}

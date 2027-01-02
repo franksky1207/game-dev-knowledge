@@ -1,0 +1,1033 @@
+{
+  "files": 86,
+  "sections": 500,
+  "positive_queries": 10,
+  "negative_queries": 2,
+  "variants": {
+    "literal_file": {
+      "top1": 0,
+      "hit3": 0,
+      "mrr": 0.0,
+      "recall5": 0.0,
+      "neg_returned": 0,
+      "rows": [
+        {
+          "query": "資料表JOIN後人數沒變，可是統計對象是不是被換掉了？",
+          "kind": "new",
+          "relevant": [
+            "data-visualization/simultaneous-comparison"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "換到第二個網頁後，原本已下載驗證的檔案能不能續用，快取壞掉如何查出",
+          "kind": "new",
+          "relevant": [
+            "performance-resources/web-release-cache-consistency"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "網頁哪怕重開後資料庫只剩一半，也能從下載備份還原嗎",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/web-origin-recovery"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "多分片重播後，舊刪除項目怎麼避免再次出現",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/local-first-and-convergence",
+            "data-reliability/ordered-projection-replay"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "CSV和XLSX讀回來，保留開頭零及公式文字差在哪",
+          "kind": "new",
+          "relevant": [
+            "document-publishing/structured-document-conversion"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "備份有雜湊並不代表可信，簽章、舊版本與過期如何區分",
+          "kind": "new",
+          "relevant": [
+            "security-privacy/release-trust-boundary"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "程序沒執行完就再次送出，如何透過收據避免重複扣除",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "程式利用資料學到提示推薦，但學生成績可能本來就有差異",
+          "kind": "new",
+          "relevant": [
+            "mathematical-methods/causal-policy-evaluation"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "畫面很窄時要讓三種候選的相同欄位都能同時對照",
+          "kind": "new",
+          "relevant": [
+            "data-visualization/simultaneous-comparison"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "同一個資料結構刪除與新增欄位，JSON Patch是否能保證交易不會部分修改",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "土星光環有幾個衛星與各自質量？",
+          "kind": "negative",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "台北市明天各咖啡店的營業時間",
+          "kind": "negative",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "bigram_file": {
+      "top1": 4,
+      "hit3": 9,
+      "mrr": 0.6167,
+      "recall5": 0.9,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "資料表JOIN後人數沒變，可是統計對象是不是被換掉了？",
+          "kind": "new",
+          "relevant": [
+            "data-visualization/simultaneous-comparison"
+          ],
+          "results": [
+            "data-visualization/simultaneous-comparison",
+            "performance-resources/paired-performance-regression",
+            "education-learning/item-diagnostics",
+            "player-experience/experience-evidence",
+            "ai-engineering/artifact-provenance"
+          ],
+          "first_section": 1,
+          "rank1_score": 18.5223,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "換到第二個網頁後，原本已下載驗證的檔案能不能續用，快取壞掉如何查出",
+          "kind": "new",
+          "relevant": [
+            "performance-resources/web-release-cache-consistency"
+          ],
+          "results": [
+            "ai-engineering/changed-impact-testing",
+            "performance-resources/web-release-cache-consistency",
+            "performance-resources/resource-pack-transport",
+            "ui-ux/optimistic-intent-recovery",
+            "information-retrieval/lexical-retrieval"
+          ],
+          "first_section": 1,
+          "rank1_score": 18.9336,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "網頁哪怕重開後資料庫只剩一半，也能從下載備份還原嗎",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/web-origin-recovery"
+          ],
+          "results": [
+            "performance-resources/web-release-cache-consistency",
+            "data-reliability/schema-evolution-and-migration",
+            "data-reliability/web-origin-recovery",
+            "security-privacy/bounded-import-and-data-minimization",
+            "data-reliability/async-lifecycle-and-replay"
+          ],
+          "first_section": 1,
+          "rank1_score": 15.3105,
+          "rr": 0.3333333333333333,
+          "recall5": 1.0
+        },
+        {
+          "query": "多分片重播後，舊刪除項目怎麼避免再次出現",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/local-first-and-convergence",
+            "data-reliability/ordered-projection-replay"
+          ],
+          "results": [
+            "data-reliability/local-first-and-convergence",
+            "ai-engineering/model-based-regression",
+            "data-reliability/ordered-projection-replay",
+            "narrative-interaction/stateful-story-graphs",
+            "data-reliability/schema-evolution-and-migration"
+          ],
+          "first_section": 1,
+          "rank1_score": 9.3877,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "CSV和XLSX讀回來，保留開頭零及公式文字差在哪",
+          "kind": "new",
+          "relevant": [
+            "document-publishing/structured-document-conversion"
+          ],
+          "results": [
+            "document-publishing/structured-document-conversion",
+            "security-privacy/bounded-import-and-data-minimization",
+            "data-visualization/simultaneous-comparison",
+            "document-publishing/interactive-document-state",
+            "audio-design/audio-lifecycle"
+          ],
+          "first_section": 1,
+          "rank1_score": 22.9544,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "備份有雜湊並不代表可信，簽章、舊版本與過期如何區分",
+          "kind": "new",
+          "relevant": [
+            "security-privacy/release-trust-boundary"
+          ],
+          "results": [
+            "performance-resources/web-release-cache-consistency",
+            "security-privacy/release-trust-boundary",
+            "ai-engineering/artifact-provenance",
+            "ui-ux/status-feedback",
+            "data-reliability/schema-evolution-and-migration"
+          ],
+          "first_section": 1,
+          "rank1_score": 15.649,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "程序沒執行完就再次送出，如何透過收據避免重複扣除",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [
+            "ui-ux/optimistic-intent-recovery",
+            "data-reliability/atomic-command-persistence",
+            "data-reliability/schema-evolution-and-migration",
+            "game-systems/content-composition-contracts",
+            "ai-engineering/model-based-regression"
+          ],
+          "first_section": 1,
+          "rank1_score": 18.7781,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "程式利用資料學到提示推薦，但學生成績可能本來就有差異",
+          "kind": "new",
+          "relevant": [
+            "mathematical-methods/causal-policy-evaluation"
+          ],
+          "results": [
+            "mathematical-methods/robust-geometric-construction",
+            "education-learning/ai-distractor-design",
+            "education-learning/item-diagnostics",
+            "narrative-interaction/stateful-story-graphs",
+            "document-publishing/structured-document-conversion"
+          ],
+          "first_section": 1,
+          "rank1_score": 13.6442,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "畫面很窄時要讓三種候選的相同欄位都能同時對照",
+          "kind": "new",
+          "relevant": [
+            "data-visualization/simultaneous-comparison"
+          ],
+          "results": [
+            "data-visualization/simultaneous-comparison",
+            "ui-ux/action-discovery-and-reversibility",
+            "ai-engineering/agent-task-evidence",
+            "game-systems/meaningful-progression",
+            "mathematical-methods/agent-based-simulation"
+          ],
+          "first_section": 1,
+          "rank1_score": 17.8651,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "同一個資料結構刪除與新增欄位，JSON Patch是否能保證交易不會部分修改",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [
+            "data-reliability/schema-evolution-and-migration",
+            "education-learning/interactive-content-events",
+            "data-reliability/atomic-command-persistence",
+            "ui-ux/action-discovery-and-reversibility",
+            "data-reliability/local-first-and-convergence"
+          ],
+          "first_section": 1,
+          "rank1_score": 24.1001,
+          "rr": 0.3333333333333333,
+          "recall5": 1.0
+        },
+        {
+          "query": "土星光環有幾個衛星與各自質量？",
+          "kind": "negative",
+          "relevant": [],
+          "results": [
+            "education-learning/item-diagnostics",
+            "rendering-vfx/color-space-compositing",
+            "education-learning/math-visual-interaction",
+            "narrative-interaction/stage-data",
+            "document-publishing/interactive-document-state"
+          ],
+          "first_section": 1,
+          "rank1_score": 4.893,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "台北市明天各咖啡店的營業時間",
+          "kind": "negative",
+          "relevant": [],
+          "results": [
+            "game-systems/resource-network-solving",
+            "animation-game-feel/simulation-presentation-time",
+            "data-reliability/civil-time-recurrence",
+            "game-systems/deterministic-time",
+            "education-learning/retrieval-practice"
+          ],
+          "first_section": 1,
+          "rank1_score": 4.5941,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "bigram_section": {
+      "top1": 6,
+      "hit3": 8,
+      "mrr": 0.72,
+      "recall5": 0.9,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "資料表JOIN後人數沒變，可是統計對象是不是被換掉了？",
+          "kind": "new",
+          "relevant": [
+            "data-visualization/simultaneous-comparison"
+          ],
+          "results": [
+            "data-visualization/simultaneous-comparison",
+            "performance-resources/paired-performance-regression",
+            "education-learning/item-diagnostics",
+            "ui-ux/interaction-continuity",
+            "ai-engineering/artifact-provenance"
+          ],
+          "first_section": 41,
+          "rank1_score": 14.3251,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "換到第二個網頁後，原本已下載驗證的檔案能不能續用，快取壞掉如何查出",
+          "kind": "new",
+          "relevant": [
+            "performance-resources/web-release-cache-consistency"
+          ],
+          "results": [
+            "performance-resources/web-release-cache-consistency",
+            "ai-engineering/changed-impact-testing",
+            "performance-resources/resource-pack-transport",
+            "performance-resources/texture-representation-budgets",
+            "education-learning/ai-distractor-design"
+          ],
+          "first_section": 60,
+          "rank1_score": 19.8119,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "網頁哪怕重開後資料庫只剩一半，也能從下載備份還原嗎",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/web-origin-recovery"
+          ],
+          "results": [
+            "data-reliability/web-origin-recovery",
+            "ui-ux/optimistic-intent-recovery",
+            "data-reliability/atomic-command-persistence",
+            "ui-ux/action-discovery-and-reversibility",
+            "performance-resources/web-release-cache-consistency"
+          ],
+          "first_section": 15,
+          "rank1_score": 15.4265,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "多分片重播後，舊刪除項目怎麼避免再次出現",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/local-first-and-convergence",
+            "data-reliability/ordered-projection-replay"
+          ],
+          "results": [
+            "data-reliability/schema-evolution-and-migration",
+            "data-reliability/ordered-projection-replay",
+            "data-reliability/local-first-and-convergence",
+            "ai-engineering/model-based-regression",
+            "ui-ux/action-discovery-and-reversibility"
+          ],
+          "first_section": 5,
+          "rank1_score": 9.1634,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "CSV和XLSX讀回來，保留開頭零及公式文字差在哪",
+          "kind": "new",
+          "relevant": [
+            "document-publishing/structured-document-conversion"
+          ],
+          "results": [
+            "document-publishing/structured-document-conversion",
+            "security-privacy/bounded-import-and-data-minimization",
+            "data-visualization/simultaneous-comparison",
+            "data-reliability/schema-evolution-and-migration",
+            "rendering-vfx/alpha-atlas-sampling"
+          ],
+          "first_section": 72,
+          "rank1_score": 27.6298,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "備份有雜湊並不代表可信，簽章、舊版本與過期如何區分",
+          "kind": "new",
+          "relevant": [
+            "security-privacy/release-trust-boundary"
+          ],
+          "results": [
+            "data-reliability/schema-evolution-and-migration",
+            "ui-ux/status-feedback",
+            "performance-resources/web-release-cache-consistency",
+            "data-reliability/atomic-command-persistence",
+            "ai-engineering/artifact-provenance"
+          ],
+          "first_section": 37,
+          "rank1_score": 18.2279,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "程序沒執行完就再次送出，如何透過收據避免重複扣除",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [
+            "ui-ux/optimistic-intent-recovery",
+            "data-reliability/atomic-command-persistence",
+            "narrative-interaction/stateful-story-graphs",
+            "data-reliability/civil-time-recurrence",
+            "security-privacy/bounded-import-and-data-minimization"
+          ],
+          "first_section": 5,
+          "rank1_score": 21.617,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "程式利用資料學到提示推薦，但學生成績可能本來就有差異",
+          "kind": "new",
+          "relevant": [
+            "mathematical-methods/causal-policy-evaluation"
+          ],
+          "results": [
+            "education-learning/ai-distractor-design",
+            "education-learning/item-diagnostics",
+            "mathematical-methods/robust-geometric-construction",
+            "education-learning/assessment-authority",
+            "mathematical-methods/causal-policy-evaluation"
+          ],
+          "first_section": 12,
+          "rank1_score": 16.0954,
+          "rr": 0.2,
+          "recall5": 1.0
+        },
+        {
+          "query": "畫面很窄時要讓三種候選的相同欄位都能同時對照",
+          "kind": "new",
+          "relevant": [
+            "data-visualization/simultaneous-comparison"
+          ],
+          "results": [
+            "data-visualization/simultaneous-comparison",
+            "ui-ux/action-discovery-and-reversibility",
+            "mathematical-methods/agent-based-simulation",
+            "rendering-vfx/stable-visual-slots",
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "first_section": 26,
+          "rank1_score": 21.2377,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "同一個資料結構刪除與新增欄位，JSON Patch是否能保證交易不會部分修改",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [
+            "data-reliability/atomic-command-persistence",
+            "ui-ux/action-discovery-and-reversibility",
+            "data-reliability/schema-evolution-and-migration",
+            "data-reliability/local-first-and-convergence",
+            "education-learning/interactive-content-events"
+          ],
+          "first_section": 75,
+          "rank1_score": 32.2385,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "土星光環有幾個衛星與各自質量？",
+          "kind": "negative",
+          "relevant": [],
+          "results": [
+            "document-publishing/interactive-document-state",
+            "game-systems/economy-progression",
+            "ui-ux/adaptive-pane-architecture",
+            "education-learning/item-diagnostics",
+            "ui-ux/cjk-typography"
+          ],
+          "first_section": 12,
+          "rank1_score": 7.5965,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "台北市明天各咖啡店的營業時間",
+          "kind": "negative",
+          "relevant": [],
+          "results": [
+            "game-systems/resource-network-solving",
+            "animation-game-feel/simulation-presentation-time",
+            "data-reliability/civil-time-recurrence",
+            "education-learning/retrieval-practice",
+            "game-systems/deterministic-time"
+          ],
+          "first_section": 9,
+          "rank1_score": 6.7457,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "bigram_section_title3": {
+      "top1": 7,
+      "hit3": 8,
+      "mrr": 0.77,
+      "recall5": 0.9,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "資料表JOIN後人數沒變，可是統計對象是不是被換掉了？",
+          "kind": "new",
+          "relevant": [
+            "data-visualization/simultaneous-comparison"
+          ],
+          "results": [
+            "data-visualization/simultaneous-comparison",
+            "performance-resources/paired-performance-regression",
+            "education-learning/item-diagnostics",
+            "rendering-vfx/distance-field-shapes",
+            "ui-ux/interaction-continuity"
+          ],
+          "first_section": 41,
+          "rank1_score": 15.4349,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "換到第二個網頁後，原本已下載驗證的檔案能不能續用，快取壞掉如何查出",
+          "kind": "new",
+          "relevant": [
+            "performance-resources/web-release-cache-consistency"
+          ],
+          "results": [
+            "performance-resources/web-release-cache-consistency",
+            "ai-engineering/changed-impact-testing",
+            "performance-resources/resource-pack-transport",
+            "performance-resources/texture-representation-budgets",
+            "education-learning/ai-distractor-design"
+          ],
+          "first_section": 60,
+          "rank1_score": 20.6623,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "網頁哪怕重開後資料庫只剩一半，也能從下載備份還原嗎",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/web-origin-recovery"
+          ],
+          "results": [
+            "data-reliability/web-origin-recovery",
+            "data-reliability/atomic-command-persistence",
+            "ui-ux/optimistic-intent-recovery",
+            "ui-ux/action-discovery-and-reversibility",
+            "performance-resources/web-release-cache-consistency"
+          ],
+          "first_section": 15,
+          "rank1_score": 16.2262,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "多分片重播後，舊刪除項目怎麼避免再次出現",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/local-first-and-convergence",
+            "data-reliability/ordered-projection-replay"
+          ],
+          "results": [
+            "data-reliability/ordered-projection-replay",
+            "ai-engineering/model-based-regression",
+            "data-reliability/schema-evolution-and-migration",
+            "player-experience/exploration-wayfinding",
+            "data-reliability/local-first-and-convergence"
+          ],
+          "first_section": 1,
+          "rank1_score": 10.0287,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "CSV和XLSX讀回來，保留開頭零及公式文字差在哪",
+          "kind": "new",
+          "relevant": [
+            "document-publishing/structured-document-conversion"
+          ],
+          "results": [
+            "document-publishing/structured-document-conversion",
+            "security-privacy/bounded-import-and-data-minimization",
+            "data-visualization/simultaneous-comparison",
+            "data-reliability/schema-evolution-and-migration",
+            "rendering-vfx/alpha-atlas-sampling"
+          ],
+          "first_section": 72,
+          "rank1_score": 29.0447,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "備份有雜湊並不代表可信，簽章、舊版本與過期如何區分",
+          "kind": "new",
+          "relevant": [
+            "security-privacy/release-trust-boundary"
+          ],
+          "results": [
+            "data-reliability/schema-evolution-and-migration",
+            "ui-ux/status-feedback",
+            "data-reliability/atomic-command-persistence",
+            "performance-resources/web-release-cache-consistency",
+            "ai-engineering/artifact-provenance"
+          ],
+          "first_section": 37,
+          "rank1_score": 18.7099,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "程序沒執行完就再次送出，如何透過收據避免重複扣除",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [
+            "ui-ux/optimistic-intent-recovery",
+            "data-reliability/atomic-command-persistence",
+            "narrative-interaction/stateful-story-graphs",
+            "data-reliability/civil-time-recurrence",
+            "security-privacy/bounded-import-and-data-minimization"
+          ],
+          "first_section": 5,
+          "rank1_score": 21.7651,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "程式利用資料學到提示推薦，但學生成績可能本來就有差異",
+          "kind": "new",
+          "relevant": [
+            "mathematical-methods/causal-policy-evaluation"
+          ],
+          "results": [
+            "education-learning/ai-distractor-design",
+            "education-learning/item-diagnostics",
+            "mathematical-methods/robust-geometric-construction",
+            "education-learning/assessment-authority",
+            "mathematical-methods/causal-policy-evaluation"
+          ],
+          "first_section": 12,
+          "rank1_score": 16.5844,
+          "rr": 0.2,
+          "recall5": 1.0
+        },
+        {
+          "query": "畫面很窄時要讓三種候選的相同欄位都能同時對照",
+          "kind": "new",
+          "relevant": [
+            "data-visualization/simultaneous-comparison"
+          ],
+          "results": [
+            "data-visualization/simultaneous-comparison",
+            "ui-ux/action-discovery-and-reversibility",
+            "game-systems/meaningful-progression",
+            "mathematical-methods/agent-based-simulation",
+            "rendering-vfx/stable-visual-slots"
+          ],
+          "first_section": 26,
+          "rank1_score": 25.3631,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "同一個資料結構刪除與新增欄位，JSON Patch是否能保證交易不會部分修改",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [
+            "data-reliability/atomic-command-persistence",
+            "ui-ux/action-discovery-and-reversibility",
+            "data-reliability/schema-evolution-and-migration",
+            "data-reliability/local-first-and-convergence",
+            "data-visualization/simultaneous-comparison"
+          ],
+          "first_section": 75,
+          "rank1_score": 37.7702,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "土星光環有幾個衛星與各自質量？",
+          "kind": "negative",
+          "relevant": [],
+          "results": [
+            "document-publishing/interactive-document-state",
+            "education-learning/item-diagnostics",
+            "game-systems/economy-progression",
+            "ui-ux/adaptive-pane-architecture",
+            "data-visualization/adaptive-labels"
+          ],
+          "first_section": 12,
+          "rank1_score": 7.6525,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "台北市明天各咖啡店的營業時間",
+          "kind": "negative",
+          "relevant": [],
+          "results": [
+            "game-systems/resource-network-solving",
+            "animation-game-feel/simulation-presentation-time",
+            "data-reliability/civil-time-recurrence",
+            "game-systems/deterministic-time",
+            "education-learning/retrieval-practice"
+          ],
+          "first_section": 9,
+          "rank1_score": 6.8881,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "trigram_section_title3": {
+      "top1": 4,
+      "hit3": 8,
+      "mrr": 0.6033,
+      "recall5": 0.85,
+      "neg_returned": 1,
+      "rows": [
+        {
+          "query": "資料表JOIN後人數沒變，可是統計對象是不是被換掉了？",
+          "kind": "new",
+          "relevant": [
+            "data-visualization/simultaneous-comparison"
+          ],
+          "results": [
+            "rendering-vfx/distance-field-shapes",
+            "data-visualization/simultaneous-comparison",
+            "ui-ux/interaction-continuity",
+            "document-publishing/assessment-print-layout",
+            "performance-resources/paired-performance-regression"
+          ],
+          "first_section": 5,
+          "rank1_score": 6.2027,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "換到第二個網頁後，原本已下載驗證的檔案能不能續用，快取壞掉如何查出",
+          "kind": "new",
+          "relevant": [
+            "performance-resources/web-release-cache-consistency"
+          ],
+          "results": [
+            "ai-engineering/changed-impact-testing",
+            "performance-resources/web-release-cache-consistency",
+            "ai-engineering/agent-task-evidence",
+            "performance-resources/texture-representation-budgets",
+            "education-learning/ai-distractor-design"
+          ],
+          "first_section": 30,
+          "rank1_score": 10.575,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "網頁哪怕重開後資料庫只剩一半，也能從下載備份還原嗎",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/web-origin-recovery"
+          ],
+          "results": [
+            "data-reliability/atomic-command-persistence",
+            "data-reliability/web-origin-recovery",
+            "data-reliability/schema-evolution-and-migration",
+            "ai-engineering/agent-task-evidence",
+            "ui-ux/optimistic-intent-recovery"
+          ],
+          "first_section": 28,
+          "rank1_score": 6.2426,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "多分片重播後，舊刪除項目怎麼避免再次出現",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/local-first-and-convergence",
+            "data-reliability/ordered-projection-replay"
+          ],
+          "results": [
+            "rendering-vfx/color-space-compositing",
+            "ui-ux/action-discovery-and-reversibility",
+            "data-reliability/local-first-and-convergence"
+          ],
+          "first_section": 19,
+          "rank1_score": 7.4186,
+          "rr": 0.3333333333333333,
+          "recall5": 0.5
+        },
+        {
+          "query": "CSV和XLSX讀回來，保留開頭零及公式文字差在哪",
+          "kind": "new",
+          "relevant": [
+            "document-publishing/structured-document-conversion"
+          ],
+          "results": [
+            "document-publishing/structured-document-conversion",
+            "security-privacy/bounded-import-and-data-minimization",
+            "data-visualization/simultaneous-comparison",
+            "performance-resources/web-release-cache-consistency",
+            "document-publishing/assessment-print-layout"
+          ],
+          "first_section": 72,
+          "rank1_score": 17.2479,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "備份有雜湊並不代表可信，簽章、舊版本與過期如何區分",
+          "kind": "new",
+          "relevant": [
+            "security-privacy/release-trust-boundary"
+          ],
+          "results": [
+            "ui-ux/status-feedback",
+            "document-publishing/interactive-document-state",
+            "narrative-interaction/stateful-story-graphs",
+            "rendering-vfx/retained-rendering",
+            "security-privacy/release-trust-boundary"
+          ],
+          "first_section": 28,
+          "rank1_score": 8.7375,
+          "rr": 0.2,
+          "recall5": 1.0
+        },
+        {
+          "query": "程序沒執行完就再次送出，如何透過收據避免重複扣除",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [
+            "data-reliability/atomic-command-persistence",
+            "ui-ux/optimistic-intent-recovery",
+            "narrative-interaction/stateful-story-graphs",
+            "data-reliability/schema-evolution-and-migration"
+          ],
+          "first_section": 51,
+          "rank1_score": 11.7058,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "程式利用資料學到提示推薦，但學生成績可能本來就有差異",
+          "kind": "new",
+          "relevant": [
+            "mathematical-methods/causal-policy-evaluation"
+          ],
+          "results": [
+            "mathematical-methods/robust-geometric-construction",
+            "education-learning/item-diagnostics",
+            "ui-ux/action-discovery-and-reversibility",
+            "document-publishing/structured-document-conversion",
+            "animation-game-feel/feedback-intensity"
+          ],
+          "first_section": 5,
+          "rank1_score": 10.4291,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "畫面很窄時要讓三種候選的相同欄位都能同時對照",
+          "kind": "new",
+          "relevant": [
+            "data-visualization/simultaneous-comparison"
+          ],
+          "results": [
+            "data-visualization/simultaneous-comparison",
+            "game-systems/meaningful-progression",
+            "ui-ux/action-discovery-and-reversibility",
+            "education-learning/constrained-assembly",
+            "ui-ux/interaction-continuity"
+          ],
+          "first_section": 3,
+          "rank1_score": 15.9101,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "同一個資料結構刪除與新增欄位，JSON Patch是否能保證交易不會部分修改",
+          "kind": "new",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": [
+            "data-reliability/atomic-command-persistence",
+            "data-visualization/simultaneous-comparison",
+            "ui-ux/action-discovery-and-reversibility",
+            "education-learning/interactive-content-events",
+            "ui-ux/adaptive-pane-architecture"
+          ],
+          "first_section": 75,
+          "rank1_score": 20.5058,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "土星光環有幾個衛星與各自質量？",
+          "kind": "negative",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "台北市明天各咖啡店的營業時間",
+          "kind": "negative",
+          "relevant": [],
+          "results": [
+            "game-systems/resource-network-solving"
+          ],
+          "first_section": 9,
+          "rank1_score": 5.2126,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    }
+  }
+}

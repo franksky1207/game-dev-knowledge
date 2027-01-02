@@ -22,3 +22,5 @@ node experiments/model-based-command-traces/model-based-command-traces.mjs /tmp/
 ## 限制
 
 模型是合成同步記憶體 fixture；故障及遺失回覆均為程式化代理，**沒有任何正式產品測試、資料庫鎖或實際非同步故障**。參照與候選共用相同命令規格但使用不同狀態表示，不排除共同誤解該規格。數字不可外推至任何專案通過率，不需要把這套簡化 fixture 本身直接當正式產品測試器；既有可信框架可提供更成熟的 generator、shrinker 與 scheduler。
+
+另有[受控排程重播](schedule-replay.py)及[結果](schedule-replay-results.json)：真 asyncio 6/30個可達交錯，固定seed不能取代當下ready-set及操作身分。只測小型模型，不聲稱整體交錯全覆蓋或執行Coyote。

@@ -25,3 +25,21 @@
 在產出(3,0)、(0,3)、(2,2)的步數模型中，目標(7,7)有4步(2,2)的可行見證並達下界4；目標(12,0)同一界只能證明至少3、實際小枚舉確認4。較弱下界不能當最佳性證明。實驗均採有理數／整數，不重做既有正式求解器。
 
 實務導入：先用小模型獨立枚舉或數學證明交叉核對，輸出實際見證、邊界／例外，視需要才用成熟求解器求大模型。將計算最適與產品設計／體驗取捨分開；參考[敏感度與配對比較](sensitivity-and-comparison.md)、[模型式回歸](../ai-engineering/model-based-regression.md)、[多維品質證據](../ai-engineering/multi-perspective-quality.md)。
+
+## 不可行證書與浮點求解器容差
+
+對所有變數自由的有理數線性不等式 Ax≤b，若能提供非負乘數 y 使 yᵀA=0、yᵀb<0，則把各式以 y 加權相加會得到 0≤負數矛盾。這是 Farkas lemma 的不可行證書形式（變數界限等也要納入不等式；其他式型的符號條件會不同）。驗證器只需原始係數、精確乘數與有理數運算，不必信賴求解過程。線性證書可以指出衝突約束，但支持集不一定最小；要求 irreducible infeasible subsystem 或最小基數衝突是另一個任務。解的見證同樣應按原始規則驗證，不能只看求解器返回狀態。
+
+[隔離實驗](../../experiments/linear-feasibility-certificates/README.md) 實際使用本機 SciPy1.17.0 所附 HiGHS1.8.0。自由變數 x≤1−10^-k、x≥1（十進位精確），將第一式乘正數 s∈{1,1000,1000000}，原數學問題完全不變，證書為 (1/s,1)，矛盾值精確為−10^-k。
+
+- 10個 k 值（5,6,7,8,9,10,11,16,17,18）×3尺度×2容差，共60次實際求解；每個精確證書均合法，負乘數與修改後非零係數證書均遭拒絕。作為正控制的 x≤1+10^-8、x≥1 有合法見證，原證書不成立。
+- 未縮放時容差 10^-7 在 k=7,8,9,10,11,16,17,18 返回 status0，並回傳不符合作者精確約束的 x。容差 10^-10 仍在 k=10,11,16,17,18 返回 status0。將首式乘10^3或10^6可改變近邊界狀態，故不能把某次縮放結果當數學證明。
+- 區分兩類錯差：k=17,18 的輸入在 binary64 轉換後三種尺度都已失去原差量，即使精確檢查浮點輸入也無法復原作者條件；其餘仍可能因求解器合理數值容差而返回近似可行。27/60次 status0 中12次失去原差量、15次是仍具有精確矛盾的 binary64 輸入。這不是 HiGHS 缺陷宣告，而是實際應用契約不能混淆數值容差與精確合法性。
+- 純整數限制不能只用實數鬆弛證明：2x=1 的 LP 真有見證 x=1/2（實測 status0），加上整數限制實測 MIP status2。LP Farkas 證書不存在，須用整數推理（此例奇偶性）或更完整的可核驗分支/切割等證據。
+
+導入：保留輸入原始分數/整數、單位、模型版本、求解器設定與狀態，明確區分精確合法和可接受物理容差。正式資源或離散配額等不可違反硬約束優先以有界整數/有理數表示；外部近似解先做獨立精確驗證，不能把其矛盾性自行「四捨五入解決」。大模型可採成熟求解器的精確證書功能及獨立驗證器，但仍要驗證輸入模型確實反映原需求。
+
+來源及實際範圍：
+- [Waterloo Rafael Oliveira 2024 線性規劃與對偶性課程](https://cs.uwaterloo.ca/~r5olivei/courses/2024-spring-cs466/lecture-notes/lecture11/)（Farkas alternatives）；本例乘數直接代數轉換與自建驗證。
+- [SciPy 1.17.0 原始碼](https://github.com/scipy/scipy/tree/v1.17.0/scipy/optimize)（BSD-3-Clause）、本機同版 `_linprog_highs.py` 實讀 primal feasibility tolerance 說明，預設 1e-7。已執行實際本機 bundled HiGHS1.8.0（MIT），[HiGHS 官方 feasibility/optimality 說明](https://ergo-code.github.io/HiGHS/stable/guide/kkt/)確認一般數值求解的容差設計；線上 stable 版本不冒充本機版。未測其他求解器或大型模型。
+- [SCIP 10.0.1 exact mode 官方契約](https://scipopt.org/doc-10.0.1/html/EXACT.php)及[VIPR 作者專案](https://github.com/scipopt/vipr)展示獨立精確 MILP 證書方向；官方說明某些含切割的輸出需要補完成才可驗證。本輪未安裝執行 SCIP/VIPR，不聲稱本小驗證器支援通用整數證書。

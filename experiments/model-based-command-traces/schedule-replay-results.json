@@ -1,0 +1,153 @@
+{
+  "python": "3.12.16",
+  "test": "explicit asyncio yield points",
+  "exhaustive": {
+    "false": {
+      "total": 6,
+      "valid": 6,
+      "fault_detected": 2
+    },
+    "true": {
+      "total": 30,
+      "valid": 30,
+      "fault_detected": 10
+    }
+  },
+  "end_sorted_noise_same_business_order_of_30": 30,
+  "same_seed_counterexample": {
+    "seed": 1,
+    "original": {
+      "passed": true,
+      "state": {
+        "generation": 2,
+        "balance": 50,
+        "audit": [
+          [
+            "A",
+            1,
+            1
+          ],
+          [
+            "B",
+            2,
+            2
+          ]
+        ],
+        "seen": []
+      },
+      "result": {
+        "A": "accepted",
+        "B": "accepted"
+      },
+      "expected_balance": 50,
+      "trace": [
+        {
+          "ready": [
+            "A.check",
+            "B.takeover"
+          ],
+          "choice": "A.check"
+        },
+        {
+          "ready": [
+            "A.commit",
+            "B.takeover"
+          ],
+          "choice": "A.commit"
+        },
+        {
+          "ready": [
+            "B.takeover"
+          ],
+          "choice": "B.takeover"
+        },
+        {
+          "ready": [
+            "B.commit"
+          ],
+          "choice": "B.commit"
+        }
+      ]
+    },
+    "with_noise": {
+      "passed": false,
+      "state": {
+        "generation": 2,
+        "balance": 50,
+        "audit": [
+          [
+            "A",
+            1,
+            2
+          ],
+          [
+            "B",
+            2,
+            2
+          ]
+        ],
+        "seen": [
+          "telemetry"
+        ]
+      },
+      "result": {
+        "A": "accepted",
+        "B": "accepted"
+      },
+      "expected_balance": 70,
+      "trace": [
+        {
+          "ready": [
+            "A.check",
+            "AA.unrelated",
+            "B.takeover"
+          ],
+          "choice": "A.check"
+        },
+        {
+          "ready": [
+            "A.commit",
+            "AA.unrelated",
+            "B.takeover"
+          ],
+          "choice": "B.takeover"
+        },
+        {
+          "ready": [
+            "A.commit",
+            "AA.unrelated",
+            "B.commit"
+          ],
+          "choice": "A.commit"
+        },
+        {
+          "ready": [
+            "AA.unrelated",
+            "B.commit"
+          ],
+          "choice": "B.commit"
+        },
+        {
+          "ready": [
+            "AA.unrelated"
+          ],
+          "choice": "AA.unrelated"
+        }
+      ]
+    },
+    "strict_replay_match": true,
+    "strict_trace_changed_program": {
+      "replay": "diverged",
+      "step": 0,
+      "ready": [
+        "A.check",
+        "AA.unrelated",
+        "B.takeover"
+      ],
+      "expected": [
+        "A.check",
+        "B.takeover"
+      ]
+    }
+  }
+}

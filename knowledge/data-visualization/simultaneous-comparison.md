@@ -51,3 +51,16 @@
 依本機 pandas 2.2.3 原始碼（BSD-3-Clause，2027-01-03實讀 `pandas/core/reshape/merge.py` 1632起 `_validate_validate_kwd`、942起 `_indicator_post_merge`；`pandas/core/groupby/groupby.py` 3082起 `sum`、2985起 `size`），merge的validate主要檢查指定側鍵是否唯一，indicator依兩側是否存在生成分類；m:m不做唯一性檢查，空鍵匹配另有自身語意。[2.2.3 SQL對照](https://pandas.pydata.org/pandas-docs/version/2.2.3/getting_started/comparison/comparison_with_sql.html)及[2.2.3 groupby契約](https://pandas.pydata.org/pandas-docs/version/2.2.3/reference/api/pandas.DataFrame.groupby.html)記載空鍵及dropna預設，observed預設也曾宣告變更，不依賴未指定預設。groupby.sum程式亦對categorical重新索引填0，實際結果須按群組條件與型別驗證；size是總列數、count只計非空結果。
 
 [隔離實證](../../experiments/denominator-lineage/README.md)：8筆合成個體、pandas 2.2.3及SQLite實跑。重複lookup令8→9列，m:1拒絕；pandas空鍵相配、SQLite等值聯結不相配。分組dropna保留5/6名合格個體，明確保留未知分類可回到6/6。4人有已知結果，成功2/4=50%；把未知填0變2/6約33.3%。A/B合併2/3、兩組率等權平均3/4。C組1人但結果全未知、預設sum=0，min_count=1得null；單類別未觀測組得null，兩類別組合的未觀測組反而為0，故仍需核對size/count。相同4個ID成員數偷換一人時指紋改變，保留合成資料投影摘要、具名排除及成員清單摘要的簡易收據，第二次執行輸出位元相同。此為工具行為及工程驗收證據，不是缺值統計處理、因果推論、真實學習成果、OpenLineage運行或資料匿名化驗證。
+
+### 衍生數值的展示契約：精確、估計及不足資料不可同樣著色或排名
+
+以上分母及來源檢查應帶入使用者真正閱讀的表格、圖表、評量報告及研究比較，而非只留下內部稽核。可在同一個metric ID下保留：數值或未知狀態、單位、觀測期間、觀測/資格人數與必要排除摘要、來源修訂、計算方法、數值種別（精確規則計算、實測摘要、抽樣估計、模型推估）、可比較的口徑ID、適用的區間種類或品質限制。資料來源狀態及測量範圍、格式化與證據明細各自獨立；不可把來源未更新、資料不足、統計估計及數學精確值歸成一種「不確定」。
+
+- 例如正式資源帳或規格中的8.25百分點差值可為精確規則運算；一段裝置實測的平均延遲、抽樣成功率或假設模型輸出則不應靠增加小數位營造確定感。精確數字不一定可靠：錯口徑或漏掉成員也能精確計算。比較運算用未顯示取整前的正式值；若畫面四捨五入讓兩值看似相同但實際差異會影響合法門檻或判斷，提供足夠精度或適當提示，不能只用排序悄悄揭露。
+- 變異／標準差反映觀測分布；標準誤、信賴區間、預測區間、模型情境範圍及硬性數學界線意義不同。不得因圖形語法相同就混用，不得把95%信賴區間描述成95%個體落在其中，或僅看個別兩個區間有無重疊來宣告兩方案效果差異顯著。需比較差值時，以適當差值估計及支持方法為準；小樣本或未知偏誤不可用任意繪出的窄區間掩蓋。
+- 區間、來源更新、實測條件等若會改變使用者判斷，放在主要數值附近或共享表頭而非完全藏在tooltip；完整方法及不影響立即決策的細節可展開。利用點與線段或帶狀範圍呈現估計及區間，直接標示界線含意；關鍵不能只靠顏色。少量重要估計可同時提供文字摘要與上下界；若資料品質不足以支持趨勢或排名，應明確呈現不足、不可比或暫不解讀，而非勉強畫出最優者。以適當數位資源或服務為依據判斷使用者所需層級，不將所有案例變成統計儀表板。
+- 圖表、表格、文字結論及下載使用同一已核可統計產物。機器可讀上下界、缺值原因、是否申明差異、暫定/已更新狀態及精度應保留為結構化欄，避免把「50% ± 5%」當唯一原始字串。不另估或不知區間時不要捏造0寬；原始資料未發布時只連向允許的來源摘要。若來源後續更正，原發布版本與新版本、修改理由以及相關依賴應可追溯，不能只更新圖上的數字。[修訂內容與知識來源](../ai-engineering/artifact-provenance.md)及[公開最小化](../security-privacy/bounded-import-and-data-minimization.md)另有相關原則。
+
+[英國ONS不確定性圖表指引](https://service-manual.ons.gov.uk/data-visualisation/guidance/showing-uncertainty-in-charts)提出在影響解讀時才必要呈現不確定範圍，並偏好易辨識的點與區間而非柱形疊誤差線；[英國政府試算表發布指引](https://gss.civilservice.gov.uk/policy-store/releasing-statistics-in-spreadsheets/)建議統計值、上下界及差異狀態放入分開欄位，避免只靠符號；[OSR儀表板規範](https://osr.statisticsauthority.gov.uk/guidance/regulatory-guidance-dashboards/pages/4/)也重視品質說明及暫定→更新的修訂溝通。這些是官方統計設計參考，不是對所有遊戲數值、算式或私用研究的強制視覺模板。
+
+[Vega-Lite errorbar](https://vega.github.io/vega-lite/docs/errorbar.html)、[errorband](https://vega.github.io/vega-lite/docs/errorband.html)本身能從原始值聚合多種範圍，也可接受已計算的上下界；[aggregate](https://vega.github.io/vega-lite/docs/aggregate.html)說明編碼欄位會影響分組及型別推斷。需要由正式研究模型提供統計區間時，優先傳入已驗證上下界，不讓圖表套件預設的聚合、標準誤或信賴區間取代既定方法；若由視覺層從原始值計算，應明確鎖定分組、方法、型別、缺值及測試見證。此輪僅查官方契約並提出整合設計，未執行 Vega-Lite、實際測試讀者理解能力或驗收產品。已完成的[分母實證](../../experiments/denominator-lineage/README.md)和[數值組合實證](../../experiments/mergeable-metrics/README.md)支持資料與運算風險，但本身不能證明畫面理解成效。

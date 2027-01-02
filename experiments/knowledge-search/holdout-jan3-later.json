@@ -1,0 +1,14 @@
+[
+{"query":"資料表JOIN後人數沒變，可是統計對象是不是被換掉了？","kind":"new","relevant":["data-visualization/simultaneous-comparison"]},
+{"query":"換到第二個網頁後，原本已下載驗證的檔案能不能續用，快取壞掉如何查出","kind":"new","relevant":["performance-resources/web-release-cache-consistency"]},
+{"query":"網頁哪怕重開後資料庫只剩一半，也能從下載備份還原嗎","kind":"new","relevant":["data-reliability/web-origin-recovery"]},
+{"query":"多分片重播後，舊刪除項目怎麼避免再次出現","kind":"new","relevant":["data-reliability/local-first-and-convergence","data-reliability/ordered-projection-replay"]},
+{"query":"CSV和XLSX讀回來，保留開頭零及公式文字差在哪","kind":"new","relevant":["document-publishing/structured-document-conversion"]},
+{"query":"備份有雜湊並不代表可信，簽章、舊版本與過期如何區分","kind":"new","relevant":["security-privacy/release-trust-boundary"]},
+{"query":"程序沒執行完就再次送出，如何透過收據避免重複扣除","kind":"new","relevant":["data-reliability/atomic-command-persistence"]},
+{"query":"程式利用資料學到提示推薦，但學生成績可能本來就有差異","kind":"new","relevant":["mathematical-methods/causal-policy-evaluation"]},
+{"query":"畫面很窄時要讓三種候選的相同欄位都能同時對照","kind":"new","relevant":["data-visualization/simultaneous-comparison"]},
+{"query":"同一個資料結構刪除與新增欄位，JSON Patch是否能保證交易不會部分修改","kind":"new","relevant":["data-reliability/atomic-command-persistence"]},
+{"query":"土星光環有幾個衛星與各自質量？","kind":"negative","relevant":[]},
+{"query":"台北市明天各咖啡店的營業時間","kind":"negative","relevant":[]}
+]

@@ -71,3 +71,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 experiments/knowledge-search/rank-fusion.py
 ```sh
 python3 tools/search-knowledge.py --ref 88c82e247ec8fda5c9e8acdecb9ce5a25c62b346 --evaluate experiments/knowledge-search/holdout-jan3.json
 ```
+
+### 跨題深化後86正文的自然語句近失
+
+另一研究工作者固定6705f679c5292edf236983563d5813546ec63d68（86正文、500分段），先撰寫[10正例+2無答案題](holdout-jan3-later.json)，再比較原搜尋策略。[保存完整結果](holdout-jan3-later-results.json)。現行標題3倍bigram首筆7/10、前三8/10、Recall@5 .9、兩負例仍回候選；普通bigram首筆6/10。信任「簽章、舊版本與過期」相關正文未進前5，應以固定研究術語及問題分類再查，不能宣稱正確拒答或調整權重後保證泛化。仍是小型AI相關性標註，非真人或地面真值全集。
+
+```sh
+python3 tools/search-knowledge.py --ref 6705f679c5292edf236983563d5813546ec63d68 --evaluate experiments/knowledge-search/holdout-jan3-later.json
+```

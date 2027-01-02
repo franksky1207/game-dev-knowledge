@@ -1,0 +1,76 @@
+{
+  "numpy": "2.3.5",
+  "samples": 4096,
+  "exact_variance_fraction": "738480103/16777216",
+  "exact_variance_float": 44.01684421300888,
+  "naive": 0.0,
+  "two_pass": 44.01684421300888,
+  "stdlib_pvariance": 44.01684421300888,
+  "numpy_var": 44.01684421300888,
+  "merge_summaries": [
+    {
+      "width": 1,
+      "merge_order": "forward",
+      "variance": 44.01684421300888,
+      "absolute_error": 0.0
+    },
+    {
+      "width": 1,
+      "merge_order": "reverse",
+      "variance": 44.01684421300888,
+      "absolute_error": 0.0
+    },
+    {
+      "width": 17,
+      "merge_order": "forward",
+      "variance": 44.01681813005885,
+      "absolute_error": 2.6082950029149288e-05
+    },
+    {
+      "width": 17,
+      "merge_order": "reverse",
+      "variance": 44.01681808943228,
+      "absolute_error": 2.612357660325415e-05
+    },
+    {
+      "width": 256,
+      "merge_order": "forward",
+      "variance": 44.016841658431076,
+      "absolute_error": 2.5545778044033796e-06
+    },
+    {
+      "width": 256,
+      "merge_order": "reverse",
+      "variance": 44.016841658431076,
+      "absolute_error": 2.5545778044033796e-06
+    },
+    {
+      "width": 4096,
+      "merge_order": "forward",
+      "variance": 44.01684299458793,
+      "absolute_error": 1.2184209481347352e-06
+    },
+    {
+      "width": 4096,
+      "merge_order": "reverse",
+      "variance": 44.01684299458793,
+      "absolute_error": 1.2184209481347352e-06
+    }
+  ],
+  "same_sum_different_order": [
+    0.0,
+    1.0
+  ],
+  "math_fsum": 1.0,
+  "np_int64_result": -9223372036854775808,
+  "python_int_result": 9223372036854775808,
+  "same_partition_medians": [
+    5,
+    10,
+    20
+  ],
+  "different_combined_medians": [
+    6,
+    10
+  ]
+}

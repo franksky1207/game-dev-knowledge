@@ -60,3 +60,13 @@ OWASP [CSV Injection](https://owasp.org/www-community/attacks/CSV_Injection)指�
 - OWASP [File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)、[Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)、[Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)、[Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)、[CSV Injection](https://owasp.org/www-community/attacks/CSV_Injection)：官方防禦性建議及限制，未直接執行外部程式。
 - W3C Privacy Principles, 2025-05-15 Statement，[固定版本與授權說明](https://www.w3.org/TR/2025/STMT-privacy-principles-20250515/)；通用隱私原則，不是某地法規的實作清單。
 - CPython 3.12.16 PSF、openpyxl 3.1.5 MIT：已存在工具的實際原碼／執行及公開文檔交叉確認；本庫只保留自己的程式、合成資料和結果。
+
+### 可重現證據的公開邊界：聚合表亦可能揭露來源個體
+
+來源資料、階段成員指紋及排除明細可提高研究可重現性，但不代表應公開。區分內部受控的查核證據、可公開的統計成果與必要方法說明。刪姓名、雜湊短ID、去掉稀少組別或只公開平均值，均不能單獨保證匿名。尤其不能因每張獨立表格都通過最小人數門檻，就宣稱多表組合仍安全。公開總計、其他組別、相鄰時點、重疊篩選、圖表下載及歷史修訂版可能共同形成一組間接限制，令隱藏值被推回。發布前應以全部已公開資訊及可用篩選的聯合風險檢查，而非僅單格規則；合法資料使用者的可查核明細也不必與所有讀者相同。
+
+美國人口普查局[統計揭露防護說明](https://www.census.gov/topics/business-economy/disclosure/about.html)描述 suppression（抑制特定格）、額外格抑制以避免由其他公開格推估、範圍呈現及noise infusion等方案；這是其特定資料發布制度，不是所有應用的法定門檻或任何小樣本人數的通用解。固定發布的低敏感組合可依情境採適度粗分、補充抑制、合理區間或乾脆不公開該分組；表格、下載、API、圖表、修訂版須遵循相同的發布範圍。不得隨意修改內部正式原始數值以配合對外輸出。
+
+對大量公開查詢或反覆發布敏感統計，[NIST SP 800-226（2025）差分隱私評估](https://csrc.nist.gov/pubs/sp/800/226/final)提供隱私單位、參數、組合、效用、偏差、查詢威脅模型及實作風險的框架。如果個體可提供多筆事件，保護單事件與保護個體不是同等契約；累計多次查詢的隱私損失及跨版本發布應納入計畫。不能只靠固定加入不明噪聲、每次重新產生獨立噪聲、設定小ε或聲稱使用某個函式庫判定安全；須證明實際機制、隱私單位與參數、組合方式及發布界線，並評估效用和偏差。不是每個小型本機研究都需要差分隱私；真實個資也不能在無授權情況下用作發布實驗。
+
+本段僅依正式來源整理工程／制度設計原則，未執行任何真實個資攻擊或差分隱私實作，不主張任何匿名化或法律合規。與[資料分母血緣](../data-visualization/simultaneous-comparison.md)、[研究證據追溯](../ai-engineering/artifact-provenance.md)共同使用；內部查核指紋不是公開匿名化證明，公開資料的可比較性與私密明細最小化要各自驗收。

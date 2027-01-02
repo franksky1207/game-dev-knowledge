@@ -1,0 +1,65 @@
+{
+  "pyarrow": "25.0.1",
+  "old_first_columns": [
+    "id",
+    "amount",
+    "score"
+  ],
+  "new_first_columns": [
+    "id",
+    "amount",
+    "score",
+    "note"
+  ],
+  "explicit_projected_rows": [
+    {
+      "id": "a",
+      "amount": 100,
+      "score": null,
+      "note": null
+    },
+    {
+      "id": "b",
+      "amount": 200,
+      "score": 1,
+      "note": null
+    },
+    {
+      "id": "c",
+      "amount": 300,
+      "score": 0,
+      "note": "observed"
+    }
+  ],
+  "same_type_ignores_metadata_by_default": true,
+  "unit_metadata_first_schema": true,
+  "incorrect_naive_amount_sum": 503,
+  "mixed_unit_intended_sum_if_explicit_conversion_to_cents": 800,
+  "approved_rows": [
+    {
+      "id": "a",
+      "amount": 100,
+      "score": null,
+      "note_state": "source_absent"
+    },
+    {
+      "id": "b",
+      "amount": 200,
+      "score": 1,
+      "note": null,
+      "note_state": "observed_null"
+    },
+    {
+      "id": "c",
+      "amount": 300,
+      "score": 0,
+      "note": "observed",
+      "note_state": "value"
+    }
+  ],
+  "wrong_unit_rejected": true,
+  "safe_cast_rejects": {
+    "int_overflow": true,
+    "fraction_truncation": true
+  }
+}
