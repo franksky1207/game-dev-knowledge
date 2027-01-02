@@ -668,5 +668,54 @@
         }
       }
     }
+  },
+  "retrospective_test_selection": {
+    "train_mutants": [
+      "inclusive",
+      "nested",
+      "no-touch",
+      "skip-sort",
+      "drop-negative"
+    ],
+    "holdout_mutants": [
+      "zero",
+      "empty",
+      "shift",
+      "length-double",
+      "off-by-total"
+    ],
+    "candidate_checks": [
+      "anchor",
+      "shape",
+      "shuffle",
+      "duplicate",
+      "zero",
+      "translate",
+      "scale",
+      "split"
+    ],
+    "minimum_cost_checks": 383,
+    "chosen_checks": [
+      "anchor",
+      "shuffle",
+      "split"
+    ],
+    "train_detected": [
+      "inclusive",
+      "nested",
+      "no-touch",
+      "skip-sort",
+      "drop-negative"
+    ],
+    "holdout_detected": [
+      "empty",
+      "shift",
+      "length-double",
+      "off-by-total"
+    ],
+    "holdout_missed": [
+      "zero"
+    ],
+    "full_candidate_cost_checks": 1333
   }
 }

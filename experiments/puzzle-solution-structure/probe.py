@@ -1,6 +1,6 @@
 """Constructed finite Boolean and action systems; no formal puzzle content."""
 from pathlib import Path
-import itertools, json, math
+import itertools, json, math, random
 from collections import deque, Counter
 N=8
 solution=(0,1,1,0,1,0,0,1)
@@ -84,9 +84,59 @@ for route,(t,e) in branches.items():
 goals={k:v['total_cost']for k,v in rows.items()if v['goal_feasible']}
 pareto=lambda x:not any(all(a<=b for a,b in zip(y,x)) and any(a<b for a,b in zip(y,x))for y in goals.values())
 non_dominated=[k for k,v in goals.items()if pareto(v)]
-out={"boolean":out,"switch_sequences":switch,"route_choices":{"budget":budget,"finish_cost":[1,1],"branches":rows,"goal_routes":len(goals),"non_dominated_routes":non_dominated,"initial_legal_dead_routes":[k for k,v in rows.items()if v['initial_legal'] and not v['goal_feasible']]}}
+# Greedy removal from redundant synthetic clue pool: same witness and ordering, two acceptance contracts.
+# All 8 unit equations plus 12 pair/triple rows, 64 seeded instances. Rank verifies the mutation,
+# enumeration independently verifies every final candidate. Neither removal path promises global optimum.
+generation={}
+for seed in range(64):
+    rng=random.Random(seed)
+    witness=tuple(rng.randrange(2)for _ in range(N))
+    clues=[equation((i,),witness)for i in range(N)]
+    for inds in rng.sample([inds for size in [2,3] for inds in itertools.combinations(range(N),size)],12):
+        clues.append(equation(inds,witness))
+    order=list(range(len(clues)));rng.shuffle(order)
+    modes={}
+    for mode in ['unique_only','unique_and_unit_solvable']:
+        active=set(range(len(clues)));accepted=0
+        for idx in order:
+            candidate=[clues[i]for i in sorted(active-{idx})]
+            if gf2(candidate)['solutions']!=1:continue
+            if mode=='unique_and_unit_solvable' and unit(candidate)['assigned']!=N:continue
+            active.remove(idx);accepted+=1
+        final=[clues[i]for i in sorted(active)];w=all_solutions(final)
+        assert w==[witness]
+        u=unit(final)
+        modes[mode]={"remaining":len(final),"unit_assigned":u['assigned'],"unit_rounds":u['rounds'],"removed":accepted,"final_clues":[[list(i),rhs]for i,rhs in final]}
+    assert modes['unique_and_unit_solvable']['unit_assigned']==N
+    generation[seed]={"witness":witness,"results":modes}
+gen_summary={}
+for mode in modes:
+    values=[v['results'][mode]for v in generation.values()]
+    gen_summary[mode]={"instances":len(values),"unique":len(values),"fully_unit_solved":sum(v['unit_assigned']==N for v in values),"remaining_clue_histogram":dict(sorted(Counter(v['remaining']for v in values).items())),"stalled_zero":sum(v['unit_assigned']==0 for v in values),"worst_unassigned":max(N-v['unit_assigned']for v in values)}
+# Keep all seed-level verdicts, detailed final equations only for representative failures
+# and one pass. Full data remains deterministically reproducible with the seed and code.
+representatives={i:generation[i] for i in [0,10,25,57]}
+perSeed={i:{m:{k:v for k,v in record.items() if k!='final_clues'}for m,record in instance['results'].items()}for i,instance in generation.items()}
+# Hidden information: omniscient existential solution is not an observation-based guaranteed strategy.
+# Actions A/B are terminal, hidden bit says which; observation can be revealed before making irreversible choice.
+worlds=[0,1]
+def safe_actions(belief):
+    return sorted(set.intersection(*[{('A','B')[h]} for h in belief]))
+hidden_info={"per_world_solutions":{h:safe_actions([h])for h in worlds},
+             "same_initial_observation_belief":worlds,
+             "initial_common_safe_terminal_actions":safe_actions(worlds),
+             "uniform_guess_guaranteed_success":False,
+             "uniform_guess_expected_success_under_uniform_world":0.5,
+             "revealing_action":{
+                 "cost_steps":1,
+                 "observations":{str(h):{"belief":[h],"safe_terminal_actions":safe_actions([h])}for h in worlds},
+                 "policy_steps":2,"guaranteed_success":all(safe_actions([h]) for h in worlds)}}
+assert hidden_info['initial_common_safe_terminal_actions']==[] and hidden_info['revealing_action']['guaranteed_success']
+out={"boolean":out,"hidden_information":hidden_info,"generation":{"summary":gen_summary,"seedMetrics":perSeed,"representativeWitnesses":representatives},"switch_sequences":switch,"route_choices":{"budget":budget,"finish_cost":[1,1],"branches":rows,"goal_routes":len(goals),"non_dominated_routes":non_dominated,"initial_legal_dead_routes":[k for k,v in rows.items()if v['initial_legal'] and not v['goal_feasible']]}}
 assert set(non_dominated)=={'fast','cheap'}
 assert out['route_choices']['initial_legal_dead_routes']==['trap']
 (Path(__file__).parent/'results.json').write_text(json.dumps(out,indent=2)+'\n')
 print(json.dumps({k:{'solutions':v['exact_count'],'rounds':v['unit']['rounds'],'gf2_rank':v['gf2']['rank'],'relative_count':v['relative_to_first_projection_count'],'first_three_count':v['first_three_projection_count']}for k,v in out['boolean'].items()},indent=2))
 print('switch',switch,'routes',out['route_choices'])
+
+print('generated',gen_summary)

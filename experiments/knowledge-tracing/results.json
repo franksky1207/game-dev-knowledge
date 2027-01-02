@@ -1,0 +1,74 @@
+{
+  "zero_emission_test": {
+    "exact_posterior": "1",
+    "zero_as_neutral_posterior": "9/49"
+  },
+  "model": "observation then transition",
+  "exact_forward_vs_exhaustive": 128,
+  "same_total_order_effect": {
+    "base_no_forget": {
+      "four_correct_min": {
+        "seq": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "next_mastery": 0.7765356706659962
+      },
+      "four_correct_max": {
+        "seq": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "next_mastery": 0.9900435020598658
+      }
+    },
+    "alternative_forget": {
+      "four_correct_min": {
+        "seq": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "next_mastery": 0.1337271552519845
+      },
+      "four_correct_max": {
+        "seq": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "next_mastery": 0.741457415189095
+      }
+    }
+  },
+  "extra_duplicate_evidence": {
+    "before": 0.6171344165435746,
+    "after": 0.9761698997885446
+  },
+  "missing_emission_but_opportunity": 0.28,
+  "nonidentification": {
+    "equal_likelihood_all_binary_length6": 64,
+    "same_example_likelihood": "4/729",
+    "next_mastery_a": 0.3384172984375,
+    "next_mastery_b": 0.6923077618634259
+  },
+  "one_observation_same_likelihood": {
+    "likelihood": "7/20",
+    "mastery_a": "3/7",
+    "mastery_b": "6/7"
+  }
+}

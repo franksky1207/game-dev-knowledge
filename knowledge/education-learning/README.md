@@ -17,6 +17,8 @@
 - [提取練習、間隔與策略辨識](retrieval-practice.md)
 - [答題診斷、公平性與題目統計](item-diagnostics.md)
 
+- [學習歷程機率估計](knowledge-tracing.md)
+
 ## 關聯知識
 
 - [圖文可讀性](../ui-ux/first-time-experience.md)

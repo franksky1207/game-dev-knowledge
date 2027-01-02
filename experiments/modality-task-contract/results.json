@@ -1,0 +1,50 @@
+{
+  "candidate_worlds": 25,
+  "skills": [
+    "compute_ratio",
+    "form_differences",
+    "read_graph"
+  ],
+  "results": {
+    "graph": {
+      "uniquely_determined": 25,
+      "slope_available_with_all_declared_skills": 25,
+      "slope_available_without_compute_ratio": 0,
+      "slope_available_without_form_differences": 0,
+      "slope_available_without_read_graph": 0,
+      "information_partition_same_as_graph": 1
+    },
+    "spoken_coordinates": {
+      "uniquely_determined": 25,
+      "slope_available_with_all_declared_skills": 25,
+      "slope_available_without_compute_ratio": 0,
+      "slope_available_without_form_differences": 0,
+      "slope_available_without_read_graph": 25,
+      "information_partition_same_as_graph": 1
+    },
+    "text_rise_run": {
+      "uniquely_determined": 25,
+      "slope_available_with_all_declared_skills": 25,
+      "slope_available_without_compute_ratio": 0,
+      "slope_available_without_form_differences": 25,
+      "slope_available_without_read_graph": 25,
+      "information_partition_same_as_graph": 0
+    },
+    "answer_as_description": {
+      "uniquely_determined": 25,
+      "slope_available_with_all_declared_skills": 25,
+      "slope_available_without_compute_ratio": 25,
+      "slope_available_without_form_differences": 25,
+      "slope_available_without_read_graph": 25,
+      "information_partition_same_as_graph": 1
+    },
+    "one_point_only": {
+      "uniquely_determined": 0,
+      "slope_available_with_all_declared_skills": 0,
+      "slope_available_without_compute_ratio": 0,
+      "slope_available_without_form_differences": 0,
+      "slope_available_without_read_graph": 0,
+      "information_partition_same_as_graph": 0
+    }
+  }
+}

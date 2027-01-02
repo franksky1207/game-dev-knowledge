@@ -1,0 +1,168 @@
+{
+  "rows": [
+    {
+      "mode": "blind",
+      "submitted": {
+        "confirmed": "B初稿",
+        "current": "原始A",
+        "pending": "",
+        "draft": "B初稿",
+        "status": "已儲存",
+        "saveDisabled": false,
+        "checkVisible": false,
+        "focus": "save"
+      },
+      "rejected": {
+        "confirmed": "原始A",
+        "current": "原始A",
+        "pending": "",
+        "draft": "原始A",
+        "status": "失敗",
+        "saveDisabled": false,
+        "checkVisible": false,
+        "focus": "draft"
+      },
+      "reentered": true,
+      "acknowledged": {
+        "confirmed": "C修改",
+        "current": "C修改",
+        "pending": "",
+        "draft": "C修改",
+        "status": "已儲存",
+        "saveDisabled": false,
+        "checkVisible": false,
+        "focus": "draft"
+      },
+      "discarded": {
+        "confirmed": "C修改",
+        "current": "C修改",
+        "pending": "",
+        "draft": "C修改",
+        "status": "已捨棄未提交草稿，沒有撤回已提交內容",
+        "saveDisabled": false,
+        "checkVisible": false,
+        "focus": "discard"
+      },
+      "disconnected": {
+        "confirmed": "C修改",
+        "current": "C修改",
+        "pending": "",
+        "draft": "C修改",
+        "status": "失敗",
+        "saveDisabled": false,
+        "checkVisible": false,
+        "focus": "save"
+      },
+      "reconciled": null
+    },
+    {
+      "mode": "explicit",
+      "submitted": {
+        "confirmed": "原始A",
+        "current": "原始A",
+        "pending": "送出中：B初稿",
+        "draft": "B初稿",
+        "status": "正在等確認",
+        "saveDisabled": true,
+        "checkVisible": false,
+        "focus": ""
+      },
+      "rejected": {
+        "confirmed": "原始A",
+        "current": "原始A",
+        "pending": "",
+        "draft": "C修改",
+        "status": "未接受；草稿仍保留，可送出目前草稿",
+        "saveDisabled": false,
+        "checkVisible": false,
+        "focus": "draft"
+      },
+      "reentered": false,
+      "acknowledged": {
+        "confirmed": "C修改",
+        "current": "C修改",
+        "pending": "",
+        "draft": "D後續修改",
+        "status": "本次內容已確認；仍有未提交草稿",
+        "saveDisabled": false,
+        "checkVisible": false,
+        "focus": "draft"
+      },
+      "discarded": {
+        "confirmed": "C修改",
+        "current": "C修改",
+        "pending": "",
+        "draft": "C修改",
+        "status": "已捨棄未提交草稿，沒有撤回已提交內容",
+        "saveDisabled": false,
+        "checkVisible": false,
+        "focus": "discard"
+      },
+      "disconnected": {
+        "confirmed": "C修改",
+        "current": "C修改",
+        "pending": "",
+        "draft": "E離線",
+        "status": "連線中斷，結果尚未確認；草稿仍保留",
+        "saveDisabled": true,
+        "checkVisible": true,
+        "focus": ""
+      },
+      "reconciled": {
+        "confirmed": "C修改",
+        "current": "C修改",
+        "pending": "",
+        "draft": "E離線",
+        "status": "已核對原資料，仍有未提交草稿",
+        "saveDisabled": false,
+        "checkVisible": false,
+        "focus": ""
+      }
+    }
+  ],
+  "requests": [
+    {
+      "mode": "blind",
+      "path": "/save",
+      "attempt": 1,
+      "value": "B初稿",
+      "accepted": false
+    },
+    {
+      "mode": "blind",
+      "path": "/save",
+      "attempt": 2,
+      "value": "C修改",
+      "accepted": true
+    },
+    {
+      "mode": "explicit",
+      "path": "/save",
+      "attempt": 1,
+      "value": "B初稿",
+      "accepted": false
+    },
+    {
+      "mode": "explicit",
+      "path": "/save",
+      "attempt": 2,
+      "value": "C修改",
+      "accepted": true
+    },
+    {
+      "mode": "explicit",
+      "path": "/state",
+      "value": "C修改"
+    }
+  ],
+  "models": {
+    "blind": {
+      "value": "C修改",
+      "attempts": 2
+    },
+    "explicit": {
+      "value": "C修改",
+      "attempts": 2
+    }
+  }
+}

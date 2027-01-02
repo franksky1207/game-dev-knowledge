@@ -58,3 +58,8 @@
 - fast-check 固定 SHA/MIT，以上精選原始碼及官方文檔；原始碼確認、未執行。
 - Hypothesis 官方 Stateful tests、FoundationDB 8.0.1 [Simulation and Testing](https://apple.github.io/foundationdb/testing.html)、官方 Engineering 說明；外部專案方法描述，未在本庫執行。
 - 本庫原創簡化實驗、固定種子和完整反例 trace；合成測試證據，不代表任何正式產品測過此套 oracle。
+
+
+### 依改動風險選最有辨識力的驗收
+
+驗收先辨識權威改變在哪一層，再組合必要證據，避免一套工具全包：純數值或資料轉換，先做[獨立答案、變形關係與故意錯誤](oracle-quality.md)；跨工作線與 API／舊新版本，先確認[消費者契約及實際權威](consumer-contract-versions.md)，不可把訊息相容當交易成功；非同步交易以本篇模型縮減故障序列，再以[真正持久化及切點](../data-reliability/atomic-command-persistence.md)查回；增量查詢、摘要或索引另檢查[事件投影、重播及時間窗口](../data-reliability/ordered-projection-replay.md)的 checkpoint 與源版本。最後以[變更影響圖](changed-impact-testing.md)和確實可再用的既有證據定位必要回歸；性能與資源比較採[對照、配對及量測層次](../performance-resources/paired-performance-regression.md)，不將單次波動當退化。人類使用品質、真機、自動化證據的限制與所有未驗條件仍需清楚標示。

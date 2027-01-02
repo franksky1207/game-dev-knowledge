@@ -1,0 +1,22 @@
+{
+  "scope": "true OOXML XML cache fault injection, true openpyxl row movement, known independent integer calculation only (not a spreadsheet formula engine)",
+  "staleCache": {
+    "formula": "=SUM(B2:B3)",
+    "cached": 3,
+    "independentExpected": 12,
+    "matches": false
+  },
+  "move": {
+    "movedTotalCell": "B5",
+    "unupdatedFormula": "=SUM(B2:B3)",
+    "actualOldRangeIds": [
+      null,
+      "r-a"
+    ],
+    "oldRangeKnownSum": 1,
+    "correctedFormulaFromStableIds": "=SUM(B3:B4)",
+    "knownExpected": 3,
+    "readback": "=SUM(B3:B4)"
+  },
+  "relativeTranslator": "=SUM(B3:B4)"
+}

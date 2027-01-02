@@ -67,3 +67,21 @@
 - 已附 tagged/outline 的PDF還要檢查所有主要書籤、層級、目的地頁與實際文字、named destination與Link annotations、必要讀取器操作及正文視覺。重複章名及不同格式輸出特別適合回歸；正式內容範圍與權限由來源判斷，不能因產生導航 metadata 透露原本不應存在的內容。
 
 [隔離真PDF實證](../../experiments/pdf-outline-navigation/README.md)：兩份原創繁中二頁文件，tagged 均true、每頁實際PNG SHA完全相同；outline true 具兩章及各一同名「案例」子項，目標頁1與2，tags-only 無任何書籤。兩份均有 first-example / second-example named destinations、Linked annotation由1→2及2→1並有 StructParent。證明這些獨立層可保留或缺失於完全相同PDF畫面；僅生成及重新讀取結構，未實際在PDF閱覽器點導覽、真人AT及完整PDF/UA合規。
+
+
+### 試算表及CSV：資料精度、型別和顯示不是同一欄
+
+教育工具、報表、數學分析、研究資料與創作資料匯出時，先判斷每欄是識別字串、可運算數值、精確小數、日期／時間／時區、具名缺失狀態、作者公式或使用者自由文字。識別碼再長也不是數學量；數字格式不改變真實型別或原精度。資料缺失、尚無結果、明確0、空文字、缺席、不適用及文字NA是否不同由權威規格裁決，匯出格式應保留差別，不讓讀取器自動猜測成同一種值。真正公式亦須和其上次快取值、確定性作者答案、顯示精度及任意文字的安全語意分開。CSV沒有完整運算式/儲存型別/樣式權威，XLSX有型別/樣式/公式，但不能假設任意程式讀回皆無損。
+
+來源：2027-01-03查閱 [Excel精確15位及其他規格](https://support.microsoft.com/en-us/excel/excel-specifications-and-limits)、[重新計算及precision](https://support.microsoft.com/en-us/excel/change-formula-recalculation-iteration-or-precision-in-excel)、[數字作文字](https://support.microsoft.com/en-gb/excel/format-numbers-as-text)，以固定產品官方說明理解Excel限制；[openpyxl日期時間文件](https://openpyxl.readthedocs.io/en/3.1.0/datetime.html)、[讀取data_only](https://openpyxl.readthedocs.io/en/stable/tutorial.html)、[Python csv writer](https://docs.python.org/3/library/csv.html)、[pandas.read_csv 2.2.3](https://pandas.pydata.org/pandas-docs/version/2.2.3/reference/api/pandas.read_csv.html)。實際唯讀現成openpyxl3.1.5（MIT）安裝原碼：cell._writer._set_attributes依data_type而非單看number_format輸出inlineStr/n/date；lxml_write_cell對空值沒有一般文字內容、公式輸出f而目前沒有可用v；compat.strings.safe_string用%.16g格式化一般numeric；utils.datetime.from_excel依Windows/Mac epoch，特殊1900日偏移相容處理。這是該版本實碼行為，不能假定所有Office實作完全一致；pandas2.2.3（BSD-3-Clause）在本輪真正執行預設與明示讀取組合，不安裝外部工具。
+
+[真 openpyxl/pandas 隔離往返](../../experiments/spreadsheet-roundtrip/README.md)：19位識別碼1234567890123456789若以numeric輸出，即使Format=@，實際XML為n且讀回1.234567890123457e+18，字串則完整；123使用00000格式仍數字123，不能當作原始00123字串。精確0.1234567890123456789的numeric讀回0.1234567890123457，text保持；空inlineStr及無cell項在本版皆None，真正0不丟；公式=1+2有f且data_only讀回None，純文字=1+2維持text（沒有執行公式）。不同raw序號59、60讀回同一1900-02-28、兩epoch差1462日；特殊日期資料需要明確來源epoch或文字記錄。Python CSV預設None與空字串都輸出空欄，pandas預設00123→123、文字NA→缺失；dtype=str、keep_default_na=False保存文字，但不能恢復原已遺失的狀態。這些都是該工具的實際資料與XML讀回，不是Excel/Office畫面或計算引擎驗收。
+
+**可重用方法：型別投影、結構恆等與語義差異三重驗收。** 首先在權威資料定義stable id、狀態標記、精確值及單位/日期制；匯出交換檔可用必要kind/status欄或明確schema保留缺失狀態，純顯示副本的取整及試算表內公式須另標示適用性。識別及需要超過目標精度的數值可保存字串／原始權威欄位（另輸出明確可運算數值投影，不能假裝字串可直接按原方式運算）；對原公式既不任意改成值，也不把外來字串解讀為公式，另見[安全匯入](../security-privacy/bounded-import-and-data-minimization.md)。讀回先檢查必要列、欄、身份、型別、公式與缺失狀態，再與確切來源版本的權威語義逐項比對，不能只檢查同表或numeric值和行數。若接收者已合法編輯，改動應列入[資料校正與選擇性復原](../ui-ux/action-discovery-and-reversibility.md)，不把所有差異默認資料丟失，也不可因格式合法默默採用錯身份。涉及真正Excel、LibreOffice、Safari、手機轉檔時以實際目標工具驗收，不以Python可讀回替代；公式重新計算是否已完成須有計算引擎/獨立結果證據。
+
+同實驗第二段採具名ID/kind/raw的6筆合成型別契約，真CSV與XLSX各自讀回與來源完全相同；識別改numeric、精確decimal轉numeric、unexpected公式均拒絕，合理文字ID改錯或空文字狀態改missing則仍能解析但來源比對發現差異。這只是原創交換profile，沒有實際Office開啟/另存、正式學生成績或所有格式與隱私安全驗收；能證明型別合法與來源完整是獨立的兩層必要檢查。
+
+
+**再深入：計算快取新鮮度及公式依賴核對。** 真公式字串仍在、cache是有效數字亦不證明計算與目前input一致。隔離故障注入把自創XLSX公式SUM(B2:B3)其中一個資料值由1改10，保留過去cache=3；實際data_only讀出3，獨立計算10+2=12拒絕該值為目前答案。[openpyxl插入及刪除列文件](https://openpyxl.readthedocs.io/en/stable/editing_worksheets.html)明示不會替使用者管理所有公式、圖表及資料表依賴；真insert_rows移動總計公式B4→B5卻仍SUM(B2:B3)，舊range只含空白與第一個穩定ID（已知合計1），按原應參與的兩筆ID重新定位得到SUM(B3:B4)（合計3），實際保存讀回公式正確。相對reference Translator在這一簡單例也正確，但不能從單一位置位移推論任意跨表、absolute、named range或公式依賴皆已修正。[Microsoft的structured references](https://support.microsoft.com/en-us/excel/using-structured-references-with-excel-tables)則提供以Table/Column名稱為公式邏輯引用的選擇；真Excel的表格更新行為不等同檔案函式庫直接插列。這一段的[實驗證據](../../experiments/spreadsheet-roundtrip/README.md#實際公式依賴與舊計算值)不執行任意公式，也非Office recalculation實測。
+
+一般方法：公開可運算報表先由權威來源定義公式的輸入stable IDs、量綱、合法值及版本；重新生成目標工作表位置及公式依賴，而非照抄老座標；若只需發布已核對數值，可另供不含可執行公式的結果檔及來源版本，避免「未重新計算」被誤認為正確。公式型檔案保留實際公式、cache狀態及必要計算規則；真實目標計算引擎驗證後比對獨立答案與來源資料，不只對照公式字串、格式、下載成功或舊cache。若更新一欄應核對其依賴的總計、圖表、輸出及歷史結果適用版本，避免以顯示取整或手動覆寫快取掩蓋不一致。

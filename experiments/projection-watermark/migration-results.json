@@ -1,0 +1,156 @@
+{
+  "sqlite": "3.55.0",
+  "mixed_history": [
+    {
+      "rev": 1,
+      "id": "old1",
+      "price": "1.25",
+      "currency": "USD"
+    },
+    {
+      "rev": 2,
+      "id": "mid2",
+      "amountCents": 170,
+      "currency": "TWD"
+    },
+    {
+      "rev": 3,
+      "id": "new3",
+      "money": {
+        "minor": 205,
+        "currency": "USD"
+      }
+    },
+    {
+      "rev": 1,
+      "id": "old4",
+      "price": "0.01",
+      "currency": "TWD"
+    }
+  ],
+  "upcast": [
+    {
+      "rev": 3,
+      "id": "old1",
+      "money": {
+        "minor": 125,
+        "currency": "USD"
+      }
+    },
+    {
+      "rev": 3,
+      "id": "mid2",
+      "money": {
+        "minor": 170,
+        "currency": "TWD"
+      }
+    },
+    {
+      "rev": 3,
+      "id": "new3",
+      "money": {
+        "minor": 205,
+        "currency": "USD"
+      }
+    },
+    {
+      "rev": 3,
+      "id": "old4",
+      "money": {
+        "minor": 1,
+        "currency": "TWD"
+      }
+    }
+  ],
+  "totals_minor": {
+    "USD": 330,
+    "TWD": 171
+  },
+  "direct_old_rejections": [
+    "old1",
+    "mid2",
+    "old4"
+  ],
+  "rejected_unknown_or_invalid": [
+    {
+      "rev": 1,
+      "id": "x",
+      "price": "0.001",
+      "currency": "USD"
+    },
+    {
+      "rev": 1,
+      "id": "x",
+      "price": "1.25"
+    },
+    {
+      "rev": 2,
+      "id": "x",
+      "amountCents": true,
+      "currency": "USD"
+    },
+    {
+      "rev": 4,
+      "id": "future",
+      "money": {
+        "minor": 5,
+        "currency": "USD"
+      }
+    }
+  ],
+  "context": {
+    "full": {
+      "USD": 125,
+      "TWD": 100
+    },
+    "snapshot_context": "USD",
+    "with_context": {
+      "USD": 125,
+      "TWD": 100
+    },
+    "missing_rejected": true,
+    "unsafe_modern_default": {
+      "TWD": 225
+    }
+  },
+  "parent_event_multi_output": {
+    "event": {
+      "seq": 1,
+      "id": "bundle",
+      "effects": [
+        [
+          "debit",
+          20
+        ],
+        [
+          "grant",
+          1
+        ]
+      ]
+    },
+    "atomic_group": {
+      "before_replay": [
+        100,
+        0,
+        0
+      ],
+      "after_replay": [
+        80,
+        1,
+        1
+      ]
+    },
+    "unsafe_early_cursor": {
+      "before_replay": [
+        80,
+        0,
+        1
+      ],
+      "after_replay": [
+        80,
+        0,
+        1
+      ]
+    }
+  }
+}

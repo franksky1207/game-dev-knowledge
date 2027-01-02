@@ -19,6 +19,8 @@
 
 Moodle 5.3.2+（20261215，固定e1db652…）的 [`calculator.php`](https://github.com/moodle/moodle/blob/e1db652ad257c0343e3fbb2c16c70629f91a551c/public/question/classes/statistics/questions/calculator.php) 實際上將題目分數和其餘題目成績的變異、共變異分開累積，也另存與整份測驗的共變異。主題統計的題目鑑別指標以 rest correlation 乘100呈現，沒有變異時設null。它也比較目前共變異與可達最大共變異形成discriminative efficiency（不是同一指標）。使用者文件有簡稱「與全卷相關」的表述，不能照字面理解為必含本題；這是確認實際資料定義比看介面名稱可靠的例子。
 
+縱向作答與學習轉移的模型、識別性與重試證據另見[學習歷程估計](knowledge-tracing.md)。
+
 ## IRT（試題反應理論）：分開難度與分辨能力
 
 若題庫需依不同程度選題、量測較大範圍能力、比較版本及持續監測難度，通常才值得研究潛在變項模型。[Stan 2PL案例](https://mc-stan.org/learn-stan/case-studies/tutorial_twopl.html)採以下二元模型（令較大的 (b_i) 代表較難）：

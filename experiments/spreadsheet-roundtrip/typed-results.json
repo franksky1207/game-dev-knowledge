@@ -1,0 +1,164 @@
+{
+  "scope": "original typed profile, exact synthetic values strings for authority, no universal spreadsheets or actual Office reader, source rows comparison separate from validation",
+  "cases": [
+    {
+      "name": "typed-xlsx",
+      "status": "same",
+      "decoded": [
+        {
+          "id": "00123",
+          "kind": "present",
+          "raw": "0.00"
+        },
+        {
+          "id": "00456",
+          "kind": "missing",
+          "raw": null
+        },
+        {
+          "id": "00078",
+          "kind": "absent",
+          "raw": null
+        },
+        {
+          "id": "00009",
+          "kind": "text",
+          "raw": "NA"
+        },
+        {
+          "id": "01234",
+          "kind": "text",
+          "raw": ""
+        },
+        {
+          "id": "9999999999999999999",
+          "kind": "present",
+          "raw": "0.1234567890123456789"
+        }
+      ]
+    },
+    {
+      "name": "typed-csv",
+      "status": "same",
+      "decoded": [
+        {
+          "id": "00123",
+          "kind": "present",
+          "raw": "0.00"
+        },
+        {
+          "id": "00456",
+          "kind": "missing",
+          "raw": null
+        },
+        {
+          "id": "00078",
+          "kind": "absent",
+          "raw": null
+        },
+        {
+          "id": "00009",
+          "kind": "text",
+          "raw": "NA"
+        },
+        {
+          "id": "01234",
+          "kind": "text",
+          "raw": ""
+        },
+        {
+          "id": "9999999999999999999",
+          "kind": "present",
+          "raw": "0.1234567890123456789"
+        }
+      ]
+    },
+    {
+      "name": "id-accidentally-numeric",
+      "status": "rejected",
+      "reason": "identity-type"
+    },
+    {
+      "name": "precise-decimal-converted-to-number",
+      "status": "rejected",
+      "reason": "exact-decimal-type"
+    },
+    {
+      "name": "unexpected-formula",
+      "status": "rejected",
+      "reason": "unexpected-formula"
+    },
+    {
+      "name": "changed-valid-text-id",
+      "status": "different",
+      "decoded": [
+        {
+          "id": "123",
+          "kind": "present",
+          "raw": "0.00"
+        },
+        {
+          "id": "00456",
+          "kind": "missing",
+          "raw": null
+        },
+        {
+          "id": "00078",
+          "kind": "absent",
+          "raw": null
+        },
+        {
+          "id": "00009",
+          "kind": "text",
+          "raw": "NA"
+        },
+        {
+          "id": "01234",
+          "kind": "text",
+          "raw": ""
+        },
+        {
+          "id": "9999999999999999999",
+          "kind": "present",
+          "raw": "0.1234567890123456789"
+        }
+      ]
+    },
+    {
+      "name": "changed-literal-null-state",
+      "status": "different",
+      "decoded": [
+        {
+          "id": "00123",
+          "kind": "present",
+          "raw": "0.00"
+        },
+        {
+          "id": "00456",
+          "kind": "missing",
+          "raw": null
+        },
+        {
+          "id": "00078",
+          "kind": "absent",
+          "raw": null
+        },
+        {
+          "id": "00009",
+          "kind": "text",
+          "raw": "NA"
+        },
+        {
+          "id": "01234",
+          "kind": "missing",
+          "raw": null
+        },
+        {
+          "id": "9999999999999999999",
+          "kind": "present",
+          "raw": "0.1234567890123456789"
+        }
+      ]
+    }
+  ]
+}

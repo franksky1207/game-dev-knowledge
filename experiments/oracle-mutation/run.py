@@ -109,4 +109,21 @@ assert domains['signed']['violations']['drop-negative']['canonical']>0
 assert domains['nonnegative']['violations']['drop-negative']['canonical']==0
 assert domains['signed']['violations']['no-touch']['canonical']>0
 assert domains['signed']['violations']['no-touch']['length_only']==0
-print(json.dumps({'python':sys.version.split()[0],'seed':317,'cases':len(cases),'variants':res,'comparisons':summary,'invalid_relation_counterexample':invalid_mr,'proved_equivalent_variant':'equivalent-deduplicate','restricted_exhaustive':domains},ensure_ascii=False,indent=2))
+# Retrospective train/holdout split for a selection-proxy illustration. Costs are check counts, not timings.
+train=['inclusive','nested','no-touch','skip-sort','drop-negative']
+holdout=['zero','empty','shift','length-double','off-by-total']
+candidate_checks=['anchor','shape','shuffle','duplicate','zero','translate','scale','split']
+def detected(checkset,variants):
+    return [mode for mode in variants if any(c in res[mode]['first_failed_case'] for c in checkset)]
+options=[]
+for n in range(1,len(candidate_checks)+1):
+    for subset in itertools.combinations(candidate_checks,n):
+        if len(detected(subset,train))==len(train):
+            options.append((sum(res['baseline']['checks'][k] for k in subset),subset))
+cost,subset=min(options)
+held_detected=detected(subset,holdout)
+assert list(subset)==['anchor','shuffle','split'] and held_detected==['empty','shift','length-double','off-by-total']
+selection={'train_mutants':train,'holdout_mutants':holdout,'candidate_checks':candidate_checks,'minimum_cost_checks':cost,'chosen_checks':subset,
+    'train_detected':detected(subset,train),'holdout_detected':held_detected,'holdout_missed':[m for m in holdout if m not in held_detected],
+    'full_candidate_cost_checks':sum(res['baseline']['checks'][k] for k in candidate_checks)}
+print(json.dumps({'python':sys.version.split()[0],'seed':317,'cases':len(cases),'variants':res,'comparisons':summary,'invalid_relation_counterexample':invalid_mr,'proved_equivalent_variant':'equivalent-deduplicate','restricted_exhaustive':domains,'retrospective_test_selection':selection},ensure_ascii=False,indent=2))

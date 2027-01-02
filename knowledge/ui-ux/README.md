@@ -21,6 +21,8 @@
 
 - [Canvas語意投影與合法互動](canvas-semantic-projection.md)
 
+- [樂觀回饋、草稿意圖與故障恢復](optimistic-intent-recovery.md)
+
 ## 關聯知識與實驗
 
 - [藝術方向與場景主導介面](../art-direction/scene-led-interfaces.md)

@@ -1,0 +1,279 @@
+{
+  "openpyxl": "3.1.5",
+  "pandas": "2.2.3",
+  "xlsxRows": [
+    {
+      "cell": "A1",
+      "case": "identity-as-num",
+      "inputType": "int",
+      "input": 1234567890123456789,
+      "loadedType": "float",
+      "loaded": 1.234567890123457e+18,
+      "cellType": "n",
+      "numberFormat": "@",
+      "cached": 1.234567890123457e+18,
+      "xmlType": "n",
+      "xmlValue": "1.234567890123457e+18",
+      "xmlFormula": null
+    },
+    {
+      "cell": "A2",
+      "case": "identity-as-text",
+      "inputType": "str",
+      "input": "1234567890123456789",
+      "loadedType": "str",
+      "loaded": "1234567890123456789",
+      "cellType": "s",
+      "numberFormat": "@",
+      "cached": "1234567890123456789",
+      "xmlType": "inlineStr",
+      "xmlValue": null,
+      "xmlFormula": null
+    },
+    {
+      "cell": "A3",
+      "case": "leading-zero-id",
+      "inputType": "str",
+      "input": "00123",
+      "loadedType": "str",
+      "loaded": "00123",
+      "cellType": "s",
+      "numberFormat": "@",
+      "cached": "00123",
+      "xmlType": "inlineStr",
+      "xmlValue": null,
+      "xmlFormula": null
+    },
+    {
+      "cell": "A4",
+      "case": "numeric-displayed-leading-zero",
+      "inputType": "int",
+      "input": 123,
+      "loadedType": "int",
+      "loaded": 123,
+      "cellType": "n",
+      "numberFormat": "00000",
+      "cached": 123,
+      "xmlType": "n",
+      "xmlValue": "123",
+      "xmlFormula": null
+    },
+    {
+      "cell": "A5",
+      "case": "explicit-empty",
+      "inputType": "str",
+      "input": "",
+      "loadedType": "NoneType",
+      "loaded": null,
+      "cellType": "inlineStr",
+      "numberFormat": "General",
+      "cached": null,
+      "xmlType": "inlineStr",
+      "xmlValue": null,
+      "xmlFormula": null
+    },
+    {
+      "cell": "A6",
+      "case": "missing",
+      "inputType": "NoneType",
+      "input": null,
+      "loadedType": "NoneType",
+      "loaded": null,
+      "cellType": "n",
+      "numberFormat": "General",
+      "cached": null,
+      "xmlType": null,
+      "xmlValue": null,
+      "xmlFormula": null
+    },
+    {
+      "cell": "A7",
+      "case": "formula-distinct",
+      "inputType": "str",
+      "input": "=1+2",
+      "loadedType": "str",
+      "loaded": "=1+2",
+      "cellType": "f",
+      "numberFormat": "General",
+      "cached": null,
+      "xmlType": null,
+      "xmlValue": "",
+      "xmlFormula": "1+2"
+    },
+    {
+      "cell": "A8",
+      "case": "literal-equals",
+      "inputType": "str",
+      "input": "=1+2",
+      "loadedType": "str",
+      "loaded": "=1+2",
+      "cellType": "s",
+      "numberFormat": "@",
+      "cached": "=1+2",
+      "xmlType": "inlineStr",
+      "xmlValue": null,
+      "xmlFormula": null
+    },
+    {
+      "cell": "A9",
+      "case": "date-serial-59",
+      "inputType": "int",
+      "input": 59,
+      "loadedType": "datetime",
+      "loaded": "1900-02-28 00:00:00",
+      "cellType": "d",
+      "numberFormat": "yyyy-mm-dd",
+      "cached": "1900-02-28 00:00:00",
+      "xmlType": "n",
+      "xmlValue": "59",
+      "xmlFormula": null
+    },
+    {
+      "cell": "A10",
+      "case": "date-serial-60",
+      "inputType": "int",
+      "input": 60,
+      "loadedType": "datetime",
+      "loaded": "1900-02-28 00:00:00",
+      "cellType": "d",
+      "numberFormat": "yyyy-mm-dd",
+      "cached": "1900-02-28 00:00:00",
+      "xmlType": "n",
+      "xmlValue": "60",
+      "xmlFormula": null
+    },
+    {
+      "cell": "A11",
+      "case": "decimal-authority",
+      "inputType": "Decimal",
+      "input": "0.1234567890123456789",
+      "loadedType": "float",
+      "loaded": 0.1234567890123457,
+      "cellType": "n",
+      "numberFormat": "General",
+      "cached": 0.1234567890123457,
+      "xmlType": "n",
+      "xmlValue": "0.1234567890123457",
+      "xmlFormula": null
+    },
+    {
+      "cell": "A12",
+      "case": "exact-decimal-text",
+      "inputType": "str",
+      "input": "0.1234567890123456789",
+      "loadedType": "str",
+      "loaded": "0.1234567890123456789",
+      "cellType": "s",
+      "numberFormat": "@",
+      "cached": "0.1234567890123456789",
+      "xmlType": "inlineStr",
+      "xmlValue": null,
+      "xmlFormula": null
+    },
+    {
+      "cell": "A13",
+      "case": "true-zero",
+      "inputType": "int",
+      "input": 0,
+      "loadedType": "int",
+      "loaded": 0,
+      "cellType": "n",
+      "numberFormat": "General",
+      "cached": 0,
+      "xmlType": "n",
+      "xmlValue": "0",
+      "xmlFormula": null
+    },
+    {
+      "cell": "A14",
+      "case": "literal-NA",
+      "inputType": "str",
+      "input": "NA",
+      "loadedType": "str",
+      "loaded": "NA",
+      "cellType": "s",
+      "numberFormat": "@",
+      "cached": "NA",
+      "xmlType": "inlineStr",
+      "xmlValue": null,
+      "xmlFormula": null
+    }
+  ],
+  "dateEpochs": {
+    "windows1900": 46390.0,
+    "mac1904": 44928.0,
+    "difference": 1462.0
+  },
+  "csvRaw": [
+    [
+      "id",
+      "state",
+      "value"
+    ],
+    [
+      "00123",
+      "blank",
+      ""
+    ],
+    [
+      "00456",
+      "unknown",
+      ""
+    ],
+    [
+      "00078",
+      "literal",
+      "NA"
+    ],
+    [
+      "00009",
+      "value",
+      "0"
+    ]
+  ],
+  "pandasDefault": [
+    {
+      "id": 123,
+      "state": "blank",
+      "value": null
+    },
+    {
+      "id": 456,
+      "state": "unknown",
+      "value": null
+    },
+    {
+      "id": 78,
+      "state": "literal",
+      "value": null
+    },
+    {
+      "id": 9,
+      "state": "value",
+      "value": 0.0
+    }
+  ],
+  "pandasTyped": [
+    {
+      "id": "00123",
+      "state": "blank",
+      "value": ""
+    },
+    {
+      "id": "00456",
+      "state": "unknown",
+      "value": ""
+    },
+    {
+      "id": "00078",
+      "state": "literal",
+      "value": "NA"
+    },
+    {
+      "id": "00009",
+      "state": "value",
+      "value": "0"
+    }
+  ],
+  "scope": "synthetic workbook and CSV bytes in memory, actual library read/write and OOXML XML; no Excel/Office GUI formula execution or external data"
+}

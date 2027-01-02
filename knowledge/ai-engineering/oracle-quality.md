@@ -11,6 +11,8 @@
 
 **工具實碼及實證來源（2027-01-03）：** Java/JVM [PIT](https://pitest.org/quickstart/basic_concepts/) 以 bytecode 更動並從既有覆蓋／時間資訊選擇測試，分開報存活、未覆蓋與執行錯誤。實際唯讀核對 [master 47084a2 的 Mutator.java](https://github.com/hcoles/pitest/blob/47084a2eff1b32a161d2eecf3c444685edea1d96/pitest/src/main/java/org/pitest/mutationtest/engine/gregor/config/Mutator.java)，以 ServiceLoader 載入 mutator factory/group，預設包含比較邊界、條件反轉、算術、呼叫移除、遞增及真假／空值等回傳類別；固定 [Apache-2.0 LICENSE](https://github.com/hcoles/pitest/blob/47084a2eff1b32a161d2eecf3c444685edea1d96/LICENSE.txt) 已讀。未安裝或執行 PIT。Petrovic 等 [Practical Mutation Testing at Scale: A view from Google](https://research.google/pubs/practical-mutation-testing-at-scale-a-view-from-google/)（2021，官方論文頁）支持依 diff 增量變體、過濾不相關及重複變體、依歷史辨識力選擇；[MuRS](https://research.google/pubs/murs-suppressing-and-ranking-mutants-with-identifiertemplates/)（ESEC/FSE 2023）研究由歷史模式學習排序與抑制，不能將特定企業負載或歷史開發者偏好當成其他產品的必然真值。
 
+再核對同一 PIT commit 的 [DetectionStatus.java L22–75](https://github.com/hcoles/pitest/blob/47084a2eff1b32a161d2eecf3c444685edea1d96/pitest/src/main/java/org/pitest/mutationtest/DetectionStatus.java#L22-L75)，程式的 isDetected 為 true 包含 KILLED、TIMED_OUT、NON_VIABLE、MEMORY_ERROR、RUN_ERROR、EQUIVALENT；註解也明示若干狀態的偵測含意有歧義、等價按規則處理為 detected。[命令列報告門檻](https://github.com/hcoles/pitest/blob/47084a2eff1b32a161d2eecf3c444685edea1d96/pitest-command-line/src/main/java/org/pitest/mutationtest/commandline/MutationCoverageReport.java#L48-L92)分別處理 line coverage、test strength、mutation score，不能視為同一指標；[DefaultCoverageGenerator.java](https://github.com/hcoles/pitest/blob/47084a2eff1b32a161d2eecf3c444685edea1d96/pitest-entry/src/main/java/org/pitest/coverage/execute/DefaultCoverageGenerator.java#L120-L139)正常流程檢 coverage suite 的 allTestsGreen，失敗拒絕。這是實碼確認非實際 PIT 運行。採用報告時讀原始類別／具體失敗，不將 detected 布林直接當「業務 oracle 成功抓錯」或把全部 error 當通過。其 [設計筆記](https://github.com/hcoles/pitest/blob/47084a2eff1b32a161d2eecf3c444685edea1d96/so_you_want_to_build_mutation_testing_system.md)還提到 coverage-based selection 對 static initializer 只看首先載入的測試可能不足；這與[變更影響選測](changed-impact-testing.md)的依賴證據邊界一致。
+
 ## 變形關係結合獨立答案：不用重算一切，但也不能只求一致
 
 對運算、資料轉換及業務流程，若所有預期答案成本過高，可使用 metamorphic relations（MR）。在明確前提下，把合法輸入變形成另個輸入；兩次輸出應保持必要關係。例如排序的輸入排列不應改變已裁決排序結果（若同鍵穩定次序屬契約，先限定唯一鍵）；同一有效命令重送的業務事件不應重複結算（必須維持原 ID、內容、權威版本，不能把新交易當重送）；批次區間拆分不改變覆蓋集合；檢視樣式改變不應影響存檔權威。
@@ -46,5 +48,7 @@
 | 真等價去重 | 0／0 | 0／0 |
 
 這說明突變的「等價／可辨識」依賴**合法輸入域和可觀測規格**。非負定義時忽略負區間的行為不可達；只要求長度時相接不合併、保留空區間或位移不是 observable failure，卻會破壞需要實際幾何位置及標準化輸出的正式契約。不能在測試設計階段為了提升分數任意擴充無關非法資料，也不能因只測長度就宣稱幾何已驗。容斥法成本對輸入長度呈指數增加，只適合本輪小域 oracle，正式大集合不應為重現此精確比較任意耗費資源。
+
+另外以既有10個人工錯變體做**事後切分的最小選測反例**：只讓選擇器看到5種訓練變體（inclusive、nested、no-touch、skip-sort、drop-negative），成本代理為 assertion 次數、不是實際毫秒。從 anchor、shape、6 個 MR 組合窮舉，找出覆蓋5/5的最低檢查數：anchor＋shuffle＋split，383次，相對候選全組1,333次。但其餘5種保留變體只抓4/5，漏了「保留零長區間」。這是同一已知資料事後切分，**非預先封存的獨立未知缺陷評估**，只證明以已知 mutants 做 set cover 容易只適合該組。實際可用該方法找重複測例／優先執行關鍵檢查，但不可為了數量砍掉語意必要或不同風險的驗收。未見新錯誤、真實流程、版本變化仍有價值。
 
 應用建議：先把必要語意轉化為少量獨立答案及高辨識關係，再以故意錯誤檢查檢查器。對 UI 美感、聲音、玩家感受、現實裝置及不可逆交易，仍需真實驗證及獨立證據，[跨維品質](multi-perspective-quality.md)與[代理驗收證據](agent-task-evidence.md)不可省略。

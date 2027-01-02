@@ -61,3 +61,19 @@
 - Protobuf 官方[proto3 更新語言指南](https://protobuf.dev/programming-guides/proto3/)、[ProtoJSON](https://protobuf.dev/programming-guides/json/)、[Field Presence](https://protobuf.dev/programming-guides/field_presence/)、[非 canonical 序列化](https://protobuf.dev/programming-guides/serialization-not-canonical/)，以及上述固定原碼。
 - Apache Avro 官方[規格](https://avro.apache.org/docs/1.12.0/specification/)，schema resolution 及上述固定原碼（Apache-2.0）。
 - SQLite 官方[Online Backup API](https://www.sqlite.org/backup.html)及[Atomic Commit](https://www.sqlite.org/atomiccommit.html)；Python 現有 jsonschema 4.26.0 實際執行（[專案](https://github.com/python-jsonschema/jsonschema)），本實驗使用 Draft202012Validator，未修改其內部行為。原碼／規格確認及本庫實驗均非正式產品採納。
+
+
+### 綜合決策：遷移、編輯、交換輸出與恢復
+
+先問目標是「同一權威的結構演進」「使用者校正既有資料」「外部工具閱讀/執行」「在另一裝置恢復原作者工作」哪一類。不要把這四種工作混成一個序列化/解序列化函式：
+
+| 目的 | 優先保持 | 成功證據與失敗處理 |
+|---|---|---|
+| 正式資料/文件遷移 | 穩定資料/主題ID、原義、數值精度、必要版本/收據、依賴及作者裁決 | 固定舊權威讀回與新格式語義核對、受影響引用或業務不變條件、writer世代與原子遷移；不清楚則保留原資料而非猜預設。 |
+| 人工或AI修訂/清理 | 舊值與當前合法目標的實際依賴、操作意圖、可重現規則與必要審查來源 | 預覽選定範圍/值，提交前再次核對穩定ID、預期欄位及相關版本，不同來源衝突則比較或拒絕，不重放過期票據。 |
+| 外部閱讀/報表/操作 | 該用途真正需要的型別、日期單位、精確原值或明確顯示投影 | 真正輸出檔讀回與必要來源比對，公式作者意圖及當前計算結果分開；必要時明確靜態資料版/可運算公式版；不附私人歷史或不支援內容而假裝無損。 |
+| 備份/恢復 | 可重建必要資料與當時一致快照、外部失效域中的檔案 | 實際從空儲存區恢復、來源/目前版本比較、覆蓋需明確選擇、舊writer與已處理事件不能復活。缺備份不能保證復原。 |
+
+內容hash是其中一種版本證據，但必須先確定**在哪一層、以何種型別正規化**。同樣JSON資料的原始bytes、語意物件、可交換的canonical bytes有不同承諾。[RFC8785 JCS](https://www.rfc-editor.org/rfc/rfc8785.html)（2027-01-03查閱）在I-JSON基礎上規範可簽署的序列化／屬性排序，數值仍受IEEE754 double範圍精度限制，Unicode canonicalization也不是對字串自動NFC；[RFC7493 I-JSON](https://www.rfc-editor.org/rfc/rfc7493.html)建議超出可互通精度以字串代表。測Node既有環境（原創一行定點比對）：JSON.parse讀9007199254740992及9007199254740993後兩者均為9007199254740992，JSON.stringify和SHA相同；把兩數以字串保留則不同。物件換key順序，原JSON.stringify hash可不同；'e'+combining acute與既成é也有不同bytes。可重現：對兩個上述JSON字串parse後比較序列化；對{ x:1,y:2 }與{ y:2,x:1 }直接stringify比對。不是執行JCS工具或密碼協定，不自行以sort_keys宣稱標準合規；只能說明hash鏈前若已丟型別精度，hash無法救回原資料。此外，字串保留精確數值也不代表能直接拿來運算，計算時要明定單位及精度，不以輸出文本推定量綱。
+
+最小成本驗收以一組合法往返＋一組容易誤判的實際反例為起點，按風險擴大；每種前述目的的獨立不變條件均有責任，不為形式一致要求每次所有資料執行完整測試。可重用的證據路徑集中於[知識文件結構比較及試算表型別](../document-publishing/structured-document-conversion.md)、[來源定位與權威追溯](../ai-engineering/artifact-provenance.md)、[選擇性校正和三方比較](../ui-ux/action-discovery-and-reversibility.md)、[部分修訂及原子命令](atomic-command-persistence.md)及[空儲存恢復](web-origin-recovery.md)。需要來歷、缺失原因、正確性或復原的不同情境，按問題讀相關節點，不把每次知識提煉全部抄入同一份規格。

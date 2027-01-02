@@ -1,0 +1,295 @@
+{
+  "policy": {
+    "window": 10,
+    "allowed_lateness": 5,
+    "boundary": "[start,end), cleanup wm>=end+LATE"
+  },
+  "ops": [
+    [
+      "event",
+      1,
+      "A",
+      "a1",
+      2,
+      4
+    ],
+    [
+      "event",
+      2,
+      "B",
+      "b1",
+      5,
+      5
+    ],
+    [
+      "watermark",
+      3,
+      "A",
+      12
+    ],
+    [
+      "watermark",
+      4,
+      "B",
+      9
+    ],
+    [
+      "watermark",
+      5,
+      "B",
+      10
+    ],
+    [
+      "event",
+      20,
+      "B",
+      "late1",
+      8,
+      3
+    ],
+    [
+      "event",
+      21,
+      "A",
+      "a1",
+      2,
+      4
+    ],
+    [
+      "event",
+      22,
+      "A",
+      "boundary",
+      10,
+      7
+    ],
+    [
+      "watermark",
+      23,
+      "A",
+      15
+    ],
+    [
+      "watermark",
+      24,
+      "B",
+      15
+    ],
+    [
+      "event",
+      25,
+      "B",
+      "late2",
+      9,
+      2
+    ],
+    [
+      "event",
+      26,
+      "A",
+      "a1",
+      2,
+      999
+    ],
+    [
+      "watermark",
+      27,
+      "A",
+      25
+    ],
+    [
+      "watermark",
+      28,
+      "B",
+      25
+    ]
+  ],
+  "final_online": {
+    "source_wm": {
+      "A": 25,
+      "B": 25
+    },
+    "idle": [],
+    "global_wm": 25,
+    "seen": {
+      "a1": [
+        "A",
+        2,
+        4
+      ],
+      "b1": [
+        "B",
+        5,
+        5
+      ],
+      "late1": [
+        "B",
+        8,
+        3
+      ],
+      "boundary": [
+        "A",
+        10,
+        7
+      ],
+      "late2": [
+        "B",
+        9,
+        2
+      ]
+    },
+    "windows": {
+      "0": {
+        "sum": 12,
+        "rev": 3,
+        "final": true
+      },
+      "10": {
+        "sum": 7,
+        "rev": 2,
+        "final": true
+      }
+    },
+    "emits": [
+      {
+        "window": "0",
+        "rev": 1,
+        "sum": 9,
+        "kind": "on-time"
+      },
+      {
+        "window": "0",
+        "rev": 2,
+        "sum": 12,
+        "kind": "late-correction"
+      },
+      {
+        "window": "0",
+        "rev": 3,
+        "sum": 12,
+        "kind": "final"
+      },
+      {
+        "window": "10",
+        "rev": 1,
+        "sum": 7,
+        "kind": "on-time"
+      },
+      {
+        "window": "10",
+        "rev": 2,
+        "sum": 7,
+        "kind": "final"
+      }
+    ],
+    "late": [
+      "late2"
+    ],
+    "conflicts": [
+      "a1"
+    ]
+  },
+  "full_event_time_no_late_cut": {
+    "0": 14,
+    "10": 7
+  },
+  "processing_time_by_arrival": {
+    "0": 9,
+    "20": 12
+  },
+  "snapshot_replay_equal": true,
+  "snapshot_missing_dedup_window0_total": 16,
+  "sink_upsert": {
+    "10": {
+      "window": "10",
+      "rev": 2,
+      "sum": 7,
+      "kind": "final"
+    },
+    "0": {
+      "window": "0",
+      "rev": 3,
+      "sum": 12,
+      "kind": "final"
+    }
+  },
+  "blind_sum_of_cumulative_window0": 33,
+  "idle_example": {
+    "stalled_global": 9,
+    "idle_then_return": {
+      "source_wm": {
+        "A": 30,
+        "B": 9
+      },
+      "idle": [],
+      "global_wm": 30,
+      "seen": {
+        "a": [
+          "A",
+          1,
+          1
+        ],
+        "old": [
+          "B",
+          7,
+          10
+        ]
+      },
+      "windows": {
+        "0": {
+          "sum": 1,
+          "rev": 2,
+          "final": true
+        }
+      },
+      "emits": [
+        {
+          "window": "0",
+          "rev": 1,
+          "sum": 1,
+          "kind": "on-time"
+        },
+        {
+          "window": "0",
+          "rev": 2,
+          "sum": 1,
+          "kind": "final"
+        }
+      ],
+      "late": [
+        "old"
+      ],
+      "conflicts": []
+    },
+    "no_idle_late_arrival": {
+      "source_wm": {
+        "A": 30,
+        "B": 9
+      },
+      "idle": [],
+      "global_wm": 9,
+      "seen": {
+        "a": [
+          "A",
+          1,
+          1
+        ],
+        "old": [
+          "B",
+          7,
+          10
+        ]
+      },
+      "windows": {
+        "0": {
+          "sum": 11,
+          "rev": 0,
+          "final": false
+        }
+      },
+      "emits": [],
+      "late": [],
+      "conflicts": []
+    }
+  }
+}
