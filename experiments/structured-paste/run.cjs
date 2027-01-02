@@ -1,0 +1,20 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+(async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});let cases=[];
+try{const page=await browser.newPage();await page.setContent('<main contenteditable="true" id="editor" aria-label="文件"></main>');
+await page.evaluate(()=>{
+ let records=[],rev=1,commits=0;const editor=document.getElementById('editor');
+ function project(){editor.replaceChildren();for(const block of records){let n=document.createElement(block.type==='heading'?'h2':block.type==='bullet'?'li':'p');for(const seg of block.segments){if(seg.bold){const b=document.createElement('strong');b.textContent=seg.text;n.append(b)}else n.append(document.createTextNode(seg.text))}if(block.type==='bullet'){let list=editor.lastElementChild;if(!list||list.localName!=='ul'){list=document.createElement('ul');editor.append(list)}list.append(n)}else editor.append(n)}}
+ function textParts(node,bold=false){if(node.nodeType===3)return[{text:node.textContent,bold}];if(node.nodeType!==1||['script','style','template'].includes(node.localName))return[];return [...node.childNodes].flatMap(x=>textParts(x,bold||node.localName==='strong'||node.localName==='b'))}
+ function cleanHTML(s){if(s.length>10000)throw new Error('size');const t=document.createElement('template');t.innerHTML=s;const blocks=[];function traverse(n){if(n.nodeType!==1)return;if(['script','style','template'].includes(n.localName))return;if(['h2','p','li'].includes(n.localName)){blocks.push({type:n.localName==='h2'?'heading':n.localName==='li'?'bullet':'paragraph',segments:textParts(n)});return}for(const c of n.children)traverse(c)}for(const n of t.content.children)traverse(n);return blocks}
+ editor.addEventListener('paste',e=>{e.preventDefault();const html=e.clipboardData.getData('text/html'), plain=e.clipboardData.getData('text/plain'), mode=editor.dataset.mode||'rich';let proposed=mode==='rich'&&html?cleanHTML(html):plain.split(/\r?\n/).filter(Boolean).map(text=>({type:'paragraph',segments:[{text,bold:false}]}));records=proposed;rev++;commits++;project()});
+ window.reset=mode=>{editor.dataset.mode=mode;records=[];rev=1;commits=0;project()};
+ window.fakePaste=(html,plain)=>{const dt=new DataTransfer();dt.setData('text/html',html);dt.setData('text/plain',plain);let ev=new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true});editor.dispatchEvent(ev);return {trusted:ev.isTrusted,defaultPrevented:ev.defaultPrevented,types:[...dt.types]}};
+ window.witness=()=>({records,rev,commits,innerHTML:editor.innerHTML,externalAttr:!!editor.querySelector('[data-owner],[onclick],[href],[data-review]')})
+});
+const h='<div data-owner="another-session" data-review="approved"><h2>問題分析</h2><p>保留<strong>關鍵</strong>內容</p><ul><li>第一項</li><li>第二項</li></ul><script>示範資料不執行</script><p><a href="#unknown">外來連結文字</a></p></div>';const plain='問題分析\n保留關鍵內容\n第一項\n第二項\n外來連結文字';
+for(const mode of ['rich','plain']){await page.evaluate(mode=>window.reset(mode),mode);const event=await page.evaluate(([h,p])=>window.fakePaste(h,p),[h,plain]);const result=await page.evaluate(()=>window.witness());assert.equal(event.trusted,false);assert.equal(event.defaultPrevented,true);assert.equal(result.commits,1);assert.equal(result.records.length,5);assert.equal(result.externalAttr,false);
+ if(mode==='rich'){assert.equal(result.records[0].type,'heading');assert.equal(result.records[1].segments[1].bold,true);assert.equal(result.records[2].type,'bullet');assert.ok(!result.innerHTML.includes('示範資料不執行'))}else{assert.ok(result.records.every(r=>r.type==='paragraph'));assert.ok(result.records.every(r=>r.segments.every(s=>!s.bold)))}
+ cases.push({mode,event,result});}
+ await page.close()
+}finally{await browser.close()}fs.writeFileSync(path.resolve(__dirname,'results.json'),JSON.stringify(cases,null,2)+'\n');console.log(cases.map(c=>({mode:c.mode,types:c.result.records.map(r=>r.type),commits:c.result.commits})));
+})().catch(e=>{console.error(e);process.exitCode=1});

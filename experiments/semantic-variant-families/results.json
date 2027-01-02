@@ -1,0 +1,35 @@
+{
+  "pairs": {
+    "cycle_vs_disconnected_triangles": {
+      "exact_same": false,
+      "wl_equal": true
+    },
+    "connected_K33_vs_prism": {
+      "exact_same": false,
+      "wl_equal": true
+    },
+    "directed_dependency_reversed": {
+      "exact_same": false,
+      "wl_equal": false
+    },
+    "answer_role_center_vs_leaf": {
+      "exact_same": false,
+      "wl_equal": false
+    },
+    "renamed_cycle": {
+      "exact_same": true,
+      "wl_equal": true
+    }
+  },
+  "independent_invariants": {
+    "cycle_components": 1,
+    "triangles_components": 2,
+    "k33_triangle_count": 0,
+    "prism_triangle_count": 2
+  },
+  "permutation_invariance_cases": 240,
+  "slope_variants": {
+    "exact": 12,
+    "families": 3
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "pandoc": "pandoc 3.1.11.1",
+  "scope": "synthetic full H1 section body AST hash, stable global explicit IDs by fixture convention, local relative fragment links canonicalized only if target actually exists",
+  "results": {
+    "moved_renamed": {
+      "missing": [],
+      "added": [],
+      "move": [
+        "policy"
+      ],
+      "titleChange": [
+        "policy"
+      ],
+      "bodyChange": [],
+      "beforeIssues": [],
+      "afterIssues": [],
+      "beforeNodes": {
+        "policy": [
+          "Para",
+          "Table",
+          "CodeBlock",
+          "Para"
+        ],
+        "examples": [
+          "Para",
+          "Para"
+        ]
+      },
+      "afterNodes": {
+        "policy": [
+          "Para",
+          "Table",
+          "CodeBlock",
+          "Para"
+        ],
+        "examples": [
+          "Para",
+          "Para"
+        ]
+      }
+    },
+    "broken_link": {
+      "missing": [],
+      "added": [],
+      "move": [
+        "policy"
+      ],
+      "titleChange": [
+        "policy"
+      ],
+      "bodyChange": [
+        "examples"
+      ],
+      "beforeIssues": [],
+      "afterIssues": [
+        {
+          "type": "bad-local-anchor",
+          "from": "examples.md",
+          "target": "rules.md#policy"
+        }
+      ],
+      "beforeNodes": {
+        "policy": [
+          "Para",
+          "Table",
+          "CodeBlock",
+          "Para"
+        ],
+        "examples": [
+          "Para",
+          "Para"
+        ]
+      },
+      "afterNodes": {
+        "policy": [
+          "Para",
+          "Table",
+          "CodeBlock",
+          "Para"
+        ],
+        "examples": [
+          "Para",
+          "Para"
+        ]
+      }
+    },
+    "changed_number": {
+      "missing": [],
+      "added": [],
+      "move": [
+        "policy"
+      ],
+      "titleChange": [
+        "policy"
+      ],
+      "bodyChange": [
+        "policy"
+      ],
+      "beforeIssues": [],
+      "afterIssues": [],
+      "beforeNodes": {
+        "policy": [
+          "Para",
+          "Table",
+          "CodeBlock",
+          "Para"
+        ],
+        "examples": [
+          "Para",
+          "Para"
+        ]
+      },
+      "afterNodes": {
+        "policy": [
+          "Para",
+          "Table",
+          "CodeBlock",
+          "Para"
+        ],
+        "examples": [
+          "Para",
+          "Para"
+        ]
+      }
+    },
+    "lost_section": {
+      "missing": [
+        "policy"
+      ],
+      "added": [],
+      "move": [],
+      "titleChange": [],
+      "bodyChange": [
+        "examples"
+      ],
+      "beforeIssues": [],
+      "afterIssues": [
+        {
+          "type": "bad-local-anchor",
+          "from": "examples.md",
+          "target": "authority/rules.md#policy"
+        }
+      ],
+      "beforeNodes": {
+        "policy": [
+          "Para",
+          "Table",
+          "CodeBlock",
+          "Para"
+        ],
+        "examples": [
+          "Para",
+          "Para"
+        ]
+      },
+      "afterNodes": {
+        "examples": [
+          "Para",
+          "Para"
+        ]
+      }
+    },
+    "duplicate_identity": {
+      "missing": [],
+      "added": [],
+      "move": [
+        "policy"
+      ],
+      "titleChange": [
+        "policy"
+      ],
+      "bodyChange": [],
+      "beforeIssues": [],
+      "afterIssues": [
+        {
+          "type": "duplicate-or-empty-id",
+          "id": "policy",
+          "file": "copy.md"
+        },
+        {
+          "type": "unowned-block",
+          "file": "copy.md"
+        },
+        {
+          "type": "unowned-block",
+          "file": "copy.md"
+        },
+        {
+          "type": "unowned-block",
+          "file": "copy.md"
+        },
+        {
+          "type": "unowned-block",
+          "file": "copy.md"
+        }
+      ],
+      "beforeNodes": {
+        "policy": [
+          "Para",
+          "Table",
+          "CodeBlock",
+          "Para"
+        ],
+        "examples": [
+          "Para",
+          "Para"
+        ]
+      },
+      "afterNodes": {
+        "policy": [
+          "Para",
+          "Table",
+          "CodeBlock",
+          "Para"
+        ],
+        "examples": [
+          "Para",
+          "Para"
+        ]
+      }
+    },
+    "formatting_only": {
+      "missing": [],
+      "added": [],
+      "move": [],
+      "titleChange": [],
+      "bodyChange": [],
+      "beforeIssues": [],
+      "afterIssues": [],
+      "beforeNodes": {
+        "policy": [
+          "Para",
+          "Table",
+          "CodeBlock",
+          "Para"
+        ],
+        "examples": [
+          "Para",
+          "Para"
+        ]
+      },
+      "afterNodes": {
+        "policy": [
+          "Para",
+          "Table",
+          "CodeBlock",
+          "Para"
+        ],
+        "examples": [
+          "Para",
+          "Para"
+        ]
+      }
+    }
+  },
+  "triages": {
+    "move_vs_body": {
+      "adopt": [
+        [
+          "policy",
+          "bodyHash"
+        ]
+      ],
+      "same": [],
+      "conflicts": [],
+      "onlyCurrent": [
+        [
+          "policy",
+          "file"
+        ],
+        [
+          "policy",
+          "titleHash"
+        ]
+      ]
+    },
+    "same_section_conflict": {
+      "adopt": [],
+      "same": [],
+      "conflicts": [
+        [
+          "policy",
+          "bodyHash"
+        ]
+      ],
+      "onlyCurrent": []
+    },
+    "resolved_candidate": {
+      "missing": [],
+      "added": [],
+      "move": [
+        "policy"
+      ],
+      "titleChange": [
+        "policy"
+      ],
+      "bodyChange": [
+        "policy"
+      ],
+      "beforeIssues": [],
+      "afterIssues": [],
+      "beforeNodes": {
+        "policy": [
+          "Para",
+          "Table",
+          "CodeBlock",
+          "Para"
+        ],
+        "examples": [
+          "Para",
+          "Para"
+        ]
+      },
+      "afterNodes": {
+        "policy": [
+          "Para",
+          "Table",
+          "CodeBlock",
+          "Para"
+        ],
+        "examples": [
+          "Para",
+          "Para"
+        ]
+      }
+    },
+    "individually_valid_but_broken_merge": {
+      "local": [],
+      "incoming": [],
+      "combined": [
+        {
+          "type": "bad-local-anchor",
+          "from": "examples.md",
+          "target": "rules.md#policy"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1670 @@
+{
+  "sqlite": "3.55.0",
+  "schedules": [
+    {
+      "order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 1
+          },
+          {
+            "cursor": 2,
+            "body": "ab",
+            "events": 2
+          },
+          {
+            "cursor": 3,
+            "body": "AB",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 1
+          },
+          {
+            "cursor": 2,
+            "body": "ab",
+            "events": 2
+          },
+          {
+            "cursor": 3,
+            "body": "AB",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      }
+    },
+    {
+      "order": [
+        1,
+        2,
+        4,
+        3
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 1
+          },
+          {
+            "cursor": 2,
+            "body": "ab",
+            "events": 2
+          },
+          {
+            "cursor": 2,
+            "body": "ab",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 1
+          },
+          {
+            "cursor": 2,
+            "body": "ab",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "ab!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "ab!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "ab!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        1,
+        3,
+        2,
+        4
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 1
+          },
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 2
+          },
+          {
+            "cursor": 3,
+            "body": "AB",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 1
+          },
+          {
+            "cursor": 3,
+            "body": "A",
+            "events": 2
+          },
+          {
+            "cursor": 3,
+            "body": "A",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "A!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "A!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        1,
+        3,
+        4,
+        2
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 1
+          },
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 2
+          },
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 1
+          },
+          {
+            "cursor": 3,
+            "body": "A",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "A!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "A!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "A!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        1,
+        4,
+        2,
+        3
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 1
+          },
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 2
+          },
+          {
+            "cursor": 2,
+            "body": "ab",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 1
+          },
+          {
+            "cursor": 4,
+            "body": "a!",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "a!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "a!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "a!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        1,
+        4,
+        3,
+        2
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 1
+          },
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 2
+          },
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 1
+          },
+          {
+            "cursor": 4,
+            "body": "a!",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "a!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "a!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "a!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        2,
+        1,
+        3,
+        4
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 2,
+            "body": "ab",
+            "events": 2
+          },
+          {
+            "cursor": 3,
+            "body": "AB",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 2,
+            "body": "b",
+            "events": 1
+          },
+          {
+            "cursor": 2,
+            "body": "b",
+            "events": 2
+          },
+          {
+            "cursor": 3,
+            "body": "B",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "B!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "B!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        2,
+        1,
+        4,
+        3
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 2,
+            "body": "ab",
+            "events": 2
+          },
+          {
+            "cursor": 2,
+            "body": "ab",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 2,
+            "body": "b",
+            "events": 1
+          },
+          {
+            "cursor": 2,
+            "body": "b",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "b!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "b!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "b!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 3,
+            "body": "AB",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 2,
+            "body": "b",
+            "events": 1
+          },
+          {
+            "cursor": 3,
+            "body": "B",
+            "events": 2
+          },
+          {
+            "cursor": 3,
+            "body": "B",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "B!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "B!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 2,
+            "body": "b",
+            "events": 1
+          },
+          {
+            "cursor": 3,
+            "body": "B",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "B!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "B!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "B!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        2,
+        4,
+        1,
+        3
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 2,
+            "body": "ab",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 2,
+            "body": "b",
+            "events": 1
+          },
+          {
+            "cursor": 4,
+            "body": "b!",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "b!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "b!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "b!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        2,
+        4,
+        3,
+        1
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 2,
+            "body": "b",
+            "events": 1
+          },
+          {
+            "cursor": 4,
+            "body": "b!",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "b!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "b!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "b!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        3,
+        1,
+        2,
+        4
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 2
+          },
+          {
+            "cursor": 3,
+            "body": "AB",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 3,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 3,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 3,
+            "body": "",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        3,
+        1,
+        4,
+        2
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 2
+          },
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 3,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 3,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        3,
+        2,
+        1,
+        4
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 3,
+            "body": "AB",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 3,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 3,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 3,
+            "body": "",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        3,
+        2,
+        4,
+        1
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 3,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 3,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        3,
+        4,
+        1,
+        2
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 3,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        3,
+        4,
+        2,
+        1
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 3,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        4,
+        1,
+        2,
+        3
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 2
+          },
+          {
+            "cursor": 2,
+            "body": "ab",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 1
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        4,
+        1,
+        3,
+        2
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 2
+          },
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 1
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        4,
+        2,
+        1,
+        3
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 2,
+            "body": "ab",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 1
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        4,
+        2,
+        3,
+        1
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 1
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        4,
+        3,
+        1,
+        2
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 1,
+            "body": "a",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 1
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "!",
+          "events": 4
+        },
+        "passed": false
+      }
+    },
+    {
+      "order": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "safe": {
+        "steps": [
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 1
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 2
+          },
+          {
+            "cursor": 0,
+            "body": "",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "AB!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "AB!",
+          "events": 4
+        },
+        "passed": true
+      },
+      "max-arrival": {
+        "steps": [
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 1
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 2
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 3
+          },
+          {
+            "cursor": 4,
+            "body": "!",
+            "events": 4
+          }
+        ],
+        "final": {
+          "cursor": 4,
+          "body": "!",
+          "events": 4
+        },
+        "passed": false
+      }
+    }
+  ],
+  "final_correct": {
+    "safe": 24,
+    "max-arrival": 1
+  },
+  "missing_prefix": {
+    "cursor": 0,
+    "body": "",
+    "events": 1
+  },
+  "split_projection_checkpoint": {
+    "before_retry": {
+      "cursor": 1,
+      "body": "ab",
+      "events": 2
+    },
+    "after_retry": {
+      "cursor": 2,
+      "body": "abb",
+      "events": 2
+    }
+  },
+  "snapshot_version": {
+    "snapshot_v1": {
+      "cursor": 2,
+      "reducer_version": 1,
+      "prefix_digest": "4fa5d751ee556813ae6c473ffe894de9f7db543281c19d5b1a10ff13a59ce19e",
+      "body": "ab"
+    },
+    "full_v1": "AB!",
+    "full_v2": "A[B][!]",
+    "unsafe_mixed": "AB[!]",
+    "compatible": false
+  }
+}

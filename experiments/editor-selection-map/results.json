@@ -1,0 +1,228 @@
+[
+  {
+    "mode": "old-offsets",
+    "result": [
+      {
+        "stage": "original",
+        "text": "甲 beta 丙",
+        "selection": "beta",
+        "anchorId": "second",
+        "anchor": 6,
+        "focus": 2,
+        "rev": 1
+      },
+      {
+        "stage": "insert-prefix",
+        "before": {
+          "text": "甲 beta 丙",
+          "selection": "beta",
+          "anchorId": "second",
+          "anchor": 6,
+          "focus": 2,
+          "rev": 1
+        },
+        "natural": {
+          "text": "新增 甲 beta 丙",
+          "selection": "",
+          "anchorId": "editor",
+          "anchor": 0,
+          "focus": 0,
+          "rev": 2
+        },
+        "after": {
+          "text": "新增 甲 beta 丙",
+          "selection": " 甲 b",
+          "anchorId": "second",
+          "anchor": 6,
+          "focus": 2,
+          "rev": 2
+        },
+        "selectionDeleted": false,
+        "bookmark": {
+          "anchor": 6,
+          "focus": 2,
+          "rev": 1
+        }
+      },
+      {
+        "stage": "delete-prefix-one",
+        "before": {
+          "text": "新增 甲 beta 丙",
+          "selection": " 甲 b",
+          "anchorId": "second",
+          "anchor": 6,
+          "focus": 2,
+          "rev": 2
+        },
+        "natural": {
+          "text": "增 甲 beta 丙",
+          "selection": "",
+          "anchorId": "editor",
+          "anchor": 0,
+          "focus": 0,
+          "rev": 3
+        },
+        "after": {
+          "text": "增 甲 beta 丙",
+          "selection": "甲 be",
+          "anchorId": "second",
+          "anchor": 6,
+          "focus": 2,
+          "rev": 3
+        },
+        "selectionDeleted": false,
+        "bookmark": {
+          "anchor": 6,
+          "focus": 2,
+          "rev": 1
+        }
+      },
+      {
+        "stage": "remove-selected-text",
+        "before": {
+          "text": "增 甲 beta 丙",
+          "selection": "甲 be",
+          "anchorId": "second",
+          "anchor": 6,
+          "focus": 2,
+          "rev": 3
+        },
+        "natural": {
+          "text": "增 甲  丙",
+          "selection": "",
+          "anchorId": "editor",
+          "anchor": 0,
+          "focus": 0,
+          "rev": 4
+        },
+        "after": {
+          "text": "增 甲  丙",
+          "selection": "甲 丙",
+          "anchorId": "second",
+          "anchor": 6,
+          "focus": 2,
+          "rev": 4
+        },
+        "selectionDeleted": false,
+        "bookmark": {
+          "anchor": 6,
+          "focus": 2,
+          "rev": 1
+        }
+      }
+    ]
+  },
+  {
+    "mode": "mapped-owner",
+    "result": [
+      {
+        "stage": "original",
+        "text": "甲 beta 丙",
+        "selection": "beta",
+        "anchorId": "second",
+        "anchor": 6,
+        "focus": 2,
+        "rev": 1
+      },
+      {
+        "stage": "insert-prefix",
+        "before": {
+          "text": "甲 beta 丙",
+          "selection": "beta",
+          "anchorId": "second",
+          "anchor": 6,
+          "focus": 2,
+          "rev": 1
+        },
+        "natural": {
+          "text": "新增 甲 beta 丙",
+          "selection": "",
+          "anchorId": "editor",
+          "anchor": 0,
+          "focus": 0,
+          "rev": 2
+        },
+        "after": {
+          "text": "新增 甲 beta 丙",
+          "selection": "beta",
+          "anchorId": "second",
+          "anchor": 9,
+          "focus": 5,
+          "rev": 2
+        },
+        "selectionDeleted": false,
+        "bookmark": {
+          "anchor": 9,
+          "focus": 5,
+          "rev": 2
+        }
+      },
+      {
+        "stage": "delete-prefix-one",
+        "before": {
+          "text": "新增 甲 beta 丙",
+          "selection": "beta",
+          "anchorId": "second",
+          "anchor": 9,
+          "focus": 5,
+          "rev": 2
+        },
+        "natural": {
+          "text": "增 甲 beta 丙",
+          "selection": "",
+          "anchorId": "editor",
+          "anchor": 0,
+          "focus": 0,
+          "rev": 3
+        },
+        "after": {
+          "text": "增 甲 beta 丙",
+          "selection": "beta",
+          "anchorId": "second",
+          "anchor": 8,
+          "focus": 4,
+          "rev": 3
+        },
+        "selectionDeleted": false,
+        "bookmark": {
+          "anchor": 8,
+          "focus": 4,
+          "rev": 3
+        }
+      },
+      {
+        "stage": "remove-selected-text",
+        "before": {
+          "text": "增 甲 beta 丙",
+          "selection": "beta",
+          "anchorId": "second",
+          "anchor": 8,
+          "focus": 4,
+          "rev": 3
+        },
+        "natural": {
+          "text": "增 甲  丙",
+          "selection": "",
+          "anchorId": "editor",
+          "anchor": 0,
+          "focus": 0,
+          "rev": 4
+        },
+        "after": {
+          "text": "增 甲  丙",
+          "selection": "",
+          "anchorId": "second",
+          "anchor": 4,
+          "focus": 4,
+          "rev": 4
+        },
+        "selectionDeleted": true,
+        "bookmark": {
+          "anchor": 4,
+          "focus": 4,
+          "rev": 4
+        }
+      }
+    ]
+  }
+]

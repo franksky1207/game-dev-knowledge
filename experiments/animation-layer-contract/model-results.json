@@ -1,0 +1,478 @@
+{
+  "model": {
+    "durationMs": 1000,
+    "layers": [
+      {
+        "id": "world",
+        "parent": null,
+        "z": 0,
+        "asset": "room",
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "opacity": 1
+      },
+      {
+        "id": "actor",
+        "parent": "world",
+        "z": 1,
+        "asset": "silhouette",
+        "x": 20,
+        "y": 10,
+        "scale": 1,
+        "opacity": 1
+      },
+      {
+        "id": "label",
+        "parent": "actor",
+        "z": 2,
+        "asset": "textLabel",
+        "x": 12,
+        "y": -15,
+        "scale": 1,
+        "opacity": 1
+      }
+    ],
+    "tracks": [
+      {
+        "node": "world",
+        "property": "scale",
+        "interpolation": "linear",
+        "keys": [
+          [
+            0,
+            1
+          ],
+          [
+            1000,
+            2
+          ]
+        ]
+      },
+      {
+        "node": "actor",
+        "property": "x",
+        "interpolation": "linear",
+        "keys": [
+          [
+            0,
+            20
+          ],
+          [
+            1000,
+            80
+          ]
+        ]
+      },
+      {
+        "node": "label",
+        "property": "opacity",
+        "interpolation": "step",
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            400,
+            1
+          ],
+          [
+            900,
+            0
+          ]
+        ]
+      }
+    ],
+    "markers": [
+      {
+        "id": "arrival",
+        "ms": 600,
+        "kind": "presentationCue",
+        "cue": "show-caption"
+      }
+    ]
+  },
+  "scrubTimes": [
+    900,
+    100,
+    500,
+    0,
+    1000,
+    500,
+    400,
+    899,
+    900
+  ],
+  "snapshots": [
+    {
+      "ms": 900,
+      "pose": [
+        {
+          "id": "world",
+          "parent": null,
+          "z": 0,
+          "asset": "room",
+          "x": 0,
+          "y": 0,
+          "scale": 1.9,
+          "opacity": 1
+        },
+        {
+          "id": "actor",
+          "parent": "world",
+          "z": 1,
+          "asset": "silhouette",
+          "x": 140.6,
+          "y": 19,
+          "scale": 1.9,
+          "opacity": 1
+        },
+        {
+          "id": "label",
+          "parent": "actor",
+          "z": 2,
+          "asset": "textLabel",
+          "x": 163.39999999999998,
+          "y": -9.5,
+          "scale": 1.9,
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "ms": 100,
+      "pose": [
+        {
+          "id": "world",
+          "parent": null,
+          "z": 0,
+          "asset": "room",
+          "x": 0,
+          "y": 0,
+          "scale": 1.1,
+          "opacity": 1
+        },
+        {
+          "id": "actor",
+          "parent": "world",
+          "z": 1,
+          "asset": "silhouette",
+          "x": 28.6,
+          "y": 11,
+          "scale": 1.1,
+          "opacity": 1
+        },
+        {
+          "id": "label",
+          "parent": "actor",
+          "z": 2,
+          "asset": "textLabel",
+          "x": 41.800000000000004,
+          "y": -5.5,
+          "scale": 1.1,
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "ms": 500,
+      "pose": [
+        {
+          "id": "world",
+          "parent": null,
+          "z": 0,
+          "asset": "room",
+          "x": 0,
+          "y": 0,
+          "scale": 1.5,
+          "opacity": 1
+        },
+        {
+          "id": "actor",
+          "parent": "world",
+          "z": 1,
+          "asset": "silhouette",
+          "x": 75,
+          "y": 15,
+          "scale": 1.5,
+          "opacity": 1
+        },
+        {
+          "id": "label",
+          "parent": "actor",
+          "z": 2,
+          "asset": "textLabel",
+          "x": 93,
+          "y": -7.5,
+          "scale": 1.5,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "ms": 0,
+      "pose": [
+        {
+          "id": "world",
+          "parent": null,
+          "z": 0,
+          "asset": "room",
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "opacity": 1
+        },
+        {
+          "id": "actor",
+          "parent": "world",
+          "z": 1,
+          "asset": "silhouette",
+          "x": 20,
+          "y": 10,
+          "scale": 1,
+          "opacity": 1
+        },
+        {
+          "id": "label",
+          "parent": "actor",
+          "z": 2,
+          "asset": "textLabel",
+          "x": 32,
+          "y": -5,
+          "scale": 1,
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "ms": 1000,
+      "pose": [
+        {
+          "id": "world",
+          "parent": null,
+          "z": 0,
+          "asset": "room",
+          "x": 0,
+          "y": 0,
+          "scale": 2,
+          "opacity": 1
+        },
+        {
+          "id": "actor",
+          "parent": "world",
+          "z": 1,
+          "asset": "silhouette",
+          "x": 160,
+          "y": 20,
+          "scale": 2,
+          "opacity": 1
+        },
+        {
+          "id": "label",
+          "parent": "actor",
+          "z": 2,
+          "asset": "textLabel",
+          "x": 184,
+          "y": -10,
+          "scale": 2,
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "ms": 500,
+      "pose": [
+        {
+          "id": "world",
+          "parent": null,
+          "z": 0,
+          "asset": "room",
+          "x": 0,
+          "y": 0,
+          "scale": 1.5,
+          "opacity": 1
+        },
+        {
+          "id": "actor",
+          "parent": "world",
+          "z": 1,
+          "asset": "silhouette",
+          "x": 75,
+          "y": 15,
+          "scale": 1.5,
+          "opacity": 1
+        },
+        {
+          "id": "label",
+          "parent": "actor",
+          "z": 2,
+          "asset": "textLabel",
+          "x": 93,
+          "y": -7.5,
+          "scale": 1.5,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "ms": 400,
+      "pose": [
+        {
+          "id": "world",
+          "parent": null,
+          "z": 0,
+          "asset": "room",
+          "x": 0,
+          "y": 0,
+          "scale": 1.4,
+          "opacity": 1
+        },
+        {
+          "id": "actor",
+          "parent": "world",
+          "z": 1,
+          "asset": "silhouette",
+          "x": 61.599999999999994,
+          "y": 14,
+          "scale": 1.4,
+          "opacity": 1
+        },
+        {
+          "id": "label",
+          "parent": "actor",
+          "z": 2,
+          "asset": "textLabel",
+          "x": 78.39999999999999,
+          "y": -7,
+          "scale": 1.4,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "ms": 899,
+      "pose": [
+        {
+          "id": "world",
+          "parent": null,
+          "z": 0,
+          "asset": "room",
+          "x": 0,
+          "y": 0,
+          "scale": 1.899,
+          "opacity": 1
+        },
+        {
+          "id": "actor",
+          "parent": "world",
+          "z": 1,
+          "asset": "silhouette",
+          "x": 140.41206,
+          "y": 18.990000000000002,
+          "scale": 1.899,
+          "opacity": 1
+        },
+        {
+          "id": "label",
+          "parent": "actor",
+          "z": 2,
+          "asset": "textLabel",
+          "x": 163.20006,
+          "y": -9.494999999999997,
+          "scale": 1.899,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "ms": 900,
+      "pose": [
+        {
+          "id": "world",
+          "parent": null,
+          "z": 0,
+          "asset": "room",
+          "x": 0,
+          "y": 0,
+          "scale": 1.9,
+          "opacity": 1
+        },
+        {
+          "id": "actor",
+          "parent": "world",
+          "z": 1,
+          "asset": "silhouette",
+          "x": 140.6,
+          "y": 19,
+          "scale": 1.9,
+          "opacity": 1
+        },
+        {
+          "id": "label",
+          "parent": "actor",
+          "z": 2,
+          "asset": "textLabel",
+          "x": 163.39999999999998,
+          "y": -9.5,
+          "scale": 1.9,
+          "opacity": 0
+        }
+      ]
+    }
+  ],
+  "invalid": {
+    "duplicate-target": "duplicate-target",
+    "same-key-time": "key-time-value",
+    "missing-parent": "missing-parent",
+    "cycle": "cycle",
+    "bad-asset": "unknown-asset",
+    "singular-scale": "key-range",
+    "unknown-target": "unknown-target",
+    "unsafe-marker": "marker-invalid",
+    "duplicate-id": "duplicate-id",
+    "bad-alpha": "key-range"
+  },
+  "layerOrderIndependent": true,
+  "cueEvents": [
+    {
+      "mode": "preview",
+      "from": 0,
+      "to": 900,
+      "session": "s1",
+      "emitted": []
+    },
+    {
+      "mode": "play",
+      "from": 0,
+      "to": 900,
+      "session": "s1",
+      "emitted": [
+        "arrival"
+      ]
+    },
+    {
+      "mode": "play",
+      "from": 900,
+      "to": 100,
+      "session": "s1",
+      "emitted": []
+    },
+    {
+      "mode": "play",
+      "from": 100,
+      "to": 900,
+      "session": "s1",
+      "emitted": []
+    },
+    {
+      "mode": "play",
+      "from": 0,
+      "to": 900,
+      "session": "s2",
+      "emitted": [
+        "arrival"
+      ]
+    }
+  ]
+}

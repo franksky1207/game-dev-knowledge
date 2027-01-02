@@ -1,0 +1,339 @@
+{
+  "node": "v24.24.0",
+  "bufferBytes": 65536,
+  "rounds": 8,
+  "sessionsPerRound": 20,
+  "measureInFrame": false,
+  "outcomes": {
+    "clean": {
+      "values": [
+        {
+          "round": 0,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 0,
+          "rss": 41234432,
+          "heapTotal": 12382208,
+          "heapUsed": 7101824,
+          "external": 4108467,
+          "arrayBuffers": 146867
+        },
+        {
+          "round": 1,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 0,
+          "rss": 41295872,
+          "heapTotal": 12382208,
+          "heapUsed": 7121440,
+          "external": 4108507,
+          "arrayBuffers": 146867
+        },
+        {
+          "round": 2,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 0,
+          "rss": 41263104,
+          "heapTotal": 12382208,
+          "heapUsed": 7128952,
+          "external": 4108507,
+          "arrayBuffers": 146867
+        },
+        {
+          "round": 3,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 0,
+          "rss": 41328640,
+          "heapTotal": 12382208,
+          "heapUsed": 7129160,
+          "external": 4108507,
+          "arrayBuffers": 146867
+        },
+        {
+          "round": 4,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 0,
+          "rss": 41263104,
+          "heapTotal": 12382208,
+          "heapUsed": 7139392,
+          "external": 4108507,
+          "arrayBuffers": 146867
+        },
+        {
+          "round": 5,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 0,
+          "rss": 41394176,
+          "heapTotal": 12382208,
+          "heapUsed": 7139648,
+          "external": 4108507,
+          "arrayBuffers": 146867
+        },
+        {
+          "round": 6,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 0,
+          "rss": 41426944,
+          "heapTotal": 12382208,
+          "heapUsed": 7139856,
+          "external": 4108507,
+          "arrayBuffers": 146867
+        },
+        {
+          "round": 7,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 0,
+          "rss": 41500672,
+          "heapTotal": 12382208,
+          "heapUsed": 7140168,
+          "external": 4108507,
+          "arrayBuffers": 146867
+        },
+        {
+          "round": 8,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 0,
+          "rss": 41435136,
+          "heapTotal": 12382208,
+          "heapUsed": 7140600,
+          "external": 4108507,
+          "arrayBuffers": 146867
+        }
+      ],
+      "endMinusStart": {
+        "rss": 200704,
+        "heapTotal": 0,
+        "heapUsed": 38776,
+        "external": 40,
+        "arrayBuffers": 0
+      }
+    },
+    "bounded-cache": {
+      "values": [
+        {
+          "round": 0,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 0,
+          "rss": 41234432,
+          "heapTotal": 12382208,
+          "heapUsed": 7106504,
+          "external": 4108467,
+          "arrayBuffers": 146867
+        },
+        {
+          "round": 1,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 4,
+          "rss": 42283008,
+          "heapTotal": 12382208,
+          "heapUsed": 7127136,
+          "external": 4370651,
+          "arrayBuffers": 409011
+        },
+        {
+          "round": 2,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 4,
+          "rss": 42545152,
+          "heapTotal": 12382208,
+          "heapUsed": 7134648,
+          "external": 4370651,
+          "arrayBuffers": 409011
+        },
+        {
+          "round": 3,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 4,
+          "rss": 42676224,
+          "heapTotal": 12382208,
+          "heapUsed": 7134856,
+          "external": 4370651,
+          "arrayBuffers": 409011
+        },
+        {
+          "round": 4,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 4,
+          "rss": 42676224,
+          "heapTotal": 12382208,
+          "heapUsed": 7145088,
+          "external": 4370651,
+          "arrayBuffers": 409011
+        },
+        {
+          "round": 5,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 4,
+          "rss": 42676224,
+          "heapTotal": 12382208,
+          "heapUsed": 7145344,
+          "external": 4370651,
+          "arrayBuffers": 409011
+        },
+        {
+          "round": 6,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 4,
+          "rss": 42676224,
+          "heapTotal": 12382208,
+          "heapUsed": 7145552,
+          "external": 4370651,
+          "arrayBuffers": 409011
+        },
+        {
+          "round": 7,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 4,
+          "rss": 42676224,
+          "heapTotal": 12382208,
+          "heapUsed": 7145864,
+          "external": 4370651,
+          "arrayBuffers": 409011
+        },
+        {
+          "round": 8,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 4,
+          "rss": 42676224,
+          "heapTotal": 12382208,
+          "heapUsed": 7146296,
+          "external": 4370651,
+          "arrayBuffers": 409011
+        }
+      ],
+      "endMinusStart": {
+        "rss": 1441792,
+        "heapTotal": 0,
+        "heapUsed": 39792,
+        "external": 262184,
+        "arrayBuffers": 262144
+      }
+    },
+    "leak": {
+      "values": [
+        {
+          "round": 0,
+          "listenerCount": 0,
+          "staleCallbacks": 0,
+          "cacheEntries": 0,
+          "rss": 41234432,
+          "heapTotal": 12382208,
+          "heapUsed": 7106496,
+          "external": 4108467,
+          "arrayBuffers": 146867
+        },
+        {
+          "round": 1,
+          "listenerCount": 20,
+          "staleCallbacks": 20,
+          "cacheEntries": 0,
+          "rss": 42283008,
+          "heapTotal": 12382208,
+          "heapUsed": 7132048,
+          "external": 5419227,
+          "arrayBuffers": 1457587
+        },
+        {
+          "round": 2,
+          "listenerCount": 40,
+          "staleCallbacks": 40,
+          "cacheEntries": 0,
+          "rss": 43593728,
+          "heapTotal": 12382208,
+          "heapUsed": 7139848,
+          "external": 6729947,
+          "arrayBuffers": 2768307
+        },
+        {
+          "round": 3,
+          "listenerCount": 60,
+          "staleCallbacks": 60,
+          "cacheEntries": 0,
+          "rss": 44904448,
+          "heapTotal": 12382208,
+          "heapUsed": 7154080,
+          "external": 8040667,
+          "arrayBuffers": 4079027
+        },
+        {
+          "round": 4,
+          "listenerCount": 80,
+          "staleCallbacks": 80,
+          "cacheEntries": 0,
+          "rss": 46346240,
+          "heapTotal": 12382208,
+          "heapUsed": 7170232,
+          "external": 9351387,
+          "arrayBuffers": 5389747
+        },
+        {
+          "round": 5,
+          "listenerCount": 100,
+          "staleCallbacks": 100,
+          "cacheEntries": 0,
+          "rss": 47656960,
+          "heapTotal": 12382208,
+          "heapUsed": 7176896,
+          "external": 10662107,
+          "arrayBuffers": 6700467
+        },
+        {
+          "round": 6,
+          "listenerCount": 120,
+          "staleCallbacks": 120,
+          "cacheEntries": 0,
+          "rss": 48967680,
+          "heapTotal": 12382208,
+          "heapUsed": 7183024,
+          "external": 11972827,
+          "arrayBuffers": 8011187
+        },
+        {
+          "round": 7,
+          "listenerCount": 140,
+          "staleCallbacks": 140,
+          "cacheEntries": 0,
+          "rss": 50278400,
+          "heapTotal": 12382208,
+          "heapUsed": 7189256,
+          "external": 13283547,
+          "arrayBuffers": 9321907
+        },
+        {
+          "round": 8,
+          "listenerCount": 160,
+          "staleCallbacks": 160,
+          "cacheEntries": 0,
+          "rss": 51851264,
+          "heapTotal": 12644352,
+          "heapUsed": 7197760,
+          "external": 14594267,
+          "arrayBuffers": 10632627
+        }
+      ],
+      "endMinusStart": {
+        "rss": 10616832,
+        "heapTotal": 262144,
+        "heapUsed": 91264,
+        "external": 10485800,
+        "arrayBuffers": 10485760
+      }
+    }
+  }
+}

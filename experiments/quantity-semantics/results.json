@@ -1,0 +1,28 @@
+{
+  "known_checks": {
+    "celsius_freeze_to_f": "32",
+    "celsius_boiling_to_f": "212",
+    "negative_intersection": "-40",
+    "delta_f_to_k": "10",
+    "cm_to_m": "5/2",
+    "probability_percent_to_ratio": "3/4",
+    "point_subtraction": "10",
+    "point_plus_delta": "86"
+  },
+  "faults": {
+    "energy_to_torque": "quantity kind mismatch",
+    "probability_to_progress": "quantity kind mismatch",
+    "point_to_difference": "point/difference mismatch",
+    "length_to_temperature": "dimension mismatch",
+    "point_plus_point": "expected point and interval",
+    "float_not_exact": "only exact decimal text/integer/Fraction here"
+  },
+  "independent_formula_checks": 2883,
+  "roundtrip_checks": 1922,
+  "threshold_counterexample": {
+    "raw": "24.999",
+    "display": "25.0",
+    "threshold": 25,
+    "raw_passes": false
+  }
+}

@@ -1,0 +1,650 @@
+{
+  "translate_then_scale": {
+    "transform": "matrix(1.5, 0, 0, 1.5, 50, 0)",
+    "m": [
+      1.5,
+      0,
+      0,
+      1.5,
+      50,
+      0
+    ],
+    "rect": [
+      150,
+      100,
+      120,
+      72
+    ],
+    "animations": 2
+  },
+  "translate_then_scale_scrub": [
+    {
+      "t": 900,
+      "transform": "matrix(1.9, 0, 0, 1.9, 90, 0)",
+      "m": [
+        1.9,
+        0,
+        0,
+        1.9,
+        90,
+        0
+      ],
+      "rect": [
+        190,
+        100,
+        152,
+        91.19999694824219
+      ],
+      "animations": 2
+    },
+    {
+      "t": 100,
+      "transform": "matrix(1.1, 0, 0, 1.1, 10, 0)",
+      "m": [
+        1.1,
+        0,
+        0,
+        1.1,
+        10,
+        0
+      ],
+      "rect": [
+        110,
+        100,
+        88,
+        52.80000305175781
+      ],
+      "animations": 2
+    },
+    {
+      "t": 500,
+      "transform": "matrix(1.5, 0, 0, 1.5, 50, 0)",
+      "m": [
+        1.5,
+        0,
+        0,
+        1.5,
+        50,
+        0
+      ],
+      "rect": [
+        150,
+        100,
+        120,
+        72
+      ],
+      "animations": 2
+    },
+    {
+      "t": 0,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "m": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "rect": [
+        100,
+        100,
+        80,
+        48
+      ],
+      "animations": 2
+    },
+    {
+      "t": 1000,
+      "transform": "matrix(2, 0, 0, 2, 100, 0)",
+      "m": [
+        2,
+        0,
+        0,
+        2,
+        100,
+        0
+      ],
+      "rect": [
+        200,
+        100,
+        160,
+        96
+      ],
+      "animations": 2
+    },
+    {
+      "t": 500,
+      "transform": "matrix(1.5, 0, 0, 1.5, 50, 0)",
+      "m": [
+        1.5,
+        0,
+        0,
+        1.5,
+        50,
+        0
+      ],
+      "rect": [
+        150,
+        100,
+        120,
+        72
+      ],
+      "animations": 2
+    }
+  ],
+  "scale_then_translate": {
+    "transform": "matrix(1.5, 0, 0, 1.5, 75, 0)",
+    "m": [
+      1.5,
+      0,
+      0,
+      1.5,
+      75,
+      0
+    ],
+    "rect": [
+      175,
+      100,
+      120,
+      72
+    ],
+    "animations": 2
+  },
+  "scale_then_translate_scrub": [
+    {
+      "t": 900,
+      "transform": "matrix(1.9, 0, 0, 1.9, 171, 0)",
+      "m": [
+        1.9,
+        0,
+        0,
+        1.9,
+        171,
+        0
+      ],
+      "rect": [
+        271,
+        100,
+        152,
+        91.19999694824219
+      ],
+      "animations": 2
+    },
+    {
+      "t": 100,
+      "transform": "matrix(1.1, 0, 0, 1.1, 11, 0)",
+      "m": [
+        1.1,
+        0,
+        0,
+        1.1,
+        11,
+        0
+      ],
+      "rect": [
+        111,
+        100,
+        88,
+        52.80000305175781
+      ],
+      "animations": 2
+    },
+    {
+      "t": 500,
+      "transform": "matrix(1.5, 0, 0, 1.5, 75, 0)",
+      "m": [
+        1.5,
+        0,
+        0,
+        1.5,
+        75,
+        0
+      ],
+      "rect": [
+        175,
+        100,
+        120,
+        72
+      ],
+      "animations": 2
+    },
+    {
+      "t": 0,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "m": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "rect": [
+        100,
+        100,
+        80,
+        48
+      ],
+      "animations": 2
+    },
+    {
+      "t": 1000,
+      "transform": "matrix(2, 0, 0, 2, 200, 0)",
+      "m": [
+        2,
+        0,
+        0,
+        2,
+        200,
+        0
+      ],
+      "rect": [
+        300,
+        100,
+        160,
+        96
+      ],
+      "animations": 2
+    },
+    {
+      "t": 500,
+      "transform": "matrix(1.5, 0, 0, 1.5, 75, 0)",
+      "m": [
+        1.5,
+        0,
+        0,
+        1.5,
+        75,
+        0
+      ],
+      "rect": [
+        175,
+        100,
+        120,
+        72
+      ],
+      "animations": 2
+    }
+  ],
+  "base_replace": {
+    "transform": "matrix(1, 0, 0, 1, 50, 0)",
+    "m": [
+      1,
+      0,
+      0,
+      1,
+      50,
+      0
+    ],
+    "rect": [
+      150,
+      100,
+      80,
+      48
+    ],
+    "animations": 1
+  },
+  "base_add": {
+    "transform": "matrix(1, 0, 0, 1, 60, 0)",
+    "m": [
+      1,
+      0,
+      0,
+      1,
+      60,
+      0
+    ],
+    "rect": [
+      160,
+      100,
+      80,
+      48
+    ],
+    "animations": 1
+  },
+  "base_accumulate": {
+    "transform": "matrix(1, 0, 0, 1, 60, 0)",
+    "m": [
+      1,
+      0,
+      0,
+      1,
+      60,
+      0
+    ],
+    "rect": [
+      160,
+      100,
+      80,
+      48
+    ],
+    "animations": 1
+  },
+  "cancel_both": {
+    "before": {
+      "transform": "matrix(2, 0, 0, 2, 110, 0)",
+      "m": [
+        2,
+        0,
+        0,
+        2,
+        110,
+        0
+      ],
+      "rect": [
+        210,
+        100,
+        160,
+        96
+      ],
+      "animations": 2
+    },
+    "afterCommit": null,
+    "afterFirstCancel": null,
+    "after": {
+      "transform": "matrix(1, 0, 0, 1, 10, 0)",
+      "m": [
+        1,
+        0,
+        0,
+        1,
+        10,
+        0
+      ],
+      "rect": [
+        110,
+        100,
+        80,
+        48
+      ],
+      "animations": 0
+    },
+    "inline": "translateX(10px)"
+  },
+  "commit_one_then_cancel": {
+    "before": {
+      "transform": "matrix(2, 0, 0, 2, 110, 0)",
+      "m": [
+        2,
+        0,
+        0,
+        2,
+        110,
+        0
+      ],
+      "rect": [
+        210,
+        100,
+        160,
+        96
+      ],
+      "animations": 2
+    },
+    "afterCommit": {
+      "transform": "matrix(2, 0, 0, 2, 210, 0)",
+      "m": [
+        2,
+        0,
+        0,
+        2,
+        210,
+        0
+      ],
+      "rect": [
+        310,
+        100,
+        160,
+        96
+      ],
+      "animations": 2
+    },
+    "afterFirstCancel": {
+      "transform": "matrix(2, 0, 0, 2, 110, 0)",
+      "m": [
+        2,
+        0,
+        0,
+        2,
+        110,
+        0
+      ],
+      "rect": [
+        210,
+        100,
+        160,
+        96
+      ],
+      "animations": 1
+    },
+    "after": {
+      "transform": "matrix(1, 0, 0, 1, 110, 0)",
+      "m": [
+        1,
+        0,
+        0,
+        1,
+        110,
+        0
+      ],
+      "rect": [
+        210,
+        100,
+        80,
+        48
+      ],
+      "animations": 0
+    },
+    "inline": "translateX(10px) translateX(100px)"
+  },
+  "commit_stacked_then_cancel": {
+    "before": {
+      "transform": "matrix(2, 0, 0, 2, 110, 0)",
+      "m": [
+        2,
+        0,
+        0,
+        2,
+        110,
+        0
+      ],
+      "rect": [
+        210,
+        100,
+        160,
+        96
+      ],
+      "animations": 2
+    },
+    "afterCommit": {
+      "transform": "matrix(4, 0, 0, 4, 310, 0)",
+      "m": [
+        4,
+        0,
+        0,
+        4,
+        310,
+        0
+      ],
+      "rect": [
+        410,
+        100,
+        320,
+        192
+      ],
+      "animations": 2
+    },
+    "afterFirstCancel": {
+      "transform": "matrix(2, 0, 0, 2, 310, 0)",
+      "m": [
+        2,
+        0,
+        0,
+        2,
+        310,
+        0
+      ],
+      "rect": [
+        410,
+        100,
+        160,
+        96
+      ],
+      "animations": 1
+    },
+    "after": {
+      "transform": "matrix(2, 0, 0, 2, 110, 0)",
+      "m": [
+        2,
+        0,
+        0,
+        2,
+        110,
+        0
+      ],
+      "rect": [
+        210,
+        100,
+        160,
+        96
+      ],
+      "animations": 0
+    },
+    "inline": "translateX(10px) translateX(100px) scale(2)"
+  },
+  "ownershipIsolation": {
+    "beforeOwned": {
+      "transform": "matrix(1.5, 0, 0, 1.5, 0, 0)",
+      "m": [
+        1.5,
+        0,
+        0,
+        1.5,
+        0,
+        0
+      ],
+      "rect": [
+        150,
+        100,
+        120,
+        72
+      ],
+      "animations": 1
+    },
+    "afterOwned": {
+      "transform": "matrix(1.5, 0, 0, 1.5, 0, 0)",
+      "m": [
+        1.5,
+        0,
+        0,
+        1.5,
+        0,
+        0
+      ],
+      "rect": [
+        150,
+        100,
+        120,
+        72
+      ],
+      "animations": 0
+    },
+    "outsideBefore": {
+      "transform": "matrix(1, 0, 0, 1, 50, 0)",
+      "m": [
+        1,
+        0,
+        0,
+        1,
+        50,
+        0
+      ],
+      "rect": [
+        150,
+        100,
+        80,
+        48
+      ],
+      "animations": 1
+    },
+    "outsideAfter": {
+      "transform": "matrix(1, 0, 0, 1, 50, 0)",
+      "m": [
+        1,
+        0,
+        0,
+        1,
+        50,
+        0
+      ],
+      "rect": [
+        150,
+        100,
+        80,
+        48
+      ],
+      "animations": 1
+    },
+    "afterExternalAdvance": {
+      "transform": "matrix(1.5, 0, 0, 1.5, 0, 0)",
+      "m": [
+        1.5,
+        0,
+        0,
+        1.5,
+        0,
+        0
+      ],
+      "rect": [
+        180,
+        100,
+        120,
+        72
+      ],
+      "animations": 0
+    }
+  },
+  "opacity": {
+    "order": [
+      "red_only",
+      "overlap",
+      "blue_only"
+    ],
+    "pixels": [
+      [
+        [
+          255,
+          126,
+          126
+        ],
+        [
+          126,
+          126,
+          255
+        ],
+        [
+          126,
+          126,
+          255
+        ]
+      ],
+      [
+        [
+          255,
+          127,
+          127
+        ],
+        [
+          127,
+          63,
+          191
+        ],
+        [
+          127,
+          127,
+          255
+        ]
+      ]
+    ]
+  }
+}

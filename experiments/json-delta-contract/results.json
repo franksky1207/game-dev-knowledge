@@ -1,0 +1,43 @@
+{
+  "scope": "Original bounded model for predefined test/replace fixture paths and Merge Patch behavior; not full RFC parser, validator, concurrency system or database",
+  "rows": [
+    {
+      "case": "array-reorder-identical-value",
+      "unsafeTarget": "b",
+      "valueTestPassed": true,
+      "identityGuard": "invalid-test"
+    },
+    {
+      "case": "later-test-failure",
+      "inPlacePartialMutation": 60,
+      "staged": "invalid-test",
+      "authorityValue": 50
+    },
+    {
+      "case": "schema-business-and-stale-commit",
+      "business": "rejected",
+      "stale": "blocked",
+      "preserved": [
+        {
+          "id": "a",
+          "score": 50
+        },
+        {
+          "id": "b",
+          "score": 70
+        }
+      ]
+    },
+    {
+      "case": "merge-patch-null-and-array",
+      "explicitNullLost": true,
+      "rowCount": 1,
+      "originalRows": 2
+    },
+    {
+      "case": "escaped-fields-correct-order",
+      "literalDecoded": "~1",
+      "value": 2
+    }
+  ]
+}

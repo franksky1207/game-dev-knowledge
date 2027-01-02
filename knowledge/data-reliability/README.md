@@ -11,6 +11,8 @@
 
 - [瀏覽器外部備份與全失恢復](web-origin-recovery.md)
 
+- [有序投影、重播與水位](ordered-projection-replay.md)
+
 ## 關聯知識
 
 - [權威事件](../game-systems/authoritative-events.md)

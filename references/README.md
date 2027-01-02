@@ -16,7 +16,7 @@
 | React Aria、Radix | 固定原碼、語意、焦點與彈層生命週期 | [複合互動](../knowledge/ui-ux/interaction-continuity.md) |
 | Primer Primitives、Style Dictionary | 固定原碼、語意token與跨主題輸出 | [設計代幣](../knowledge/ui-ux/design-token-architecture.md) |
 | PixiJS、Godot、three.js | 固定版本原碼、保留式渲染、物理插值、紋理轉碼 | [渲染](../knowledge/rendering-vfx/retained-rendering.md)、[時鐘](../knowledge/animation-game-feel/simulation-presentation-time.md)、[紋理](../knowledge/performance-resources/texture-representation-budgets.md) |
-| Howler.js | v2.2.4 固定原碼、音訊解鎖及淡化／pool生命週期 | [音訊](../knowledge/audio-design/audio-lifecycle.md) |
+| Howler.js | v2.2.4 固定原碼、音訊解鎖及淡化／pool生命週期 | [音訊](../knowledge/audio-design/audio-lifecycle.md)、[分層動畫](../knowledge/narrative-interaction/stage-data.md) |
 | Antimatter Dimensions | MIT固定原碼、分層成長、批量、離線模擬折衷 | [經濟](../knowledge/game-systems/economy-progression.md)、[事件切點](../knowledge/game-systems/deterministic-time.md) |
 | STACK、Khan Perseus、ts-fsrs | 固定原碼、題目資料和評分、反解間隔模型 | [互動評量](../knowledge/education-learning/assessment-authority.md)、[複習](../knowledge/education-learning/retrieval-practice.md) |
 | D3、Vega、Vega-Lite | 固定原碼、刻度／標籤配置 | [資料視覺化](../knowledge/data-visualization/adaptive-labels.md) |
@@ -36,18 +36,19 @@
 | TestDesign、H5P、xAPI | 全域組裝、作者資料及學習事件契約 | [題組](../knowledge/education-learning/constrained-assembly.md)、[學習事件](../knowledge/education-learning/interactive-content-events.md) |
 | Pandoc、pandoc-types、Typst、CSS Paged Media | AST、OfficeXML、增量出版；實際用本機既有Pandoc測試 | [文件出版](../knowledge/document-publishing/structured-document-conversion.md)、[列印布局](../knowledge/document-publishing/assessment-print-layout.md) |
 
-| [SQLite FTS5](https://www.sqlite.org/fts5.html)、[CGAL](https://doc.cgal.org/)、[Shewchuk](https://www.cs.cmu.edu/~quake/robust.html)、[Penrose](https://penrose.cs.cmu.edu/) | 2027-01-03：實體索引漂移、精確幾何判定與約束構圖；細節及版本授權見正文 | [索引](../knowledge/information-retrieval/lexical-retrieval.md)、[幾何](../knowledge/mathematical-methods/robust-geometric-construction.md) |
-| W3C Pointer Events／WCAG、Khronos WebGL、Godot | 2027-01-03：拖曳意圖、alpha 與圖集取樣；實際瀏覽器隔離實驗 | [互動](../knowledge/ui-ux/interaction-continuity.md)、[渲染](../knowledge/rendering-vfx/alpha-atlas-sampling.md) |
 
-| WCAG、WAI-ARIA、CSS Transitions、WAAPI、RFC9110/9111/9530、WebCrypto | 2027-01-03：狀態與低動態；封包、Range、內容完整性 | [通知](../knowledge/ui-ux/status-feedback.md)、[動態](../knowledge/animation-game-feel/interruptible-motion.md)、[封包](../knowledge/performance-resources/resource-pack-transport.md) |
-| OpenStax、SageMath、Wolfram、Matplotlib、PIT、Valve、msdfgen、RRF原論文 | 2027-01-03：幾何作者驗證、作圖、測試oracle、距離場與候選融合；版本及證據見正文 | [數學圖文](../knowledge/education-learning/math-visual-interaction.md)、[oracle](../knowledge/ai-engineering/oracle-quality.md)、[距離場](../knowledge/rendering-vfx/distance-field-shapes.md)、[檢索](../knowledge/information-retrieval/lexical-retrieval.md) |
+## 跨域證據入口
 
-| TUF、SRI、Bazel、Jest、Google研究 | 2027-01-03：清冊信任與回退、測試選擇和相依；原始版本及限制見正文 | [信任邊界](../knowledge/security-privacy/release-trust-boundary.md)、[選測](../knowledge/ai-engineering/changed-impact-testing.md) |
+| 研究問題與來源家族 | 詳細固定來源、授權與實證 |
+|---|---|
+| 互動與可及性：W3C Pointer Events、WCAG/WAI-ARIA、CSS、WAAPI、WHATWG HTML、UI Events、Microsoft XAG、React Aria/Spectrum | [互動](../knowledge/ui-ux/interaction-continuity.md)、[Canvas](../knowledge/ui-ux/canvas-semantic-projection.md)、[狀態](../knowledge/ui-ux/status-feedback.md)、[低動態](../knowledge/animation-game-feel/interruptible-motion.md)、[代幣及強制色](../knowledge/ui-ux/design-token-architecture.md) |
+| 多語文字、身分及引用：Unicode UAX15/29、UTS39、ECMA-402、Fluent、Hypothesis、W3C Annotation | [文字](../knowledge/ui-ux/cjk-typography.md)、[身分](../knowledge/security-privacy/text-identity-normalization.md)、[引用定位](../knowledge/ai-engineering/artifact-provenance.md) |
+| 渲染／聲音：Khronos、Godot、Unity、PixiJS、Valve、msdfgen、WHATWG、WebAudio、FFmpeg、Lottie-web | [透明圖集](../knowledge/rendering-vfx/alpha-atlas-sampling.md)、[距離場](../knowledge/rendering-vfx/distance-field-shapes.md)、[像素](../knowledge/rendering-vfx/pixel-phase-stability.md)、[色彩合成](../knowledge/rendering-vfx/color-space-compositing.md)、[音訊](../knowledge/audio-design/audio-lifecycle.md)、[分層動畫](../knowledge/narrative-interaction/stage-data.md) |
+| 數學與教育：CGAL、Shewchuk、Penrose、robust-predicates、OpenStax、SageMath、Wolfram、Matplotlib、STACK、SymPy、NetworkX、Pint、BIPM | [幾何](../knowledge/mathematical-methods/robust-geometric-construction.md)、[數學圖文](../knowledge/education-learning/math-visual-interaction.md)、[逐步推理](../knowledge/mathematical-methods/symbolic-equivalence.md)、[標籤](../knowledge/data-visualization/adaptive-labels.md)、[量和單位](../knowledge/mathematical-methods/quantity-semantics.md) |
+| 可靠資料及傳輸：RFC9110/9111/9530、WebCrypto、TUF、SRI、IndexedDB、SQLite | [封包](../knowledge/performance-resources/resource-pack-transport.md)、[信任](../knowledge/security-privacy/release-trust-boundary.md)、[命令及WAL](../knowledge/data-reliability/atomic-command-persistence.md)、[備份](../knowledge/data-reliability/web-origin-recovery.md) |
+| 編輯、復原、出版：ProseMirror、Yjs、OpenRefine、VS Code Merge、PreTeXt、Pandoc、JSON Patch | [可逆命令](../knowledge/ui-ux/action-discovery-and-reversibility.md)、[文件出版](../knowledge/document-publishing/structured-document-conversion.md)、[互動編輯](../knowledge/document-publishing/interactive-document-state.md) |
+| 檢索與驗收：SQLite FTS5、RRF、PIT、Bazel、Jest、Google研究、Playwright、Pact JS、pyperf | [查詢](../knowledge/information-retrieval/lexical-retrieval.md)、[oracle](../knowledge/ai-engineering/oracle-quality.md)、[選測](../knowledge/ai-engineering/changed-impact-testing.md)、[契約](../knowledge/ai-engineering/consumer-contract-versions.md)、[效能](../knowledge/performance-resources/paired-performance-regression.md) |
 
-| WHATWG HTML、UI Events、Microsoft XAG、Unicode UAX15/UTS39 | 2027-01-03：Canvas語意、輸入所有權、識別及正規化 | [Canvas](../knowledge/ui-ux/canvas-semantic-projection.md)、[輸入](../knowledge/ui-ux/interaction-continuity.md)、[文字身分](../knowledge/security-privacy/text-identity-normalization.md) |
-| SQLite、IndexedDB、Playwright、STACK、SymPy、Godot、Unity、Khronos | 2027-01-03：程序中斷、外部備份、逐步解方程、像素相位及色彩合成，詳正式主題 | [命令](../knowledge/data-reliability/atomic-command-persistence.md)、[外部恢復](../knowledge/data-reliability/web-origin-recovery.md)、[逐步推理](../knowledge/mathematical-methods/symbolic-equivalence.md)、[像素](../knowledge/rendering-vfx/pixel-phase-stability.md)、[合成](../knowledge/rendering-vfx/color-space-compositing.md) |
-
-| Fluent、Unicode UAX29、ECMA-402、Hypothesis、VS Code Merge、PreTeXt、pyperf、Web Audio、FFmpeg | 2027-01-03：字素、跨語格式、相對錨點、三方修訂、角色版本、效能與聲音回饋；來源版本及授權見正文 | [互動文字](../knowledge/ui-ux/cjk-typography.md)、[修訂](../knowledge/ui-ux/action-discovery-and-reversibility.md)、[引用](../knowledge/ai-engineering/artifact-provenance.md)、[出版](../knowledge/document-publishing/structured-document-conversion.md)、[效能](../knowledge/performance-resources/paired-performance-regression.md)、[音訊](../knowledge/audio-design/audio-lifecycle.md) |
 
 ## 成熟產品、開發者與官方工程方法
 

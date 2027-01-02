@@ -1,0 +1,26 @@
+{
+  "sympy": "1.14.0",
+  "dimensions": {
+    "energy": {
+      "length": "2",
+      "mass": "1",
+      "time": "-2"
+    },
+    "torque": {
+      "length": "2",
+      "mass": "1",
+      "time": "-2"
+    },
+    "momentum": {
+      "length": "1",
+      "mass": "1",
+      "time": "-1"
+    },
+    "radian": {}
+  },
+  "conversion_energy_torque_kind_not_checked": "joule",
+  "250_cm": "5*meter/2",
+  "unknown_symbol_addition_not_rejected": "meter + x",
+  "explicit_incompatible_addition_rejected": "incompatible addends",
+  "wrong_dimensionless_coefficient_not_detected": true
+}

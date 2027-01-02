@@ -1,0 +1,66 @@
+{
+  "scope": "actual local HTTP server requests using original in-memory fixture, no durable DB or production authentication; atomicity synchronous event-loop fixture only",
+  "failedPatch": {
+    "status": 422,
+    "unchanged": true
+  },
+  "concurrentStatus": [
+    200,
+    412
+  ],
+  "retryStatus": 200,
+  "final": {
+    "revision": 5,
+    "rows": [
+      {
+        "id": "a",
+        "score": 61
+      },
+      {
+        "id": "b",
+        "score": 71
+      }
+    ],
+    "note": null,
+    "range": {
+      "min": 1,
+      "max": 10
+    },
+    "class/~ID": {
+      "~1": "literal-token",
+      "score": 1
+    }
+  },
+  "receipts": [
+    {
+      "revision": 4,
+      "patch": [
+        {
+          "op": "test",
+          "path": "/rows/0/id",
+          "value": "a"
+        },
+        {
+          "op": "replace",
+          "path": "/rows/0/score",
+          "value": 61
+        }
+      ]
+    },
+    {
+      "revision": 5,
+      "patch": [
+        {
+          "op": "test",
+          "path": "/rows/1/id",
+          "value": "b"
+        },
+        {
+          "op": "replace",
+          "path": "/rows/1/score",
+          "value": 71
+        }
+      ]
+    }
+  ]
+}

@@ -71,3 +71,13 @@ SQLite [原子提交與 crash test](https://sqlite.org/atomiccommit.html)、[測
 - [WHATWG Storage Standard](https://storage.spec.whatwg.org/)；storage bucket、持久模式及儲存權限。
 - SQLite 官方：[Atomic Commit](https://www.sqlite.org/atomiccommit.html)、[WAL](https://www.sqlite.org/wal.html)、[Online Backup API](https://www.sqlite.org/backup.html)；資料庫原理與官方 API 契約；第一輪只查官方資料；2027-01-03 補上述 SQLite 真子程序終止與活 WAL 備份反例。
 - 本文其餘命令／收據、UX 及驗收框架是跨源自行整合，非某個函式庫的原樣實作。未安裝外部依賴、未修改任何正式應用。標準和文件不以公開可讀判定再發布授權，只保留來源連結和本庫摘要。
+
+### 部分修訂與結構路徑：JSON Patch 是差量表示，不是權威交易
+
+[RFC6901 JSON Pointer](https://www.rfc-editor.org/rfc/rfc6901.html)的陣列位置依目前零起點索引，不是穩定業務ID；跳脫解析必須先~1再~0，並不對欄位名自動Unicode正規化。[RFC6902 JSON Patch](https://www.rfc-editor.org/rfc/rfc6902.html) 依序套用operation，test可檢查當時值；[RFC5789 HTTP PATCH §2](https://www.rfc-editor.org/rfc/rfc5789.html)要求伺服器完整修改原子成功，失敗不能留下部分結果。**媒體型別表示的操作順序與伺服器交易保障不同層**。本機函式若依序直接修改權威物件，後面的test錯誤不表示自然roll back。固定 [fast-json-patch 3.2.2 2eaa998](https://github.com/Starcounter-Jack/JSON-Patch/tree/2eaa9987c586e8fbfa8ff0f6a056a79c1dd58732)、[MIT](https://github.com/Starcounter-Jack/JSON-Patch/blob/2eaa9987c586e8fbfa8ff0f6a056a79c1dd58732/LICENSE.txt) 的 [src/core.ts L349–362](https://github.com/Starcounter-Jack/JSON-Patch/blob/2eaa9987c586e8fbfa8ff0f6a056a79c1dd58732/src/core.ts#L349-L362) 預設mutateDocument=true、false時先clone再逐項applyOperation；[L260–315](https://github.com/Starcounter-Jack/JSON-Patch/blob/2eaa9987c586e8fbfa8ff0f6a056a79c1dd58732/src/core.ts#L260-L315)有限制prototype/inherited path、可選驗證和失敗test拋錯；[src/duplex.ts L143–201](https://github.com/Starcounter-Jack/JSON-Patch/blob/2eaa9987c586e8fbfa8ff0f6a056a79c1dd58732/src/duplex.ts#L143-L201)生成invertible差量，在部分replace/remove前附舊值test。2027-01-03唯讀核對；未安裝或執行外部程式，正式採用應採安全驗證與最小允許欄位，不自行放寬prototype防護。
+
+舊值test可能不足以核對真正編輯對象：兩人同分50時陣列重排，test /rows/0/score=50仍可通過但「原本A」變「目前B」。傳輸差量應攜帶穩定ID、必要欄位預期版本或明確representation validator；在正式權威依最新狀態解決ID及實際資料路徑、核對權限、相關欄位和依賴，再提交。REST可用 If-Match 強validator防止基於舊representation的覆蓋；但整份文件validator容易對獨立編輯保守拒絕。若支援較細欄位協調，仍需明確scope／版本契約與交易，不假定相同score、相同序列或資料自然合併皆合法。
+
+[RFC7396 Merge Patch](https://www.rfc-editor.org/rfc/rfc7396.html)在物件欄位上用null表示移除，陣列作整體替換；不適合需要區分缺欄與明確null、或獨立協作陣列成員的所有情境。若主體是穩定物件ID的少數欄位、不使用明確null，Merge Patch較精簡；普通API也可用明確命令與狀態轉換，不必追求通用任意patch。輸入本身可含未知path、過量操作、無權修改欄位及語義不合法值，仍須[安全匯入](../security-privacy/bounded-import-and-data-minimization.md)、業務不變條件及權威事務。
+
+[原創結構差量及真localhost HTTP試驗](../../experiments/json-delta-contract/README.md)：重排後值test通過錯改B而ID test拒絕；後段test失敗的in-place操作已改前欄，副本stage拒絕保留權威；格式正確patch令min>max仍拒絕、過期preview不提交；Merge Patch明確null被刪且替換陣列丟另一列。真HTTP壞patch 422後GET內容相同，同revision兩請求一200一412，更新GET後核對未改目標才重新送，最終合法兩修改各保留。只對受控fixture及同步event-loop成立，沒有真資料庫、安全驗證、真多程序、業務規格或正式第三方patch引擎，不能把一次PATCH直接推論外部資料持久性或所有重試的安全。

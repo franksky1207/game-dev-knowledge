@@ -1,0 +1,138 @@
+[
+  {
+    "mode": "rich",
+    "event": {
+      "trusted": false,
+      "defaultPrevented": true,
+      "types": [
+        "text/html",
+        "text/plain"
+      ]
+    },
+    "result": {
+      "records": [
+        {
+          "type": "heading",
+          "segments": [
+            {
+              "text": "問題分析",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "保留",
+              "bold": false
+            },
+            {
+              "text": "關鍵",
+              "bold": true
+            },
+            {
+              "text": "內容",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "type": "bullet",
+          "segments": [
+            {
+              "text": "第一項",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "type": "bullet",
+          "segments": [
+            {
+              "text": "第二項",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "外來連結文字",
+              "bold": false
+            }
+          ]
+        }
+      ],
+      "rev": 2,
+      "commits": 1,
+      "innerHTML": "<h2>問題分析</h2><p>保留<strong>關鍵</strong>內容</p><ul><li>第一項</li><li>第二項</li></ul><p>外來連結文字</p>",
+      "externalAttr": false
+    }
+  },
+  {
+    "mode": "plain",
+    "event": {
+      "trusted": false,
+      "defaultPrevented": true,
+      "types": [
+        "text/html",
+        "text/plain"
+      ]
+    },
+    "result": {
+      "records": [
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "問題分析",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "保留關鍵內容",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "第一項",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "第二項",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "segments": [
+            {
+              "text": "外來連結文字",
+              "bold": false
+            }
+          ]
+        }
+      ],
+      "rev": 2,
+      "commits": 1,
+      "innerHTML": "<p>問題分析</p><p>保留關鍵內容</p><p>第一項</p><p>第二項</p><p>外來連結文字</p>",
+      "externalAttr": false
+    }
+  }
+]

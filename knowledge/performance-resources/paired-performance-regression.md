@@ -39,8 +39,22 @@
 | 多一次 decode | 2.381 | 2.773 | 2.355 | 2.765 |
 | 加4ms sleep | 1.091 | 1.431 | 0.929 | 1.033 |
 
-A/A 的描述性95%重抽樣 wall 區間第一次0.922–1.517、第二次0.826–1.265，都跨1；若依任意單輪 5% 門檻，可能錯稱完全相同程式發生退化。多一次 decode 在兩輪均大幅增加 wall 及 CPU，且16對皆慢（兩輪資料可查）；加等待的 wall 效應有量測方向但幅度不穩，CPU 接近／跨1，符合等待和計算應分開。具體百分比不是效能最佳化承諾。
+A/A 的描述性95%重抽樣 wall 區間第一次0.922–1.517、第二次0.826–1.265，都跨1；若依任意單輪 5% 門檻，可能錯稱完全相同程式發生退化。多一次 decode 在兩輪均大幅增加 wall 及 CPU，且首輪 wall／CPU 均16/16較慢、次輪均15/16較慢（兩輪資料可查）；加等待的 wall 效應有量測方向但幅度不穩，CPU 接近／跨1，符合等待和計算應分開。具體百分比不是效能最佳化承諾。
 
 另在各模式獨立新子程序執行 tracemalloc 及進程峰值 RSS，不影響上述計時。兩輪一致的 Python 可追蹤 allocation 峰值：原版3,915,471 B、重複 parse 7,844,236 B（約兩倍）、加等待3,915,471 B；回傳後均14,536 B，說明暫時 peak 和回傳後 retained 不同，不證明不存在長期 leak。進程峰值 RSS 約25,000 KiB／37,500 KiB，含 profiler 與啟動。未測真實多次活動、大型產品、手機溫度／耗電、GC 長期行為或使用者 UI。
+
+### 長生命週期：驗收所有權，分辨暫時殘留、有界快取與真正漏失
+
+另以真 Node v24.24.0 V8 13.6.233.17 隔離子程序每輪20次「開啟→關閉」合成活動，共8輪／160次，每次64 KiB Buffer。乾淨版移除事件 handler、有界版清 handler 但保留最近4個資源、刻意漏失版閉畫面仍保留所有 callback（callback closure 引用 Buffer）。本實驗只用內建 EventEmitter 和真 V8 memoryUsage，診斷性兩次 forced GC、相同測量邊界，不是產品正常執行要求。[結果](../../experiments/paired-performance-regression/lifecycle-results.json)顯示：
+
+| 結尾 | 舊 handler / 截止時收到舊 ping | Cache entries | ArrayBuffers 增量 | JS heapUsed 增量 |
+|---|---:|---:|---:|---:|
+| 清理 | 0／0 | 0 | 0 B | 38,776 B |
+| 有界快取 | 0／0 | 4 | 262,144 B | 39,792 B |
+| 漏失版 | 160／160 | 0 | 10,485,760 B | 91,264 B |
+
+若只檢 JS heapUsed，約91KB變化會漏掉10 MiB外部 Buffer；若只看記憶體較高，有界快取可能被誤判成漏失。所有權與真回呼、快取容量是關鍵可確定的證據。另[測量框架仍活著的反例](../../experiments/paired-performance-regression/lifecycle-frame-residual.json)：原先在放置 Buffer 的 async frame內 await snapshot，乾淨版 handler=0、cache=0 但 arrayBuffers 留65,536 B；將建立／結束活動的同步 block 返回後再測，同樣資料 cleanup ArrayBuffers=0。探針自身 local 變數可能留住資源，不能把每個瞬時非零值都視為產品洩漏。上述每模式 fresh process，未量真 DOM、WebGL／GPU、音訊或真機；forced GC 僅隔離診斷，正式效能體驗不能靠手動 GC 或強制停止應用掩飾。
+
+官方 [Node.js v24.24.0 memoryUsage](https://nodejs.org/download/release/v24.24.0/docs/api/process.html#processmemoryusage) 區別 JS heap、external、arrayBuffers與process RSS，[events](https://nodejs.org/download/release/v24.24.0/docs/api/events.html)實際 listener 生命週期。現有執行版同時唯讀核對內建 events（SHA256 6da38d011d60d106a55616f6d4d67c59cb61b6478d7a247c85bd576b867547a8）removeListener 按實際 function 引用移除、listenerCount 計算存在的 listener；internal/process/per_thread（SHA256 4c4bf8e32964fe1a18e15ea4a38ead7738955685af7db5555e0d40ea6cc7bece）讀原生 memoryUsage 各欄，非由 JS heap 直接推算 external；未改動 runtime，對應公開 Node 原始碼 [v24.24.0 events](https://github.com/nodejs/node/blob/v24.24.0/lib/events.js)、[process per_thread](https://github.com/nodejs/node/blob/v24.24.0/lib/internal/process/per_thread.js)。[Chrome DevTools 記憶體](https://developer.chrome.com/docs/devtools/memory-problems)建議從重複操作趨勢、detached nodes、retainers 及 allocation timeline定位；本輪不冒稱 Chrome 或真 GPU heap 對應 Node 的數字。
 
 **取捨：** 一個有用的回歸檢查應包括代表性合法工作及可辨識的超標狀態；相同實作的負對照告訴我們現環境的分辨能力。測量噪聲較大時先查原因和分階段比較，不盲目多跑幾千次，也不因多工研究時的單筆波動就改正式功能。必要時把真正性能比較安排獨立時段，分別看 CPU、等待、資源峰值及長期 retained。
