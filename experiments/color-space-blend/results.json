@@ -1,0 +1,172 @@
+{
+  "context": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "error": 0,
+  "out": {
+    "RGBA8": {
+      "encoding": "linear",
+      "repeatWhite": [
+        [
+          128,
+          128,
+          128,
+          255
+        ],
+        [
+          192,
+          192,
+          192,
+          255
+        ],
+        [
+          224,
+          224,
+          224,
+          255
+        ],
+        [
+          240,
+          240,
+          240,
+          255
+        ]
+      ],
+      "sampleBW_RGBA8": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "sample128_RGBA8": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "sampleBW_SRGB8_ALPHA8": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "sample128_SRGB8_ALPHA8": [
+        55,
+        55,
+        55,
+        255
+      ]
+    },
+    "SRGB8_ALPHA8": {
+      "encoding": "sRGB",
+      "repeatWhite": [
+        [
+          188,
+          188,
+          188,
+          255
+        ],
+        [
+          225,
+          225,
+          225,
+          255
+        ],
+        [
+          241,
+          241,
+          241,
+          255
+        ],
+        [
+          248,
+          248,
+          248,
+          255
+        ]
+      ],
+      "sampleBW_RGBA8": [
+        188,
+        188,
+        188,
+        255
+      ],
+      "sample128_RGBA8": [
+        188,
+        188,
+        188,
+        255
+      ],
+      "sampleBW_SRGB8_ALPHA8": [
+        188,
+        188,
+        188,
+        255
+      ],
+      "sample128_SRGB8_ALPHA8": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "straight_decode_then_multiply": [
+        93,
+        93,
+        93,
+        255
+      ],
+      "wrong_encoded_multiply_before_decode": [
+        64,
+        64,
+        64,
+        255
+      ],
+      "linear_multiply_then_encode": [
+        92,
+        92,
+        92,
+        255
+      ]
+    },
+    "canvas2d_default_halfwhite": [
+      128,
+      128,
+      128,
+      255
+    ]
+  },
+  "cssGradients": {
+    "supported": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "order": [
+      "default",
+      "srgb",
+      "srgb-linear",
+      "oklab"
+    ],
+    "midpoints": [
+      [
+        128,
+        128,
+        128
+      ],
+      [
+        128,
+        128,
+        128
+      ],
+      [
+        188,
+        188,
+        188
+      ],
+      [
+        99,
+        99,
+        99
+      ]
+    ]
+  }
+}

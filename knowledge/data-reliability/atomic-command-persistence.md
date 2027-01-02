@@ -31,6 +31,21 @@ SQLite 的 rollback journal 或 WAL 都有交易原子提交機制；WAL 追加�
 
 在運作中的 WAL 資料庫，只複製主 db 檔可能漏掉最近更新；應使用一致性的備份 API 或等效保存方案，備份再讀回及驗證版本、內容和可恢復性。若移植到 Web、行動裝置或另一個嵌入式資料庫，不能把 SQLite 官方的假設當所有平台可用承諾。
 
+### 進程死亡不只測例外：業務收據與 SQLite 真故障點（2027-01-03）
+
+[實際 SQLite subprocess 隔離實驗](../../experiments/sqlite-crash-receipt/README.md)使用 Python 3 標準庫 SQLite 3.55.0，父程序等自建子程序回報明確業務切點再 SIGKILL，只終止該自建子程序。每次以新連線讀回餘額、原子收據及 integrity_check，再以原命令 ID 重試，重複重試與相同 ID 不同內容也檢查。這比純例外 rollback 更接近程式突斷，但仍不是 OS／電源／磁碟失效。
+
+| 方法 | 實際死亡切點 | 再啟動後同 ID 重試 |
+|---|---|---|
+| WAL FULL、WAL NORMAL、DELETE FULL，各一個交易內扣額及收據 | begin、扣額後、收據後（均未 commit）、commit 後未回覆，共12組 | 未 commit 都保留100、0收據；已 commit 則80、1收據，重試後全部80、1收據 |
+| WAL FULL，刻意錯誤將扣額及收據拆成兩交易 | 同四切點 | 中途死亡2組餘80但無收據，重試變60而只有1收據；其餘切點正常 |
+
+**重要反例：** 所有資料庫 integrity_check 都是 ok，兩組拆交易仍造成實際業務金額不一致，證明物理完整性不是業務原子性。另一真實對照：WAL FULL writer 已 commit 且仍存活、autocheckpoint關閉，來源80與1收據；只複製主 db 讀回100與0收據，但 integrity_check 仍 ok；backup API 讀回80與1收據且與當前來源相符。完整驗收需保留一致快照的業務狀態、版本與收據，不單比「檔案存在／能打開」。
+
+SQLite [原子提交與 crash test](https://sqlite.org/atomiccommit.html)、[測試策略](https://www.sqlite.org/testing.html)說明其 VFS 能模擬不完整寫入、亂序及斷電型損毀；本庫未實作這些測試替身，不把 kill subprocess 冒充真斷電。官方 [PRAGMA synchronous](https://www.sqlite.org/pragma.html#pragma_synchronous)提示 WAL NORMAL 與 FULL 在失去 OS／裝置電源時的耐久保證不同；兩者此實驗均抵抗應用死亡，並無測量寫入耗時、斷電損失或推導裝置的最佳設定。Python [Connection.backup](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup)明定其他 client 可同時存取下備份；本實驗為 commit 完成後存活但尚未 checkpoint 的見證，不是持續高頻並行寫入壓測。SQLite 程式為 public domain，外部官方文檔及 Python API 文件查閱 2027-01-03，只提煉程式契約。
+
+
+
 ## 本庫實證：真正 IndexedDB 的正反例（非正式產品）
 
 [實驗與重現方法](../../experiments/idb-atomic-commands/README.md)、[結果](../../experiments/idb-atomic-commands/idb-atomic-commands.results.json)。用原創隔離命令 fixture、實際 headless Chromium 同源雙頁、100 合成點數、同一資料庫交易。沒有導入第三方程式，也沒有碰正式產品。重要結果：
@@ -52,5 +67,5 @@ SQLite 的 rollback journal 或 WAL 都有交易原子提交機制；WAL 追加�
 - [W3C IndexedDB 3.0 編輯草案](https://w3c.github.io/IndexedDB/)；重疊作用域、活動及提交、durability 選項及 schema upgrade。標準描述和本庫隔離實測分開。
 - [W3C Web Locks 編輯草案，2026-11-12](https://w3c.github.io/web-locks/)；同源鎖、排隊與釋放；非跨裝置權威。
 - [WHATWG Storage Standard](https://storage.spec.whatwg.org/)；storage bucket、持久模式及儲存權限。
-- SQLite 官方：[Atomic Commit](https://www.sqlite.org/atomiccommit.html)、[WAL](https://www.sqlite.org/wal.html)、[Online Backup API](https://www.sqlite.org/backup.html)；資料庫原理與官方 API 契約；此輪未執行 SQLite 故障測試。
+- SQLite 官方：[Atomic Commit](https://www.sqlite.org/atomiccommit.html)、[WAL](https://www.sqlite.org/wal.html)、[Online Backup API](https://www.sqlite.org/backup.html)；資料庫原理與官方 API 契約；第一輪只查官方資料；2027-01-03 補上述 SQLite 真子程序終止與活 WAL 備份反例。
 - 本文其餘命令／收據、UX 及驗收框架是跨源自行整合，非某個函式庫的原樣實作。未安裝外部依賴、未修改任何正式應用。標準和文件不以公開可讀判定再發布授權，只保留來源連結和本庫摘要。

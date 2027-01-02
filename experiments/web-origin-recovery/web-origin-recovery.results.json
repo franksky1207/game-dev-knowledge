@@ -1,0 +1,37 @@
+{
+  "browser": "151.0.7922.34",
+  "downloadName": "test-backup.json",
+  "bytes": 207,
+  "mixedSnapshot": [
+    1,
+    2
+  ],
+  "mixedRejected": "inconsistent-snapshot",
+  "freshContext": {
+    "document": null,
+    "receipt": null
+  },
+  "corrupt": "no-valid-package",
+  "abort": "injected-transaction-abort",
+  "restoredOnReload": {
+    "document": {
+      "revision": 2,
+      "text": "new edit"
+    },
+    "receipt": {
+      "revision": 2,
+      "id": "r2"
+    }
+  },
+  "staleRestore": "changed-since-preview",
+  "preservedCurrent": {
+    "document": {
+      "revision": 3,
+      "text": "later edit"
+    },
+    "receipt": {
+      "revision": 3,
+      "id": "r3"
+    }
+  }
+}

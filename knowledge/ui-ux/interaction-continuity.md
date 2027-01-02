@@ -64,3 +64,14 @@
 - 移動後恢復合理操作焦點、明確結果及取消狀態，共用生效命令而非多個 UI 事件各寫資料。即使是相同 DOM element，無意義地重新 append 仍可能失去焦點。
 
 [隔離實測](../../experiments/drag-intent/README.md)：三種視口共21/21 項。捕獲中實際 pointerup 事件仍落到把手，座標命中 B 成功提交一次；外部放開、Escape、revision變更、CDP觸控取消均未提交；兩次點按及鍵盤同樣移動一次、回到素材控制。初版「同 parent 仍 append」造成鍵盤焦點流失實際失敗，之後才修正。未實測真機、AT、真人理解、瀏覽器原生捲動競爭、多人交易或完整合規。使用者流程驗收應另外核對長表、CJK名稱、所有合法目的地、取消前後狀態、聲音／視覺回饋、實體觸控及輔助技術。
+
+
+### 文字組字、快捷鍵作用範圍與持續輸入所有權
+
+2027-01-03 查閱 W3C [UI Events 2026-02-21 WD](https://www.w3.org/TR/2026/WD-uievents-20260221/)（固定草案）、[WCAG 2.2 2.1.4 字元快捷鍵](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts)、[F99 失敗技術](https://www.w3.org/WAI/WCAG22/Techniques/failures/F99.html)，W3C[文件授權](https://www.w3.org/copyright/document-license/)。原生輸入法可能以組字、語音、手寫、貼上、死鍵等輸入，不必然每個字符各對應 keydown。文字內容依 input/composition 及表單來源處理，不能從物理按鍵猜中文。字元單鍵快捷鍵應可停用、改鍵成帶非印刷鍵的快捷方式，或只在其對應元件聚焦時有效；不可將閱讀、文字輸入與遊戲全域鍵盤混在一起。
+
+- 先識別輸入 owner（例如地圖、盤面、對話、文字編輯、模態），只在有效且合法作用域賦予對應語意；焦點改變即結束舊 owner 的持續移動及按壓。input、textarea、contenteditable、shadow DOM內真正編輯控制等須保留原生輸入。透過 composedPath 與焦點範圍核對，不能只判斷 event.target.tagName === 'INPUT'。按 Enter 選中文字候選與正式提交／使用道具應分開；組字時 isComposing 及 composition session 可供判斷，留意不同 OS/UA 的邊界次序，避免以一項旗標當所有來源真值。
+- key 與 code 取捨：前者是輸入語意，受鍵盤布局及 modifier 影響；後者較表示物理位置，適合某些移動方向控制但應允許改鍵與提供替代，不能假定所有鍵盤都使用 QWERTY。尊重瀏覽器與 AT 的正常操作；按住自動 repeat 不等同連續扣款或反覆打開對話。移動等連續遊戲控制可用 held set 與活動時鐘，而非把 repeated keydown 全部作為離散提交。
+- 在 owner 卸載、視窗失焦、進模態、背景或取消時釋放舊暫態，不能期待 keyup 一定落在同一頁／目標。無效作用域不處理或吞掉文字按鍵；命令已消費才考慮 preventDefault，不隨意干擾輔助技術、正常表單。
+
+[隔離 Chromium 組字實測](../../experiments/input-ownership/README.md)：CDP 進入注音合成「ㄓㄨㄥ」後 Enter 仍 isComposing=true，beforeinput insertLineBreak 卻為 false；模擬提交「中文」後輸入 w，真正文字仍是「中文w」。未分類全域處理器在進入遊戲前誤觸5次、含重複遊戲鍵共7次；正確 owner/scoped 條件前0、後1次且失焦沒有 held key。此 CDP compositionend 的 isTrusted=false，非真 OS 注音或其他語系／聲音輔助輸入驗收；保存原始證據並應在支援平台重新驗實際組字、取消、焦點轉移與改鍵。

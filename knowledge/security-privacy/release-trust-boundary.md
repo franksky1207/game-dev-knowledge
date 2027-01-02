@@ -15,7 +15,7 @@
 
 ## 成熟更新信任框架的設計取捨
 
-[The Update Framework specification latest](https://theupdateframework.github.io/specification/latest/index.html)（查閱2027-01-03）以root信任根與角色、targets檔案授權、snapshot綁定一致metadata版本、timestamp的短效期與最新snapshot指標，分開長期信任和短期更新；升級需依序驗證根及角色、版本、expiry、大小與hash。已接受的舊版本高水位可辨識rollback；過期metadata阻止把久未更新誤當最新版；targets、snapshot被不同時代資料混合時有明確連鎖約束。角色與門檻的具體安全模型、root更新及委任必須看當前規格與可靠實作，不能自行寫幾個簽名便宣稱具TUF能力。
+[The Update Framework specification latest](https://theupdateframework.github.io/specification/v1.0.37/index.htmlindex.html)（查閱2027-01-03）以root信任根與角色、targets檔案授權、snapshot綁定一致metadata版本、timestamp的短效期與最新snapshot指標，分開長期信任和短期更新；升級需依序驗證根及角色、版本、expiry、大小與hash。已接受的舊版本高水位可辨識rollback；過期metadata阻止把久未更新誤當最新版；targets、snapshot被不同時代資料混合時有明確連鎖約束。角色與門檻的具體安全模型、root更新及委任必須看當前規格與可靠實作，不能自行寫幾個簽名便宣稱具TUF能力。
 
 對照原始碼研究入口：[python-tuf top level update tests](https://github.com/theupdateframework/python-tuf/blob/develop/tests/test_updater_top_level_update.py)示範bootstrap、可信root存在與缺失、root expired、拒絕版號與hash不一致等測試；本輪來源檢索看到該檔測試程式片段（MIT OR Apache-2.0標記），未固定/執行全部repo，不能假裝驗收特定版本。實際採用時固定版本及其license、重跑正式測試並評估發行密鑰保存與輪替。
 

@@ -1,0 +1,432 @@
+[
+  {
+    "mode": "global-key",
+    "text": "中文w",
+    "before": {
+      "commands": [
+        "Enter",
+        "KeyW",
+        "KeyW",
+        "KeyW",
+        "KeyW"
+      ],
+      "events": [
+        {
+          "type": "compositionstart",
+          "target": "text",
+          "data": "",
+          "trusted": true
+        },
+        {
+          "type": "compositionupdate",
+          "target": "text",
+          "data": "ㄓㄨㄥ",
+          "trusted": true
+        },
+        {
+          "type": "beforeinput",
+          "target": "text",
+          "isComposing": true,
+          "data": "ㄓㄨㄥ",
+          "inputType": "insertCompositionText",
+          "trusted": true
+        },
+        {
+          "type": "input",
+          "target": "text",
+          "isComposing": true,
+          "data": "ㄓㄨㄥ",
+          "inputType": "insertCompositionText",
+          "trusted": true
+        },
+        {
+          "type": "keydown",
+          "target": "text",
+          "key": "Enter",
+          "code": "Enter",
+          "isComposing": true,
+          "trusted": true
+        },
+        {
+          "type": "beforeinput",
+          "target": "text",
+          "isComposing": false,
+          "data": null,
+          "inputType": "insertLineBreak",
+          "trusted": true
+        },
+        {
+          "type": "keyup",
+          "target": "text",
+          "key": "Enter",
+          "code": "Enter",
+          "isComposing": true,
+          "trusted": true
+        },
+        {
+          "type": "compositionupdate",
+          "target": "text",
+          "data": "中文",
+          "trusted": true
+        },
+        {
+          "type": "beforeinput",
+          "target": "text",
+          "isComposing": true,
+          "data": "中文",
+          "inputType": "insertCompositionText",
+          "trusted": true
+        },
+        {
+          "type": "input",
+          "target": "text",
+          "isComposing": true,
+          "data": "中文",
+          "inputType": "insertCompositionText",
+          "trusted": true
+        },
+        {
+          "type": "compositionend",
+          "target": "text",
+          "data": "中文",
+          "trusted": false
+        },
+        {
+          "type": "keydown",
+          "target": "text",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        },
+        {
+          "type": "beforeinput",
+          "target": "text",
+          "isComposing": false,
+          "data": "w",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "type": "input",
+          "target": "text",
+          "isComposing": false,
+          "data": "w",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "type": "keyup",
+          "target": "text",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        },
+        {
+          "type": "keydown",
+          "target": "rich",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        },
+        {
+          "type": "beforeinput",
+          "target": "rich",
+          "isComposing": false,
+          "data": "w",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "type": "input",
+          "target": "rich",
+          "isComposing": false,
+          "data": "w",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "type": "keyup",
+          "target": "rich",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        },
+        {
+          "type": "keydown",
+          "target": "area",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        },
+        {
+          "type": "beforeinput",
+          "target": "area",
+          "isComposing": false,
+          "data": "w",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "type": "input",
+          "target": "area",
+          "isComposing": false,
+          "data": "w",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "type": "keyup",
+          "target": "area",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        },
+        {
+          "type": "keydown",
+          "target": "other",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        },
+        {
+          "type": "keyup",
+          "target": "other",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        }
+      ],
+      "held": []
+    },
+    "during": [],
+    "after": {
+      "commands": [
+        "Enter",
+        "KeyW",
+        "KeyW",
+        "KeyW",
+        "KeyW",
+        "KeyW",
+        "KeyW"
+      ],
+      "held": []
+    }
+  },
+  {
+    "mode": "scoped-owner",
+    "text": "中文w",
+    "before": {
+      "commands": [],
+      "events": [
+        {
+          "type": "compositionstart",
+          "target": "text",
+          "data": "",
+          "trusted": true
+        },
+        {
+          "type": "compositionupdate",
+          "target": "text",
+          "data": "ㄓㄨㄥ",
+          "trusted": true
+        },
+        {
+          "type": "beforeinput",
+          "target": "text",
+          "isComposing": true,
+          "data": "ㄓㄨㄥ",
+          "inputType": "insertCompositionText",
+          "trusted": true
+        },
+        {
+          "type": "input",
+          "target": "text",
+          "isComposing": true,
+          "data": "ㄓㄨㄥ",
+          "inputType": "insertCompositionText",
+          "trusted": true
+        },
+        {
+          "type": "keydown",
+          "target": "text",
+          "key": "Enter",
+          "code": "Enter",
+          "isComposing": true,
+          "trusted": true
+        },
+        {
+          "type": "beforeinput",
+          "target": "text",
+          "isComposing": false,
+          "data": null,
+          "inputType": "insertLineBreak",
+          "trusted": true
+        },
+        {
+          "type": "keyup",
+          "target": "text",
+          "key": "Enter",
+          "code": "Enter",
+          "isComposing": true,
+          "trusted": true
+        },
+        {
+          "type": "compositionupdate",
+          "target": "text",
+          "data": "中文",
+          "trusted": true
+        },
+        {
+          "type": "beforeinput",
+          "target": "text",
+          "isComposing": true,
+          "data": "中文",
+          "inputType": "insertCompositionText",
+          "trusted": true
+        },
+        {
+          "type": "input",
+          "target": "text",
+          "isComposing": true,
+          "data": "中文",
+          "inputType": "insertCompositionText",
+          "trusted": true
+        },
+        {
+          "type": "compositionend",
+          "target": "text",
+          "data": "中文",
+          "trusted": false
+        },
+        {
+          "type": "keydown",
+          "target": "text",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        },
+        {
+          "type": "beforeinput",
+          "target": "text",
+          "isComposing": false,
+          "data": "w",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "type": "input",
+          "target": "text",
+          "isComposing": false,
+          "data": "w",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "type": "keyup",
+          "target": "text",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        },
+        {
+          "type": "keydown",
+          "target": "rich",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        },
+        {
+          "type": "beforeinput",
+          "target": "rich",
+          "isComposing": false,
+          "data": "w",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "type": "input",
+          "target": "rich",
+          "isComposing": false,
+          "data": "w",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "type": "keyup",
+          "target": "rich",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        },
+        {
+          "type": "keydown",
+          "target": "area",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        },
+        {
+          "type": "beforeinput",
+          "target": "area",
+          "isComposing": false,
+          "data": "w",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "type": "input",
+          "target": "area",
+          "isComposing": false,
+          "data": "w",
+          "inputType": "insertText",
+          "trusted": true
+        },
+        {
+          "type": "keyup",
+          "target": "area",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        },
+        {
+          "type": "keydown",
+          "target": "other",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        },
+        {
+          "type": "keyup",
+          "target": "other",
+          "key": "w",
+          "code": "KeyW",
+          "isComposing": false,
+          "trusted": true
+        }
+      ],
+      "held": []
+    },
+    "during": [],
+    "after": {
+      "commands": [
+        "KeyW"
+      ],
+      "held": []
+    }
+  }
+]

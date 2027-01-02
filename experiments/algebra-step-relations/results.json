@@ -1,0 +1,105 @@
+{
+  "sympy": "1.14.0",
+  "cases": [
+    {
+      "name": "factor equivalent",
+      "previous": "{-2, 2}",
+      "next": "{-2, 2}",
+      "relation": "equivalent",
+      "extra": "EmptySet",
+      "lost": "EmptySet",
+      "domain_changed": false
+    },
+    {
+      "name": "square both sides",
+      "previous": "{2}",
+      "next": "{-2, 2}",
+      "relation": "expanded_candidates",
+      "extra": "{-2}",
+      "lost": "EmptySet",
+      "domain_changed": false
+    },
+    {
+      "name": "divide by x",
+      "previous": "{0, 2}",
+      "next": "{2}",
+      "relation": "lost_candidates",
+      "extra": "EmptySet",
+      "lost": "{0}",
+      "domain_changed": false
+    },
+    {
+      "name": "clear denominator preserve original x!=1",
+      "previous": "EmptySet",
+      "next": "EmptySet",
+      "relation": "equivalent",
+      "extra": "EmptySet",
+      "lost": "EmptySet",
+      "domain_changed": false
+    },
+    {
+      "name": "clear denominator silently enlarge",
+      "previous": "EmptySet",
+      "next": "{1}",
+      "relation": "expanded_candidates",
+      "extra": "{1}",
+      "lost": "EmptySet",
+      "domain_changed": true
+    },
+    {
+      "name": "square root equation candidate extra",
+      "previous": "{2}",
+      "next": "{-1, 2}",
+      "relation": "expanded_candidates",
+      "extra": "{-1}",
+      "lost": "EmptySet",
+      "domain_changed": false
+    },
+    {
+      "name": "same set different multiplicity",
+      "previous": "{3}",
+      "next": "{3}",
+      "relation": "equivalent",
+      "extra": "EmptySet",
+      "lost": "EmptySet",
+      "domain_changed": false
+    },
+    {
+      "name": "drop root but add other",
+      "previous": "{0, 2}",
+      "next": "{0, 3}",
+      "relation": "changed_both",
+      "extra": "{3}",
+      "lost": "{2}",
+      "domain_changed": false
+    },
+    {
+      "name": "domain enlargement changes all solutions",
+      "previous": "Union(Interval.open(-oo, 0), Interval.open(0, oo))",
+      "next": "Reals",
+      "relation": "expanded_candidates",
+      "extra": "{0}",
+      "lost": "EmptySet",
+      "domain_changed": true
+    },
+    {
+      "name": "same roots different expression domain",
+      "previous": "{2}",
+      "next": "{2}",
+      "relation": "equivalent",
+      "extra": "EmptySet",
+      "lost": "EmptySet",
+      "domain_changed": true
+    },
+    {
+      "name": "correct finite root set with limited domain",
+      "previous": "{2}",
+      "next": "{2}",
+      "relation": "equivalent",
+      "extra": "EmptySet",
+      "lost": "EmptySet",
+      "domain_changed": false
+    }
+  ],
+  "unknown_case": "unevaluated ConditionSet explicitly routed to unknown"
+}

@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>場景語意投影</title>
+<style>body{margin:10px;background:#1c2834;color:white;font:16px system-ui}canvas{width:min(100%,420px);height:auto;display:block}button{min-height:44px;font:inherit}.controls{display:flex;flex-wrap:wrap;gap:8px}dialog{max-width:90vw}</style>
+<button id="before">場景說明</button>
+<canvas id="map" width="600" height="320"></canvas>
+<div class="controls" id="external"></div>
+<button id="after">返回</button><p role="status" id="status"></p>
+<dialog id="dialog"><p>操作選單</p><button id="close">關閉</button></dialog>
+<script>
+const $=x=>document.getElementById(x), ctx=$('map').getContext('2d'), mode=new URL(location.href).searchParams.get('mode')||'sibling';
+const all=[{id:'a',name:'東門',x:30,y:60,w:190,h:80,exposed:true,available:true},{id:'b',name:'西側書房',x:330,y:190,w:190,h:80,exposed:true,available:true},{id:'c',name:'隱藏目標',x:300,y:15,w:140,h:50,exposed:false,available:true}];
+let calls=[], focus='', rev=1, priorFocus=null;
+function legal(){return all.filter(x=>x.exposed&&x.available)}
+function act(id,ticket){const x=legal().find(a=>a.id===id);if(!x||ticket!==rev||$('dialog').open)return;calls.push(id);$('status').textContent='前往'+x.name}
+function draw(){ctx.fillStyle='#304452';ctx.fillRect(0,0,600,320);for(const p of legal()){ctx.fillStyle='#d0ac7d';ctx.fillRect(p.x,p.y,p.w,p.h);ctx.fillStyle='#202c38';ctx.font='24px sans-serif';ctx.fillText(p.name,p.x+12,p.y+45);if(focus===p.id){ctx.strokeStyle='#fff';ctx.lineWidth=6;ctx.strokeRect(p.x-3,p.y-3,p.w+6,p.h+6);if(mode.startsWith('fallback')&&typeof ctx.drawFocusIfNeeded==='function'){ctx.beginPath();ctx.rect(p.x,p.y,p.w,p.h);ctx.drawFocusIfNeeded($('target-'+p.id))}}}}
+function sync(){if(mode==='pure')return;const root=mode.startsWith('fallback')?$('map'):$('external');
+ for(const b of [...root.querySelectorAll('button')]) if(!legal().some(p=>'target-'+p.id===b.id))b.remove();
+ for(const p of legal()){let b=$('target-'+p.id);if(!b){b=document.createElement('button');b.id='target-'+p.id;b.textContent=p.name;b.onclick=()=>act(p.id,rev);b.onfocus=()=>{focus=p.id;draw()};b.onblur=()=>{focus='';draw()};root.append(b)}}
+}
+$('map').onclick=e=>{const r=$('map').getBoundingClientRect();const x=(e.clientX-r.x)*600/r.width,y=(e.clientY-r.y)*320/r.height;const p=legal().find(p=>x>=p.x&&x<=p.x+p.w&&y>=p.y&&y<=p.y+p.h);if(p)act(p.id,rev)};
+$('before').onclick=()=>{priorFocus=document.activeElement;if(mode==='fallback-inert')$('map').inert=true;if(mode==='fallback-detach')$('map').replaceChildren();$('dialog').showModal()};$('close').onclick=()=>$('dialog').close();
+$('dialog').onclose=()=>{if(mode==='fallback-inert')$('map').inert=false;if(mode==='fallback-detach'){sync();draw()}priorFocus?.focus()};
+window.removeFirst=()=>{all[0].available=false;rev++;const wasFocused=focus==='a';sync();draw();if(wasFocused)$('target-b')?.focus()};
+window.witness=()=>({calls:[...calls],focus:document.activeElement.id,canvasFocus:focus,rev,status:$('status').textContent,controls:[...document.querySelectorAll('[id^=target-]')].map(b=>b.id),modal:$('dialog').open});
+sync();draw();
+</script></html>

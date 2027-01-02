@@ -43,3 +43,13 @@
 - 文件整理只做路徑、引用、規格矛盾檢查；若改動實際被程式解析的文件則可能涉及執行期契約。
 - 共用底層改動需優先驗查交易、活動生命週期、多頁、異常恢復、資源與狀態等權威；再做各受影響種類的代表合法流程，而非純 DOM 或每種內容全量重跑。對高風險疑點不能依成本苟且選擇；無能力安全確認則保存已證據、明示限制。
 - 測試重試若成功，先保留第一個失敗、環境、版本及排程，不把重試洗成 100% 綠；可另釐清 flake 與確定性失敗，勿用任意擴大重跑代替根因診斷。
+
+### 重試不是根因修正：真瀏覽器測試與統計界線
+
+失敗只發生一部分時序，不必然是測試問題；也可能是產品遲到回呼、持久化、競爭或無效的測試前提。先固定輸入、版本及錯誤時刻，分開測試環境污染、合理順序不同、真的產品權威被污染。採合法的可觀測狀態作等待契約（例如有效交易的讀回、控件確實可操作），以明確 barrier／故障點重現；避免無理由加長 sleep、純 DOM presence 或在 retry 中重設正式玩家資料掩蓋產品問題。
+
+[Playwright retries](https://playwright.dev/docs/test-retries)、[trace 選項](https://playwright.dev/docs/api/class-testoptions) 及 [pytest 8.2 flaky tests](https://docs.pytest.org/en/8.2.x/explanation/flaky.html)（2027-01-03 官方文件）說明重試可能另起 worker／browser、測試隔離及留存失敗軌跡；重試後通過標示 flaky 而不是等同首輪通過。若只錄 first retry 就可能失去初次真失敗證據，需依實際版本使用保存失敗的 trace 模式。Google [Flake Aware Culprit Finding](https://research.google/pubs/flake-aware-culprit-finding/)（ICST 2023，官方摘要，13,000+ test breakages）研究將先驗與 noisy binary search 融合，降低非決定性干擾定位錯誤提交的成本；本庫未執行其演算法、未重現大樣本。
+
+[原創 Browser fixture](../../experiments/flake-diagnosis/README.md)實際 Playwright 1.62.1、Chromium 151.0.7922.34，以 route 攔截自建 HTML，不連外部站台。明確控制 ready barrier：初始「送出」已 visible 但 disabled、狀態載入中；完成 barrier 後 visible、enabled、狀態完成。重載同 BrowserContext 仍保存 toy localStorage；獨立 context 才回到空白。兩個具體反例說明「已顯示」不是已可操作、測試乾淨 session 也不可取代真實重載驗收。初次 harness 因自建 HTML 回覆未指定 UTF-8，繁中 locator 找不到而逾時；補 charset/meta 後同 fixture 通過。此為測試頁編碼錯，不是產品或 Playwright 缺陷，保留第一個失敗原因，不以重跑掩蓋。
+
+統計上若每次獨立同條件出現缺陷機率 q，n 次只要任一通過便綠燈的機率是 1−q^n。當 q=20%、2 次 retry（總3次）時，報綠機率竟 99.2%；若三次都跑且查任何一次失敗，三次全過機率僅 51.2%。反之連續 n 次無故障，單側 95% 故障率上界（理想 iid 假設）為 1−0.05^(1/n)，試10次仍約25.89%、30次約9.50%、100次約2.95%。真實測試之間可能共享環境、資料、熱快取或負載，無法假定獨立；不同裝置亦不能混成同一母體。這些是精確算式示例，不是測得的產品 flake rate 或要求固定 n。優先用高辨識力定點排程、不同隔離環境及已觀察失敗軌跡驗收，避免無意義重跑。

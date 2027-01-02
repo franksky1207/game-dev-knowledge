@@ -9,6 +9,8 @@
 - [非同步生命週期、取消與重播](async-lifecycle-and-replay.md)
 - [資料版本演進與遷移](schema-evolution-and-migration.md)
 
+- [瀏覽器外部備份與全失恢復](web-origin-recovery.md)
+
 ## 關聯知識
 
 - [權威事件](../game-systems/authoritative-events.md)

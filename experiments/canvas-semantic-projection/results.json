@@ -1,0 +1,622 @@
+[
+  {
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "mode": "pure",
+    "initialAX": [
+      "場景說明",
+      "返回"
+    ],
+    "afterTab": {
+      "calls": [
+        "a"
+      ],
+      "focus": "after",
+      "canvasFocus": "",
+      "rev": 1,
+      "status": "前往東門",
+      "controls": [],
+      "modal": false
+    },
+    "afterRemoveAX": [
+      "場景說明",
+      "返回"
+    ],
+    "modalAX": [
+      "關閉"
+    ],
+    "modalTab": {
+      "calls": [
+        "a"
+      ],
+      "focus": "",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往東門",
+      "controls": [],
+      "modal": true
+    },
+    "final": {
+      "calls": [
+        "a"
+      ],
+      "focus": "before",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往東門",
+      "controls": [],
+      "modal": false
+    }
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "mode": "fallback",
+    "initialAX": [
+      "場景說明",
+      "返回",
+      "東門",
+      "西側書房"
+    ],
+    "afterTab": {
+      "calls": [
+        "a"
+      ],
+      "focus": "target-a",
+      "canvasFocus": "a",
+      "rev": 1,
+      "status": "前往東門",
+      "controls": [
+        "target-a",
+        "target-b"
+      ],
+      "modal": false
+    },
+    "afterRemoveAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "modalAX": [
+      "西側書房",
+      "關閉"
+    ],
+    "modalTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": true
+    },
+    "final": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "before",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    }
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "mode": "sibling",
+    "initialAX": [
+      "場景說明",
+      "返回",
+      "東門",
+      "西側書房"
+    ],
+    "afterTab": {
+      "calls": [
+        "a"
+      ],
+      "focus": "target-a",
+      "canvasFocus": "a",
+      "rev": 1,
+      "status": "前往東門",
+      "controls": [
+        "target-a",
+        "target-b"
+      ],
+      "modal": false
+    },
+    "afterRemoveAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "modalAX": [
+      "關閉"
+    ],
+    "modalTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": true
+    },
+    "final": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "before",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    }
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "mode": "fallback-inert",
+    "initialAX": [
+      "場景說明",
+      "返回",
+      "東門",
+      "西側書房"
+    ],
+    "afterTab": {
+      "calls": [
+        "a"
+      ],
+      "focus": "target-a",
+      "canvasFocus": "a",
+      "rev": 1,
+      "status": "前往東門",
+      "controls": [
+        "target-a",
+        "target-b"
+      ],
+      "modal": false
+    },
+    "afterRemoveAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "modalAX": [
+      "西側書房",
+      "關閉"
+    ],
+    "modalTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": true
+    },
+    "final": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "before",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    }
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "mode": "fallback-detach",
+    "initialAX": [
+      "場景說明",
+      "返回",
+      "東門",
+      "西側書房"
+    ],
+    "afterTab": {
+      "calls": [
+        "a"
+      ],
+      "focus": "target-a",
+      "canvasFocus": "a",
+      "rev": 1,
+      "status": "前往東門",
+      "controls": [
+        "target-a",
+        "target-b"
+      ],
+      "modal": false
+    },
+    "afterRemoveAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "modalAX": [
+      "關閉"
+    ],
+    "modalTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [],
+      "modal": true
+    },
+    "final": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "before",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    }
+  },
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "mode": "pure",
+    "initialAX": [
+      "場景說明",
+      "返回"
+    ],
+    "afterTab": {
+      "calls": [
+        "a"
+      ],
+      "focus": "after",
+      "canvasFocus": "",
+      "rev": 1,
+      "status": "前往東門",
+      "controls": [],
+      "modal": false
+    },
+    "afterRemoveAX": [
+      "場景說明",
+      "返回"
+    ],
+    "modalAX": [
+      "關閉"
+    ],
+    "modalTab": {
+      "calls": [
+        "a"
+      ],
+      "focus": "",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往東門",
+      "controls": [],
+      "modal": true
+    },
+    "final": {
+      "calls": [
+        "a"
+      ],
+      "focus": "before",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往東門",
+      "controls": [],
+      "modal": false
+    }
+  },
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "mode": "fallback",
+    "initialAX": [
+      "場景說明",
+      "返回",
+      "東門",
+      "西側書房"
+    ],
+    "afterTab": {
+      "calls": [
+        "a"
+      ],
+      "focus": "target-a",
+      "canvasFocus": "a",
+      "rev": 1,
+      "status": "前往東門",
+      "controls": [
+        "target-a",
+        "target-b"
+      ],
+      "modal": false
+    },
+    "afterRemoveAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "modalAX": [
+      "西側書房",
+      "關閉"
+    ],
+    "modalTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": true
+    },
+    "final": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "before",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    }
+  },
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "mode": "sibling",
+    "initialAX": [
+      "場景說明",
+      "返回",
+      "東門",
+      "西側書房"
+    ],
+    "afterTab": {
+      "calls": [
+        "a"
+      ],
+      "focus": "target-a",
+      "canvasFocus": "a",
+      "rev": 1,
+      "status": "前往東門",
+      "controls": [
+        "target-a",
+        "target-b"
+      ],
+      "modal": false
+    },
+    "afterRemoveAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "modalAX": [
+      "關閉"
+    ],
+    "modalTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": true
+    },
+    "final": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "before",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    }
+  },
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "mode": "fallback-inert",
+    "initialAX": [
+      "場景說明",
+      "返回",
+      "東門",
+      "西側書房"
+    ],
+    "afterTab": {
+      "calls": [
+        "a"
+      ],
+      "focus": "target-a",
+      "canvasFocus": "a",
+      "rev": 1,
+      "status": "前往東門",
+      "controls": [
+        "target-a",
+        "target-b"
+      ],
+      "modal": false
+    },
+    "afterRemoveAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "modalAX": [
+      "西側書房",
+      "關閉"
+    ],
+    "modalTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": true
+    },
+    "final": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "before",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [
+        "target-b"
+      ],
+      "modal": false
+    }
+  },
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "mode": "fallback-detach",
+    "initialAX": [
+      "場景說明",
+      "返回",
+      "東門",
+      "西側書房"
+    ],
+    "afterTab": {
+      "calls": [
+        "a"
+      ],
+      "focus": "target-a",
+      "canvasFocus": "a",
+      "rev": 1,
+      "status": "前往東門",
+      "controls": [
+        "target-a",
+        "target-b"
+      ],
+      "modal": false
+    },
+    "afterRemoveAX": [
+      "場景說明",
+      "返回",
+      "西側書房"
+    ],
+    "modalAX": [
+      "關閉"
+    ],
+    "modalTab": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [],
+      "modal": true
+    },
+    "final": {
+      "calls": [
+        "a",
+        "a",
+        "b"
+      ],
+      "focus": "before",
+      "canvasFocus": "",
+      "rev": 2,
+      "status": "前往西側書房",
+      "controls": [],
+      "modal": false
+    }
+  }
+]

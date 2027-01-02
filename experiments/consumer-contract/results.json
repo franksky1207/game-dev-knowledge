@@ -1,0 +1,521 @@
+{
+  "matrix_interaction_examples": {
+    "old": {
+      "exact-old": true,
+      "shape-old": true,
+      "old": true,
+      "new": false
+    },
+    "additive": {
+      "exact-old": false,
+      "shape-old": true,
+      "old": true,
+      "new": true
+    },
+    "rename": {
+      "exact-old": false,
+      "shape-old": false,
+      "old": false,
+      "new": false
+    },
+    "lie": {
+      "exact-old": false,
+      "shape-old": true,
+      "old": true,
+      "new": true
+    },
+    "type-only-wrong": {
+      "exact-old": false,
+      "shape-old": true,
+      "old": false,
+      "new": false
+    }
+  },
+  "actual_http_checks": [
+    {
+      "provider": "old",
+      "checks": {
+        "new": {
+          "received": [
+            [
+              200,
+              {
+                "status": "created",
+                "balance": 80
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": true,
+            "shape-old": true,
+            "old": true,
+            "new": false
+          },
+          "authority": {
+            "balance": 80,
+            "receipts": {
+              "order": 20
+            }
+          },
+          "functional": true
+        },
+        "insufficient": {
+          "received": [
+            [
+              422,
+              {
+                "status": "insufficient",
+                "balance": 10
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": true,
+            "shape-old": true,
+            "old": true,
+            "new": false
+          },
+          "authority": {
+            "balance": 10,
+            "receipts": {}
+          },
+          "functional": true
+        },
+        "response-loss-retry": {
+          "received": [
+            [
+              200,
+              {
+                "status": "created",
+                "balance": 80
+              }
+            ],
+            [
+              200,
+              {
+                "status": "replayed",
+                "balance": 80
+              }
+            ],
+            [
+              409,
+              {
+                "status": "mismatch",
+                "balance": 80
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": true,
+            "shape-old": true,
+            "old": true,
+            "new": false
+          },
+          "authority": {
+            "balance": 80,
+            "receipts": {
+              "order": 20
+            }
+          },
+          "functional": true
+        }
+      }
+    },
+    {
+      "provider": "additive",
+      "checks": {
+        "new": {
+          "received": [
+            [
+              200,
+              {
+                "status": "created",
+                "balance": 80,
+                "amount": 20,
+                "version": 2
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": false,
+            "shape-old": true,
+            "old": true,
+            "new": true
+          },
+          "authority": {
+            "balance": 80,
+            "receipts": {
+              "order": 20
+            }
+          },
+          "functional": true
+        },
+        "insufficient": {
+          "received": [
+            [
+              422,
+              {
+                "status": "insufficient",
+                "balance": 10,
+                "amount": 20,
+                "version": 2
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": false,
+            "shape-old": true,
+            "old": true,
+            "new": true
+          },
+          "authority": {
+            "balance": 10,
+            "receipts": {}
+          },
+          "functional": true
+        },
+        "response-loss-retry": {
+          "received": [
+            [
+              200,
+              {
+                "status": "created",
+                "balance": 80,
+                "amount": 20,
+                "version": 2
+              }
+            ],
+            [
+              200,
+              {
+                "status": "replayed",
+                "balance": 80,
+                "amount": 20,
+                "version": 2
+              }
+            ],
+            [
+              409,
+              {
+                "status": "mismatch",
+                "balance": 80,
+                "amount": 99,
+                "version": 2
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": false,
+            "shape-old": true,
+            "old": true,
+            "new": true
+          },
+          "authority": {
+            "balance": 80,
+            "receipts": {
+              "order": 20
+            }
+          },
+          "functional": true
+        }
+      }
+    },
+    {
+      "provider": "rename",
+      "checks": {
+        "new": {
+          "received": [
+            [
+              200,
+              {
+                "status": "created",
+                "amount": 20,
+                "version": 2,
+                "remaining": 80
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": false,
+            "shape-old": false,
+            "old": false,
+            "new": false
+          },
+          "authority": {
+            "balance": 80,
+            "receipts": {
+              "order": 20
+            }
+          },
+          "functional": true
+        },
+        "insufficient": {
+          "received": [
+            [
+              422,
+              {
+                "status": "insufficient",
+                "amount": 20,
+                "version": 2,
+                "remaining": 10
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": false,
+            "shape-old": false,
+            "old": false,
+            "new": false
+          },
+          "authority": {
+            "balance": 10,
+            "receipts": {}
+          },
+          "functional": true
+        },
+        "response-loss-retry": {
+          "received": [
+            [
+              200,
+              {
+                "status": "created",
+                "amount": 20,
+                "version": 2,
+                "remaining": 80
+              }
+            ],
+            [
+              200,
+              {
+                "status": "replayed",
+                "amount": 20,
+                "version": 2,
+                "remaining": 80
+              }
+            ],
+            [
+              409,
+              {
+                "status": "mismatch",
+                "amount": 99,
+                "version": 2,
+                "remaining": 80
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": false,
+            "shape-old": false,
+            "old": false,
+            "new": false
+          },
+          "authority": {
+            "balance": 80,
+            "receipts": {
+              "order": 20
+            }
+          },
+          "functional": true
+        }
+      }
+    },
+    {
+      "provider": "lie",
+      "checks": {
+        "new": {
+          "received": [
+            [
+              200,
+              {
+                "status": "created",
+                "balance": 80,
+                "amount": 20,
+                "version": 2
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": false,
+            "shape-old": true,
+            "old": true,
+            "new": true
+          },
+          "authority": {
+            "balance": 100,
+            "receipts": {
+              "order": 20
+            }
+          },
+          "functional": false
+        },
+        "insufficient": {
+          "received": [
+            [
+              422,
+              {
+                "status": "insufficient",
+                "balance": 10,
+                "amount": 20,
+                "version": 2
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": false,
+            "shape-old": true,
+            "old": true,
+            "new": true
+          },
+          "authority": {
+            "balance": 10,
+            "receipts": {}
+          },
+          "functional": true
+        },
+        "response-loss-retry": {
+          "received": [
+            [
+              200,
+              {
+                "status": "created",
+                "balance": 80,
+                "amount": 20,
+                "version": 2
+              }
+            ],
+            [
+              200,
+              {
+                "status": "replayed",
+                "balance": 100,
+                "amount": 20,
+                "version": 2
+              }
+            ],
+            [
+              409,
+              {
+                "status": "mismatch",
+                "balance": 100,
+                "amount": 99,
+                "version": 2
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": false,
+            "shape-old": true,
+            "old": false,
+            "new": false
+          },
+          "authority": {
+            "balance": 100,
+            "receipts": {
+              "order": 20
+            }
+          },
+          "functional": false
+        }
+      }
+    },
+    {
+      "provider": "type-only-wrong",
+      "checks": {
+        "new": {
+          "received": [
+            [
+              200,
+              {
+                "status": "created",
+                "balance": 1079,
+                "amount": 20,
+                "version": 2
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": false,
+            "shape-old": true,
+            "old": false,
+            "new": false
+          },
+          "authority": {
+            "balance": 80,
+            "receipts": {
+              "order": 20
+            }
+          },
+          "functional": true
+        },
+        "insufficient": {
+          "received": [
+            [
+              422,
+              {
+                "status": "insufficient",
+                "balance": 1009,
+                "amount": 20,
+                "version": 2
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": false,
+            "shape-old": true,
+            "old": false,
+            "new": false
+          },
+          "authority": {
+            "balance": 10,
+            "receipts": {}
+          },
+          "functional": true
+        },
+        "response-loss-retry": {
+          "received": [
+            [
+              200,
+              {
+                "status": "created",
+                "balance": 1079,
+                "amount": 20,
+                "version": 2
+              }
+            ],
+            [
+              200,
+              {
+                "status": "replayed",
+                "balance": 1079,
+                "amount": 20,
+                "version": 2
+              }
+            ],
+            [
+              409,
+              {
+                "status": "mismatch",
+                "balance": 1079,
+                "amount": 99,
+                "version": 2
+              }
+            ]
+          ],
+          "contracts": {
+            "exact-old": false,
+            "shape-old": true,
+            "old": false,
+            "new": false
+          },
+          "authority": {
+            "balance": 80,
+            "receipts": {
+              "order": 20
+            }
+          },
+          "functional": true
+        }
+      }
+    }
+  ]
+}

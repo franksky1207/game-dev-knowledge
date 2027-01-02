@@ -1,0 +1,149 @@
+{
+  "controlled": {
+    "browser": "151.0.7922.34",
+    "playwright": "1.62.1",
+    "early": {
+      "visible": true,
+      "enabled": false,
+      "state": "載入中"
+    },
+    "late": {
+      "visible": true,
+      "enabled": true,
+      "state": "完成"
+    },
+    "storage": {
+      "startInitial": "空白",
+      "sameContextReload": "保存",
+      "independentContext": "空白"
+    }
+  },
+  "analytic": {
+    "0.01": [
+      {
+        "n": 1,
+        "acceptIfAnyPass": 0.99,
+        "observedAllPassIfAllNRun": 0.99
+      },
+      {
+        "n": 2,
+        "acceptIfAnyPass": 0.9999,
+        "observedAllPassIfAllNRun": 0.9801
+      },
+      {
+        "n": 3,
+        "acceptIfAnyPass": 0.999999,
+        "observedAllPassIfAllNRun": 0.970299
+      },
+      {
+        "n": 5,
+        "acceptIfAnyPass": 0.9999999999,
+        "observedAllPassIfAllNRun": 0.9509900498999999
+      },
+      {
+        "n": 10,
+        "acceptIfAnyPass": 1,
+        "observedAllPassIfAllNRun": 0.9043820750088044
+      }
+    ],
+    "0.1": [
+      {
+        "n": 1,
+        "acceptIfAnyPass": 0.9,
+        "observedAllPassIfAllNRun": 0.9
+      },
+      {
+        "n": 2,
+        "acceptIfAnyPass": 0.99,
+        "observedAllPassIfAllNRun": 0.81
+      },
+      {
+        "n": 3,
+        "acceptIfAnyPass": 0.999,
+        "observedAllPassIfAllNRun": 0.7290000000000001
+      },
+      {
+        "n": 5,
+        "acceptIfAnyPass": 0.99999,
+        "observedAllPassIfAllNRun": 0.5904900000000001
+      },
+      {
+        "n": 10,
+        "acceptIfAnyPass": 0.9999999999,
+        "observedAllPassIfAllNRun": 0.3486784401000001
+      }
+    ],
+    "0.2": [
+      {
+        "n": 1,
+        "acceptIfAnyPass": 0.8,
+        "observedAllPassIfAllNRun": 0.8
+      },
+      {
+        "n": 2,
+        "acceptIfAnyPass": 0.96,
+        "observedAllPassIfAllNRun": 0.6400000000000001
+      },
+      {
+        "n": 3,
+        "acceptIfAnyPass": 0.992,
+        "observedAllPassIfAllNRun": 0.5120000000000001
+      },
+      {
+        "n": 5,
+        "acceptIfAnyPass": 0.99968,
+        "observedAllPassIfAllNRun": 0.3276800000000001
+      },
+      {
+        "n": 10,
+        "acceptIfAnyPass": 0.9999998976,
+        "observedAllPassIfAllNRun": 0.10737418240000006
+      }
+    ],
+    "0.5": [
+      {
+        "n": 1,
+        "acceptIfAnyPass": 0.5,
+        "observedAllPassIfAllNRun": 0.5
+      },
+      {
+        "n": 2,
+        "acceptIfAnyPass": 0.75,
+        "observedAllPassIfAllNRun": 0.25
+      },
+      {
+        "n": 3,
+        "acceptIfAnyPass": 0.875,
+        "observedAllPassIfAllNRun": 0.125
+      },
+      {
+        "n": 5,
+        "acceptIfAnyPass": 0.96875,
+        "observedAllPassIfAllNRun": 0.03125
+      },
+      {
+        "n": 10,
+        "acceptIfAnyPass": 0.9990234375,
+        "observedAllPassIfAllNRun": 0.0009765625
+      }
+    ]
+  },
+  "zeroObservedUpper95": [
+    {
+      "n": 10,
+      "pUpper": 0.2588655508930523
+    },
+    {
+      "n": 30,
+      "pUpper": 0.09503385285530419
+    },
+    {
+      "n": 100,
+      "pUpper": 0.029513049607039932
+    },
+    {
+      "n": 300,
+      "pUpper": 0.00993608194445772
+    }
+  ]
+}

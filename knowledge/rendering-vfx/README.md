@@ -13,6 +13,10 @@
 
 - [距離場與跨尺寸符號](distance-field-shapes.md)
 
+- [像素相位及移動穩定性](pixel-phase-stability.md)
+
+- [色彩空間與透明合成](color-space-compositing.md)
+
 ## 關聯知識與實驗
 
 - [事件權威與視覺代理](../game-systems/authoritative-events.md)

@@ -51,3 +51,22 @@ Lean是依賴類型理論的證明助手。相較CAS求值及化簡，若要驗�
 ## 來源／證據限制
 
 2027-01-02查閱。SymPy 1.14.0使用本機既有安裝（BSD授權 metadata），讀本地對應源碼、參考[官方版本原始碼](https://github.com/sympy/sympy/tree/sympy-1.14.0)；外部授權依其正式發布套件及依賴，未下載安裝。Lean 固定來源b0a109a97213947ddbff1a49fe18e8f1b3e1a0f2，[Apache-2.0](https://github.com/leanprover/lean4/blob/b0a109a97213947ddbff1a49fe18e8f1b3e1a0f2/LICENSE)，官方Theorem Proving in Lean 4讀到4.33.0說明文字，不將固定HEAD當成同發布版本。本輪只閱讀source、未安裝或執行Lean、未驗證形式化定理。自建實驗有小型定義域、文法及多項式限制；不涵蓋任意變數多項式、複數分支、超越函數、一般證明及正式不可信輸入隔離。
+
+
+## 逐步解方程的有向關係與可教學回饋
+
+現有等價檢驗應延伸為逐步推理而非只核對終點。原程式在當前指定域的解集 E、下一步解集 F；比較兩個差集 F∖E 及 E∖F 是否已證為空，可分：
+
+| 關係 | 回饋應指出的數學事實 |
+|---|---|
+| 兩差集空 | 在此域及「只求解集合」契約下等價；不保證形式、重根數、過程合理 |
+| 僅 F∖E 非空 | 擴大候選（E⊂F），原解都保留，終點需帶回原式去除贅根 |
+| 僅 E∖F 非空 | 丟失候選，不能靠帶回現存結果找回；回到非等價步檢查除法、取主值、分支排除等 |
+| 兩差集非空 | 同時新增及丟失候選，不能只修一個終點 |
+| 無法證明空／非空 | 未知，回報待檢查；不因工具卡住評判學生錯誤 |
+
+此處解集的等價與重根多重性是不同契約。例如 $(x-3)^2=0$ 與 $x=3$ 解集相同，若任務要求根的重數或完整因式表示，仍需另查。域也應獨立記錄：兩式的解集剛好相同，仍可能默默把不合法點加入指定域。平方或其他單向推論未必是「錯誤步驟」，在清楚記錄需回代驗證的證明策略中可以合理使用；反向推論遺漏原解則需補回全部分支。
+
+[STACK逐行等價官方說明](https://docs.stack-assessment.org/en/Specialist_tools/Equivalence_reasoning/Equivalence_reasoning/)、[評分細節](https://docs.stack-assessment.org/en/Specialist_tools/Equivalence_reasoning/Equivalence_assessment/)區分相鄰步、方程同解及重數；文件明示其設計不評估「步距」，且某些消分母靜默擴域暫被容忍，說明**上游教學工具的容許策略不等於正式數學規格**。另[Potential response trees](https://docs.stack-assessment.org/en/Authoring/Potential_response_trees/)以有向無環圖串接測試、回饋和得分，[解方程](https://docs.stack-assessment.org/en/CAS/Equations/)區分候選都正確及解集合完整。[Answer tests](https://docs.stack-assessment.org/en/Authoring/Answer_Tests/)的測試狀態另有fail，不能把它混當false。可用類似結構建立分層的提示、反例及再次作答；回饋指出已知數學錯誤或證據、保留未知，而非猜測學生心理，保留學生自行推理的空間。未評量真人學習結果。
+
+[本庫逐步解集實驗](../../experiments/algebra-step-relations/README.md)使用既有SymPy1.14.0、11組原創明確域與式、另有一個未完成集合；全部預期關係相符。例如平方使 {2} 擴成 {-2,2}；除以x使 {0,2} 遺失0；清分母保留x≠1時兩步無解，但放大域後得到贅根1；同根不同重數仍同解集；指定域擴大但根仍為2時，解集等價與域已變旗標同時成立。最初直接 is_subset 在實數域挖去0的例子返回未知，改對差集及空集合狀態判斷成功；這是所查SymPy版本下的實際行為差異，不是所有未知都能如此消除。原型不解析任何學生自由輸入、只處理可由工具求集合的有限測資；未執行STACK，非通用逐步證明器、未做數學教育的真人或安全驗收。來源2027-01-03查閱官方文件，沒有重製外部題目。結合[題目權威](../education-learning/assessment-authority.md)，作者應把所測數學性質和允許推論策略明寫在題目資料中。

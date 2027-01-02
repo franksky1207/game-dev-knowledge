@@ -1,0 +1,223 @@
+{
+  "unicode": "15.0.0",
+  "sqlite": "3.55.0",
+  "cases": [
+    {
+      "case": "canonical",
+      "source": [
+        "Café",
+        "Café"
+      ],
+      "nfc_equal": true,
+      "nfkc_casefold_equal": true,
+      "source_distinct": true,
+      "ids": [
+        [
+          "0-0"
+        ],
+        [
+          "0-1"
+        ]
+      ]
+    },
+    {
+      "case": "full-width",
+      "source": [
+        "A12",
+        "Ａ１２"
+      ],
+      "nfc_equal": false,
+      "nfkc_casefold_equal": true,
+      "source_distinct": true,
+      "ids": [
+        [
+          "1-0"
+        ],
+        [
+          "1-1"
+        ]
+      ]
+    },
+    {
+      "case": "math-script",
+      "source": [
+        "x",
+        "𝑥"
+      ],
+      "nfc_equal": false,
+      "nfkc_casefold_equal": true,
+      "source_distinct": true,
+      "ids": [
+        [
+          "2-0"
+        ],
+        [
+          "2-1"
+        ]
+      ]
+    },
+    {
+      "case": "math-exponent",
+      "source": [
+        "x²",
+        "x2"
+      ],
+      "nfc_equal": false,
+      "nfkc_casefold_equal": true,
+      "source_distinct": true,
+      "ids": [
+        [
+          "3-0"
+        ],
+        [
+          "3-1"
+        ]
+      ]
+    },
+    {
+      "case": "circled",
+      "source": [
+        "①",
+        "1"
+      ],
+      "nfc_equal": false,
+      "nfkc_casefold_equal": true,
+      "source_distinct": true,
+      "ids": [
+        [
+          "4-0"
+        ],
+        [
+          "4-1"
+        ]
+      ]
+    },
+    {
+      "case": "ligature",
+      "source": [
+        "ﬀ",
+        "ff"
+      ],
+      "nfc_equal": false,
+      "nfkc_casefold_equal": true,
+      "source_distinct": true,
+      "ids": [
+        [
+          "5-0"
+        ],
+        [
+          "5-1"
+        ]
+      ]
+    },
+    {
+      "case": "roman",
+      "source": [
+        "Ⅳ",
+        "IV"
+      ],
+      "nfc_equal": false,
+      "nfkc_casefold_equal": true,
+      "source_distinct": true,
+      "ids": [
+        [
+          "6-0"
+        ],
+        [
+          "6-1"
+        ]
+      ]
+    },
+    {
+      "case": "case-fold",
+      "source": [
+        "Straße",
+        "STRASSE"
+      ],
+      "nfc_equal": false,
+      "nfkc_casefold_equal": true,
+      "source_distinct": true,
+      "ids": [
+        [
+          "7-0"
+        ],
+        [
+          "7-1"
+        ]
+      ]
+    },
+    {
+      "case": "different-script",
+      "source": [
+        "a",
+        "а"
+      ],
+      "nfc_equal": false,
+      "nfkc_casefold_equal": false,
+      "source_distinct": true,
+      "ids": [
+        [
+          "8-0"
+        ]
+      ]
+    },
+    {
+      "case": "variation-selector",
+      "source": [
+        "✈",
+        "✈️"
+      ],
+      "nfc_equal": false,
+      "nfkc_casefold_equal": false,
+      "source_distinct": true,
+      "ids": [
+        [
+          "9-0"
+        ]
+      ]
+    }
+  ],
+  "lossy_authority": [
+    {
+      "case": "canonical",
+      "remaining": 1
+    },
+    {
+      "case": "full-width",
+      "remaining": 1
+    },
+    {
+      "case": "math-script",
+      "remaining": 1
+    },
+    {
+      "case": "math-exponent",
+      "remaining": 1
+    },
+    {
+      "case": "circled",
+      "remaining": 1
+    },
+    {
+      "case": "ligature",
+      "remaining": 1
+    },
+    {
+      "case": "roman",
+      "remaining": 1
+    },
+    {
+      "case": "case-fold",
+      "remaining": 1
+    },
+    {
+      "case": "different-script",
+      "remaining": 2
+    },
+    {
+      "case": "variation-selector",
+      "remaining": 2
+    }
+  ],
+  "stable_id_count": 20
+}

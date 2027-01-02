@@ -44,3 +44,12 @@
 ## 教育、可及性與資訊責任
 
 [WAI Complex Images](https://www.w3.org/WAI/tutorials/images/complex/) 提醒圖表需等價短描述與適當長描述、圖例／數據關係及可操作的替代資訊；[WAI Tables](https://www.w3.org/WAI/tutorials/tables/) 說明語意表頭/資料對應。圖表的 alternative 可使用原始資料表、描述及互動點，不只是一段「這是圖表」。若題目本身測量某關係，描述必須提供等價觀測資料而非直接洩漏推理答案，區分視覺辨識與通用知識題；參見[首次體驗與內容閱讀](../ui-ux/first-time-experience.md)。保留不靠 hover 的數值查詢、鍵盤/觸控、必要精度與比例；驗證使用者能用相同資料達成閱讀任務，不能只量零碰撞。
+
+
+## 二維圖解的局部布局：固定數學物件，求完整標註見證
+
+一維加權區間排程無法直接解二維點標籤問題。對所有必須保留的幾何點名、邊長、角度符號，可把每項候選位置視為離散選擇，為其分配實測文字邊界、畫面內位置、相對錨點，排除遮擋點／線／區域的候選以及互相衝突的候選對。每項必要標註恰選一個，不移動數學圖的固定錨點；其餘可選樣式（候選排序、引線長度、左右平衡、離原位置的位移）才是最佳化目標。若無完整解，重新擴充距離、標籤區域、引線路徑或改呈現（例如局部圖），不可把任一必要標註悄悄省略。
+
+經典研究 [Christensen、Marks及Shieber，1995，An empirical study of algorithms for point-feature label placement](https://dash.harvard.edu/entities/publication/73120378-7f0c-6bd4-e053-0100007fdf3b) 探討點標籤自動排版的組合演算法與品質／成本；對固定候選位置的任務，完整見證與低成本求解有不同取捨。此處以獨立實驗推導簡易分支搜尋：先對候選少的標註分配，遇衝突可回溯；找到全套合法見證後，以候選順位總和等明定目標比較，有目前最好合法解可裁去不可能改善的分支。候選數及互斥很大時，可再研究布林／整數求解、空間索引或近似方法，不把簡單暴搜擴為無上限執行。有限候選集無解不等於所有連續布局不可能。
+
+[隔離實驗](../../experiments/diagram-label-layout/README.md)使用本機 Matplotlib 3.10.8 的實際renderer量測6個含下標符號的字寬高、每個點8方向候選並留安全邊界，100組刻意密集的點、280×180px畫面；固定所有數學錨點，排除遮擋點、標籤重疊及越界。普通greedy完整64/100、先選候選最少的greedy 82/100、完整分支搜尋96/100，最大143搜尋節點（僅小樣本）。四個未解應標記此候選集無解，再改構圖。輸出[實際圖](../../experiments/diagram-label-layout/comparison.png)、[數據](../../experiments/diagram-label-layout/results.json)；逐個核驗已繪出的文字真正落在其預留框內，並目視代表性布局。這些是原創點群的幾何實驗，沒有證明引線不相交、不遮擋任意幾何邊、真人閱讀能力，沒有重用外部圖或程式，也沒有在真遊戲／正式試卷使用。2027-01-03；與[數學圖形](../education-learning/math-visual-interaction.md)、[幾何構造](../mathematical-methods/robust-geometric-construction.md)共同使用。

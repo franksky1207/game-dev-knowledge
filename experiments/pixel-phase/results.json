@@ -1,0 +1,137 @@
+{
+  "render": "Canvas2D fillRect with alpha centroid",
+  "results": {
+    "1/fractional": {
+      "frames": 120,
+      "holds": 0,
+      "maxDeviceStep": 0.06271435570800321,
+      "minDeviceStep": 0.055365017148432116,
+      "backwardFrames": 0,
+      "maxCssPositionError": 0.0033219010289116113,
+      "relativeSpanCss": 0.007349338559571095,
+      "maxCssRelativeError": 0.004982851543377187,
+      "areaSpan": 0.03137254901962194
+    },
+    "1/individual_round": {
+      "frames": 120,
+      "holds": 112,
+      "maxDeviceStep": 1,
+      "minDeviceStep": 0,
+      "backwardFrames": 0,
+      "maxCssPositionError": 0.5,
+      "relativeSpanCss": 1,
+      "maxCssRelativeError": 0.6299999999999999,
+      "areaSpan": 0
+    },
+    "1/world_then_camera_round": {
+      "frames": 120,
+      "holds": 98,
+      "maxDeviceStep": 1,
+      "minDeviceStep": -1,
+      "backwardFrames": 7,
+      "maxCssPositionError": 0.8800000000000026,
+      "relativeSpanCss": 1,
+      "maxCssRelativeError": 0.6299999999999999,
+      "areaSpan": 0
+    },
+    "1/shared_parent_round": {
+      "frames": 120,
+      "holds": 112,
+      "maxDeviceStep": 1,
+      "minDeviceStep": 0,
+      "backwardFrames": 0,
+      "maxCssPositionError": 0.5,
+      "relativeSpanCss": 3.552713678800501e-15,
+      "maxCssRelativeError": 0.0006516413522712483,
+      "areaSpan": 0
+    },
+    "2/fractional": {
+      "frames": 120,
+      "holds": 0,
+      "maxDeviceStep": 0.12150906418425933,
+      "minDeviceStep": 0.11415972562468113,
+      "backwardFrames": 0,
+      "maxCssPositionError": 0.0016609505144664638,
+      "relativeSpanCss": 0.0036746692797962055,
+      "maxCssRelativeError": 0.002366487016179697,
+      "areaSpan": 0.03137254901962194
+    },
+    "2/individual_round": {
+      "frames": 120,
+      "holds": 105,
+      "maxDeviceStep": 1,
+      "minDeviceStep": 0,
+      "backwardFrames": 0,
+      "maxCssPositionError": 0.240000000000002,
+      "relativeSpanCss": 0.5,
+      "maxCssRelativeError": 0.3700000000000001,
+      "areaSpan": 0
+    },
+    "2/world_then_camera_round": {
+      "frames": 120,
+      "holds": 76,
+      "maxDeviceStep": 1,
+      "minDeviceStep": -1,
+      "backwardFrames": 14,
+      "maxCssPositionError": 0.4200000000000017,
+      "relativeSpanCss": 0.5,
+      "maxCssRelativeError": 0.3700000000000001,
+      "areaSpan": 0
+    },
+    "2/shared_parent_round": {
+      "frames": 120,
+      "holds": 105,
+      "maxDeviceStep": 1,
+      "minDeviceStep": 0,
+      "backwardFrames": 0,
+      "maxCssPositionError": 0.240000000000002,
+      "relativeSpanCss": 1.4210854715202004e-14,
+      "maxCssRelativeError": 0.00045075943166406063,
+      "areaSpan": 0
+    },
+    "3/fractional": {
+      "frames": 120,
+      "holds": 0,
+      "maxDeviceStep": 0.18422341989226254,
+      "minDeviceStep": 0.17687408133265592,
+      "backwardFrames": 0,
+      "maxCssPositionError": 0.0011073003429776425,
+      "relativeSpanCss": 0.002449779519878348,
+      "maxCssRelativeError": 0.00122652294627823,
+      "areaSpan": 0.03137254901962194
+    },
+    "3/individual_round": {
+      "frames": 120,
+      "holds": 98,
+      "maxDeviceStep": 1,
+      "minDeviceStep": 0,
+      "backwardFrames": 0,
+      "maxCssPositionError": 0.16666666666666666,
+      "relativeSpanCss": 0.33333333333333304,
+      "maxCssRelativeError": 0.2966666666666664,
+      "areaSpan": 0
+    },
+    "3/world_then_camera_round": {
+      "frames": 120,
+      "holds": 69,
+      "maxDeviceStep": 1,
+      "minDeviceStep": -1,
+      "backwardFrames": 14,
+      "maxCssPositionError": 0.27333333333333343,
+      "relativeSpanCss": 0.33333333333333304,
+      "maxCssRelativeError": 0.2966666666666664,
+      "areaSpan": 0
+    },
+    "3/shared_parent_round": {
+      "frames": 120,
+      "holds": 98,
+      "maxDeviceStep": 1,
+      "minDeviceStep": 0,
+      "backwardFrames": 0,
+      "maxCssPositionError": 0.16666666666666666,
+      "relativeSpanCss": 1.4210854715202004e-14,
+      "maxCssRelativeError": 0.0006549077249742297,
+      "areaSpan": 0
+    }
+  }
+}

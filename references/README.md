@@ -44,6 +44,9 @@
 
 | TUF、SRI、Bazel、Jest、Google研究 | 2027-01-03：清冊信任與回退、測試選擇和相依；原始版本及限制見正文 | [信任邊界](../knowledge/security-privacy/release-trust-boundary.md)、[選測](../knowledge/ai-engineering/changed-impact-testing.md) |
 
+| WHATWG HTML、UI Events、Microsoft XAG、Unicode UAX15/UTS39 | 2027-01-03：Canvas語意、輸入所有權、識別及正規化 | [Canvas](../knowledge/ui-ux/canvas-semantic-projection.md)、[輸入](../knowledge/ui-ux/interaction-continuity.md)、[文字身分](../knowledge/security-privacy/text-identity-normalization.md) |
+| SQLite、IndexedDB、Playwright、STACK、SymPy、Godot、Unity、Khronos | 2027-01-03：程序中斷、外部備份、逐步解方程、像素相位及色彩合成，詳正式主題 | [命令](../knowledge/data-reliability/atomic-command-persistence.md)、[外部恢復](../knowledge/data-reliability/web-origin-recovery.md)、[逐步推理](../knowledge/mathematical-methods/symbolic-equivalence.md)、[像素](../knowledge/rendering-vfx/pixel-phase-stability.md)、[合成](../knowledge/rendering-vfx/color-space-compositing.md) |
+
 ## 成熟產品、開發者與官方工程方法
 
 | 原始來源 | 查閱項目（2027-01-02） | 主要知識 |

@@ -13,7 +13,7 @@
 
 令直通色彩 C、透明度 a、預乘色彩 P=aC。source-over 對已有預乘背景 Pb 的輸出 Pout=Ps+(1-as)Pb，aout=as+(1-as)ab。對鄰接半透明像素做線性濾波時，正確的預乘訊號為 Σwi*ai*Ci，透明度為 Σwi*ai；先平均直通色彩再乘平均 alpha 不等價（兩個平均值之乘積）。例：實紅與透明黑各半，正確紅色貢獻 .5，先平均直通色再乘得到 .25。透明純黑不是必然錯，錯的是未匹配處理方式。
 
-預乘資料應使用對應的 source ONE、destination ONE_MINUS_SRC_ALPHA 混合；straight data 在濾波後採 SRC_ALPHA 與 ONE_MINUS_SRC_ALPHA 混合時，要理解其邊界條件。如有獨立 alpha 合成，需分別配置 alpha blend factors；不能直接把顏色因子當所有 RGBA 通道的通用答案。GPU 運算與 CSS 的合成仍需明確色彩空間；本實驗固定未做 sRGB 線性化的 UNORM 顏色；非判定人眼亮度或色差的依據。
+預乘資料應使用對應的 source ONE、destination ONE_MINUS_SRC_ALPHA 混合；straight data 在濾波後採 SRC_ALPHA 與 ONE_MINUS_SRC_ALPHA 混合時，要理解其邊界條件。如有獨立 alpha 合成，需分別配置 alpha blend factors；不能直接把顏色因子當所有 RGBA 通道的通用答案。GPU 運算與 CSS 的合成仍需明確色彩空間；本實驗固定未做 sRGB 線性化的 UNORM 顏色；非判定人眼亮度或色差的依據；[線性光與顯示編碼實證](color-space-compositing.md)另驗證 sRGB FBO、特定 texture upload、透明中灰及 CSS 漸層。
 
 WebGL 區分 context premultipliedAlpha（canvas 到頁面合成）及 UNPACK_PREMULTIPLY_ALPHA_WEBGL（特定 DOM 資料上傳）。ImageBitmap 的 unpack 選項須由建立時指定；typed uint8 資料需自行提供符合契約的值。不可把 context alpha 或單一 shader 旗標當整條管線保證。已預乘資料再次乘 alpha 會暗邊，未預乘資料以 ONE 因子混合則可能太亮、越界截斷。Godot 4.5 的 AtlasTexture filter_clip、以及 image importer Fix Alpha Border／Premult Alpha 代表不同層的處理，不是同一個修正開關。邊緣色彩延伸可改善簡單純色輪廓，但不能通用修正混色半透明、所有縮圖、所有濾波器及錯誤 blend。原素材應保留；繪製衍生圖可依資源契約轉換，避免反覆有損重編。
 

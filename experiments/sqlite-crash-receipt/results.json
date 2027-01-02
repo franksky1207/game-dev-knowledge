@@ -1,0 +1,485 @@
+{
+  "sqlite": "3.55.0",
+  "python": "3.12.16",
+  "cases": [
+    {
+      "journal": "WAL",
+      "sync": "FULL",
+      "split": false,
+      "cut": "begin",
+      "exit": -9,
+      "after_kill": {
+        "balance": 100,
+        "receipts": [],
+        "integrity": "ok"
+      },
+      "replay": [
+        "created",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "WAL",
+      "sync": "FULL",
+      "split": false,
+      "cut": "debit",
+      "exit": -9,
+      "after_kill": {
+        "balance": 100,
+        "receipts": [],
+        "integrity": "ok"
+      },
+      "replay": [
+        "created",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "WAL",
+      "sync": "FULL",
+      "split": false,
+      "cut": "receipt",
+      "exit": -9,
+      "after_kill": {
+        "balance": 100,
+        "receipts": [],
+        "integrity": "ok"
+      },
+      "replay": [
+        "created",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "WAL",
+      "sync": "FULL",
+      "split": false,
+      "cut": "commit",
+      "exit": -9,
+      "after_kill": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      },
+      "replay": [
+        "replayed",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "WAL",
+      "sync": "NORMAL",
+      "split": false,
+      "cut": "begin",
+      "exit": -9,
+      "after_kill": {
+        "balance": 100,
+        "receipts": [],
+        "integrity": "ok"
+      },
+      "replay": [
+        "created",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "WAL",
+      "sync": "NORMAL",
+      "split": false,
+      "cut": "debit",
+      "exit": -9,
+      "after_kill": {
+        "balance": 100,
+        "receipts": [],
+        "integrity": "ok"
+      },
+      "replay": [
+        "created",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "WAL",
+      "sync": "NORMAL",
+      "split": false,
+      "cut": "receipt",
+      "exit": -9,
+      "after_kill": {
+        "balance": 100,
+        "receipts": [],
+        "integrity": "ok"
+      },
+      "replay": [
+        "created",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "WAL",
+      "sync": "NORMAL",
+      "split": false,
+      "cut": "commit",
+      "exit": -9,
+      "after_kill": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      },
+      "replay": [
+        "replayed",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "DELETE",
+      "sync": "FULL",
+      "split": false,
+      "cut": "begin",
+      "exit": -9,
+      "after_kill": {
+        "balance": 100,
+        "receipts": [],
+        "integrity": "ok"
+      },
+      "replay": [
+        "created",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "DELETE",
+      "sync": "FULL",
+      "split": false,
+      "cut": "debit",
+      "exit": -9,
+      "after_kill": {
+        "balance": 100,
+        "receipts": [],
+        "integrity": "ok"
+      },
+      "replay": [
+        "created",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "DELETE",
+      "sync": "FULL",
+      "split": false,
+      "cut": "receipt",
+      "exit": -9,
+      "after_kill": {
+        "balance": 100,
+        "receipts": [],
+        "integrity": "ok"
+      },
+      "replay": [
+        "created",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "DELETE",
+      "sync": "FULL",
+      "split": false,
+      "cut": "commit",
+      "exit": -9,
+      "after_kill": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      },
+      "replay": [
+        "replayed",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "WAL",
+      "sync": "FULL",
+      "split": true,
+      "cut": "begin",
+      "exit": -9,
+      "after_kill": {
+        "balance": 100,
+        "receipts": [],
+        "integrity": "ok"
+      },
+      "replay": [
+        "created",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "WAL",
+      "sync": "FULL",
+      "split": true,
+      "cut": "debit",
+      "exit": -9,
+      "after_kill": {
+        "balance": 80,
+        "receipts": [],
+        "integrity": "ok"
+      },
+      "replay": [
+        "created",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 60,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "WAL",
+      "sync": "FULL",
+      "split": true,
+      "cut": "receipt",
+      "exit": -9,
+      "after_kill": {
+        "balance": 80,
+        "receipts": [],
+        "integrity": "ok"
+      },
+      "replay": [
+        "created",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 60,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    },
+    {
+      "journal": "WAL",
+      "sync": "FULL",
+      "split": true,
+      "cut": "commit",
+      "exit": -9,
+      "after_kill": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      },
+      "replay": [
+        "replayed",
+        "replayed",
+        "mismatch"
+      ],
+      "after_retry": {
+        "balance": 80,
+        "receipts": [
+          [
+            "order",
+            20
+          ]
+        ],
+        "integrity": "ok"
+      }
+    }
+  ],
+  "backup_live_wal": {
+    "source_live": {
+      "balance": 80,
+      "receipts": [
+        [
+          "order",
+          20
+        ]
+      ],
+      "integrity": "ok"
+    },
+    "naive_main_only": {
+      "balance": 100,
+      "receipts": [],
+      "integrity": "ok"
+    },
+    "backup_api": {
+      "balance": 80,
+      "receipts": [
+        [
+          "order",
+          20
+        ]
+      ],
+      "integrity": "ok"
+    }
+  }
+}
