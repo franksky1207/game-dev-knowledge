@@ -18,7 +18,7 @@ BM25令重複字詞的得分逐漸飽和、考慮文件長度及字詞跨文件�
 2027-01-02 查閱，未安裝／執行第三方程式。
 
 - [Pagefind 固定原碼](https://github.com/pagefind/pagefind/tree/189c45f2c8544937d685aad71b0a5f3020f34f97)（MIT，[LICENSE](https://github.com/pagefind/pagefind/blob/189c45f2c8544937d685aad71b0a5f3020f34f97/LICENSE)）。[splitting.rs](https://github.com/pagefind/pagefind/blob/189c45f2c8544937d685aad71b0a5f3020f34f97/pagefind/src/fossick/splitting.rs)同時處理正規化、複合詞、字素群相鄰 bigram 及跨分詞邊界的配對；[index_words.rs](https://github.com/pagefind/pagefind/blob/189c45f2c8544937d685aad71b0a5f3020f34f97/pagefind/src/index/index_words.rs)以 word→page→位置形成倒排資料；[search.rs](https://github.com/pagefind/pagefind/blob/189c45f2c8544937d685aad71b0a5f3020f34f97/pagefind_web/src/search.rs)計算詞重、詞長、BM25及metadata加權；[coupled_search.ts](https://github.com/pagefind/pagefind/blob/189c45f2c8544937d685aad71b0a5f3020f34f97/pagefind_web_js/lib/coupled_search.ts)按語言取索引、限制並行下載、快取分塊與失敗後移除快取、先取版本入口避免舊索引混用。官方[多語](https://pagefind.app/docs/multilingual/)及[頁內段落結果](https://pagefind.app/docs/sub-results/)適合靜態網站。此處只借鑑原理，未量測其大小、搜尋速度或品質，未把最新main實作假稱特定已發行版本。
-- [SQLite FTS5](https://sqlite.org/fts5.html)是本機／嵌入式搜尋候選。unicode61、porter、trigram 不同；trigram 為連續3個 Unicode 字元索引，短於3字元的全文查詢受限，應保留精確查詢或另行分詞。其 rank/bm25 與權重依正式文件，分數方向不同於本庫自編工具。SQLite核心公有領域（[授權](https://sqlite.org/copyright.html)）；此輪只確認文件並查得環境SQLite 3.55.0，不實測FTS5排名、不直接推薦遷移。
+- [SQLite FTS5](https://sqlite.org/fts5.html)是本機／嵌入式搜尋候選。unicode61、porter、trigram 不同；trigram 為連續3個 Unicode 字元索引，短於3字元的全文查詢受限，應保留精確查詢或另行分詞。其 rank/bm25 與權重依正式文件，分數方向不同於本庫自編工具。SQLite核心公有領域（[授權](https://sqlite.org/copyright.html)）；初輪只確認文件；後續以本機 SQLite 3.55.0 實測預分詞候選排名與索引一致性，見下節，不直接推薦遷移。
 - [BEIR，Thakur等，2021](https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/65b9eea6e1cc6bb9f0cd2a47751a186f-Abstract-round2.html)以18個不同資料集衡量零樣本檢索，結果支持BM25應是基準，複雜重排通常有代價；[MIRACL，Zhang等，2023](https://aclanthology.org/2023.tacl-1.63/)18語言Wikipedia檢索，原生語言評審標註。兩者不是本庫或台灣繁體技術文檔的品質保證，未下載模型、資料集或重跑原論文；原始資料、各下載資料集與程式授權須分別核對。
 
 ## 自編實驗與應用方法
@@ -34,3 +34,12 @@ BM25令重複字詞的得分逐漸飽和、考慮文件長度及字詞跨文件�
 5. 用不同領域、查詢型態（專名、自然語句、短詞、跨主題、根本無答案）、人工獨立相關性判斷比較。量測 top-k 命中、MRR、召回、沒有答案時誤推薦比例、檢索後實際取證成本，再決定是否需要向量、融合或重排。若混合架構，保留字面精確查詢路徑，特別對ID、版本、符號與程式名，勿只追求單一整體平均。
 
 本庫[唯讀原型工具](../../tools/README.md)預設只看 knowledge 正文，不傳內容到外部服務、不下載依賴、不儲存模型或索引、不進行答案生成。管理及研究日誌仍走各自索引。實測未包括真人、百萬文件、持久索引、語意模型與其他語言分詞。可在實際知識成長時以新獨立題組重驗，而不是固定擴充同一測試來最佳化。
+
+
+## 可拋棄的實體倒排與正文一致性
+
+2027-01-03 深化 SQLite [FTS5 排名與完整性](https://www.sqlite.org/fts5.html#the_integrity_check_command)（公有領域，官方文件及本機3.55.0）。預先以既有 CJK bigram／英數 tokenizer 轉成空白分隔詞，再用 FTS5 欄位權重，能將重複全庫切詞與排名移到可重建索引。FTS5 原生 BM25 較佳結果是較小值，其 IDF 與本庫平滑正 IDF 不全相同；預分詞也不保留原句片段定位，因此不可假設兩排名等價。中文單字查詢、片語、符號與 ID 仍保留精確原文路徑。
+
+[固定64正文、333分段快照](../../experiments/knowledge-search/README.md#實體倒排索引與正文漂移反例)用既有獨立題組（10正例）比較：本庫 Python 基準首筆9、前三9、MRR .925；SQLite 首筆8、前三9、MRR .875。此單次環境觀測索引建立約703→190 ms，持久檔約2.02 MB，重新開啟約0.32 ms，但**不能以速度取代檢索品質**。原本題組非現行全庫人工完整相關性標註，兩舊負例不宜當更新後的絕對無答案；不把此結果當採用建議。
+
+外部內容模式另有反例：正文已1筆，外部索引未重建時普通 SELECT 為1、MATCH 卻為0；FTS5 的外部完整性比較（integrity-check 且 rank=1）檢出，重建後 MATCH 才是1。新索引即使看似正常啟動或通過內部一致性，也可能與最新正文分離。需要綁定正文版本指紋及 tokenizer／分段器版本；先完整建立、比對與寫入版本，再原子發布，錯誤保留可用舊索引並標示版本，或退回原文檢索。只需小型按需查詢時，保留無持久依賴的原工具反而較容易避免漂移。

@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拖曳與點按移動實驗</title>
+<style>*{box-sizing:border-box}body{font:16px system-ui;margin:12px;background:#202e3a;color:white}button{font:inherit;min-height:44px;padding:5px 10px}#board{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lane{border:1px solid #ace;min-height:180px;padding:10px}.handle{display:block;touch-action:none;min-height:44px;background:#f1ba5f;color:#141620;padding:10px;user-select:none;cursor:grab}#scroll{height:160px;overflow:auto;background:#304a5c;touch-action:pan-y}#scroll p{height:80px;margin:6px}#msg{min-height:32px}</style>
+<h2>素材分組</h2>
+<div id="board"><section class="lane" id="a">目前：A<div id="card"><div id="handle" class="handle">拖曳素材</div><button id="select">選取素材</button></div></section><section class="lane" id="b">目的地：B<button id="move">移至B</button></section></div><div id="msg" role="status" aria-live="polite"></div>
+<div id="scroll"><p>一般閱讀區</p><p>第二段</p><p>第三段</p><p>第四段</p><p>第五段</p></div>
+<script>
+const $=id=>document.getElementById(id), handle=$('handle'), card=$('card');
+let authority={lane:'a',revision:1,commits:0}, active=null, selected=false, events=[], commits=[];
+function render(){ if(card.parentElement!==$(authority.lane)) $(authority.lane).append(card); $('move').disabled=!selected; }
+function commit(target,revision,mode){
+ if(revision!==authority.revision || !['a','b'].includes(target)||authority.lane===target){$('msg').textContent='取消或資料已改變';return false}
+ authority.lane=target;authority.revision++;authority.commits++;commits.push({target,mode});
+ selected=false;render();$('msg').textContent='素材已移動至 '+target;return true
+}
+let ticket;
+$('select').onclick=()=>{selected=true;ticket=authority.revision;render();$('msg').textContent='已選取，請選擇目的地'};
+$('move').onclick=()=>{commit('b',ticket,'point');$('select').focus()};
+function end(e,kind){if(!active||active.pointer!==e.pointerId)return;
+ const item=active, hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.lane')?.id;
+ active=null;
+ if(kind==='up')commit(hit,item.rev,'drag');else $('msg').textContent='拖曳已取消';
+}
+handle.addEventListener('pointerdown',e=>{if(active||e.button!==0)return;active={pointer:e.pointerId,rev:authority.revision};handle.setPointerCapture(e.pointerId)});
+handle.addEventListener('pointerup',e=>end(e,'up'));
+handle.addEventListener('pointercancel',e=>end(e,'cancel'));
+handle.addEventListener('lostpointercapture',e=>end(e,'lost'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){const id=active.pointer;active=null;handle.releasePointerCapture(id);$('msg').textContent='拖曳已取消'}});
+for(const type of ['pointerdown','pointerup','pointercancel','gotpointercapture','lostpointercapture','click']) document.addEventListener(type,e=>events.push({type,target:e.target.id,pointer:e.pointerId??null, trusted:e.isTrusted}),true);
+window.witness=()=>({authority:{...authority},active,events:[...events],commits:[...commits],focus:document.activeElement.id,scroll:$('scroll').scrollTop});
+window.reset=()=>{authority={lane:'a',revision:authority.revision+1,commits:0};active=null;selected=false;events=[];commits=[];render()};
+window.conflict=()=>authority.revision++;
+render();
+</script></html>

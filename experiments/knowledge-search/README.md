@@ -42,3 +42,14 @@ cmp /tmp/knowledge-holdout.json experiments/knowledge-search/holdout-results.jso
 python3 tools/search-knowledge.py --ref 74cc90e8af32c24c8b2fa59be52c47d9cd2eed3c --evaluate experiments/knowledge-search/holdout74.json > /tmp/knowledge-holdout74.json
 cmp /tmp/knowledge-holdout74.json experiments/knowledge-search/holdout74-results.json
 ```
+
+
+## 實體倒排索引與正文漂移反例
+
+固定 3993eca837d2fe41870b04450b3f38b9ee6d77ca，以本機 SQLite 3.55.0 的 FTS5 比較現行 Python 分段查詢，保留原題組 holdout74 的10正例與2歷史負例。使用同一分段及詞元、標題權重3，排名公式不同。原始測量 [fts5-results.json](fts5-results.json)，重現 [fts5-probe.py](fts5-probe.py)（需 Python SQLite 支援 FTS5）。
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 experiments/knowledge-search/fts5-probe.py
+```
+
+單次測量的效能隨硬體／其他工作變動，不要求逐位元相等；檢查順位、故障反例及固定快照。含外部 content 故意遺漏索引、完整性檢出與 rebuild；不是正式知識搜尋服務，未更動查詢工具。詳[正式知識](../../knowledge/information-retrieval/lexical-retrieval.md#可拋棄的實體倒排與正文一致性)。

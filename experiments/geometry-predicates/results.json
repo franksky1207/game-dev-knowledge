@@ -1,0 +1,193 @@
+{
+  "absolute_epsilon_scale": [
+    {
+      "epsilon_1e-9": 1,
+      "exact": 1,
+      "scale": "1"
+    },
+    {
+      "epsilon_1e-9": 0,
+      "exact": 1,
+      "scale": "0.001"
+    },
+    {
+      "epsilon_1e-9": 1,
+      "exact": 1,
+      "scale": "1000"
+    }
+  ],
+  "circle_intersections": [
+    {
+      "exact": "two",
+      "float": "tangent",
+      "gap": "-0.0000000000000001"
+    },
+    {
+      "exact": "tangent",
+      "float": "tangent",
+      "gap": "0"
+    },
+    {
+      "exact": "separate",
+      "float": "tangent",
+      "gap": "0.0000000000000001"
+    },
+    {
+      "exact": "two",
+      "float": "two",
+      "gap": "-0.000001"
+    },
+    {
+      "exact": "separate",
+      "float": "separate",
+      "gap": "0.000001"
+    }
+  ],
+  "construction_rounding": {
+    "on_float_reencoded": -1,
+    "true": 0
+  },
+  "orient_groups": {
+    "0": {
+      "eps_wrong": 132,
+      "exact_zero": 183,
+      "example": [
+        {
+          "exact": 1,
+          "float": 0,
+          "points": [
+            [
+              "-36",
+              "-1"
+            ],
+            [
+              "60",
+              "53"
+            ],
+            [
+              "60",
+              "53000000000000001/1000000000000000"
+            ]
+          ]
+        }
+      ],
+      "float_false_nonzero": 73,
+      "float_false_zero": 24,
+      "float_wrong": 103,
+      "n": 512
+    },
+    "12": {
+      "eps_wrong": 304,
+      "exact_zero": 162,
+      "example": [
+        {
+          "exact": 0,
+          "float": -1,
+          "points": [
+            [
+              "999999999969",
+              "1000000000003"
+            ],
+            [
+              "999999999970",
+              "1000000000014"
+            ],
+            [
+              "9999999999693/10",
+              "10000000000063/10"
+            ]
+          ]
+        }
+      ],
+      "float_false_nonzero": 119,
+      "float_false_zero": 83,
+      "float_wrong": 304,
+      "n": 512
+    },
+    "16": {
+      "eps_wrong": 327,
+      "exact_zero": 180,
+      "example": [
+        {
+          "exact": -1,
+          "float": 1,
+          "points": [
+            [
+              "9999999999999974",
+              "9999999999999963"
+            ],
+            [
+              "10000000000000066",
+              "9999999999999977"
+            ],
+            [
+              "50000000000000008/5",
+              "99999999999999671999999/10000000"
+            ]
+          ]
+        }
+      ],
+      "float_false_nonzero": 152,
+      "float_false_zero": 33,
+      "float_wrong": 327,
+      "n": 512
+    },
+    "4": {
+      "eps_wrong": 141,
+      "exact_zero": 169,
+      "example": [
+        {
+          "exact": 0,
+          "float": -1,
+          "points": [
+            [
+              "10028",
+              "9960"
+            ],
+            [
+              "10086",
+              "10009"
+            ],
+            [
+              "50691/5",
+              "100531/10"
+            ]
+          ]
+        }
+      ],
+      "float_false_nonzero": 135,
+      "float_false_zero": 24,
+      "float_wrong": 196,
+      "n": 512
+    },
+    "8": {
+      "eps_wrong": 240,
+      "exact_zero": 165,
+      "example": [
+        {
+          "exact": 1,
+          "float": 0,
+          "points": [
+            [
+              "100000094",
+              "99999986"
+            ],
+            [
+              "100000173",
+              "100000074"
+            ],
+            [
+              "200000267/2",
+              "100000030000000000001/1000000000000"
+            ]
+          ]
+        }
+      ],
+      "float_false_nonzero": 124,
+      "float_false_zero": 42,
+      "float_wrong": 240,
+      "n": 512
+    }
+  },
+  "seed": 17
+}

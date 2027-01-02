@@ -63,6 +63,17 @@ Workbox 能降低重複實作成本，但是否等候啟用、何時清理、如
 
 [正式工程衍生來源與可重現驗證](https://github.com/franksky1207/wandao-stories/tree/953ad37af3cb31ab547993a142b7623ab9972075/tests/resources)：正式清冊5304邏輯/5303 unique hash、約627.962MB，確實逐檔驗證。先前全hash串行實測約42.667秒，同一完整已下載Chromium profile 4有界工作隔離計算15.190秒、5303/5303、0壞hash，觀察in-flight body大小峰值4,052,604B；這不是端到端總延遲、RSS或真機效能。正式gate另須量測版控、UI、實際進場。原本5檔小型隔離例仍保留為反例，不以此替代正式大規模測試。來源為使用者自有程式，未複製第三方實作或遊戲規格。
 
+
+### 儲存估算、持久收據與完整性的證據階梯
+
+依 [WHATWG Storage Standard §4–8](https://storage.spec.whatwg.org/)（2027-01-03查閱），預設 local storage bucket 為 best-effort；persistent-storage 許可可改變清除政策，不是磁碟容許量或內容完整性承諾。estimate usage/quota 是實作估計，受去重、壓縮、反指紋處理及實作影響。不要把 quota − usage 當已保留的磁碟空間。[WebKit 官方 Safari 17 起的政策](https://webkit.org/blog/14403/updates-to-storage-policy/)（2023-08-10）：瀏覽器App的origin quota最高約總磁碟60%，整體80%；非瀏覽器App分別15%、20%；home-screen standalone採與瀏覽器相同的上限類別。這些是該政策的最高上限，不保證實際可寫，不能由相同配額推論Safari與PWA資料一定共享。WebKit資料淘汰通常按origin，故適合以專案命名隔離主動清除，但同origin其他專案仍可能因瀏覽器淘汰共同失去資料；命名不是不可信腳本間的安全界線。重要使用者資料應提供獨立匯出/復原管道。
+
+比對 [Service Worker 1 Cache Batch Operations](https://w3c.github.io/ServiceWorker/v1/#batch-cache-operations) 及 [IndexedDB 3.0 §2.7](https://www.w3.org/TR/2026/WD-IndexedDB-3-20261029/)：Cache批次操作失敗可還原該批次，但數次獨立Cache操作、IDB資料交易和Cache內容沒有共同transaction。IDB strict durability是更保守的commit提示，不保護另一個Cache、更不等同跨儲存媒介備份。故先寫並驗證所有body、最後以release receipt發布指標；崩潰於切換前可回復既有release、掃描未引用body，在安全writer fence下續傳/回收。清除及修復要單獨處理世代／pin，避免拆開的指標和資料被當成同時成功。
+
+**已驗證收據只能證明過去。** 實際 [localhost Chromium 隔離反例](../../experiments/cache-integrity-evidence/README.md) 使用48個256KiB內容及strict IDB書記：同key、同長度位元覆寫後，收據成立、鍵集合完整、storage estimate相同，只有逐body SHA發現錯誤；刪除一檔或清除全部資源cache後，舊IDB仍稱完成。本次鍵比對快於全hash，但答案強度不同。若要求「每次啟動所有必要內容皆實際驗證」就不可用歷史receipt或鍵存在取代；若產品另有裁決採快速入口＋延遲驗證，應明確只表示已安裝且鍵可見，載入未驗內容之前用同一份已校驗bytes提供使用、遇失敗停止並修復、不可先執行未驗程式，亦不可稱已全量驗證。必要模組及高風險可執行資源可獨立優先檢查，但不是放寬既有安全規格的通用理由。抽樣只能偵測部分故障；若N檔中恰有k壞檔、不放回抽m檔，漏檢率為 C(N−k,m)/C(N,m)；若只壞一檔，抽10%仍漏90%，且真實故障不必均勻隨機。
+
+**可操作的UX判斷**：用清冊去重缺失bytes與必要保留release的增量高峰預估空間，加上可量測metadata／暫存更新成本；不要顯示假精準或承諾容量。分開「已驗下載量」「實際應用命名Cache估計」「瀏覽器origin估算」（可能包含存檔與同origin他品）。每批寫入捕捉quota error、停在可續傳點並尊重活躍舊版，不以吞掉例外或刪除所有local data換取成功。若使用者拒絕/UA不授予persistent，提示可復原及備份，不阻擋合法線上使用，除非產品明確要求離線契約。對 cache 清除後估算尚未下降，不自動宣稱清除失敗或誘導刪除其他專案，依邏輯鍵與實際下一步寫入結果判斷。
+
 ## 發布前後如何收集證據
 
 - 區分建置來源 commit、產物 manifest、部署版本、實際公開頁與客戶端控制的 Worker；診斷可記錄 release ID、cache/manifest 版本、實際回應資源 hash、失敗原因（不收集私人狀態），與[可觀測性與長尾診斷](observability-and-tail-latency.md)互補。

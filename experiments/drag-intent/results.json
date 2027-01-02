@@ -1,0 +1,1023 @@
+{
+  "browser": "Chromium",
+  "evidence": "automated headless browser; CDP touch is not real device",
+  "cases": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "case": "capture with physical destination hit test",
+      "authority": {
+        "lane": "b",
+        "revision": 2,
+        "commits": 1
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        }
+      ],
+      "commits": [
+        {
+          "target": "b",
+          "mode": "drag"
+        }
+      ],
+      "focus": "",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "case": "outside drop abort",
+      "authority": {
+        "lane": "a",
+        "revision": 3,
+        "commits": 0
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        }
+      ],
+      "commits": [],
+      "focus": "",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "case": "stale drag ticket rejected",
+      "authority": {
+        "lane": "a",
+        "revision": 5,
+        "commits": 0
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        }
+      ],
+      "commits": [],
+      "focus": "",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "case": "escape cancellation",
+      "authority": {
+        "lane": "a",
+        "revision": 6,
+        "commits": 0
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        }
+      ],
+      "commits": [],
+      "focus": "",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "case": "single touch selection and move",
+      "authority": {
+        "lane": "b",
+        "revision": 8,
+        "commits": 1
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "pointerdown",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        }
+      ],
+      "commits": [
+        {
+          "target": "b",
+          "mode": "point"
+        }
+      ],
+      "focus": "select",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "case": "keyboard selection and move",
+      "authority": {
+        "lane": "b",
+        "revision": 10,
+        "commits": 1
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "click",
+          "target": "select",
+          "pointer": -1,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "move",
+          "pointer": -1,
+          "trusted": true
+        }
+      ],
+      "commits": [
+        {
+          "target": "b",
+          "mode": "point"
+        }
+      ],
+      "focus": "select",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "case": "engine touch cancellation via CDP",
+      "authority": {
+        "lane": "a",
+        "revision": 11,
+        "commits": 0
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 4,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "handle",
+          "pointer": 4,
+          "trusted": true
+        },
+        {
+          "type": "pointercancel",
+          "target": "handle",
+          "pointer": 4,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "handle",
+          "pointer": 4,
+          "trusted": true
+        }
+      ],
+      "commits": [],
+      "focus": "",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "case": "capture with physical destination hit test",
+      "authority": {
+        "lane": "b",
+        "revision": 2,
+        "commits": 1
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        }
+      ],
+      "commits": [
+        {
+          "target": "b",
+          "mode": "drag"
+        }
+      ],
+      "focus": "",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "case": "outside drop abort",
+      "authority": {
+        "lane": "a",
+        "revision": 3,
+        "commits": 0
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        }
+      ],
+      "commits": [],
+      "focus": "",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "case": "stale drag ticket rejected",
+      "authority": {
+        "lane": "a",
+        "revision": 5,
+        "commits": 0
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        }
+      ],
+      "commits": [],
+      "focus": "",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "case": "escape cancellation",
+      "authority": {
+        "lane": "a",
+        "revision": 6,
+        "commits": 0
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        }
+      ],
+      "commits": [],
+      "focus": "",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "case": "single touch selection and move",
+      "authority": {
+        "lane": "b",
+        "revision": 8,
+        "commits": 1
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "pointerdown",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        }
+      ],
+      "commits": [
+        {
+          "target": "b",
+          "mode": "point"
+        }
+      ],
+      "focus": "select",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "case": "keyboard selection and move",
+      "authority": {
+        "lane": "b",
+        "revision": 10,
+        "commits": 1
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "click",
+          "target": "select",
+          "pointer": -1,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "move",
+          "pointer": -1,
+          "trusted": true
+        }
+      ],
+      "commits": [
+        {
+          "target": "b",
+          "mode": "point"
+        }
+      ],
+      "focus": "select",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "case": "engine touch cancellation via CDP",
+      "authority": {
+        "lane": "a",
+        "revision": 11,
+        "commits": 0
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 4,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "handle",
+          "pointer": 4,
+          "trusted": true
+        },
+        {
+          "type": "pointercancel",
+          "target": "handle",
+          "pointer": 4,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "handle",
+          "pointer": 4,
+          "trusted": true
+        }
+      ],
+      "commits": [],
+      "focus": "",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "case": "capture with physical destination hit test",
+      "authority": {
+        "lane": "b",
+        "revision": 2,
+        "commits": 1
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        }
+      ],
+      "commits": [
+        {
+          "target": "b",
+          "mode": "drag"
+        }
+      ],
+      "focus": "",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "case": "outside drop abort",
+      "authority": {
+        "lane": "a",
+        "revision": 3,
+        "commits": 0
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        }
+      ],
+      "commits": [],
+      "focus": "",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "case": "stale drag ticket rejected",
+      "authority": {
+        "lane": "a",
+        "revision": 5,
+        "commits": 0
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        }
+      ],
+      "commits": [],
+      "focus": "",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "case": "escape cancellation",
+      "authority": {
+        "lane": "a",
+        "revision": 6,
+        "commits": 0
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "handle",
+          "pointer": 1,
+          "trusted": true
+        }
+      ],
+      "commits": [],
+      "focus": "",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "case": "single touch selection and move",
+      "authority": {
+        "lane": "b",
+        "revision": 8,
+        "commits": 1
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "select",
+          "pointer": 2,
+          "trusted": true
+        },
+        {
+          "type": "pointerdown",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        },
+        {
+          "type": "pointerup",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "move",
+          "pointer": 3,
+          "trusted": true
+        }
+      ],
+      "commits": [
+        {
+          "target": "b",
+          "mode": "point"
+        }
+      ],
+      "focus": "select",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "case": "keyboard selection and move",
+      "authority": {
+        "lane": "b",
+        "revision": 10,
+        "commits": 1
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "click",
+          "target": "select",
+          "pointer": -1,
+          "trusted": true
+        },
+        {
+          "type": "click",
+          "target": "move",
+          "pointer": -1,
+          "trusted": true
+        }
+      ],
+      "commits": [
+        {
+          "target": "b",
+          "mode": "point"
+        }
+      ],
+      "focus": "select",
+      "scroll": 0
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "case": "engine touch cancellation via CDP",
+      "authority": {
+        "lane": "a",
+        "revision": 11,
+        "commits": 0
+      },
+      "active": null,
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "handle",
+          "pointer": 4,
+          "trusted": true
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "handle",
+          "pointer": 4,
+          "trusted": true
+        },
+        {
+          "type": "pointercancel",
+          "target": "handle",
+          "pointer": 4,
+          "trusted": true
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "handle",
+          "pointer": 4,
+          "trusted": true
+        }
+      ],
+      "commits": [],
+      "focus": "",
+      "scroll": 0
+    }
+  ]
+}

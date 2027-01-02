@@ -1,0 +1,97 @@
+{
+  "context": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+  "renderer": "WebKit WebGL",
+  "error": 0,
+  "data": {
+    "straight_transparent_black": {
+      "white": [
+        191,
+        128,
+        128,
+        255
+      ],
+      "black": [
+        64,
+        0,
+        0,
+        255
+      ]
+    },
+    "straight_transparent_red": {
+      "white": [
+        255,
+        128,
+        128,
+        255
+      ],
+      "black": [
+        128,
+        0,
+        0,
+        255
+      ]
+    },
+    "premult_transparent_black": {
+      "white": [
+        255,
+        128,
+        128,
+        255
+      ],
+      "black": [
+        128,
+        0,
+        0,
+        255
+      ]
+    },
+    "wrong_double_multiply": {
+      "white": [
+        191,
+        128,
+        128,
+        255
+      ],
+      "black": [
+        64,
+        0,
+        0,
+        255
+      ]
+    },
+    "wrong_straight_as_premult": {
+      "white": [
+        255,
+        128,
+        128,
+        255
+      ],
+      "black": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    "atlas": {
+      "boundary": [
+        128,
+        0,
+        128,
+        255
+      ],
+      "centerGuard": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "extruded": [
+        255,
+        0,
+        0,
+        255
+      ]
+    }
+  }
+}

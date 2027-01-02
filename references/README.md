@@ -36,6 +36,9 @@
 | TestDesign、H5P、xAPI | 全域組裝、作者資料及學習事件契約 | [題組](../knowledge/education-learning/constrained-assembly.md)、[學習事件](../knowledge/education-learning/interactive-content-events.md) |
 | Pandoc、pandoc-types、Typst、CSS Paged Media | AST、OfficeXML、增量出版；實際用本機既有Pandoc測試 | [文件出版](../knowledge/document-publishing/structured-document-conversion.md)、[列印布局](../knowledge/document-publishing/assessment-print-layout.md) |
 
+| [SQLite FTS5](https://www.sqlite.org/fts5.html)、[CGAL](https://doc.cgal.org/)、[Shewchuk](https://www.cs.cmu.edu/~quake/robust.html)、[Penrose](https://penrose.cs.cmu.edu/) | 2027-01-03：實體索引漂移、精確幾何判定與約束構圖；細節及版本授權見正文 | [索引](../knowledge/information-retrieval/lexical-retrieval.md)、[幾何](../knowledge/mathematical-methods/robust-geometric-construction.md) |
+| W3C Pointer Events／WCAG、Khronos WebGL、Godot | 2027-01-03：拖曳意圖、alpha 與圖集取樣；實際瀏覽器隔離實驗 | [互動](../knowledge/ui-ux/interaction-continuity.md)、[渲染](../knowledge/rendering-vfx/alpha-atlas-sampling.md) |
+
 ## 成熟產品、開發者與官方工程方法
 
 | 原始來源 | 查閱項目（2027-01-02） | 主要知識 |

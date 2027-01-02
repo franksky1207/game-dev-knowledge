@@ -50,3 +50,15 @@
 從真實使用者流程開始，保留操作意圖 ID、焦點 ID、可見目標、開啟／關閉視窗、執行命令與權威結果；測試排序、篩選、更新、刪除、返回、快速連點、分頁切換、尺寸切換、捲動、Escape、按下後移開／取消及無 hover。使用鍵盤、滑鼠、觸控及必要的實機輔助技術分開驗收，不用自動化生成的焦點序列冒充真人理解或可及性完整合規。
 
 標準與模式來源（2027-01-02讀取）：[WAI APG 鍵盤界面](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/)、[Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/)、[Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)、[WCAG 2.2](https://www.w3.org/TR/WCAG22/)。APG 模式是可重用參考，實際支援、瀏覽器與 AT 行為仍須驗證；不將符合單一條文視為完整合規。
+
+## 拖曳不是唯一移動方式：取消、目的地及等價命令
+
+2027-01-03 查閱：[WCAG 2.2 2.5.7 說明](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements)、[G219 單點替代](https://www.w3.org/WAI/WCAG22/Techniques/general/G219)、[2.5.2 取消指標操作](https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation)、[G210 取消拖放](https://www.w3.org/WAI/WCAG22/Techniques/general/G210)、[Pointer Events Level 3](https://www.w3.org/TR/pointerevents3/)；WCAG 固定版 2.2 Recommendation 名目（非所有技術頁面固定版本），W3C 文件授權見[文件授權](https://www.w3.org/copyright/document-license/)，本庫僅自行提煉，未複製原文或程式。拖曳移動與指定路徑手勢為不同條件；鍵盤等價不取代單點指標替代。原生 UA 捲動或真正屬於玩法本質的拖曳依規格分別判斷，不將例外擴大到一般整理、選擇與表單。
+
+- 分清預覽及正式變更。拖曳開始保存來源 ID、合法目的地範圍及資料 revision，pointermove 只更新暫態；放開時驗證實際命中，合法才執行同一個 move 命令。取消、拖出合法區、還原原處、pointercancel、意外失去 pointer capture 皆結束暫態；不可因事件順序重複提交、也不可將舊操作套到新資料。若連續反應本質上需要 down（例如遊戲動作），仍需分辨暫停與取消，不能把所有付款或永久交易類比遊戲。
+- 指標 capture 的事件 target 可能永遠是來源把手；放開不代表目前座標仍在該區域。對 DOM 類的拖放可用 elementFromPoint／實際碰撞判斷目的地，避免浮動副本攔截命中。CSS touch-action 要在手勢開始前設定；一般列表保留原生捲動，必要拖動把手局部控制。不能全頁以 preventDefault 或 touch-action:none 取消原生手勢。
+- 為不方便拖動者提供可用單點替代：點選物件、點目的位置／欄、選具名目的地，或用上移下移按鈕；需涵蓋原拖曳可達的全部合法目的地。若列表很長，逐步箭頭代價可能過高，直接目的地菜單較好。鍵盤也能使用原生控制，不需依賴指標。利用同一命令及資料版本，避免替代路徑偷偷跳過交易限制或損失玩法選擇。
+- 不為追求一致把全部玩法的拖曳都變成點按：連續描繪、精確路徑、動作遊戲需依實際核心玩法、可及性與難度平衡評估。普通裝備／收藏整理、排程看板、編輯器素材分組等通常可保留原本拖曳並增設同一功能的可見入口。
+- 移動後恢復合理操作焦點、明確結果及取消狀態，共用生效命令而非多個 UI 事件各寫資料。即使是相同 DOM element，無意義地重新 append 仍可能失去焦點。
+
+[隔離實測](../../experiments/drag-intent/README.md)：三種視口共21/21 項。捕獲中實際 pointerup 事件仍落到把手，座標命中 B 成功提交一次；外部放開、Escape、revision變更、CDP觸控取消均未提交；兩次點按及鍵盤同樣移動一次、回到素材控制。初版「同 parent 仍 append」造成鍵盤焦點流失實際失敗，之後才修正。未實測真機、AT、真人理解、瀏覽器原生捲動競爭、多人交易或完整合規。使用者流程驗收應另外核對長表、CJK名稱、所有合法目的地、取消前後狀態、聲音／視覺回饋、實體觸控及輔助技術。

@@ -1,0 +1,99 @@
+{
+  "environment": {
+    "browser": "151.0.7922.34",
+    "node": "v24.24.0",
+    "playwright": "1.62.1"
+  },
+  "scope": {
+    "count": 48,
+    "payloadBytes": 12582912,
+    "persisted": false,
+    "initialEstimate": {
+      "quota": 2160084757,
+      "usage": 12601109,
+      "usageDetails": {
+        "caches": 12591715,
+        "indexedDB": 9394
+      }
+    }
+  },
+  "intact": {
+    "ledgerOnly": true,
+    "ledgerMs": 4.899999991059303,
+    "keyMs": 2.2000000029802322,
+    "keyCount": 48,
+    "missing": 0,
+    "fullMs": 184.29999999701977,
+    "bad": 0,
+    "bytes": 12582912,
+    "estimate": {
+      "quota": 2160084757,
+      "usage": 12601109,
+      "usageDetails": {
+        "caches": 12591715,
+        "indexedDB": 9394
+      }
+    }
+  },
+  "corrupted": {
+    "ledgerOnly": true,
+    "ledgerMs": 4.799999997019768,
+    "keyMs": 2.1000000089406967,
+    "keyCount": 48,
+    "missing": 0,
+    "fullMs": 337.69999998807907,
+    "bad": 1,
+    "bytes": 12582912,
+    "estimate": {
+      "quota": 2160084757,
+      "usage": 12601109,
+      "usageDetails": {
+        "caches": 12591715,
+        "indexedDB": 9394
+      }
+    }
+  },
+  "absent": {
+    "ledgerOnly": true,
+    "ledgerMs": 8.400000005960464,
+    "keyMs": 3.5999999940395355,
+    "keyCount": 47,
+    "missing": 1,
+    "fullMs": 269.79999999701977,
+    "bad": 2,
+    "bytes": 12320768,
+    "estimate": {
+      "quota": 2159822433,
+      "usage": 12338785,
+      "usageDetails": {
+        "caches": 12329391,
+        "indexedDB": 9394
+      }
+    }
+  },
+  "batch": {
+    "error": "TypeError",
+    "keys": [
+      "/old"
+    ],
+    "sibling": "important"
+  },
+  "deleted": {
+    "ledgerOnly": true,
+    "ledgerMs": 6,
+    "keyMs": 0.29999999701976776,
+    "keyCount": 0,
+    "missing": 48,
+    "fullMs": 19.899999991059303,
+    "bad": 48,
+    "bytes": 0,
+    "estimate": {
+      "quota": 2159822589,
+      "usage": 12338941,
+      "usageDetails": {
+        "caches": 12329547,
+        "indexedDB": 9394
+      }
+    }
+  }
+}
