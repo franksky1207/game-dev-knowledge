@@ -1,0 +1,13 @@
+# 可重用知識管理工具
+
+- [check-doc-links.py](check-doc-links.py)：調整知識、目錄、來源或索引後，唯讀檢查全庫Markdown內的相對連結、檔案與Markdown標題／明示錨點。另列出外部URL的出現次數及唯一數，檢查URL基本語法；不開啟外部網路。
+
+執行（倉庫根目錄，Python 3.10+，無外部套件）：
+
+```sh
+python3 tools/check-doc-links.py
+```
+
+返回0表示被支持的本地連結檢查無錯誤，非0列出文件、行號和錯誤。此工具是針對本庫常用Markdown行內連結、參照定義、ATX標題、明示錨點及GitHub行號的輕量檢查，不是完整CommonMark或GitHub渲染器（複雜巢狀括號、任意HTML連結、非Markdown頁面的片段須另查），不代表外部網站仍可存取、授權已重新核對或研究本身正確。固定版本引用及授權仍應按知識需要查原始來源。
+
+小型專題的可重現實驗程式見[實驗目錄](../experiments/README.md)，不當成所有研修的強制gate。

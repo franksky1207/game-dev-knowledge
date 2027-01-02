@@ -1,6 +1,6 @@
 // Original isolated comparison. No game or third-party code/assets.
-// node experiments/hud-scrim.mjs > experiments/hud-scrim.results.json
-// node experiments/hud-scrim.mjs --svg > experiments/hud-scrim.preview.svg
+// node experiments/hud-scrim/hud-scrim.mjs > experiments/hud-scrim/hud-scrim.results.json
+// node experiments/hud-scrim/hud-scrim.mjs --svg > experiments/hud-scrim/hud-scrim.preview.svg
 const VIEWS=[[320,720],[390,844],[844,390],[1024,360],[1280,900],[1440,900]];
 const SCENES=['night','snow','moving-light'],FRAMES=24;
 const FG=[246,235,212],TINT=[12,19,28],TARGET=4.5;

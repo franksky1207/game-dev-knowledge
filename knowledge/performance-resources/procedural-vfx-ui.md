@@ -1,19 +1,15 @@
-# 效能與資源
+# 程序化特效與介面效能
 
-研究範圍：載入、快取、壓縮、記憶體及手機效能。
+2027-01-01，從[程序化特效原始碼研究](../rendering-vfx/procedural-effects.md#程序化特效00gamedevs-vfx-library)及[Taste Skill 原始碼研究](../ui-ux/taste-design-method.md#taste-skill以需求設計品味實際操作和證據改善介面)擷取通用方法。完整來源、版本及授權見原分類；本節不再複製來源研究。
 
-## 程序化特效與介面效能
-
-2027-01-01，從[程序化特效原始碼研究](渲染與特效.md#程序化特效00gamedevs-vfx-library)及[Taste Skill 原始碼研究](UI與UX.md#taste-skill以需求設計品味實際操作和證據改善介面)擷取通用方法。完整來源、版本及授權見原分類；本節不再複製來源研究。
-
-### 已確認原理
+## 已確認原理
 
 - GPU instancing、固定容量、合併批次及共享底層資源可減少物件與繪製提交；實際效益取決於渲染器、繪製切換、填滿像素面積和主執行緒瓶頸。不能從有 instancing 就斷定高密度流暢。
 - 依需求載入、可見範圍裁切、品質分級、已結束效果釋放、共享貼圖引用計數及有限快取，比盲目保有資源更可控制。渲染目標容量應以像素數×每像素字節×個數估算，再加其餘資源及 driver 開銷；估算不可當作 GPU 實測。
 - [Taste Skill scripts/perf.mjs L226–258、475–515](https://github.com/Leonxlnx/taste-skill/blob/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill/scripts/perf.mjs#L226) 以 CDP 記錄發出的 request、encoded/decoded bytes、錯誤、禁用快取載入及滾動；[references/perf.md](https://github.com/Leonxlnx/taste-skill/blob/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill/references/perf.md) 明列 CPU Chrome/SwiftShader 與真人裝置不同，使用多次載入的中位數與波動、無 WebGL fallback 代理測試。因此應區分真實字節／計數與受主機負載影響的測時。
 - 先保留真實主體、可操作區、畫面回饋及穩定結算，再減少裝飾粒子、發光面積、過長尾跡或效果解析度。降品質不等於降低遊戲難度或改變時間。
 
-### 實驗與採納標準
+## 實驗與採納標準
 
 | 面向 | 建議驗證 |
 |---|---|
@@ -23,9 +19,3 @@
 | 降級 | 桌機與不同手機方向、低品質/減少動態、WebGL failure/context loss、隱藏分頁；核對操作、文字、主體及正式結果均不變。 |
 
 本輪僅**原始碼確認**，未實際跑外部 performance script，也未取得裝置的 FPS 或最佳負載閾值。網站的通用圖像、LCP、scroll 長幀或 context 閾值可供建立候選參考，但不直接算遊戲硬性預算。任何收斂數字由本案實驗後定義，勿為符合第三方工具評分修改已驗收遊戲資產。
-
-## 高品質畫面與呈現成本共同驗收
-
-2027-01-02 官方瀏覽器工程方法查閱：[Chrome/web.dev：Rendering performance](https://web.dev/articles/rendering-performance)、[高效CSS動畫](https://web.dev/articles/animations-guide)、[Compositor layer管理](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count)。DOM更新可能觸發樣式、布局、繪製與合成；在已有適合圖層的前提下，transform或opacity通常可只合成；大量圖層仍耗記憶體，濾鏡／模糊／重繪的成本需實際追蹤。Canvas／WebGL、Safari及低階手機各有不同瓶頸，不因CSS屬性名稱宣稱跨裝置流暢，不為所有部件盲目設定will-change。此為官方文件原理核對，未跑外部perf工具或實際frame-time。
-
-[局部襯底隔離比較](UI與UX.md#可重現隔離比較局部襯底全屏染色及穩定透明度)的6.088%畫面染色代理是對比／美術保留的決策證據，不是GPU成本。若正式美術採局部遮罩、動態透明度或增加Shader，依相同合法畫面與事件實測：基準、固定局部襯底、必要自適應候選，保存實際畫面、每次切換與換場前中後。計數畫面範圍、透明層、動態FX峰值、alpha狀態變化、解碼和重繪範圍；另測p50/p95 frame-time與長幀及不同品質／裝置條件。避免只為理論染色量節省卻增加逐幀分析、畫面跳動或額外圖層；若性能差而正式結果與閱讀正常，先找既有靜態、局部及有限更新方案，必要才測後處理。研究Safari、PWA、真機發熱、功耗與長時間資源累積應以可取得裝置條件明記，不能用合成數據或Chromium視口代替。

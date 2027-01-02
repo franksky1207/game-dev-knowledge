@@ -1,0 +1,17 @@
+# AI開發工程
+
+AI工作流程、測試、量產、第三方工具與品質控制。
+
+## 目前主題
+
+- [第三方技能與設計工具的採納](third-party-tools.md)
+- [多維品質比較與盲點發現](multi-perspective-quality.md)
+
+## 關聯知識與實驗
+
+- [Taste Skill設計與實證方法](../ui-ux/taste-design-method.md)
+- [研修規則](../../management/研修規則.md)
+- [品質與效能](../performance-resources/visual-quality-cost.md)
+- [演出作者契約](../narrative-interaction/stage-data.md)
+
+[返回知識索引](../README.md)｜[管理入口](../../management/README.md)

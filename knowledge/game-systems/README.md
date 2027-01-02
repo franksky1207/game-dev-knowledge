@@ -1,0 +1,14 @@
+# 遊戲系統與數學
+
+戰鬥、養成、數學模型、程序化生成、事件權威與視覺代理；以目前已有主題為準。
+
+## 目前主題
+
+- [權威事件及視覺代理契約](authoritative-events.md)
+
+## 關聯知識與實驗
+
+- [穩定實體槽位](../rendering-vfx/stable-visual-slots.md)
+- [玩家長期體驗](../player-experience/long-term-experience.md)
+
+[返回知識索引](../README.md)｜[管理入口](../../management/README.md)

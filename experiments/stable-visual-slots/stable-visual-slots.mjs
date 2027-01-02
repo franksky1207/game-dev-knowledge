@@ -1,5 +1,5 @@
 // Original isolated experiment, no third-party code or game dependencies.
-// Node: node experiments/stable-visual-slots.mjs
+// Node: node experiments/stable-visual-slots/stable-visual-slots.mjs
 // Synthetic normalized screen bounds; visible bodies are conservative
 // bottom-center AABBs (not game collision radii). No real game measurements.
 const GAP=.012, DX=.152, DY=.192, FRAMES=96;
