@@ -1,0 +1,183 @@
+{
+  "ticket": {
+    "position": 1,
+    "id": "B",
+    "actionHash": "3a8629a70fc6ddb7dfa6d36809e20ab6962eea18da83a19ed27511f5f593a414"
+  },
+  "versions": {
+    "baseline": [
+      {
+        "id": "A",
+        "label": "看圖",
+        "effect": "show-map",
+        "available": true
+      },
+      {
+        "id": "B",
+        "label": "進入",
+        "effect": "enter-room",
+        "available": true
+      }
+    ],
+    "reorder": [
+      {
+        "id": "B",
+        "label": "進入",
+        "effect": "enter-room",
+        "available": true
+      },
+      {
+        "id": "A",
+        "label": "看圖",
+        "effect": "show-map",
+        "available": true
+      }
+    ],
+    "relabel": [
+      {
+        "id": "A",
+        "label": "看圖",
+        "effect": "show-map",
+        "available": true
+      },
+      {
+        "id": "B",
+        "label": "前往房間",
+        "effect": "enter-room",
+        "available": true
+      }
+    ],
+    "sameLabels": [
+      {
+        "id": "A",
+        "label": "進入",
+        "effect": "show-map",
+        "available": true
+      },
+      {
+        "id": "B",
+        "label": "進入",
+        "effect": "enter-room",
+        "available": true
+      }
+    ],
+    "newEffect": [
+      {
+        "id": "A",
+        "label": "看圖",
+        "effect": "show-map",
+        "available": true
+      },
+      {
+        "id": "B",
+        "label": "進入",
+        "effect": "spend-ticket",
+        "available": true
+      }
+    ],
+    "unavailable": [
+      {
+        "id": "A",
+        "label": "看圖",
+        "effect": "show-map",
+        "available": true
+      },
+      {
+        "id": "B",
+        "label": "進入",
+        "effect": "enter-room",
+        "available": false
+      }
+    ],
+    "removed": [
+      {
+        "id": "A",
+        "label": "看圖",
+        "effect": "show-map",
+        "available": true
+      },
+      {
+        "id": "C",
+        "label": "進入",
+        "effect": "enter-garden",
+        "available": true
+      }
+    ]
+  },
+  "results": {
+    "baseline": {
+      "positional": {
+        "id": "B",
+        "effect": "enter-room"
+      },
+      "semantic": {
+        "status": "matched",
+        "target": "B",
+        "effect": "enter-room"
+      }
+    },
+    "reorder": {
+      "positional": {
+        "id": "A",
+        "effect": "show-map"
+      },
+      "semantic": {
+        "status": "matched",
+        "target": "B",
+        "effect": "enter-room"
+      }
+    },
+    "relabel": {
+      "positional": {
+        "id": "B",
+        "effect": "enter-room"
+      },
+      "semantic": {
+        "status": "matched",
+        "target": "B",
+        "effect": "enter-room"
+      }
+    },
+    "sameLabels": {
+      "positional": {
+        "id": "B",
+        "effect": "enter-room"
+      },
+      "semantic": {
+        "status": "matched",
+        "target": "B",
+        "effect": "enter-room"
+      }
+    },
+    "newEffect": {
+      "positional": {
+        "id": "B",
+        "effect": "spend-ticket"
+      },
+      "semantic": {
+        "status": "changed",
+        "target": null,
+        "effect": null
+      }
+    },
+    "unavailable": {
+      "positional": null,
+      "semantic": {
+        "status": "blocked",
+        "target": null,
+        "effect": null
+      }
+    },
+    "removed": {
+      "positional": {
+        "id": "C",
+        "effect": "enter-garden"
+      },
+      "semantic": {
+        "status": "missing",
+        "target": null,
+        "effect": null
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 {
   "runtime": "3.12.16",
   "asyncio_queue_source_sha256": "8f020744ebd1f557dcb051a1530b504447660df906c2127a94bbcc8450ea7ef9",
+  "asyncio_locks_source_sha256": "5234295a0456e9a6ba2e80446848b602cd9195bca4fca2c711c6e3f41989cd86",
   "queue_awaited_producer": {
     "eager": false,
     "stalled": {
@@ -69,6 +70,40 @@
     "after_acknowledgment": {
       "queue_size": 0,
       "join_done": true
+    }
+  },
+  "nested_permit_bad": {
+    "release_parent_before_child": false,
+    "observed": {
+      "both_children_attempted": true,
+      "children_entered": 0,
+      "all_permits_held": true,
+      "unfinished_parents": 2
+    },
+    "cancelled_and_drained": true,
+    "permits_available": true
+  },
+  "nested_permit_release_parent": {
+    "release_parent_before_child": true,
+    "completed_children": 2,
+    "permits_available": true
+  },
+  "same_queue_fanout": {
+    "self_enqueue_deadlock": {
+      "queue_size": 1,
+      "workers_waiting_to_put": 2,
+      "child_enqueued": 1,
+      "finished_parents": 0,
+      "children_processed": 0
+    },
+    "cleanup": {
+      "cancelled_parents": 2,
+      "discarded_queued_children": 1
+    },
+    "finite_coordinator_owned_fanout": {
+      "descriptor_count": 4,
+      "completed_children": 4,
+      "queue_limit": 1
     }
   },
   "model_assumptions": "integer ticks 1 service unit per tick, no context overhead; no admission control in finite model; cooperative variant yields only at legal one-unit boundaries",

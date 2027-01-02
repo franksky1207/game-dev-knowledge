@@ -1,0 +1,279 @@
+{
+  "scipy": "1.17.0",
+  "numpy": "2.3.5",
+  "cases": {
+    "curved": {
+      "control": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0.1,
+          0
+        ],
+        [
+          10,
+          0
+        ]
+      ],
+      "reference_quadrature_length": 14.178732993459128,
+      "subdivision_lower": 14.178730449964272,
+      "subdivision_upper": 14.17873556496853,
+      "subdivision_leaves": 1041,
+      "uniform_parameter": {
+        "min_interval_arc": 0.16915920647911672,
+        "max_interval_arc": 1.4142633936143003,
+        "max_abs_relative_interval_error": 0.9949079995606407,
+        "max_arc_position_error": 2.597893442480224
+      },
+      "reference_inverse": {
+        "min_interval_arc": 0.7089366496725957,
+        "max_interval_arc": 0.7089366496733391,
+        "max_abs_relative_interval_error": 5.397904345727511e-13,
+        "max_arc_position_error": 3.6060043839825084e-13
+      },
+      "lookup": {
+        "16": {
+          "chord_length": 14.16086321286003,
+          "total_length_error": -0.017869780599099272,
+          "min_interval_arc": 0.6783476102169548,
+          "max_interval_arc": 0.7524194081313332,
+          "max_abs_relative_interval_error": 0.06133518203415789,
+          "max_arc_position_error": 0.04348275845837679
+        },
+        "64": {
+          "chord_length": 14.177600187026338,
+          "total_length_error": -0.0011328064327909004,
+          "min_interval_arc": 0.7076041620876723,
+          "max_interval_arc": 0.7111286100049992,
+          "max_abs_relative_interval_error": 0.003091898737431542,
+          "max_arc_position_error": 0.0023074361029946644
+        },
+        "200": {
+          "chord_length": 14.178616987280746,
+          "total_length_error": -0.00011600617838247729,
+          "min_interval_arc": 0.7088173198801989,
+          "max_interval_arc": 0.7091708880618796,
+          "max_abs_relative_interval_error": 0.00033040806824025104,
+          "max_arc_position_error": 0.00024577980305884317
+        }
+      }
+    },
+    "straight_nonuniform": {
+      "control": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          0
+        ]
+      ],
+      "reference_quadrature_length": 10.0,
+      "subdivision_lower": 10.0,
+      "subdivision_upper": 10.0,
+      "subdivision_leaves": 1,
+      "uniform_parameter": {
+        "min_interval_arc": 0.0012500000000000002,
+        "max_interval_arc": 1.4262499999999985,
+        "max_abs_relative_interval_error": 1.852499999999997,
+        "max_arc_position_error": 3.8399999999999994
+      },
+      "reference_inverse": {
+        "min_interval_arc": 0.4999999999997006,
+        "max_interval_arc": 0.5000000000002739,
+        "max_abs_relative_interval_error": 5.988542994828094e-13,
+        "max_arc_position_error": 2.753353101070388e-13
+      },
+      "lookup": {
+        "16": {
+          "chord_length": 10.0,
+          "total_length_error": 0.0,
+          "min_interval_arc": 0.484318704473465,
+          "max_interval_arc": 0.5231943742661659,
+          "max_abs_relative_interval_error": 0.04638874853233177,
+          "max_arc_position_error": 0.02781406950046339
+        },
+        "64": {
+          "chord_length": 10.0,
+          "total_length_error": 0.0,
+          "min_interval_arc": 0.49856406964446515,
+          "max_interval_arc": 0.5013491367408088,
+          "max_abs_relative_interval_error": 0.002871860711069707,
+          "max_arc_position_error": 0.00164416349341856
+        },
+        "200": {
+          "chord_length": 10.0,
+          "total_length_error": 0.0,
+          "min_interval_arc": 0.49988815222590227,
+          "max_interval_arc": 0.5001756077946954,
+          "max_abs_relative_interval_error": 0.00035121558939077424,
+          "max_arc_position_error": 0.00017602729861998512
+        }
+      },
+      "analytic_length_check": 10.0
+    },
+    "collinear_reversal": {
+      "control": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "reference_quadrature_length": 2.3094010767585025,
+      "subdivision_lower": 2.3094010767572497,
+      "subdivision_upper": 2.3094010767664277,
+      "subdivision_leaves": 38,
+      "uniform_parameter": {
+        "min_interval_arc": 0.016200538379251523,
+        "max_interval_arc": 0.2565,
+        "max_abs_relative_interval_error": 1.2213551607070858,
+        "max_arc_position_error": 0.2010598923241497
+      },
+      "reference_inverse": {
+        "min_interval_arc": 0.11547005383785414,
+        "max_interval_arc": 0.11547005383799624,
+        "max_abs_relative_interval_error": 6.159517340620368e-13,
+        "max_arc_position_error": 7.105427357601002e-14
+      },
+      "lookup": {
+        "16": {
+          "chord_length": 2.28515625,
+          "total_length_error": -0.02424482675850248,
+          "min_interval_arc": 0.10558864542840936,
+          "max_interval_arc": 0.12973558217930037,
+          "max_abs_relative_interval_error": 0.12354309942037855,
+          "max_arc_position_error": 0.014265528341375192
+        },
+        "64": {
+          "chord_length": 2.30712890625,
+          "total_length_error": -0.00227217050850248,
+          "min_interval_arc": 0.11492450274168997,
+          "max_interval_arc": 0.1162709858329831,
+          "max_abs_relative_interval_error": 0.006936274544239618,
+          "max_arc_position_error": 0.0008009319950577354
+        },
+        "200": {
+          "chord_length": 2.3093280000000007,
+          "total_length_error": -7.307675850176665e-05,
+          "min_interval_arc": 0.11539213199533739,
+          "max_interval_arc": 0.11550468476037472,
+          "max_abs_relative_interval_error": 0.000674822951906684,
+          "max_arc_position_error": 8.236447988724249e-05
+        }
+      },
+      "analytic_length_check": 2.3094010767585034
+    },
+    "closed_near_reversal": {
+      "control": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          -3,
+          -1.999999
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "reference_quadrature_length": 4.163331678676187,
+      "subdivision_lower": 4.1633316786740515,
+      "subdivision_upper": 4.163331678690854,
+      "subdivision_leaves": 38,
+      "uniform_parameter": {
+        "min_interval_arc": 0.029205921874375325,
+        "max_interval_arc": 0.4624119550304956,
+        "max_abs_relative_interval_error": 1.2213553505663937,
+        "max_arc_position_error": 0.36246592260950894
+      },
+      "reference_inverse": {
+        "min_interval_arc": 0.20816658393368123,
+        "max_interval_arc": 0.208166583933939,
+        "max_abs_relative_interval_error": 6.228351168147128e-13,
+        "max_arc_position_error": 1.283417816466681e-13
+      },
+      "lookup": {
+        "16": {
+          "chord_length": 4.11962369901705,
+          "total_length_error": -0.04370797965913642,
+          "min_interval_arc": 0.1903526817251596,
+          "max_interval_arc": 0.23388412911315928,
+          "max_abs_relative_interval_error": 0.1235431004023555,
+          "max_arc_position_error": 0.0257175451793481
+        },
+        "64": {
+          "chord_length": 4.159235465354179,
+          "total_length_error": -0.0040962133220077135,
+          "min_interval_arc": 0.2071830707491788,
+          "max_interval_arc": 0.20961048477636446,
+          "max_abs_relative_interval_error": 0.006936275819438231,
+          "max_arc_position_error": 0.0014439008425530808
+        },
+        "200": {
+          "chord_length": 4.1631999376863895,
+          "total_length_error": -0.00013174098979717996,
+          "min_interval_arc": 0.20802612598431428,
+          "max_interval_arc": 0.20822901593187726,
+          "max_abs_relative_interval_error": 0.0006747382160996462,
+          "max_arc_position_error": 0.0001484848798886107
+        }
+      }
+    },
+    "zero_length": {
+      "control": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "length": 0.0,
+      "same_fixed_position": true,
+      "relative_arc_error_undefined": true
+    }
+  }
+}

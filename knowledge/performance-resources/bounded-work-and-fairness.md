@@ -45,3 +45,12 @@
 | Cooperative 3H1L | 48/2 | 16 / 16 | 2／64 | 4/14 |
 
 這不是普遍推薦3:1：在過載模型中，strict 的 H 結果極漂亮但 L 0開始；cooperative 維持兩類進度，代價為 H 未完成16，低優先並不是立即清空；正常間歇 strict 可直接讓 H 快且所有 L 在空檔完成。依實際到達負荷、等待價值、是否可切割、資源及正式期限挑選。若到達速率長期大於容量，公平或提高優先級不能消除積壓，應調低來源、增加真正有效資源、合併或明確拒絕合法可延期工作。使用者互動、必要的儲存／清理、背景研究可分配最適當的資源和最低進度，不強制等比例，也不要只用測得的 p95（已完成樣本可能排除從未執行者）判所有工作順暢。
+
+### 有界不等於無死鎖：禁止所有工作者持有同一資源等待自己子工作
+
+原本可完成的任務圖，也可能因佇列／Semaphore 上限而形成資源等待環：每個 parent 都占用 permit 並等待需同一 permit 的 child；或每個 consumer 在執行 parent 時向同一已滿 queue 塞入子工作，無 worker 可回去取出子工作。這與資料消費速度不足不同，單純 retry 或等待更久不會解除結構性循環。[CPython3.12.16 semaphore acquire/release](https://github.com/python/cpython/blob/v3.12.16/Lib/asyncio/locks.py#L358-L406)在 permit 用盡時等待、釋放才喚醒；實讀原碼和本庫原創真 asyncio 延伸對照（同 `bounded-backpressure.py` 及結果）：
+
+- 兩個 permit 全由兩個 parent 持有；二個 child 均已嘗試進入但0成功、2 parent 都待其 child。明確關閉等待環後 cancellation drain，permit 正常釋放。改為 parent 完成資源階段即放下 permit，之後再等待 child，2/2完成。
+- 2 worker、輸入 queue 容量1，兩個已取出 parent 各嘗試塞2個 child；1 child入列後，2 worker 均卡在 put，0 parent 完成。這裡以明確 barrier 和已滿條件證明當前等待環，不是靠短 timeout 推測。隔離清理記兩個取消 parent、1個未執行的子工作（queue acknowledgment 不當成功）。改由 parent 回傳有限 descriptor 給外部 coordinator，釋放 parent 工作容量，再由 coordinator 在活躍消費者存在時有界送入，4/4完成；不是將所有不受限 fan-out 都堆在中介陣列。
+
+採取可執行的 admission／依賴規約：資源持有期與工作生命週期不同，分階段取得、處理、釋放，再等待真正需同一資源的 child。必須保留原權威鎖的交易／連續操作則不能隨意釋放來避死鎖，需要重設依賴、在同權威 transaction 內處理、或用不需回搶該資源的受控工作；不可藉開第二套 writer 取巧。對合法但體積可能大的 fanout，也要限制 descriptor 及 payload 產生並避免跨 pool 的循環依賴。所有變體兩次結果相同；不代表一般死鎖的完整檢測器或正式跨服務驗收。

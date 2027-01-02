@@ -18,11 +18,11 @@
 ## 遊戲與敘事系統
 
 - **經濟與節奏**：[長期經濟及首達分布](economy-progression/README.md)、[事件切點及離線推進](deterministic-time/README.md)、[節奏與難度控制](adaptive-pacing/README.md)
-- **創作與玩法**：[狀態圖](story-state-graphs/README.md)、[分層動畫作者契約](animation-layer-contract/README.md)、[內容生成分布](procedural-content-diversity/README.md)、[亂數串流身份](random-stream-contract/README.md)、[謎題解結構](puzzle-solution-structure/README.md)
+- **創作與玩法**：[狀態圖](story-state-graphs/README.md)、[作者預覽跨版](author-replay-identity/README.md)、[分層動畫作者契約](animation-layer-contract/README.md)、[內容生成分布](procedural-content-diversity/README.md)、[亂數串流身份](random-stream-contract/README.md)、[謎題解結構](puzzle-solution-structure/README.md)
 
 ## 數學、教育及資料視覺化
 
-- **推理及數學建模**：[符號等價](symbolic-equality/README.md)、[逐步方程推理](algebra-step-relations/README.md)、[穩健幾何判定](geometry-predicates/README.md)、[動態距離場](incremental-route-field/README.md)、[量和單位](quantity-semantics/README.md)、[保形內插](shape-preserving-interpolation/README.md)、[敏感度／配對](sensitivity-paired/README.md)、[最佳化界限](pareto-constraints/README.md)、[因果政策估計](causal-policy-evaluation/README.md)、[離線政策支持度](off-policy-support/README.md)、[線性不可行證明](linear-feasibility-certificates/README.md)、[分批合併統計](mergeable-metrics/README.md)、[序列觀察與多重比較](sequential-evidence/README.md)、[重複與聚群推論](clustered-observations/README.md)
+- **推理及數學建模**：[符號等價](symbolic-equality/README.md)、[逐步方程推理](algebra-step-relations/README.md)、[穩健幾何判定](geometry-predicates/README.md)、[動態距離場](incremental-route-field/README.md)、[量和單位](quantity-semantics/README.md)、[保形內插](shape-preserving-interpolation/README.md)、[弧長重參數](arc-length-reparameterization/README.md)、[敏感度／配對](sensitivity-paired/README.md)、[最佳化界限](pareto-constraints/README.md)、[因果政策估計](causal-policy-evaluation/README.md)、[離線政策支持度](off-policy-support/README.md)、[線性不可行證明](linear-feasibility-certificates/README.md)、[分批合併統計](mergeable-metrics/README.md)、[序列觀察與多重比較](sequential-evidence/README.md)、[重複與聚群推論](clustered-observations/README.md)
 - **圖形及教學呈現**：[圖表標籤](chart-label-placement/README.md)、[統計分母血緣](denominator-lineage/README.md)、[地理座標契約](geospatial-coordinate-contract/README.md)、[數學圖形](geometry-view/README.md)、[函數域與繪圖](function-domain-plot/README.md)、[幾何標註布局](diagram-label-layout/README.md)
 - **評量與學習**：[評量題目變體](assessment-variants/README.md)、[多模態構念](modality-task-contract/README.md)、[變體語意家族](semantic-variant-families/README.md)、[SSA唯一性](ssa-authoring/README.md)、[題目診斷](item-diagnostics/README.md)、[測量信度](measurement-reliability/README.md)、[學習歷程](knowledge-tracing/README.md)、[題組約束](constrained-assembly/README.md)、[複習間隔模型](retention-interval/README.md)、[遷移任務矩陣](transfer-task-matrix/README.md)、[跨群表現尺度](cohort-standardization/README.md)、[基線選擇與成長](baseline-selection/README.md)
 
