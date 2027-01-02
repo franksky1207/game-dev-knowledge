@@ -1,0 +1,935 @@
+{
+  "version": 1,
+  "framesPerScene": 24,
+  "backgrounds": [
+    "night",
+    "snow",
+    "moving-light"
+  ],
+  "foreground": [
+    246,
+    235,
+    212
+  ],
+  "tint": [
+    12,
+    19,
+    28
+  ],
+  "target": 4.5,
+  "steps": [
+    0,
+    0.15,
+    0.3,
+    0.45,
+    0.6,
+    0.75,
+    0.9,
+    1
+  ],
+  "viewportCount": 6,
+  "textSamplesPerRectangle": 160,
+  "summary": {
+    "bare": {
+      "tested": 138240,
+      "failed": 57372,
+      "minContrast": 1,
+      "avgWeightedArtTintPct": 0,
+      "panelOpacityChanges": 0
+    },
+    "full-75": {
+      "tested": 138240,
+      "failed": 0,
+      "minContrast": 7.202,
+      "avgWeightedArtTintPct": 75,
+      "panelOpacityChanges": 0
+    },
+    "local-75": {
+      "tested": 138240,
+      "failed": 0,
+      "minContrast": 7.202,
+      "avgWeightedArtTintPct": 12.575,
+      "panelOpacityChanges": 0
+    },
+    "adaptive-frame": {
+      "tested": 138240,
+      "failed": 0,
+      "minContrast": 4.509,
+      "avgWeightedArtTintPct": 5.835,
+      "panelOpacityChanges": 4
+    },
+    "stable-scene": {
+      "tested": 138240,
+      "failed": 0,
+      "minContrast": 4.509,
+      "avgWeightedArtTintPct": 6.088,
+      "panelOpacityChanges": 0
+    }
+  },
+  "rows": [
+    {
+      "scene": "night",
+      "viewport": [
+        320,
+        720
+      ],
+      "stableAlpha": [
+        0,
+        0
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.295,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 13.93,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 13.93,
+          "weightedArtTintPct": 14.546,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.295,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.295,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "snow",
+      "viewport": [
+        320,
+        720
+      ],
+      "stableAlpha": [
+        0.75,
+        0.75
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 7680,
+          "minContrast": 1,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 14.546,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 14.546,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 14.546,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "moving-light",
+      "viewport": [
+        320,
+        720
+      ],
+      "stableAlpha": [
+        0,
+        0.3
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 1467,
+          "minContrast": 2.816,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 11.014,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 11.014,
+          "weightedArtTintPct": 14.546,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 4.626,
+          "weightedArtTintPct": 4.779,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 4.626,
+          "weightedArtTintPct": 4.779,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "night",
+      "viewport": [
+        390,
+        844
+      ],
+      "stableAlpha": [
+        0,
+        0
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 13.93,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 13.93,
+          "weightedArtTintPct": 12.159,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "snow",
+      "viewport": [
+        390,
+        844
+      ],
+      "stableAlpha": [
+        0.75,
+        0.75
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 7680,
+          "minContrast": 1,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 12.159,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 12.159,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 12.159,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "moving-light",
+      "viewport": [
+        390,
+        844
+      ],
+      "stableAlpha": [
+        0.15,
+        0.3
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 1403,
+          "minContrast": 3.14,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 11.261,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 11.261,
+          "weightedArtTintPct": 12.159,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 5.122,
+          "weightedArtTintPct": 4.5,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 5.122,
+          "weightedArtTintPct": 4.5,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "night",
+      "viewport": [
+        844,
+        390
+      ],
+      "stableAlpha": [
+        0,
+        0
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 13.93,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 13.93,
+          "weightedArtTintPct": 16.765,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "snow",
+      "viewport": [
+        844,
+        390
+      ],
+      "stableAlpha": [
+        0.75,
+        0.75
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 7680,
+          "minContrast": 1,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 16.765,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 16.765,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 16.765,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "moving-light",
+      "viewport": [
+        844,
+        390
+      ],
+      "stableAlpha": [
+        0.15,
+        0.45
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 1412,
+          "minContrast": 2.251,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 10.264,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 10.264,
+          "weightedArtTintPct": 16.765,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 4.561,
+          "weightedArtTintPct": 7.09,
+          "panelOpacityChanges": 2
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 5.075,
+          "weightedArtTintPct": 9.332,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "night",
+      "viewport": [
+        1024,
+        360
+      ],
+      "stableAlpha": [
+        0,
+        0
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 13.93,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 13.93,
+          "weightedArtTintPct": 17.9,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "snow",
+      "viewport": [
+        1024,
+        360
+      ],
+      "stableAlpha": [
+        0.75,
+        0.75
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 7680,
+          "minContrast": 1.001,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 17.9,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 17.9,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 17.9,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "moving-light",
+      "viewport": [
+        1024,
+        360
+      ],
+      "stableAlpha": [
+        0.15,
+        0.45
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 1440,
+          "minContrast": 1.975,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 9.812,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 9.812,
+          "weightedArtTintPct": 17.9,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 4.815,
+          "weightedArtTintPct": 7.785,
+          "panelOpacityChanges": 2
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 4.859,
+          "weightedArtTintPct": 10.09,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "night",
+      "viewport": [
+        1280,
+        900
+      ],
+      "stableAlpha": [
+        0,
+        0
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 13.93,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 13.93,
+          "weightedArtTintPct": 7.061,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "snow",
+      "viewport": [
+        1280,
+        900
+      ],
+      "stableAlpha": [
+        0.75,
+        0.75
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 7680,
+          "minContrast": 1.001,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 7.061,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 7.061,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 7.061,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "moving-light",
+      "viewport": [
+        1280,
+        900
+      ],
+      "stableAlpha": [
+        0.15,
+        0.3
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 2665,
+          "minContrast": 3.523,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 11.685,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 11.685,
+          "weightedArtTintPct": 7.061,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 4.509,
+          "weightedArtTintPct": 2.721,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 4.509,
+          "weightedArtTintPct": 2.721,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "night",
+      "viewport": [
+        1440,
+        900
+      ],
+      "stableAlpha": [
+        0,
+        0
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 13.93,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 13.93,
+          "weightedArtTintPct": 7.017,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 8.278,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "snow",
+      "viewport": [
+        1440,
+        900
+      ],
+      "stableAlpha": [
+        0.75,
+        0.75
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 7680,
+          "minContrast": 1.001,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 7.017,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 7.017,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 7.202,
+          "weightedArtTintPct": 7.017,
+          "panelOpacityChanges": 0
+        }
+      }
+    },
+    {
+      "scene": "moving-light",
+      "viewport": [
+        1440,
+        900
+      ],
+      "stableAlpha": [
+        0.15,
+        0.3
+      ],
+      "result": {
+        "bare": {
+          "tested": 7680,
+          "failed": 2905,
+          "minContrast": 3.523,
+          "weightedArtTintPct": 0,
+          "panelOpacityChanges": 0
+        },
+        "full-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 11.685,
+          "weightedArtTintPct": 75,
+          "panelOpacityChanges": 0
+        },
+        "local-75": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 11.685,
+          "weightedArtTintPct": 7.017,
+          "panelOpacityChanges": 0
+        },
+        "adaptive-frame": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 4.528,
+          "weightedArtTintPct": 2.715,
+          "panelOpacityChanges": 0
+        },
+        "stable-scene": {
+          "tested": 7680,
+          "failed": 0,
+          "minContrast": 4.528,
+          "weightedArtTintPct": 2.715,
+          "panelOpacityChanges": 0
+        }
+      }
+    }
+  ]
+}
