@@ -1,0 +1,30 @@
+{
+  "node": "v24.24.0",
+  "embedded_writablestream_sha256": "9f1c5ddc23697e8ea3b24fb55c88fd34fc63294ceb8c36e55649c3a6ff0d0daf",
+  "await_ready": {
+    "eager": false,
+    "stalled": {
+      "produced": 4,
+      "done": 0,
+      "desiredSize": 0,
+      "payloadBytes": 262144
+    },
+    "drained": {
+      "produced": 20,
+      "done": 20
+    }
+  },
+  "eager": {
+    "eager": true,
+    "stalled": {
+      "produced": 20,
+      "done": 0,
+      "desiredSize": -16,
+      "payloadBytes": 1310720
+    },
+    "drained": {
+      "produced": 20,
+      "done": 20
+    }
+  }
+}

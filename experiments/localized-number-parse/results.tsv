@@ -1,0 +1,31 @@
+java=21.0.13.1	case	parsed	consumedUTF16	profile
+en-US	1,234	1234	5/5	true
+en-US	1.234	1.234	5/5	false
+en-US	12,34	1234	5/5	false
+en-US	12,34oops	1234	5/9	false
+en-US	1 234,56	1	1/8	false
+en-US	9,007,199,254,740,993.01	9007199254740993.01	24/24	true
+en-US	NaN	NaN	3/3	false
+en-US	∞	Infinity	1/1	false
+en-US	１２３	123	3/3	false
+en-US	1.234,50	1.234	5/8	false
+de-DE	1,234	1.234	5/5	false
+de-DE	1.234	1234	5/5	true
+de-DE	12,34	12.34	5/5	true
+de-DE	12,34oops	12.34	5/9	false
+de-DE	1 234,56	1	1/8	false
+de-DE	9,007,199,254,740,993.01	9.007	5/24	false
+de-DE	NaN	NaN	3/3	false
+de-DE	∞	Infinity	1/1	false
+de-DE	１２３	123	3/3	false
+de-DE	1.234,50	1234.50	8/8	true
+fr-FR	1,234	1.234	5/5	false
+fr-FR	1.234	1	1/5	false
+fr-FR	12,34	12.34	5/5	true
+fr-FR	12,34oops	12.34	5/9	false
+fr-FR	1 234,56	1234.56	8/8	true
+fr-FR	9,007,199,254,740,993.01	9.007	5/24	false
+fr-FR	NaN	NaN	3/3	false
+fr-FR	∞	Infinity	1/1	false
+fr-FR	１２３	123	3/3	false
+fr-FR	1.234,50	1	1/8	false

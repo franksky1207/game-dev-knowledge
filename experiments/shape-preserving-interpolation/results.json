@@ -1,0 +1,131 @@
+{
+  "scipy": "1.17.0",
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.8",
+  "cases": [
+    {
+      "name": "Steep middle / bounded",
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "y": [
+        0.0,
+        0.01,
+        0.9,
+        0.91,
+        1.0
+      ],
+      "cubic": {
+        "global_min": -0.26041044160557686,
+        "global_max": 1.0,
+        "intervals_beyond_endpoint_range": 3,
+        "most_negative_derivative": -1.2433333333333334,
+        "dense_min": -0.26041044084096,
+        "dense_max": 1.0,
+        "dense_negative_increments": 3741,
+        "max_sample_reconstruction_error": 0.0,
+        "largest_second_derivative_jump": 6.661338147750939e-16
+      },
+      "pchip": {
+        "global_min": 0.0,
+        "global_max": 1.0,
+        "intervals_beyond_endpoint_range": 0,
+        "most_negative_derivative": 0.0,
+        "dense_min": 0.0,
+        "dense_max": 1.0,
+        "dense_negative_increments": 0,
+        "max_sample_reconstruction_error": 0.0,
+        "largest_second_derivative_jump": 5.202222222222223
+      },
+      "pchip_outside_plus2": 1.0360000000000003,
+      "pchip_no_extrapolation_nan": true
+    },
+    {
+      "name": "Uneven knot spacing",
+      "x": [
+        0.0,
+        0.2,
+        1.0,
+        1.1,
+        4.0
+      ],
+      "y": [
+        0.05,
+        0.1,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "cubic": {
+        "global_min": -1.6332288023381802,
+        "global_max": 1.0000000000000007,
+        "intervals_beyond_endpoint_range": 3,
+        "most_negative_derivative": -1.9732042289706218,
+        "dense_min": -1.633228757686048,
+        "dense_max": 1.0,
+        "dense_negative_increments": 4965,
+        "max_sample_reconstruction_error": 0.0,
+        "largest_second_derivative_jump": 2.6645352591003757e-15
+      },
+      "pchip": {
+        "global_min": 0.05,
+        "global_max": 1.0,
+        "intervals_beyond_endpoint_range": 0,
+        "most_negative_derivative": 6.938893903907228e-18,
+        "dense_min": 0.05,
+        "dense_max": 0.9999999999999999,
+        "dense_negative_increments": 0,
+        "max_sample_reconstruction_error": 1.1102230246251565e-16,
+        "largest_second_derivative_jump": 4.894354336315665
+      },
+      "pchip_outside_plus2": 0.955760089497606,
+      "pchip_no_extrapolation_nan": true
+    },
+    {
+      "name": "Flat segments",
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "y": [
+        0.0,
+        0.0,
+        0.4,
+        0.4,
+        1.0
+      ],
+      "cubic": {
+        "global_min": -0.12942211951526175,
+        "global_max": 1.0,
+        "intervals_beyond_endpoint_range": 2,
+        "most_negative_derivative": -0.6166666666666669,
+        "dense_min": -0.12942211044000004,
+        "dense_max": 1.0,
+        "dense_negative_increments": 2634,
+        "max_sample_reconstruction_error": 0.0,
+        "largest_second_derivative_jump": 2.220446049250313e-16
+      },
+      "pchip": {
+        "global_min": 0.0,
+        "global_max": 1.0,
+        "intervals_beyond_endpoint_range": 0,
+        "most_negative_derivative": 0.0,
+        "dense_min": 0.0,
+        "dense_max": 1.0,
+        "dense_negative_increments": 0,
+        "max_sample_reconstruction_error": 0.0,
+        "largest_second_derivative_jump": 2.4000000000000004
+      },
+      "pchip_outside_plus2": 0.3999999999999986,
+      "pchip_no_extrapolation_nan": true
+    }
+  ],
+  "duplicate_x_rejected": true
+}

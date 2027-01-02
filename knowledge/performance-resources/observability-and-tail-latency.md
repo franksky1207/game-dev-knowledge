@@ -47,3 +47,5 @@ OpenTelemetry 官方 [Sampling](https://opentelemetry.io/docs/concepts/sampling/
 通用做法：低成本整體計數／直方圖保留必要分母與所有錯誤碼，trace 另保留有解釋價值的慢請求、失敗、邊界及少量平常成功樣本；設定單筆／期間容量、資料留存和可見性，對過載時的 dropped spans/records 另有可靠統計。Trace 隨機 ID 不宜直接變成每使用者高基數的 metric label；避免不必要的敏感 baggage、完整輸入、環境路徑、query 參數、原始錯誤正文。跨應用匯出依[用途最小化](../security-privacy/bounded-import-and-data-minimization.md)投影及權限，能本機診斷則不無故外送。
 
 **主要來源與證據：** 2027-01-02 查 W3C Trace Context、OpenTelemetry Signals／Sampling／Baggage 官方資料、Prometheus Histograms and summaries、HdrHistogram 及 OpenTelemetry JS 記載之固定SHA實碼與授權。均未執行外部框架；本庫兩次可重現的合成分布及 Node 真非同步 context 實測，不代表網路、真機、真遊戲、instrumentation overhead 或人類使用品質已驗收。
+
+工作量、佇列與較長任務的優先調度機制另見[有界工作及公平性](bounded-work-and-fairness.md)。

@@ -55,3 +55,10 @@
 - 優先不破壞原生編輯、IME、選擇及復原；原生 maxlength 以 code units 限制，並非直接適用「最多幾個可感知字元」的產品文案。需要不同單位時在合理的完整輸入節點（例如組字完成／提交）計數並清楚呈現限制；不可每個 provisional composition 事件搶先截值或破壞剪貼簿。實際伺服器／資料入口仍須驗證 UTF-8 長度、合法性與資源上限，不能只靠前端顯示。
 
 [隔離 Chromium 實測](../../experiments/grapheme-editing/README.md) 七組繁中／組合音標／emoji／旗幟／韓文／天城文混排。𠮷田 length=3、code points=2、UTF8=7 bytes，slice首位孤立 surrogate；👩🏽‍🚀光 8 units、5 points、18 bytes但2簇，🇹🇼海 3 points／2簇；原生 maxlength=4 在本次 insertText 輸入👩🏽‍🚀光實際保留👩🏽，形成不同意義的顯示。未限制的正常 input Backspace 依序去掉光及整個emoji。20px system-ui 的 i/W/學/e加音標皆1簇，Canvas實測寬5.16/18.60/20/11.28px。真瀏覽器截圖及程式，但不是 OS 真輸入法／真手機／真人可用性或所有 Unicode 版本行為驗收；輸入、顯示、資料安全需各自驗證。
+### 多地區數值輸入需要明確文法，解析成功不等於輸入合法
+
+延伸本節的Intl.NumberFormat顯示原則，[ECMA-402](https://402.ecma-international.org/13.0/)可用有效locale／numbering system/formatToParts辨別群組、符號、小數、單位；它不是通用反向解析協定。不同locale相同字串可有不同數值，選擇語系不知道應使用哪個數字/貨幣慣例時應要求合適確認或明確指定；不能以瀏覽器語言無條件猜測由別份資料貼入的輸入。國際化支援亦需考慮Unicode數碼、窄不換行空格、正負號、百分比的數量語意及可及性，不是單純移除逗點/空白。保留合法輸入的原始文字和機器值欄位，正式數量精確運算用精確型別而非顯示取整結果。
+
+[Java 21 DecimalFormat官方](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/text/DecimalFormat.html)明示parsePosition可能不消耗全部文字，亦支援BigDecimal精確數值和不同locale符號。實際解析器便利性不代表符合特定業務群組或小數位數；完整消耗也不代表群組正確。必要時先按明確可接受語意與locale設定的文法做檢查、完整解析、判定有限值/精度、資料範圍及單位，供使用者校對轉入的值。不要用錯誤輸入自動轉0或以猜測補齊；顯示重排、點按與輸入法編輯不應在使用者尚輸入時擅自提交。對目標locale及剪貼簿來源作實際驗收，不宜要求所有玩家或作者改用ASCII。
+
+[隔離實驗](../../experiments/localized-number-parse/README.md)系統OpenJDK21.0.13.1真DecimalFormat/BigDecimal，en-US/de-DE/fr-FR三locale×10個合成字串：1,234在en-US讀1234，在de-DE讀1.234；en-US的12,34分群不正卻完整讀成1234，12,34oops只讀5/9字元仍返回1234；fr-FR的U+202F窄不換行空格及逗號正確讀1234.56，BigDecimal能保留9007199254740993.01。另依此原創有限非負ASCII/三位群組/最多2位小數profile拒絕不符條件及NaN/∞，不是現成多語輸入器或全部地區文法。兩次輸出位元一致；未測量真實使用者、手機鍵盤、瀏覽器本地化或實際金額。與[數量語意](../mathematical-methods/quantity-semantics.md)、[表格交換](../document-publishing/structured-document-conversion.md)及[文字身分](../security-privacy/text-identity-normalization.md)配合。

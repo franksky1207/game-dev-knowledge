@@ -1,0 +1,345 @@
+{
+  "runtime": "3.12.16",
+  "asyncio_queue_source_sha256": "8f020744ebd1f557dcb051a1530b504447660df906c2127a94bbcc8450ea7ef9",
+  "queue_awaited_producer": {
+    "eager": false,
+    "stalled": {
+      "queue_size": 4,
+      "allocated_payload_count": 5,
+      "allocated_payload_bytes": 327680,
+      "already_admitted": 4,
+      "active_workers": 0,
+      "completed": 0,
+      "producer_tasks_not_done": 1
+    },
+    "one_inflight": {
+      "queue_size": 4,
+      "allocated_payload_count": 6,
+      "allocated_payload_bytes": 393216,
+      "already_admitted": 5,
+      "active_workers": 1,
+      "completed": 0,
+      "producer_tasks_not_done": 1
+    },
+    "drained": {
+      "queue_size": 0,
+      "allocated_payload_count": 0,
+      "allocated_payload_bytes": 0,
+      "already_admitted": 20,
+      "active_workers": 0,
+      "completed": 20,
+      "producer_tasks_not_done": 0
+    }
+  },
+  "queue_eager_producer": {
+    "eager": true,
+    "stalled": {
+      "queue_size": 4,
+      "allocated_payload_count": 20,
+      "allocated_payload_bytes": 1310720,
+      "already_admitted": 4,
+      "active_workers": 0,
+      "completed": 0,
+      "producer_tasks_not_done": 16
+    },
+    "one_inflight": {
+      "queue_size": 4,
+      "allocated_payload_count": 20,
+      "allocated_payload_bytes": 1310720,
+      "already_admitted": 5,
+      "active_workers": 1,
+      "completed": 0,
+      "producer_tasks_not_done": 15
+    },
+    "drained": {
+      "queue_size": 0,
+      "allocated_payload_count": 0,
+      "allocated_payload_bytes": 0,
+      "already_admitted": 20,
+      "active_workers": 0,
+      "completed": 20,
+      "producer_tasks_not_done": 0
+    }
+  },
+  "queue_join": {
+    "after_get_before_complete": {
+      "queue_size": 0,
+      "join_done": false
+    },
+    "after_acknowledgment": {
+      "queue_size": 0,
+      "join_done": true
+    }
+  },
+  "model_assumptions": "integer ticks 1 service unit per tick, no context overhead; no admission control in finite model; cooperative variant yields only at legal one-unit boundaries",
+  "scheduler": {
+    "sustained_overload": {
+      "strict_priority": {
+        "horizon": 64,
+        "by_class": {
+          "H": {
+            "offered_jobs": 64,
+            "offered_work": 64,
+            "completed": 64,
+            "started": 64,
+            "work_done": 64,
+            "unfinished": 0,
+            "oldest_unfinished_age": null,
+            "unfinished_work": 0,
+            "completed_latency_p95": 1,
+            "completed_latency_max": 1,
+            "max_started_wait": 0
+          },
+          "L": {
+            "offered_jobs": 4,
+            "offered_work": 32,
+            "completed": 0,
+            "started": 0,
+            "work_done": 0,
+            "unfinished": 4,
+            "oldest_unfinished_age": 64,
+            "unfinished_work": 32,
+            "completed_latency_p95": null,
+            "completed_latency_max": null,
+            "max_started_wait": null
+          }
+        },
+        "service_sequence": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+        "idle": 0
+      },
+      "fifo": {
+        "horizon": 64,
+        "by_class": {
+          "H": {
+            "offered_jobs": 64,
+            "offered_work": 64,
+            "completed": 32,
+            "started": 32,
+            "work_done": 32,
+            "unfinished": 32,
+            "oldest_unfinished_age": 32,
+            "unfinished_work": 32,
+            "completed_latency_p95": 33,
+            "completed_latency_max": 33,
+            "max_started_wait": 32
+          },
+          "L": {
+            "offered_jobs": 4,
+            "offered_work": 32,
+            "completed": 4,
+            "started": 4,
+            "work_done": 32,
+            "unfinished": 0,
+            "oldest_unfinished_age": null,
+            "unfinished_work": 0,
+            "completed_latency_p95": 33,
+            "completed_latency_max": 33,
+            "max_started_wait": 25
+          }
+        },
+        "service_sequence": "HLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+        "idle": 0
+      },
+      "count_round_robin": {
+        "horizon": 64,
+        "by_class": {
+          "H": {
+            "offered_jobs": 64,
+            "offered_work": 64,
+            "completed": 32,
+            "started": 32,
+            "work_done": 32,
+            "unfinished": 32,
+            "oldest_unfinished_age": 32,
+            "unfinished_work": 32,
+            "completed_latency_p95": 33,
+            "completed_latency_max": 33,
+            "max_started_wait": 32
+          },
+          "L": {
+            "offered_jobs": 4,
+            "offered_work": 32,
+            "completed": 4,
+            "started": 4,
+            "work_done": 32,
+            "unfinished": 0,
+            "oldest_unfinished_age": null,
+            "unfinished_work": 0,
+            "completed_latency_p95": 36,
+            "completed_latency_max": 36,
+            "max_started_wait": 28
+          }
+        },
+        "service_sequence": "HLLLLLLLLHLLLLLLLLHLLLLLLLLHLLLLLLLLHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+        "idle": 0
+      },
+      "weighted_cooperative_3H1L": {
+        "horizon": 64,
+        "by_class": {
+          "H": {
+            "offered_jobs": 64,
+            "offered_work": 64,
+            "completed": 48,
+            "started": 48,
+            "work_done": 48,
+            "unfinished": 16,
+            "oldest_unfinished_age": 16,
+            "unfinished_work": 16,
+            "completed_latency_p95": 16,
+            "completed_latency_max": 16,
+            "max_started_wait": 15
+          },
+          "L": {
+            "offered_jobs": 4,
+            "offered_work": 32,
+            "completed": 2,
+            "started": 2,
+            "work_done": 16,
+            "unfinished": 2,
+            "oldest_unfinished_age": 64,
+            "unfinished_work": 16,
+            "completed_latency_p95": 64,
+            "completed_latency_max": 64,
+            "max_started_wait": 35
+          }
+        },
+        "service_sequence": "HHHLHHHLHHHLHHHLHHHLHHHLHHHLHHHLHHHLHHHLHHHLHHHLHHHLHHHLHHHLHHHL",
+        "idle": 0
+      }
+    },
+    "bursty_underload": {
+      "strict_priority": {
+        "horizon": 64,
+        "by_class": {
+          "H": {
+            "offered_jobs": 32,
+            "offered_work": 32,
+            "completed": 32,
+            "started": 32,
+            "work_done": 32,
+            "unfinished": 0,
+            "oldest_unfinished_age": null,
+            "unfinished_work": 0,
+            "completed_latency_p95": 1,
+            "completed_latency_max": 1,
+            "max_started_wait": 0
+          },
+          "L": {
+            "offered_jobs": 4,
+            "offered_work": 24,
+            "completed": 4,
+            "started": 4,
+            "work_done": 24,
+            "unfinished": 0,
+            "oldest_unfinished_age": null,
+            "unfinished_work": 0,
+            "completed_latency_p95": 14,
+            "completed_latency_max": 14,
+            "max_started_wait": 8
+          }
+        },
+        "service_sequence": "HHHHHHHHLLLLLL..HHHHHHHHLLLLLL..HHHHHHHHLLLLLL..HHHHHHHHLLLLLL..",
+        "idle": 8
+      },
+      "fifo": {
+        "horizon": 64,
+        "by_class": {
+          "H": {
+            "offered_jobs": 32,
+            "offered_work": 32,
+            "completed": 32,
+            "started": 32,
+            "work_done": 32,
+            "unfinished": 0,
+            "oldest_unfinished_age": null,
+            "unfinished_work": 0,
+            "completed_latency_p95": 7,
+            "completed_latency_max": 7,
+            "max_started_wait": 6
+          },
+          "L": {
+            "offered_jobs": 4,
+            "offered_work": 24,
+            "completed": 4,
+            "started": 4,
+            "work_done": 24,
+            "unfinished": 0,
+            "oldest_unfinished_age": null,
+            "unfinished_work": 0,
+            "completed_latency_p95": 7,
+            "completed_latency_max": 7,
+            "max_started_wait": 1
+          }
+        },
+        "service_sequence": "HLLLLLLHHHHHHH..HLLLLLLHHHHHHH..HLLLLLLHHHHHHH..HLLLLLLHHHHHHH..",
+        "idle": 8
+      },
+      "count_round_robin": {
+        "horizon": 64,
+        "by_class": {
+          "H": {
+            "offered_jobs": 32,
+            "offered_work": 32,
+            "completed": 32,
+            "started": 32,
+            "work_done": 32,
+            "unfinished": 0,
+            "oldest_unfinished_age": null,
+            "unfinished_work": 0,
+            "completed_latency_p95": 7,
+            "completed_latency_max": 7,
+            "max_started_wait": 6
+          },
+          "L": {
+            "offered_jobs": 4,
+            "offered_work": 24,
+            "completed": 4,
+            "started": 4,
+            "work_done": 24,
+            "unfinished": 0,
+            "oldest_unfinished_age": null,
+            "unfinished_work": 0,
+            "completed_latency_p95": 7,
+            "completed_latency_max": 7,
+            "max_started_wait": 1
+          }
+        },
+        "service_sequence": "HLLLLLLHHHHHHH..LLLLLLHHHHHHHH..HLLLLLLHHHHHHH..LLLLLLHHHHHHHH..",
+        "idle": 8
+      },
+      "weighted_cooperative_3H1L": {
+        "horizon": 64,
+        "by_class": {
+          "H": {
+            "offered_jobs": 32,
+            "offered_work": 32,
+            "completed": 32,
+            "started": 32,
+            "work_done": 32,
+            "unfinished": 0,
+            "oldest_unfinished_age": null,
+            "unfinished_work": 0,
+            "completed_latency_p95": 4,
+            "completed_latency_max": 4,
+            "max_started_wait": 3
+          },
+          "L": {
+            "offered_jobs": 4,
+            "offered_work": 24,
+            "completed": 4,
+            "started": 4,
+            "work_done": 24,
+            "unfinished": 0,
+            "oldest_unfinished_age": null,
+            "unfinished_work": 0,
+            "completed_latency_p95": 14,
+            "completed_latency_max": 14,
+            "max_started_wait": 3
+          }
+        },
+        "service_sequence": "HHHLHHHLHHLLLL..HLHHHLHHHLHLLL..HHHLHHHLHHLLLL..HLHHHLHHHLHLLL..",
+        "idle": 8
+      }
+    }
+  }
+}

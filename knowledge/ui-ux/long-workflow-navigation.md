@@ -110,3 +110,11 @@ Eclipse [Mylyn Task-Focused Interface](https://help.eclipse.org/latest/topic/org
 分面至少要讓使用者清楚知道「目前選了什麼、仍有何可選、怎樣回到較寬集合」。例如資料有三個合法素材：水彩/城市、油畫/城市、水彩/森林；已選城市且水彩，目前一項。若同一材質分面允許OR，則材質顯示候選「油畫1」應依城市條件而保留、點入後有兩種材質；若將目前水彩條件也套在候選計數，油畫會錯顯0，使使用者無法擴大查找。相反地，跨類型條件若是AND不能用集合總量假裝兩類已符合。這是三筆自行推導的邏輯例，不是引擎量測。低頻未分類、特殊標籤及空集合應可查，明示篩選原因、一鍵合理清除或回訪前一合法結果，不要回傳未授權內容。顯示數字須指明是同分面可新增結果、替換該分面結果或目前已篩結果，以免不同OR/AND操作造成誤解。檢索正規化與查詢問題應參照[文字檢索](../information-retrieval/lexical-retrieval.md)。
 
 品質驗收用相同素材及使用者目標比較關鍵字、分面與合適的直接選擇入口：簡單已知概念、複合屬性、尚未形成偏好的探索、回到之前篩選、0結果及正確解除一個條件。人類實測方可確認知識發現、偏好、認知負擔；機器可先查實際合法命中、候選數、順序保存及渲染速度。避免光因使用者選擇比較多次就宣稱遊戲更有自主性，也不因縮小清單就宣稱更直觀。
+
+### 回到清單：像素位置與工作對象位置是兩份不同證據
+
+瀏覽器的歷史返回、SPA內容切換、同一工作來源再次開啟及畫面中臨時版面改變不是完全相同情境。2027-01-03 查閱 [HTML Standard history](https://html.spec.whatwg.org/multipage/browsing-the-web.html)、[CSS Scroll Anchoring](https://www.w3.org/TR/css-scroll-anchoring/) 與 [React Router ScrollRestoration官方](https://reactrouter.com/api/components/ScrollRestoration)。後者預設使用唯一location.key存捲動而可另選pathname，意味多次同path不同篩選或項目位置是否應共用需由產品決定；同一path不能直接視為同一工作。實讀固定 [React Router 30e51948fba1cbb78ea9f0744b2b439b046e8707 的 lib.tsx L3028–3209](https://github.com/remix-run/react-router/blob/30e51948fba1cbb78ea9f0744b2b439b046e8707/packages/react-router/lib/dom/lib.tsx#L3028-L3209)（[MIT](https://github.com/remix-run/react-router/blob/30e51948fba1cbb78ea9f0744b2b439b046e8707/LICENSE.md)）設定manual管理history、按key保存/讀回垂直位置，數值復原scrollTo，另有hash定位以及限制不必要reset的分支。這是成熟框架的預設契約，非任意內容變動之後語意位置保持的保證。原生 scroll anchoring 對目前還在畫面上的布局位移有價值，不等於離開後重建內容一定回到原對象。
+
+[實際History API返回隔離測試](../../experiments/semantic-scroll-restoration/README.md)：390×844、844×390，兩組手動scrollRestoration，真進入item-20詳情、列表卸載，離開期間前方插入7列再按history.back。絕對位置組原1138px完全一致但第一整列變item-13，短橫item-20不見；身份組用合法item-20及相對容器偏移將其回到40px（原41，誤差1）。若item-20刪除，原版沒有提示，新版明示已移除且定位合法下一項item-21，並不替代原意圖或自動開始。兩視口／兩方法／兩種狀態8項斷言通過，實圖驗證。未實測UA auto、React Router執行、虛擬化列表、不同篩選、瀏覽器恢復焦點或真正多人狀態。
+
+設計上可優先保留視角identity、篩選、合法工作ID、相對閱讀偏移等，在內容版本與結構相同時使用原生／框架像素位置已足夠。不必把每一個可捲頁複雜化。動態工作清單、圖庫或長文有前方新增／重排／尺寸變動時，再以相符語意錨點及合法附近目標復原；找不到原對象而有鄰近項目，必須說明狀態、不可當成原選擇。若原本是查看、不是正在編輯，不自行開啟輸入焦點；若使用者已重新捲動或切換，放棄晚到的復原，避免跳回過期位置。初次新導航、刻意返回不同視角、來回歷史及刷新時的產品需求應分別裁決。

@@ -1,0 +1,813 @@
+{
+  "browser": "151.0.7922.34",
+  "records": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "pixel",
+      "remove": false,
+      "before": {
+        "pixel": 1138,
+        "saved": null,
+        "returnId": null,
+        "first": "item-20",
+        "visible": [
+          {
+            "id": "item-20",
+            "delta": 41
+          },
+          {
+            "id": "item-21",
+            "delta": 103
+          },
+          {
+            "id": "item-22",
+            "delta": 165
+          },
+          {
+            "id": "item-23",
+            "delta": 227
+          },
+          {
+            "id": "item-24",
+            "delta": 289
+          },
+          {
+            "id": "item-25",
+            "delta": 351
+          },
+          {
+            "id": "item-26",
+            "delta": 413
+          },
+          {
+            "id": "item-27",
+            "delta": 475
+          },
+          {
+            "id": "item-28",
+            "delta": 537
+          },
+          {
+            "id": "item-29",
+            "delta": 599
+          },
+          {
+            "id": "item-30",
+            "delta": 661
+          },
+          {
+            "id": "item-31",
+            "delta": 723
+          }
+        ],
+        "message": "",
+        "targetVisible": true
+      },
+      "after": {
+        "pixel": 1138,
+        "saved": {
+          "pixel": 1138,
+          "id": "item-20",
+          "delta": 41,
+          "after": "item-21"
+        },
+        "returnId": null,
+        "first": "item-13",
+        "visible": [
+          {
+            "id": "item-13",
+            "delta": 41
+          },
+          {
+            "id": "item-14",
+            "delta": 103
+          },
+          {
+            "id": "item-15",
+            "delta": 165
+          },
+          {
+            "id": "item-16",
+            "delta": 227
+          },
+          {
+            "id": "item-17",
+            "delta": 289
+          },
+          {
+            "id": "item-18",
+            "delta": 351
+          },
+          {
+            "id": "item-19",
+            "delta": 413
+          },
+          {
+            "id": "item-20",
+            "delta": 475
+          },
+          {
+            "id": "item-21",
+            "delta": 537
+          },
+          {
+            "id": "item-22",
+            "delta": 599
+          },
+          {
+            "id": "item-23",
+            "delta": 661
+          },
+          {
+            "id": "item-24",
+            "delta": 723
+          }
+        ],
+        "message": "",
+        "targetVisible": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "pixel",
+      "remove": true,
+      "before": {
+        "pixel": 1138,
+        "saved": null,
+        "returnId": null,
+        "first": "item-20",
+        "visible": [
+          {
+            "id": "item-20",
+            "delta": 41
+          },
+          {
+            "id": "item-21",
+            "delta": 103
+          },
+          {
+            "id": "item-22",
+            "delta": 165
+          },
+          {
+            "id": "item-23",
+            "delta": 227
+          },
+          {
+            "id": "item-24",
+            "delta": 289
+          },
+          {
+            "id": "item-25",
+            "delta": 351
+          },
+          {
+            "id": "item-26",
+            "delta": 413
+          },
+          {
+            "id": "item-27",
+            "delta": 475
+          },
+          {
+            "id": "item-28",
+            "delta": 537
+          },
+          {
+            "id": "item-29",
+            "delta": 599
+          },
+          {
+            "id": "item-30",
+            "delta": 661
+          },
+          {
+            "id": "item-31",
+            "delta": 723
+          }
+        ],
+        "message": "",
+        "targetVisible": true
+      },
+      "after": {
+        "pixel": 1138,
+        "saved": {
+          "pixel": 1138,
+          "id": "item-20",
+          "delta": 41,
+          "after": "item-21"
+        },
+        "returnId": null,
+        "first": "item-13",
+        "visible": [
+          {
+            "id": "item-13",
+            "delta": 41
+          },
+          {
+            "id": "item-14",
+            "delta": 103
+          },
+          {
+            "id": "item-15",
+            "delta": 165
+          },
+          {
+            "id": "item-16",
+            "delta": 227
+          },
+          {
+            "id": "item-17",
+            "delta": 289
+          },
+          {
+            "id": "item-18",
+            "delta": 351
+          },
+          {
+            "id": "item-19",
+            "delta": 413
+          },
+          {
+            "id": "item-21",
+            "delta": 475
+          },
+          {
+            "id": "item-22",
+            "delta": 537
+          },
+          {
+            "id": "item-23",
+            "delta": 599
+          },
+          {
+            "id": "item-24",
+            "delta": 661
+          },
+          {
+            "id": "item-25",
+            "delta": 723
+          }
+        ],
+        "message": "",
+        "targetVisible": false
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "anchor",
+      "remove": false,
+      "before": {
+        "pixel": 1138,
+        "saved": null,
+        "returnId": null,
+        "first": "item-20",
+        "visible": [
+          {
+            "id": "item-20",
+            "delta": 41
+          },
+          {
+            "id": "item-21",
+            "delta": 103
+          },
+          {
+            "id": "item-22",
+            "delta": 165
+          },
+          {
+            "id": "item-23",
+            "delta": 227
+          },
+          {
+            "id": "item-24",
+            "delta": 289
+          },
+          {
+            "id": "item-25",
+            "delta": 351
+          },
+          {
+            "id": "item-26",
+            "delta": 413
+          },
+          {
+            "id": "item-27",
+            "delta": 475
+          },
+          {
+            "id": "item-28",
+            "delta": 537
+          },
+          {
+            "id": "item-29",
+            "delta": 599
+          },
+          {
+            "id": "item-30",
+            "delta": 661
+          },
+          {
+            "id": "item-31",
+            "delta": 723
+          }
+        ],
+        "message": "",
+        "targetVisible": true
+      },
+      "after": {
+        "pixel": 1573,
+        "saved": {
+          "pixel": 1138,
+          "id": "item-20",
+          "delta": 41,
+          "after": "item-21"
+        },
+        "returnId": "item-20",
+        "first": "item-20",
+        "visible": [
+          {
+            "id": "item-20",
+            "delta": 40
+          },
+          {
+            "id": "item-21",
+            "delta": 102
+          },
+          {
+            "id": "item-22",
+            "delta": 164
+          },
+          {
+            "id": "item-23",
+            "delta": 226
+          },
+          {
+            "id": "item-24",
+            "delta": 288
+          },
+          {
+            "id": "item-25",
+            "delta": 350
+          },
+          {
+            "id": "item-26",
+            "delta": 412
+          },
+          {
+            "id": "item-27",
+            "delta": 474
+          },
+          {
+            "id": "item-28",
+            "delta": 536
+          },
+          {
+            "id": "item-29",
+            "delta": 598
+          },
+          {
+            "id": "item-30",
+            "delta": 660
+          },
+          {
+            "id": "item-31",
+            "delta": 722
+          }
+        ],
+        "message": "",
+        "targetVisible": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "anchor",
+      "remove": true,
+      "before": {
+        "pixel": 1138,
+        "saved": null,
+        "returnId": null,
+        "first": "item-20",
+        "visible": [
+          {
+            "id": "item-20",
+            "delta": 41
+          },
+          {
+            "id": "item-21",
+            "delta": 103
+          },
+          {
+            "id": "item-22",
+            "delta": 165
+          },
+          {
+            "id": "item-23",
+            "delta": 227
+          },
+          {
+            "id": "item-24",
+            "delta": 289
+          },
+          {
+            "id": "item-25",
+            "delta": 351
+          },
+          {
+            "id": "item-26",
+            "delta": 413
+          },
+          {
+            "id": "item-27",
+            "delta": 475
+          },
+          {
+            "id": "item-28",
+            "delta": 537
+          },
+          {
+            "id": "item-29",
+            "delta": 599
+          },
+          {
+            "id": "item-30",
+            "delta": 661
+          },
+          {
+            "id": "item-31",
+            "delta": 723
+          }
+        ],
+        "message": "",
+        "targetVisible": true
+      },
+      "after": {
+        "pixel": 1573,
+        "saved": {
+          "pixel": 1138,
+          "id": "item-20",
+          "delta": 41,
+          "after": "item-21"
+        },
+        "returnId": "item-21",
+        "first": "item-21",
+        "visible": [
+          {
+            "id": "item-21",
+            "delta": 40
+          },
+          {
+            "id": "item-22",
+            "delta": 102
+          },
+          {
+            "id": "item-23",
+            "delta": 164
+          },
+          {
+            "id": "item-24",
+            "delta": 226
+          },
+          {
+            "id": "item-25",
+            "delta": 288
+          },
+          {
+            "id": "item-26",
+            "delta": 350
+          },
+          {
+            "id": "item-27",
+            "delta": 412
+          },
+          {
+            "id": "item-28",
+            "delta": 474
+          },
+          {
+            "id": "item-29",
+            "delta": 536
+          },
+          {
+            "id": "item-30",
+            "delta": 598
+          },
+          {
+            "id": "item-31",
+            "delta": 660
+          },
+          {
+            "id": "item-32",
+            "delta": 722
+          }
+        ],
+        "message": "原項目已移除，顯示下一項",
+        "targetVisible": false
+      }
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "mode": "pixel",
+      "remove": false,
+      "before": {
+        "pixel": 1138,
+        "saved": null,
+        "returnId": null,
+        "first": "item-20",
+        "visible": [
+          {
+            "id": "item-20",
+            "delta": 41
+          },
+          {
+            "id": "item-21",
+            "delta": 103
+          },
+          {
+            "id": "item-22",
+            "delta": 165
+          },
+          {
+            "id": "item-23",
+            "delta": 227
+          },
+          {
+            "id": "item-24",
+            "delta": 289
+          }
+        ],
+        "message": "",
+        "targetVisible": true
+      },
+      "after": {
+        "pixel": 1138,
+        "saved": {
+          "pixel": 1138,
+          "id": "item-20",
+          "delta": 41,
+          "after": "item-21"
+        },
+        "returnId": null,
+        "first": "item-13",
+        "visible": [
+          {
+            "id": "item-13",
+            "delta": 41
+          },
+          {
+            "id": "item-14",
+            "delta": 103
+          },
+          {
+            "id": "item-15",
+            "delta": 165
+          },
+          {
+            "id": "item-16",
+            "delta": 227
+          },
+          {
+            "id": "item-17",
+            "delta": 289
+          }
+        ],
+        "message": "",
+        "targetVisible": false
+      }
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "mode": "pixel",
+      "remove": true,
+      "before": {
+        "pixel": 1138,
+        "saved": null,
+        "returnId": null,
+        "first": "item-20",
+        "visible": [
+          {
+            "id": "item-20",
+            "delta": 41
+          },
+          {
+            "id": "item-21",
+            "delta": 103
+          },
+          {
+            "id": "item-22",
+            "delta": 165
+          },
+          {
+            "id": "item-23",
+            "delta": 227
+          },
+          {
+            "id": "item-24",
+            "delta": 289
+          }
+        ],
+        "message": "",
+        "targetVisible": true
+      },
+      "after": {
+        "pixel": 1138,
+        "saved": {
+          "pixel": 1138,
+          "id": "item-20",
+          "delta": 41,
+          "after": "item-21"
+        },
+        "returnId": null,
+        "first": "item-13",
+        "visible": [
+          {
+            "id": "item-13",
+            "delta": 41
+          },
+          {
+            "id": "item-14",
+            "delta": 103
+          },
+          {
+            "id": "item-15",
+            "delta": 165
+          },
+          {
+            "id": "item-16",
+            "delta": 227
+          },
+          {
+            "id": "item-17",
+            "delta": 289
+          }
+        ],
+        "message": "",
+        "targetVisible": false
+      }
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "mode": "anchor",
+      "remove": false,
+      "before": {
+        "pixel": 1138,
+        "saved": null,
+        "returnId": null,
+        "first": "item-20",
+        "visible": [
+          {
+            "id": "item-20",
+            "delta": 41
+          },
+          {
+            "id": "item-21",
+            "delta": 103
+          },
+          {
+            "id": "item-22",
+            "delta": 165
+          },
+          {
+            "id": "item-23",
+            "delta": 227
+          },
+          {
+            "id": "item-24",
+            "delta": 289
+          }
+        ],
+        "message": "",
+        "targetVisible": true
+      },
+      "after": {
+        "pixel": 1573,
+        "saved": {
+          "pixel": 1138,
+          "id": "item-20",
+          "delta": 41,
+          "after": "item-21"
+        },
+        "returnId": "item-20",
+        "first": "item-20",
+        "visible": [
+          {
+            "id": "item-20",
+            "delta": 40
+          },
+          {
+            "id": "item-21",
+            "delta": 102
+          },
+          {
+            "id": "item-22",
+            "delta": 164
+          },
+          {
+            "id": "item-23",
+            "delta": 226
+          },
+          {
+            "id": "item-24",
+            "delta": 288
+          }
+        ],
+        "message": "",
+        "targetVisible": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "mode": "anchor",
+      "remove": true,
+      "before": {
+        "pixel": 1138,
+        "saved": null,
+        "returnId": null,
+        "first": "item-20",
+        "visible": [
+          {
+            "id": "item-20",
+            "delta": 41
+          },
+          {
+            "id": "item-21",
+            "delta": 103
+          },
+          {
+            "id": "item-22",
+            "delta": 165
+          },
+          {
+            "id": "item-23",
+            "delta": 227
+          },
+          {
+            "id": "item-24",
+            "delta": 289
+          }
+        ],
+        "message": "",
+        "targetVisible": true
+      },
+      "after": {
+        "pixel": 1573,
+        "saved": {
+          "pixel": 1138,
+          "id": "item-20",
+          "delta": 41,
+          "after": "item-21"
+        },
+        "returnId": "item-21",
+        "first": "item-21",
+        "visible": [
+          {
+            "id": "item-21",
+            "delta": 40
+          },
+          {
+            "id": "item-22",
+            "delta": 102
+          },
+          {
+            "id": "item-23",
+            "delta": 164
+          },
+          {
+            "id": "item-24",
+            "delta": 226
+          },
+          {
+            "id": "item-25",
+            "delta": 288
+          }
+        ],
+        "message": "原項目已移除，顯示下一項",
+        "targetVisible": false
+      }
+    }
+  ]
+}

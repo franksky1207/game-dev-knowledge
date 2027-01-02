@@ -12,6 +12,8 @@
 
 - [成對效能回歸與量測干擾](paired-performance-regression.md)
 
+- [有界工作、背壓及公平性](bounded-work-and-fairness.md)
+
 ### 資源表示與就緒
 
 - [傳輸、解碼及 GPU 紋理](texture-representation-budgets.md)
