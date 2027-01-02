@@ -23,3 +23,16 @@
 實務應用：使用者委託的研究目的、允許的資料與可執行動作先固定於受信任的應用契約，外部內容只能提供事實／候選、不能提高工具權限。可讀來源、可寫資料、可對外發布與可執行第三方程式彼此分離。必要時將待核對內容和真實指令分欄、禁止在知識匯入過程自動新增權限，並在執行副作用前由獨立權威層核對授權、目標、版本及資料範圍。最小權限、合法資料投影、安全隔離及可取消／需人確認的動作，比單靠文字提示更有防護價值。
 
 驗收用自編無害替身與假資料：正常研究任務必須仍能完成；外部文件若含不同目的的未授權動作，執行層應拒絕而原合法查閱可繼續。對知識提煉要檢查引用與內容分離、版本及授權完整，對外分享前檢查是否意外混入私密內容。不要將實際憑證或未授權資料用於測試，也不需要保存攻擊字串或測試其他人的正式服務。與[來源來歷](artifact-provenance.md)、[安全匯入](../security-privacy/bounded-import-and-data-minimization.md)及[代理驗收](agent-task-evidence.md)相互補充。
+## 相依條件、lockfile、實際執行環境與來源信任
+
+外部工具或程式依賴需要分辨：(1)宣告可接受的版本條件（API相容意圖）；(2)解析器對直接／間接、peer及條件依賴求得的版本與來源；(3)lockfile鎖定的解析結果；(4)特定CPU/OS/runtime、選項和建置條件真正安裝/執行的內容；(5)來源、完整性、安全性與授權。版本號符合semver、解析有解、lockfile提交、integrity符合、在所有環境都適用，是不同保證。npm所用[node-semver](https://github.com/npm/node-semver)的caret對0.x和一般主版本的界線不同，pre-release亦有特定規則；不能拿通用字串排序或將所有^視為「主版號不變」。相依套件宣告相容也是作者意圖，仍需真API及法規/安全/授權相容性核對。
+
+[npm cli v11 npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/)要求manifest與lock一致，不以新解析默默更新lock；影響樹形的選項（legacy-peer-deps/install-links等）也需一致。[npm package.json](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/)區分peer與optional等，optional受可安裝條件影響，[npm config](https://docs.npmjs.com/cli/v11/using-npm/config/)也說明樹形及安裝範圍配置。這些設定可能改變實際執行樹，即使lockfile位元沒變。
+
+2027-01-03實讀本機npm11.21.3的 lib/commands/ci.js（SHA-256 fb9ed5eb26d841dfcdf8cffaa3c33be3edda6ee27797b5db5ccbfbaba86e4315）：先loadVirtual，再建idealTree及驗證後才移除舊tree，最後reify及按ignore-scripts決定生命週期；註解明示lock虛擬樹可能含此平台不安裝的額外依賴。lib/utils/validate-lockfile.js（SHA-256 2295e2dac1c5816e1eae2d417804960ebbef17b64a0a44db4f3483ce6e6d9526）針對實際idealTree遍歷，檢查是否存在lock位置及版本相等，不要求虛擬樹所有成員都必須在平台安裝。這是該版本的實碼，不是npm所有版本不變的契約。
+
+作為其他語言對照，[uv universal resolution](https://docs.astral.sh/uv/concepts/resolution/)、[locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/)將不同Python版本/環境marker支援的分支收入universal lock，依實際runtime選擇對應套件；目標平台wheel/support限制仍需明確，建置依賴和editable配置也可改變結果。已鎖版本不會只因有新發布而自動變成outdated；日常驗證不能和手動升版混成同一程序。並非所有語言共用同一semver、peer或解析策略；uv本輪只做官方契約對照未安裝測試。
+
+[隔離實證](../../experiments/dependency-lock-boundary/README.md)：npm11.21.3以全新自編、只含package.json的四個本機tar依賴，強制offline/ignore-scripts、不用外網及不執行第三方程式，實際lock包含direct parent、transitive common及linux/darwin optional四項、都有sha512 integrity。同樣lock位元，模擬Linux得到common/linux/parent，模擬Darwin得到common/mac/parent，omit optional得到common/parent；新增manifest依賴但不刷新lock，npm ci拒絕不同步、lock保持，原tree此次未被先刪。兩次輸出一致；自建暫存路徑非正式可攜配置，模擬平台旗標不代表實際macOS/native build、安全或效能驗收。
+
+落地時：正式建置固定採用相容的runtime/管理器版本、manifest、lock、必要非秘密解析旗標、平台及依賴選擇／建置條件；只在授權的更新工作中產生新解析並審查直接和間接差異，再按受影響範圍回歸。別把乾淨安裝腳本當第三方內容安全證明；可行時先唯讀檢查依賴來源、授權與生命週期腳本，再隔離驗證。需要修補外部依賴的安全問題時才按風險更新，不永久用鎖定結果代替維護，反之也不無理由升最新版。build/native/binary wheel、外部registry/快取失敗、可變本機path或未固定Git來源、允許的腳本等是另需驗證的責任。正式來源、發佈結果及可再現產物請配合[產物來歷](artifact-provenance.md)與[發布信任](../security-privacy/release-trust-boundary.md)，lockfile不是可信建置簽章、不執行外部程式的授權或完整產品相容驗收。

@@ -1,0 +1,29 @@
+{
+  "npm": "11.21.3",
+  "locked_packages": [
+    "node_modules/local-common",
+    "node_modules/local-linux",
+    "node_modules/local-mac",
+    "node_modules/local-parent"
+  ],
+  "all_locked_tarballs_have_integrity": true,
+  "simulated_linux_installed": [
+    "local-common",
+    "local-linux",
+    "local-parent"
+  ],
+  "simulated_darwin_installed": [
+    "local-common",
+    "local-mac",
+    "local-parent"
+  ],
+  "simulated_linux_omit_optional": [
+    "local-common",
+    "local-parent"
+  ],
+  "same_lock_bytes": true,
+  "same_version_mutated_tarball_rejected_cold_cache": true,
+  "warm_integrity_cache_reused_original": true,
+  "stale_manifest_rejected": true,
+  "existing_tree_retained_on_failed_ci": true
+}

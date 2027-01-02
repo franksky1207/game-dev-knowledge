@@ -79,3 +79,8 @@ python3 tools/search-knowledge.py --ref 88c82e247ec8fda5c9e8acdecb9ce5a25c62b346
 ```sh
 python3 tools/search-knowledge.py --ref 6705f679c5292edf236983563d5813546ec63d68 --evaluate experiments/knowledge-search/holdout-jan3-later.json
 ```
+
+### 同義詞探索（不改現行排序）
+
+固定2cf64075af9dfe0c0d640f7edf5987043cf7b207（93正文），以小型常見英中技術詞彙探索 OR 擴展而非學習模型，沿用4組歷史標註，非新的盲測。結果首筆分別 baseline 9/7/7/6，擴展 9/8/7/6；前三 12/8/9/7 → 12/8/9/8。改善有限，擴展觸發不等於語意等價、也可能引入噪音。保留原工具，使用者或代理必要時可用領域術語明確改寫，再查原文與限制。沒有擬合新權重、引入固定同義詞政策或聲稱真人搜尋改良。
+[程式](alias-study.py)、[保存結果](alias-study-results.json)；執行 `PYTHONDONTWRITEBYTECODE=1 python3 experiments/knowledge-search/alias-study.py`。

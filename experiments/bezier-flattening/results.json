@@ -1,0 +1,128 @@
+{
+  "numpy": "2.3.5",
+  "tolerance": 0.05,
+  "cases": {
+    "curved": {
+      "infinite_line": {
+        "segments": 13,
+        "max_sampled_curve_to_assigned_segment_error": 0.02438540436653743,
+        "max_sampled_same_t_error": 0.17017153953630185
+      },
+      "segment": {
+        "segments": 13,
+        "max_sampled_curve_to_assigned_segment_error": 0.02438540436653743,
+        "max_sampled_same_t_error": 0.17017153953630185
+      },
+      "parametric": {
+        "segments": 18,
+        "max_sampled_curve_to_assigned_segment_error": 0.02438540436653743,
+        "max_sampled_same_t_error": 0.0362027106717117
+      },
+      "wang_uniform": {
+        "segments": 16,
+        "max_sampled_curve_to_assigned_segment_error": 0.02438540436653743,
+        "max_sampled_same_t_error": 0.044696275653898034
+      }
+    },
+    "collinear_overshoot": {
+      "infinite_line": {
+        "segments": 1,
+        "max_sampled_curve_to_assigned_segment_error": 0.2833492180000001,
+        "max_sampled_same_t_error": 1.0584734820000001
+      },
+      "segment": {
+        "segments": 4,
+        "max_sampled_curve_to_assigned_segment_error": 0.002099218000000125,
+        "max_sampled_same_t_error": 0.3879047040000002
+      },
+      "parametric": {
+        "segments": 14,
+        "max_sampled_curve_to_assigned_segment_error": 0.0020994505507818673,
+        "max_sampled_same_t_error": 0.030216107238281276
+      },
+      "wang_uniform": {
+        "segments": 13,
+        "max_sampled_curve_to_assigned_segment_error": 0.0011464236458811339,
+        "max_sampled_same_t_error": 0.04507013584615427
+      }
+    },
+    "closed_loop": {
+      "infinite_line": {
+        "segments": 14,
+        "max_sampled_curve_to_assigned_segment_error": 0.03591414709235476,
+        "max_sampled_same_t_error": 0.036241725182325116
+      },
+      "segment": {
+        "segments": 14,
+        "max_sampled_curve_to_assigned_segment_error": 0.03591414709235476,
+        "max_sampled_same_t_error": 0.036241725182325116
+      },
+      "parametric": {
+        "segments": 14,
+        "max_sampled_curve_to_assigned_segment_error": 0.03591414709235476,
+        "max_sampled_same_t_error": 0.036241725182325116
+      },
+      "wang_uniform": {
+        "segments": 11,
+        "max_sampled_curve_to_assigned_segment_error": 0.02138803433162079,
+        "max_sampled_same_t_error": 0.03859172040365306
+      }
+    },
+    "straight_nonuniform": {
+      "infinite_line": {
+        "segments": 1,
+        "max_sampled_curve_to_assigned_segment_error": 1.7763568394002505e-15,
+        "max_sampled_same_t_error": 3.84899967
+      },
+      "segment": {
+        "segments": 1,
+        "max_sampled_curve_to_assigned_segment_error": 1.7763568394002505e-15,
+        "max_sampled_same_t_error": 3.84899967
+      },
+      "parametric": {
+        "segments": 14,
+        "max_sampled_curve_to_assigned_segment_error": 2.220446049250313e-16,
+        "max_sampled_same_t_error": 0.028382156916503476
+      },
+      "wang_uniform": {
+        "segments": 13,
+        "max_sampled_curve_to_assigned_segment_error": 2.220446049250313e-16,
+        "max_sampled_same_t_error": 0.042673702653617696
+      }
+    },
+    "point": {
+      "infinite_line": {
+        "segments": 1,
+        "max_sampled_curve_to_assigned_segment_error": 7.447602459741819e-16,
+        "max_sampled_same_t_error": 7.447602459741819e-16
+      },
+      "segment": {
+        "segments": 1,
+        "max_sampled_curve_to_assigned_segment_error": 7.447602459741819e-16,
+        "max_sampled_same_t_error": 7.447602459741819e-16
+      },
+      "parametric": {
+        "segments": 1,
+        "max_sampled_curve_to_assigned_segment_error": 7.447602459741819e-16,
+        "max_sampled_same_t_error": 7.447602459741819e-16
+      },
+      "wang_uniform": {
+        "segments": 1,
+        "max_sampled_curve_to_assigned_segment_error": 7.447602459741819e-16,
+        "max_sampled_same_t_error": 7.447602459741819e-16
+      }
+    }
+  },
+  "screen_transform": {
+    "world_flattening_checked_in_screen": {
+      "segments": 18,
+      "max_sampled_curve_to_assigned_segment_error": 0.09012073029735759,
+      "max_sampled_same_t_error": 0.2814618256055375
+    },
+    "screen_space_flattening": {
+      "segments": 48,
+      "max_sampled_curve_to_assigned_segment_error": 0.022156892214860512,
+      "max_sampled_same_t_error": 0.03572509645436089
+    }
+  }
+}

@@ -1,0 +1,1547 @@
+{
+  "ref": "2cf64075af9dfe0c0d640f7edf5987043cf7b207",
+  "documents": 93,
+  "groups": [
+    [
+      "清冊",
+      "清單",
+      "manifest"
+    ],
+    [
+      "回滾",
+      "回退",
+      "版本倒退",
+      "rollback"
+    ],
+    [
+      "索引",
+      "index"
+    ],
+    [
+      "字元",
+      "字符",
+      "codepoint"
+    ],
+    [
+      "切片",
+      "分塊",
+      "區塊",
+      "chunk"
+    ],
+    [
+      "圖集",
+      "atlas"
+    ],
+    [
+      "雜湊",
+      "hash"
+    ],
+    [
+      "欄位",
+      "字段",
+      "field"
+    ],
+    [
+      "錨點",
+      "anchor"
+    ],
+    [
+      "斷線",
+      "失聯",
+      "offline"
+    ],
+    [
+      "碰撞",
+      "collision"
+    ],
+    [
+      "內插",
+      "插值",
+      "interpolation"
+    ],
+    [
+      "權限",
+      "授權",
+      "permission"
+    ],
+    [
+      "交易",
+      "事務",
+      "transaction"
+    ],
+    [
+      "音訊",
+      "音頻",
+      "audio"
+    ],
+    [
+      "規格",
+      "契約",
+      "contract"
+    ]
+  ],
+  "results": [
+    {
+      "file": "holdout.json",
+      "positive": 12,
+      "summary": {
+        "baseline": {
+          "top1": 9,
+          "hit3": 12,
+          "mrr": 0.8472
+        },
+        "expansion": {
+          "top1": 9,
+          "hit3": 12,
+          "mrr": 0.8472
+        }
+      },
+      "rows": [
+        {
+          "query": "同一筆扣款傳回逾時重試不可以扣兩次",
+          "expanded": "同一筆扣款傳回逾時重試不可以扣兩次 ",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "baseline": {
+            "paths": [
+              "ai-engineering/changed-impact-testing",
+              "ai-engineering/model-based-regression",
+              "data-reliability/atomic-command-persistence",
+              "ui-ux/optimistic-intent-recovery",
+              "data-reliability/async-lifecycle-and-replay"
+            ],
+            "rr": 0.3333333333333333
+          },
+          "expansion": {
+            "paths": [
+              "ai-engineering/changed-impact-testing",
+              "ai-engineering/model-based-regression",
+              "data-reliability/atomic-command-persistence",
+              "ui-ux/optimistic-intent-recovery",
+              "data-reliability/async-lifecycle-and-replay"
+            ],
+            "rr": 0.3333333333333333
+          }
+        },
+        {
+          "query": "兩台裝置離線各花80元如何防止超支",
+          "expanded": "兩台裝置離線各花80元如何防止超支 ",
+          "relevant": [
+            "data-reliability/local-first-and-convergence"
+          ],
+          "baseline": {
+            "paths": [
+              "data-reliability/local-first-and-convergence",
+              "data-reliability/atomic-command-persistence",
+              "performance-resources/web-release-cache-consistency",
+              "security-privacy/release-trust-boundary",
+              "ui-ux/optimistic-intent-recovery"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "data-reliability/local-first-and-convergence",
+              "data-reliability/atomic-command-persistence",
+              "performance-resources/web-release-cache-consistency",
+              "security-privacy/release-trust-boundary",
+              "ui-ux/optimistic-intent-recovery"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "紀錄目前頁面多欄清單排序後原本選項焦點",
+          "expanded": "紀錄目前頁面多欄清單排序後原本選項焦點 清冊 manifest",
+          "relevant": [
+            "ui-ux/interaction-continuity"
+          ],
+          "baseline": {
+            "paths": [
+              "ui-ux/interaction-continuity",
+              "ui-ux/adaptive-pane-architecture",
+              "data-reliability/schema-evolution-and-migration",
+              "ui-ux/long-workflow-navigation",
+              "data-reliability/web-origin-recovery"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "ui-ux/interaction-continuity",
+              "ui-ux/adaptive-pane-architecture",
+              "ai-engineering/artifact-provenance",
+              "data-reliability/schema-evolution-and-migration",
+              "ui-ux/long-workflow-navigation"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "根 css 變數繼承後覆寫主題失效",
+          "expanded": "根 css 變數繼承後覆寫主題失效 ",
+          "relevant": [
+            "ui-ux/design-token-architecture"
+          ],
+          "baseline": {
+            "paths": [
+              "ui-ux/design-token-architecture",
+              "game-systems/content-composition-contracts",
+              "art-direction/procedural-visual-language",
+              "document-publishing/structured-document-conversion",
+              "education-learning/assessment-authority"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "ui-ux/design-token-architecture",
+              "game-systems/content-composition-contracts",
+              "art-direction/procedural-visual-language",
+              "document-publishing/structured-document-conversion",
+              "education-learning/assessment-authority"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "滑鼠和觸控版上圖表標示碰撞必填有哪些位置",
+          "expanded": "滑鼠和觸控版上圖表標示碰撞必填有哪些位置 collision",
+          "relevant": [
+            "data-visualization/adaptive-labels"
+          ],
+          "baseline": {
+            "paths": [
+              "data-visualization/adaptive-labels",
+              "ui-ux/first-time-experience",
+              "ui-ux/action-discovery-and-reversibility",
+              "education-learning/math-visual-interaction",
+              "ui-ux/interaction-continuity"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "data-visualization/adaptive-labels",
+              "ui-ux/first-time-experience",
+              "rendering-vfx/stable-visual-slots",
+              "ui-ux/action-discovery-and-reversibility",
+              "education-learning/math-visual-interaction"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "CAST 一像素科學圖表線條畫質壓縮",
+          "expanded": "CAST 一像素科學圖表線條畫質壓縮 ",
+          "relevant": [
+            "performance-resources/texture-representation-budgets"
+          ],
+          "baseline": {
+            "paths": [
+              "performance-resources/texture-representation-budgets",
+              "rendering-vfx/alpha-atlas-sampling",
+              "data-visualization/adaptive-labels",
+              "education-learning/math-visual-interaction",
+              "rendering-vfx/panorama-framing"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "performance-resources/texture-representation-budgets",
+              "rendering-vfx/alpha-atlas-sampling",
+              "data-visualization/adaptive-labels",
+              "education-learning/math-visual-interaction",
+              "rendering-vfx/panorama-framing"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "兩個場景音效同時播放切換音量不突變",
+          "expanded": "兩個場景音效同時播放切換音量不突變 ",
+          "relevant": [
+            "audio-design/audio-lifecycle"
+          ],
+          "baseline": {
+            "paths": [
+              "audio-design/audio-lifecycle",
+              "animation-game-feel/feedback-intensity",
+              "narrative-interaction/stage-data",
+              "performance-resources/asset-readiness-prefetch",
+              "art-direction/scene-led-interfaces"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "audio-design/audio-lifecycle",
+              "animation-game-feel/feedback-intensity",
+              "narrative-interaction/stage-data",
+              "performance-resources/asset-readiness-prefetch",
+              "art-direction/scene-led-interfaces"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "教學同時不同種類題目讓學童分辨解法",
+          "expanded": "教學同時不同種類題目讓學童分辨解法 ",
+          "relevant": [
+            "education-learning/retrieval-practice"
+          ],
+          "baseline": {
+            "paths": [
+              "mathematical-methods/quantity-semantics",
+              "education-learning/retrieval-practice",
+              "game-systems/procedural-content-diversity",
+              "education-learning/item-diagnostics",
+              "mathematical-methods/symbolic-equivalence"
+            ],
+            "rr": 0.5
+          },
+          "expansion": {
+            "paths": [
+              "mathematical-methods/quantity-semantics",
+              "education-learning/retrieval-practice",
+              "game-systems/procedural-content-diversity",
+              "education-learning/item-diagnostics",
+              "mathematical-methods/symbolic-equivalence"
+            ],
+            "rr": 0.5
+          }
+        },
+        {
+          "query": "斜率倒數選項重複如何測出題目非法",
+          "expanded": "斜率倒數選項重複如何測出題目非法 ",
+          "relevant": [
+            "education-learning/assessment-authority"
+          ],
+          "baseline": {
+            "paths": [
+              "education-learning/assessment-authority",
+              "education-learning/interactive-content-events",
+              "education-learning/ai-distractor-design",
+              "narrative-interaction/stateful-story-graphs",
+              "security-privacy/bounded-import-and-data-minimization"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "education-learning/assessment-authority",
+              "education-learning/interactive-content-events",
+              "education-learning/ai-distractor-design",
+              "narrative-interaction/stateful-story-graphs",
+              "security-privacy/bounded-import-and-data-minimization"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "總體收益平均相同結果不同長尾等待",
+          "expanded": "總體收益平均相同結果不同長尾等待 ",
+          "relevant": [
+            "game-systems/economy-progression"
+          ],
+          "baseline": {
+            "paths": [
+              "game-systems/economy-progression",
+              "performance-resources/observability-and-tail-latency",
+              "game-systems/procedural-content-diversity",
+              "data-reliability/async-lifecycle-and-replay",
+              "game-systems/deterministic-time"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "game-systems/economy-progression",
+              "performance-resources/observability-and-tail-latency",
+              "game-systems/procedural-content-diversity",
+              "data-reliability/async-lifecycle-and-replay",
+              "game-systems/deterministic-time"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "離線期間計算領取獎勵產率永久改變",
+          "expanded": "離線期間計算領取獎勵產率永久改變 ",
+          "relevant": [
+            "game-systems/deterministic-time"
+          ],
+          "baseline": {
+            "paths": [
+              "animation-game-feel/simulation-presentation-time",
+              "security-privacy/bounded-import-and-data-minimization",
+              "game-systems/deterministic-time",
+              "game-systems/economy-progression",
+              "data-reliability/local-first-and-convergence"
+            ],
+            "rr": 0.3333333333333333
+          },
+          "expansion": {
+            "paths": [
+              "animation-game-feel/simulation-presentation-time",
+              "security-privacy/bounded-import-and-data-minimization",
+              "game-systems/deterministic-time",
+              "game-systems/economy-progression",
+              "data-reliability/local-first-and-convergence"
+            ],
+            "rr": 0.3333333333333333
+          }
+        },
+        {
+          "query": "同一個真假負例先縮減命令用於模型回歸測試",
+          "expanded": "同一個真假負例先縮減命令用於模型回歸測試 ",
+          "relevant": [
+            "ai-engineering/model-based-regression"
+          ],
+          "baseline": {
+            "paths": [
+              "ai-engineering/model-based-regression",
+              "ui-ux/cjk-typography",
+              "mathematical-methods/agent-based-simulation",
+              "ui-ux/canvas-semantic-projection",
+              "narrative-interaction/stateful-story-graphs"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "ai-engineering/model-based-regression",
+              "ui-ux/cjk-typography",
+              "mathematical-methods/agent-based-simulation",
+              "ui-ux/canvas-semantic-projection",
+              "narrative-interaction/stateful-story-graphs"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "Hadoop MapReduce 編排工作節點",
+          "expanded": "Hadoop MapReduce 編排工作節點 ",
+          "relevant": [],
+          "baseline": {
+            "paths": [
+              "data-reliability/async-lifecycle-and-replay",
+              "rendering-vfx/retained-rendering",
+              "document-publishing/structured-document-conversion",
+              "game-systems/content-composition-contracts",
+              "ai-engineering/agent-task-evidence"
+            ],
+            "rr": 0
+          },
+          "expansion": {
+            "paths": [
+              "data-reliability/async-lifecycle-and-replay",
+              "rendering-vfx/retained-rendering",
+              "document-publishing/structured-document-conversion",
+              "game-systems/content-composition-contracts",
+              "ai-engineering/agent-task-evidence"
+            ],
+            "rr": 0
+          }
+        },
+        {
+          "query": "n-gon 3D 網格拓樸四邊面轉換",
+          "expanded": "n-gon 3D 網格拓樸四邊面轉換 ",
+          "relevant": [],
+          "baseline": {
+            "paths": [
+              "mathematical-methods/navigation-topology",
+              "data-visualization/geospatial-coordinate-contract",
+              "rendering-vfx/alpha-atlas-sampling",
+              "mathematical-methods/quantity-semantics",
+              "mathematical-methods/sensitivity-and-comparison"
+            ],
+            "rr": 0
+          },
+          "expansion": {
+            "paths": [
+              "mathematical-methods/navigation-topology",
+              "data-visualization/geospatial-coordinate-contract",
+              "rendering-vfx/alpha-atlas-sampling",
+              "mathematical-methods/quantity-semantics",
+              "mathematical-methods/sensitivity-and-comparison"
+            ],
+            "rr": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "holdout74.json",
+      "positive": 10,
+      "summary": {
+        "baseline": {
+          "top1": 7,
+          "hit3": 8,
+          "mrr": 0.775
+        },
+        "expansion": {
+          "top1": 8,
+          "hit3": 8,
+          "mrr": 0.825
+        }
+      },
+      "rows": [
+        {
+          "query": "手指很寬手機橫直轉換原本的編輯草稿搜尋結果不能清掉",
+          "expanded": "手指很寬手機橫直轉換原本的編輯草稿搜尋結果不能清掉 ",
+          "relevant": [
+            "ui-ux/adaptive-pane-architecture"
+          ],
+          "baseline": {
+            "paths": [
+              "data-reliability/local-first-and-convergence",
+              "ui-ux/interaction-continuity",
+              "ui-ux/optimistic-intent-recovery",
+              "document-publishing/interactive-document-state",
+              "information-retrieval/lexical-retrieval"
+            ],
+            "rr": 0
+          },
+          "expansion": {
+            "paths": [
+              "data-reliability/local-first-and-convergence",
+              "ui-ux/interaction-continuity",
+              "ui-ux/optimistic-intent-recovery",
+              "document-publishing/interactive-document-state",
+              "information-retrieval/lexical-retrieval"
+            ],
+            "rr": 0
+          }
+        },
+        {
+          "query": "長中文專有名詞和小數百分比出現在行末如何避免斷開和水平捲動",
+          "expanded": "長中文專有名詞和小數百分比出現在行末如何避免斷開和水平捲動 ",
+          "relevant": [
+            "ui-ux/cjk-typography"
+          ],
+          "baseline": {
+            "paths": [
+              "ui-ux/cjk-typography",
+              "art-direction/scene-led-interfaces",
+              "security-privacy/release-trust-boundary",
+              "data-visualization/simultaneous-comparison",
+              "mathematical-methods/quantity-semantics"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "ui-ux/cjk-typography",
+              "art-direction/scene-led-interfaces",
+              "security-privacy/release-trust-boundary",
+              "data-visualization/simultaneous-comparison",
+              "mathematical-methods/quantity-semantics"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "點了選單指令預覽但尚未確認不能真的改資料再按復原",
+          "expanded": "點了選單指令預覽但尚未確認不能真的改資料再按復原 ",
+          "relevant": [
+            "ui-ux/action-discovery-and-reversibility"
+          ],
+          "baseline": {
+            "paths": [
+              "performance-resources/bounded-work-and-fairness",
+              "ui-ux/optimistic-intent-recovery",
+              "data-visualization/adaptive-labels",
+              "ui-ux/action-discovery-and-reversibility",
+              "ui-ux/long-workflow-navigation"
+            ],
+            "rr": 0.25
+          },
+          "expansion": {
+            "paths": [
+              "performance-resources/bounded-work-and-fairness",
+              "ui-ux/optimistic-intent-recovery",
+              "data-visualization/adaptive-labels",
+              "ui-ux/action-discovery-and-reversibility",
+              "ui-ux/long-workflow-navigation"
+            ],
+            "rr": 0.25
+          }
+        },
+        {
+          "query": "給定課堂不同學生首次無提示表現怎樣判斷題目鑑別和公平",
+          "expanded": "給定課堂不同學生首次無提示表現怎樣判斷題目鑑別和公平 ",
+          "relevant": [
+            "education-learning/item-diagnostics"
+          ],
+          "baseline": {
+            "paths": [
+              "education-learning/item-diagnostics",
+              "education-learning/assessment-authority",
+              "education-learning/retrieval-practice",
+              "education-learning/knowledge-tracing",
+              "ui-ux/first-time-experience"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "education-learning/item-diagnostics",
+              "education-learning/assessment-authority",
+              "education-learning/retrieval-practice",
+              "education-learning/knowledge-tracing",
+              "ui-ux/first-time-experience"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "兩份算式七個測試點結果相同但不能證明函數相等",
+          "expanded": "兩份算式七個測試點結果相同但不能證明函數相等 ",
+          "relevant": [
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "baseline": {
+            "paths": [
+              "mathematical-methods/symbolic-equivalence",
+              "mathematical-methods/shape-preserving-interpolation",
+              "data-reliability/local-first-and-convergence",
+              "mathematical-methods/quantity-semantics",
+              "data-visualization/simultaneous-comparison"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "mathematical-methods/symbolic-equivalence",
+              "mathematical-methods/shape-preserving-interpolation",
+              "data-reliability/local-first-and-convergence",
+              "mathematical-methods/quantity-semantics",
+              "data-visualization/simultaneous-comparison"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "三個參數逐一固定試算找不到交互作用貢獻變異",
+          "expanded": "三個參數逐一固定試算找不到交互作用貢獻變異 ",
+          "relevant": [
+            "mathematical-methods/sensitivity-and-comparison"
+          ],
+          "baseline": {
+            "paths": [
+              "mathematical-methods/sensitivity-and-comparison",
+              "game-systems/economy-progression",
+              "ai-engineering/model-based-regression",
+              "game-systems/meaningful-progression",
+              "education-learning/assessment-authority"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "mathematical-methods/sensitivity-and-comparison",
+              "game-systems/economy-progression",
+              "ai-engineering/model-based-regression",
+              "game-systems/meaningful-progression",
+              "education-learning/assessment-authority"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "有多個不可兼得條件不用綜合分數找合法配置是否最佳",
+          "expanded": "有多個不可兼得條件不用綜合分數找合法配置是否最佳 ",
+          "relevant": [
+            "mathematical-methods/constraint-optimization"
+          ],
+          "baseline": {
+            "paths": [
+              "mathematical-methods/constraint-optimization",
+              "education-learning/assessment-authority",
+              "ai-engineering/oracle-quality",
+              "game-systems/authoritative-events",
+              "game-systems/economy-progression"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "mathematical-methods/constraint-optimization",
+              "education-learning/assessment-authority",
+              "ai-engineering/oracle-quality",
+              "game-systems/authoritative-events",
+              "game-systems/economy-progression"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "網路資源預先抓取卻阻礙玩家真正下一頁解碼如何衡量",
+          "expanded": "網路資源預先抓取卻阻礙玩家真正下一頁解碼如何衡量 ",
+          "relevant": [
+            "performance-resources/asset-readiness-prefetch"
+          ],
+          "baseline": {
+            "paths": [
+              "performance-resources/asset-readiness-prefetch",
+              "ui-ux/status-feedback",
+              "performance-resources/resource-pack-transport",
+              "game-systems/content-composition-contracts",
+              "data-reliability/web-origin-recovery"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "performance-resources/asset-readiness-prefetch",
+              "ui-ux/status-feedback",
+              "performance-resources/resource-pack-transport",
+              "game-systems/content-composition-contracts",
+              "data-reliability/web-origin-recovery"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "反覆開啟相同頁籤先前非同步回傳如何避免改寫剛開的畫面",
+          "expanded": "反覆開啟相同頁籤先前非同步回傳如何避免改寫剛開的畫面 ",
+          "relevant": [
+            "data-reliability/async-lifecycle-and-replay"
+          ],
+          "baseline": {
+            "paths": [
+              "data-reliability/async-lifecycle-and-replay",
+              "security-privacy/release-trust-boundary",
+              "narrative-interaction/stage-data",
+              "player-experience/long-term-experience",
+              "game-systems/content-composition-contracts"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "data-reliability/async-lifecycle-and-replay",
+              "security-privacy/release-trust-boundary",
+              "narrative-interaction/stage-data",
+              "player-experience/long-term-experience",
+              "game-systems/content-composition-contracts"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "成品圖像雜湊相同但來源授權未證實",
+          "expanded": "成品圖像雜湊相同但來源授權未證實 hash 權限 permission",
+          "relevant": [
+            "ai-engineering/artifact-provenance"
+          ],
+          "baseline": {
+            "paths": [
+              "data-visualization/geospatial-coordinate-contract",
+              "ai-engineering/artifact-provenance",
+              "document-publishing/recognition-verification",
+              "art-direction/scene-led-interfaces",
+              "ai-engineering/third-party-tools"
+            ],
+            "rr": 0.5
+          },
+          "expansion": {
+            "paths": [
+              "ai-engineering/artifact-provenance",
+              "ai-engineering/third-party-tools",
+              "data-visualization/geospatial-coordinate-contract",
+              "animation-game-feel/feedback-intensity",
+              "document-publishing/recognition-verification"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "費米子蒙地卡羅符號問題研究",
+          "expanded": "費米子蒙地卡羅符號問題研究 ",
+          "relevant": [],
+          "baseline": {
+            "paths": [
+              "rendering-vfx/distance-field-shapes",
+              "data-visualization/adaptive-labels",
+              "player-experience/long-term-experience",
+              "education-learning/math-visual-interaction",
+              "mathematical-methods/symbolic-equivalence"
+            ],
+            "rr": 0
+          },
+          "expansion": {
+            "paths": [
+              "rendering-vfx/distance-field-shapes",
+              "data-visualization/adaptive-labels",
+              "player-experience/long-term-experience",
+              "education-learning/math-visual-interaction",
+              "mathematical-methods/symbolic-equivalence"
+            ],
+            "rr": 0
+          }
+        },
+        {
+          "query": "鹵素阻燃反應化學動力學",
+          "expanded": "鹵素阻燃反應化學動力學 ",
+          "relevant": [],
+          "baseline": {
+            "paths": [
+              "player-experience/experience-evidence",
+              "game-systems/meaningful-progression",
+              "education-learning/item-diagnostics",
+              "animation-game-feel/simulation-presentation-time",
+              "animation-game-feel/interruptible-motion"
+            ],
+            "rr": 0
+          },
+          "expansion": {
+            "paths": [
+              "player-experience/experience-evidence",
+              "game-systems/meaningful-progression",
+              "education-learning/item-diagnostics",
+              "animation-game-feel/simulation-presentation-time",
+              "animation-game-feel/interruptible-motion"
+            ],
+            "rr": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "holdout-jan3.json",
+      "positive": 12,
+      "summary": {
+        "baseline": {
+          "top1": 7,
+          "hit3": 9,
+          "mrr": 0.6694
+        },
+        "expansion": {
+          "top1": 7,
+          "hit3": 9,
+          "mrr": 0.6903
+        }
+      },
+      "rows": [
+        {
+          "query": "手指把卡片拖錯欄時怎樣避免已經執行？能否用點兩下完成移動",
+          "expanded": "手指把卡片拖錯欄時怎樣避免已經執行？能否用點兩下完成移動 ",
+          "relevant": [
+            "ui-ux/interaction-continuity"
+          ],
+          "baseline": {
+            "paths": [
+              "ai-engineering/model-based-regression",
+              "document-publishing/assessment-print-layout",
+              "ui-ux/long-workflow-navigation",
+              "data-reliability/schema-evolution-and-migration",
+              "ui-ux/interaction-continuity"
+            ],
+            "rr": 0.2
+          },
+          "expansion": {
+            "paths": [
+              "ai-engineering/model-based-regression",
+              "document-publishing/assessment-print-layout",
+              "ui-ux/long-workflow-navigation",
+              "data-reliability/schema-evolution-and-migration",
+              "ui-ux/interaction-continuity"
+            ],
+            "rr": 0.2
+          }
+        },
+        {
+          "query": "網頁進度每秒刷新一百次，讀屏軟體不要每次都通知",
+          "expanded": "網頁進度每秒刷新一百次，讀屏軟體不要每次都通知 ",
+          "relevant": [
+            "ui-ux/status-feedback"
+          ],
+          "baseline": {
+            "paths": [
+              "ui-ux/status-feedback",
+              "rendering-vfx/panorama-framing",
+              "ai-engineering/changed-impact-testing",
+              "game-systems/deterministic-time",
+              "security-privacy/bounded-import-and-data-minimization"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "ui-ux/status-feedback",
+              "rendering-vfx/panorama-framing",
+              "ai-engineering/changed-impact-testing",
+              "game-systems/deterministic-time",
+              "security-privacy/bounded-import-and-data-minimization"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "動畫還沒完就開啟減少動態偏好，結束事件沒發出如何清理",
+          "expanded": "動畫還沒完就開啟減少動態偏好，結束事件沒發出如何清理 ",
+          "relevant": [
+            "animation-game-feel/interruptible-motion"
+          ],
+          "baseline": {
+            "paths": [
+              "animation-game-feel/interruptible-motion",
+              "rendering-vfx/procedural-effects",
+              "narrative-interaction/stage-data",
+              "ui-ux/taste-design-method",
+              "ui-ux/interaction-continuity"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "animation-game-feel/interruptible-motion",
+              "rendering-vfx/procedural-effects",
+              "narrative-interaction/stage-data",
+              "ui-ux/taste-design-method",
+              "ui-ux/interaction-continuity"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "瀏覽器舊的資源版本和新版本只有九個檔案不同，要不要把小檔案封成一包",
+          "expanded": "瀏覽器舊的資源版本和新版本只有九個檔案不同，要不要把小檔案封成一包 ",
+          "relevant": [
+            "performance-resources/resource-pack-transport"
+          ],
+          "baseline": {
+            "paths": [
+              "performance-resources/web-release-cache-consistency",
+              "ai-engineering/artifact-provenance",
+              "performance-resources/resource-pack-transport",
+              "ai-engineering/consumer-contract-versions",
+              "ui-ux/optimistic-intent-recovery"
+            ],
+            "rr": 0.3333333333333333
+          },
+          "expansion": {
+            "paths": [
+              "performance-resources/web-release-cache-consistency",
+              "ai-engineering/artifact-provenance",
+              "performance-resources/resource-pack-transport",
+              "ai-engineering/consumer-contract-versions",
+              "ui-ux/optimistic-intent-recovery"
+            ],
+            "rr": 0.3333333333333333
+          }
+        },
+        {
+          "query": "下載檔案的SHA一致，怎樣知道清單本身不是被替換或舊版",
+          "expanded": "下載檔案的SHA一致，怎樣知道清單本身不是被替換或舊版 清冊 manifest",
+          "relevant": [
+            "security-privacy/release-trust-boundary"
+          ],
+          "baseline": {
+            "paths": [
+              "data-reliability/web-origin-recovery",
+              "performance-resources/web-release-cache-consistency",
+              "ai-engineering/model-based-regression",
+              "data-reliability/schema-evolution-and-migration",
+              "ui-ux/long-workflow-navigation"
+            ],
+            "rr": 0
+          },
+          "expansion": {
+            "paths": [
+              "ai-engineering/artifact-provenance",
+              "performance-resources/web-release-cache-consistency",
+              "data-reliability/web-origin-recovery",
+              "security-privacy/release-trust-boundary",
+              "ai-engineering/model-based-regression"
+            ],
+            "rr": 0.25
+          }
+        },
+        {
+          "query": "網站資料毀損時，從另一個瀏覽器的下載備份真的還原存檔",
+          "expanded": "網站資料毀損時，從另一個瀏覽器的下載備份真的還原存檔 ",
+          "relevant": [
+            "data-reliability/web-origin-recovery"
+          ],
+          "baseline": {
+            "paths": [
+              "data-reliability/web-origin-recovery",
+              "performance-resources/web-release-cache-consistency",
+              "data-reliability/atomic-command-persistence",
+              "security-privacy/bounded-import-and-data-minimization",
+              "data-reliability/schema-evolution-and-migration"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "data-reliability/web-origin-recovery",
+              "performance-resources/web-release-cache-consistency",
+              "data-reliability/atomic-command-persistence",
+              "security-privacy/bounded-import-and-data-minimization",
+              "data-reliability/schema-evolution-and-migration"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "浮點算很接近共線三點及圓相切，如何知道交點是真的",
+          "expanded": "浮點算很接近共線三點及圓相切，如何知道交點是真的 ",
+          "relevant": [
+            "mathematical-methods/robust-geometric-construction"
+          ],
+          "baseline": {
+            "paths": [
+              "mathematical-methods/robust-geometric-construction",
+              "education-learning/math-visual-interaction",
+              "player-experience/experience-evidence",
+              "art-direction/procedural-visual-language",
+              "player-experience/exploration-wayfinding"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "mathematical-methods/robust-geometric-construction",
+              "education-learning/math-visual-interaction",
+              "player-experience/experience-evidence",
+              "art-direction/procedural-visual-language",
+              "player-experience/exploration-wayfinding"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "函數一條線畫過本來沒有定義的點，怎麼避免連錯",
+          "expanded": "函數一條線畫過本來沒有定義的點，怎麼避免連錯 ",
+          "relevant": [
+            "education-learning/math-visual-interaction",
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "baseline": {
+            "paths": [
+              "education-learning/math-visual-interaction",
+              "mathematical-methods/quantity-semantics",
+              "player-experience/exploration-wayfinding",
+              "ui-ux/cjk-typography",
+              "mathematical-methods/shape-preserving-interpolation"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "education-learning/math-visual-interaction",
+              "mathematical-methods/quantity-semantics",
+              "player-experience/exploration-wayfinding",
+              "ui-ux/cjk-typography",
+              "mathematical-methods/shape-preserving-interpolation"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "圖片透明背景的邊緣變黑，縮小時旁邊圖塊的顏色跑進來",
+          "expanded": "圖片透明背景的邊緣變黑，縮小時旁邊圖塊的顏色跑進來 ",
+          "relevant": [
+            "rendering-vfx/alpha-atlas-sampling"
+          ],
+          "baseline": {
+            "paths": [
+              "rendering-vfx/panorama-framing",
+              "rendering-vfx/alpha-atlas-sampling",
+              "ui-ux/design-token-architecture",
+              "art-direction/perceptual-palette",
+              "rendering-vfx/color-space-compositing"
+            ],
+            "rr": 0.5
+          },
+          "expansion": {
+            "paths": [
+              "rendering-vfx/panorama-framing",
+              "rendering-vfx/alpha-atlas-sampling",
+              "ui-ux/design-token-architecture",
+              "art-direction/perceptual-palette",
+              "rendering-vfx/color-space-compositing"
+            ],
+            "rr": 0.5
+          }
+        },
+        {
+          "query": "測試全部通過，卻可能用永遠回傳空集合的錯誤程式騙過測試",
+          "expanded": "測試全部通過，卻可能用永遠回傳空集合的錯誤程式騙過測試 ",
+          "relevant": [
+            "ai-engineering/oracle-quality"
+          ],
+          "baseline": {
+            "paths": [
+              "ai-engineering/oracle-quality",
+              "mathematical-methods/symbolic-equivalence",
+              "ai-engineering/agent-task-evidence",
+              "ai-engineering/model-based-regression",
+              "ai-engineering/artifact-provenance"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "ai-engineering/oracle-quality",
+              "mathematical-methods/symbolic-equivalence",
+              "ai-engineering/agent-task-evidence",
+              "ai-engineering/model-based-regression",
+              "ai-engineering/artifact-provenance"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "測試依賴曾讀過哪些檔案，新增原本不存在的檔案會漏掉嗎",
+          "expanded": "測試依賴曾讀過哪些檔案，新增原本不存在的檔案會漏掉嗎 ",
+          "relevant": [
+            "ai-engineering/changed-impact-testing"
+          ],
+          "baseline": {
+            "paths": [
+              "ai-engineering/changed-impact-testing",
+              "data-visualization/simultaneous-comparison",
+              "data-reliability/schema-evolution-and-migration",
+              "security-privacy/bounded-import-and-data-minimization",
+              "ai-engineering/agent-task-evidence"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "ai-engineering/changed-impact-testing",
+              "data-visualization/simultaneous-comparison",
+              "data-reliability/schema-evolution-and-migration",
+              "security-privacy/bounded-import-and-data-minimization",
+              "ai-engineering/agent-task-evidence"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "將平方上標和普通數字統一轉成搜尋格式，原資料是否可能因此被覆蓋",
+          "expanded": "將平方上標和普通數字統一轉成搜尋格式，原資料是否可能因此被覆蓋 ",
+          "relevant": [
+            "security-privacy/text-identity-normalization"
+          ],
+          "baseline": {
+            "paths": [
+              "data-reliability/web-origin-recovery",
+              "mathematical-methods/symbolic-equivalence",
+              "data-reliability/schema-evolution-and-migration",
+              "player-experience/experience-evidence",
+              "performance-resources/texture-representation-budgets"
+            ],
+            "rr": 0
+          },
+          "expansion": {
+            "paths": [
+              "data-reliability/web-origin-recovery",
+              "mathematical-methods/symbolic-equivalence",
+              "data-reliability/schema-evolution-and-migration",
+              "player-experience/experience-evidence",
+              "performance-resources/texture-representation-budgets"
+            ],
+            "rr": 0
+          }
+        },
+        {
+          "query": "製作真空管擴大機的高壓變壓器繞線",
+          "expanded": "製作真空管擴大機的高壓變壓器繞線 ",
+          "relevant": [],
+          "baseline": {
+            "paths": [
+              "game-systems/meaningful-progression",
+              "game-systems/procedural-content-diversity",
+              "game-systems/resource-network-solving",
+              "rendering-vfx/retained-rendering",
+              "mathematical-methods/sensitivity-and-comparison"
+            ],
+            "rr": 0
+          },
+          "expansion": {
+            "paths": [
+              "game-systems/meaningful-progression",
+              "game-systems/procedural-content-diversity",
+              "game-systems/resource-network-solving",
+              "rendering-vfx/retained-rendering",
+              "mathematical-methods/sensitivity-and-comparison"
+            ],
+            "rr": 0
+          }
+        },
+        {
+          "query": "台灣房屋稅申報期限與自住稅率最新規定",
+          "expanded": "台灣房屋稅申報期限與自住稅率最新規定 ",
+          "relevant": [],
+          "baseline": {
+            "paths": [
+              "performance-resources/web-release-cache-consistency",
+              "information-retrieval/lexical-retrieval",
+              "game-systems/resource-network-solving",
+              "game-systems/meaningful-progression",
+              "security-privacy/release-trust-boundary"
+            ],
+            "rr": 0
+          },
+          "expansion": {
+            "paths": [
+              "performance-resources/web-release-cache-consistency",
+              "information-retrieval/lexical-retrieval",
+              "game-systems/resource-network-solving",
+              "game-systems/meaningful-progression",
+              "security-privacy/release-trust-boundary"
+            ],
+            "rr": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "holdout-jan3-later.json",
+      "positive": 10,
+      "summary": {
+        "baseline": {
+          "top1": 6,
+          "hit3": 7,
+          "mrr": 0.675
+        },
+        "expansion": {
+          "top1": 6,
+          "hit3": 8,
+          "mrr": 0.7083
+        }
+      },
+      "rows": [
+        {
+          "query": "資料表JOIN後人數沒變，可是統計對象是不是被換掉了？",
+          "expanded": "資料表JOIN後人數沒變，可是統計對象是不是被換掉了？ ",
+          "relevant": [
+            "data-visualization/simultaneous-comparison"
+          ],
+          "baseline": {
+            "paths": [
+              "data-visualization/simultaneous-comparison",
+              "performance-resources/paired-performance-regression",
+              "education-learning/item-diagnostics",
+              "security-privacy/bounded-import-and-data-minimization",
+              "rendering-vfx/distance-field-shapes"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "data-visualization/simultaneous-comparison",
+              "performance-resources/paired-performance-regression",
+              "education-learning/item-diagnostics",
+              "security-privacy/bounded-import-and-data-minimization",
+              "rendering-vfx/distance-field-shapes"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "換到第二個網頁後，原本已下載驗證的檔案能不能續用，快取壞掉如何查出",
+          "expanded": "換到第二個網頁後，原本已下載驗證的檔案能不能續用，快取壞掉如何查出 ",
+          "relevant": [
+            "performance-resources/web-release-cache-consistency"
+          ],
+          "baseline": {
+            "paths": [
+              "performance-resources/web-release-cache-consistency",
+              "ai-engineering/changed-impact-testing",
+              "performance-resources/resource-pack-transport",
+              "performance-resources/texture-representation-budgets",
+              "data-reliability/schema-evolution-and-migration"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "performance-resources/web-release-cache-consistency",
+              "ai-engineering/changed-impact-testing",
+              "performance-resources/resource-pack-transport",
+              "performance-resources/texture-representation-budgets",
+              "data-reliability/schema-evolution-and-migration"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "網頁哪怕重開後資料庫只剩一半，也能從下載備份還原嗎",
+          "expanded": "網頁哪怕重開後資料庫只剩一半，也能從下載備份還原嗎 ",
+          "relevant": [
+            "data-reliability/web-origin-recovery"
+          ],
+          "baseline": {
+            "paths": [
+              "data-reliability/web-origin-recovery",
+              "ui-ux/optimistic-intent-recovery",
+              "data-reliability/atomic-command-persistence",
+              "ui-ux/action-discovery-and-reversibility",
+              "performance-resources/web-release-cache-consistency"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "data-reliability/web-origin-recovery",
+              "ui-ux/optimistic-intent-recovery",
+              "data-reliability/atomic-command-persistence",
+              "ui-ux/action-discovery-and-reversibility",
+              "performance-resources/web-release-cache-consistency"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "多分片重播後，舊刪除項目怎麼避免再次出現",
+          "expanded": "多分片重播後，舊刪除項目怎麼避免再次出現 ",
+          "relevant": [
+            "data-reliability/local-first-and-convergence",
+            "data-reliability/ordered-projection-replay"
+          ],
+          "baseline": {
+            "paths": [
+              "data-reliability/schema-evolution-and-migration",
+              "performance-resources/texture-representation-budgets",
+              "mathematical-methods/sensitivity-and-comparison",
+              "data-reliability/ordered-projection-replay",
+              "ui-ux/long-workflow-navigation"
+            ],
+            "rr": 0.25
+          },
+          "expansion": {
+            "paths": [
+              "data-reliability/schema-evolution-and-migration",
+              "performance-resources/texture-representation-budgets",
+              "mathematical-methods/sensitivity-and-comparison",
+              "data-reliability/ordered-projection-replay",
+              "ui-ux/long-workflow-navigation"
+            ],
+            "rr": 0.25
+          }
+        },
+        {
+          "query": "CSV和XLSX讀回來，保留開頭零及公式文字差在哪",
+          "expanded": "CSV和XLSX讀回來，保留開頭零及公式文字差在哪 ",
+          "relevant": [
+            "document-publishing/structured-document-conversion"
+          ],
+          "baseline": {
+            "paths": [
+              "document-publishing/structured-document-conversion",
+              "security-privacy/bounded-import-and-data-minimization",
+              "data-visualization/simultaneous-comparison",
+              "data-reliability/schema-evolution-and-migration",
+              "document-publishing/recognition-verification"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "document-publishing/structured-document-conversion",
+              "security-privacy/bounded-import-and-data-minimization",
+              "data-visualization/simultaneous-comparison",
+              "data-reliability/schema-evolution-and-migration",
+              "document-publishing/recognition-verification"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "備份有雜湊並不代表可信，簽章、舊版本與過期如何區分",
+          "expanded": "備份有雜湊並不代表可信，簽章、舊版本與過期如何區分 hash",
+          "relevant": [
+            "security-privacy/release-trust-boundary"
+          ],
+          "baseline": {
+            "paths": [
+              "data-reliability/schema-evolution-and-migration",
+              "ui-ux/status-feedback",
+              "data-reliability/atomic-command-persistence",
+              "performance-resources/web-release-cache-consistency",
+              "data-reliability/web-origin-recovery"
+            ],
+            "rr": 0
+          },
+          "expansion": {
+            "paths": [
+              "data-reliability/schema-evolution-and-migration",
+              "ai-engineering/artifact-provenance",
+              "security-privacy/release-trust-boundary",
+              "ui-ux/status-feedback",
+              "performance-resources/web-release-cache-consistency"
+            ],
+            "rr": 0.3333333333333333
+          }
+        },
+        {
+          "query": "程序沒執行完就再次送出，如何透過收據避免重複扣除",
+          "expanded": "程序沒執行完就再次送出，如何透過收據避免重複扣除 ",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "baseline": {
+            "paths": [
+              "ui-ux/optimistic-intent-recovery",
+              "data-reliability/atomic-command-persistence",
+              "narrative-interaction/stateful-story-graphs",
+              "data-reliability/civil-time-recurrence",
+              "security-privacy/bounded-import-and-data-minimization"
+            ],
+            "rr": 0.5
+          },
+          "expansion": {
+            "paths": [
+              "ui-ux/optimistic-intent-recovery",
+              "data-reliability/atomic-command-persistence",
+              "narrative-interaction/stateful-story-graphs",
+              "data-reliability/civil-time-recurrence",
+              "security-privacy/bounded-import-and-data-minimization"
+            ],
+            "rr": 0.5
+          }
+        },
+        {
+          "query": "程式利用資料學到提示推薦，但學生成績可能本來就有差異",
+          "expanded": "程式利用資料學到提示推薦，但學生成績可能本來就有差異 ",
+          "relevant": [
+            "mathematical-methods/causal-policy-evaluation"
+          ],
+          "baseline": {
+            "paths": [
+              "education-learning/ai-distractor-design",
+              "education-learning/item-diagnostics",
+              "mathematical-methods/robust-geometric-construction",
+              "education-learning/assessment-authority",
+              "ui-ux/long-workflow-navigation"
+            ],
+            "rr": 0
+          },
+          "expansion": {
+            "paths": [
+              "education-learning/ai-distractor-design",
+              "education-learning/item-diagnostics",
+              "mathematical-methods/robust-geometric-construction",
+              "education-learning/assessment-authority",
+              "ui-ux/long-workflow-navigation"
+            ],
+            "rr": 0
+          }
+        },
+        {
+          "query": "畫面很窄時要讓三種候選的相同欄位都能同時對照",
+          "expanded": "畫面很窄時要讓三種候選的相同欄位都能同時對照 字段 field",
+          "relevant": [
+            "data-visualization/simultaneous-comparison"
+          ],
+          "baseline": {
+            "paths": [
+              "data-visualization/simultaneous-comparison",
+              "ui-ux/action-discovery-and-reversibility",
+              "document-publishing/interactive-document-state",
+              "data-reliability/schema-evolution-and-migration",
+              "performance-resources/texture-representation-budgets"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "data-visualization/simultaneous-comparison",
+              "ui-ux/action-discovery-and-reversibility",
+              "data-reliability/schema-evolution-and-migration",
+              "document-publishing/interactive-document-state",
+              "performance-resources/texture-representation-budgets"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "同一個資料結構刪除與新增欄位，JSON Patch是否能保證交易不會部分修改",
+          "expanded": "同一個資料結構刪除與新增欄位，JSON Patch是否能保證交易不會部分修改 字段 field 事務 transaction",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "baseline": {
+            "paths": [
+              "data-reliability/atomic-command-persistence",
+              "ui-ux/action-discovery-and-reversibility",
+              "data-reliability/schema-evolution-and-migration",
+              "data-reliability/local-first-and-convergence",
+              "data-visualization/simultaneous-comparison"
+            ],
+            "rr": 1.0
+          },
+          "expansion": {
+            "paths": [
+              "data-reliability/atomic-command-persistence",
+              "ui-ux/action-discovery-and-reversibility",
+              "data-reliability/schema-evolution-and-migration",
+              "data-reliability/local-first-and-convergence",
+              "data-visualization/simultaneous-comparison"
+            ],
+            "rr": 1.0
+          }
+        },
+        {
+          "query": "土星光環有幾個衛星與各自質量？",
+          "expanded": "土星光環有幾個衛星與各自質量？ ",
+          "relevant": [],
+          "baseline": {
+            "paths": [
+              "education-learning/item-diagnostics",
+              "document-publishing/interactive-document-state",
+              "game-systems/economy-progression",
+              "data-visualization/adaptive-labels",
+              "ui-ux/adaptive-pane-architecture"
+            ],
+            "rr": 0
+          },
+          "expansion": {
+            "paths": [
+              "education-learning/item-diagnostics",
+              "document-publishing/interactive-document-state",
+              "game-systems/economy-progression",
+              "data-visualization/adaptive-labels",
+              "ui-ux/adaptive-pane-architecture"
+            ],
+            "rr": 0
+          }
+        },
+        {
+          "query": "台北市明天各咖啡店的營業時間",
+          "expanded": "台北市明天各咖啡店的營業時間 ",
+          "relevant": [],
+          "baseline": {
+            "paths": [
+              "game-systems/resource-network-solving",
+              "animation-game-feel/simulation-presentation-time",
+              "data-reliability/civil-time-recurrence",
+              "game-systems/deterministic-time",
+              "ui-ux/first-time-experience"
+            ],
+            "rr": 0
+          },
+          "expansion": {
+            "paths": [
+              "game-systems/resource-network-solving",
+              "animation-game-feel/simulation-presentation-time",
+              "data-reliability/civil-time-recurrence",
+              "game-systems/deterministic-time",
+              "ui-ux/first-time-experience"
+            ],
+            "rr": 0
+          }
+        }
+      ]
+    }
+  ]
+}

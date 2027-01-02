@@ -104,3 +104,17 @@ Evans 與 Short [Versu: A Simulationist Storytelling System（IEEE 2014）](http
 - **作者主線**：重要的正史因果、需要完成的功能及特定節奏可以保持明確的作者控制；多次回訪時的小句或可選情境可以依正式狀態變化。不要要求每個系統都自由分支，也不要把少量角色/規則自動拼接得到的行為數當有意義的故事數。
 
 驗收除了單純狀態可達，針對共用情境採少量成對變體：同一角色在未得知/已得知某事件、同一共享事實在兩角色視角、同地點兩獨立情境、結束/中斷後回訪及同語意由不同演出表達。檢查相同正式結果不因另一組台詞而變，未見過的歷史不能被角色或玩家意外引用；如果設定允許謊言或誤解，要保有真正事實與角色說法的區分。額外新增作者規則後需檢查其影響範圍，因單一規則被許多內容重用，正是減少創作負擔又放大回歸風險的所在。沒有動態社交規則的產品，可只用固定設定、情境標籤、世界狀態及作者選項，不因閱讀這兩套系統而增設本來不需要的玩法。
+
+### 分支內容的翻譯與語音：出現身分、語意身分、文字修訂、資產語言分離
+
+[Ren'Py 固定12d75f1c翻譯原碼](https://github.com/renpy/renpy/blob/12d75f1cce193bc0a529525905851b6d714c1dca/renpy/translation/__init__.py#L290-L388) 對一段可翻譯陳述利用前方 label 與陳述程式碼的雜湊（截短MD5）生成ID，重複需加序號，作者有明示ID時以其為主，並保留部分可供相容的 alternate ID。其 [L164–225](https://github.com/renpy/renpy/blob/12d75f1cce193bc0a529525905851b6d714c1dca/renpy/translation/__init__.py#L164-L225) 能檢查重複ID、將對應翻譯區塊銜接回原本流程，也有回退至alternate或原語言的路徑；雜湊在此是識別策略，不是安全驗證。[官方Translation說明](https://www.renpy.org/dev-doc/html/translation.html) 明言修改同label內重複文句要小心，明示ID可保留簡單錯字修正的翻譯；翻譯區塊可按語言拆分、刪去一行、甚至執行程式片段，但切換語言會重新執行區塊，因此不可有區塊外副作用。這是成熟敘事引擎容許的高度表現彈性與其風險，不是建議讓譯者可改遊戲權威。
+
+另一種作法是 [Yarn Spinner 3.1固定560b765 StringTableManager.cs L56–106](https://github.com/YarnSpinnerTool/YarnSpinner/blob/560b76582a34632f9f028f99bbe417bdf6d02d5f/YarnSpinner.Compiler/StringTableManager.cs#L56-L106) 未明示ID時以檔名、node名及字串表元素數量產生CRC32形式標記，這些不是跨編譯穩定ID；[StringInfo.cs L29–70](https://github.com/YarnSpinnerTool/YarnSpinner/blob/560b76582a34632f9f028f99bbe417bdf6d02d5f/YarnSpinner.Compiler/StringInfo.cs#L29-L70) 同時保存來源、行號、metadata及shadow source。[官方本地化匯出](https://www.yarnspinner.dev/docs/unity/06-localisation-and-assets/01-localising-your-game/) 讓譯者保存穩定ID與來源文字的lock欄位，來源文字變更便可辨認需重譯，並帶檔案、節點、行號和註解。官方[Shadow Lines](https://www.yarnspinner.dev/docs/yarn/03-advanced/06-shadow-lines/) 可指定共用另一行的譯文及錄音而仍有該出現位置自身的metadata。固定版本[Compiler.cs L142–197](https://github.com/YarnSpinnerTool/YarnSpinner/blob/560b76582a34632f9f028f99bbe417bdf6d02d5f/YarnSpinner.Compiler/Compiler.cs#L142-L197) 實際檢查來源ID存在、來源不可有 inline expression、文字相同（CurrentCulture比較），再清除副行正文使客戶端知道應取來源內容。這些條件保障該格式的一部分正確性，卻不能證明字面相同的兩個場景真的應共用翻譯或語音。Yarn還將 text locale、asset locale 分開，使文字可選玩家語言而語音/圖片走不同可用資產。以上為固定原碼及官方文件閱讀，未執行引擎、翻譯作品或生成音樂/聲音。
+
+綜合為可擴充作者/翻譯契約：
+
+- 保留**出現身分ID**（該次選項/情境/演出錨點）、**翻譯語意ID**（可重用的完整句及其含意）、**來源修訂/lock**（內容版本有效性）及**資產身分**（語言、說話者、語音素材版本/時間軸）；不能一欄兼作全部用途。文字改錯字不必換永久ID；語意、條件、說話對象或台詞指涉的事實改變，須明確通知重新翻譯、錄音及驗收，不能只檢查來源字串雜湊。資料版本或映射比畫面行號可靠。
+- 同文字的重用須在相同語意、角色聲線及情緒、前後語境、玩家可知資訊、字幕/演出需要下確認。例如兩句「可以」可能是同意，也可能回答「是否已經通過條件」；即使來源字串相同，譯成他語會是不同詞，出現身分仍須保留。重複問候若真的同語意同聲線可以共用譯文/錄音，而不共用「該次對話已讀」「正式事件已完成」或其他領域權威。
+- 譯者應取得最低必要的角色/對象、情節前後、語氣/敬語、專名、選項作用、正式已知或未可透露資訊等上下文，而不只兩列字串。配音、字幕、動畫lip-sync可依語言版本對齊或有明確無錄音fallback；同一句可依讀者語言拆分顯示段，但分支事件、安全狀態、合法結果不受拆行、語音長度、自動前進或字幕開關影響。有讀取失敗時保持可讀完整內容、不留下空白延遲住正式進度；語言轉換重建呈現不得重新扣款、發獎、接受任務或揭露別的分支。參數、語言文法及雙向排版另參[多語作者內容](../game-systems/content-composition-contracts.md)及[繁中排版](../ui-ux/cjk-typography.md)；聲音字幕的合法感知界線另參[回饋](../animation-game-feel/feedback-intensity.md)。
+
+驗收除了翻譯覆盖率，對關鍵句做版本改文、只改說話者/前置狀態不改字串、同文字異情境、同語意跨位置、含參數、語音缺失與文字語言不同、讀取回退、過長翻譯、切換語言、部分播放中斷恢復及分支回報，核對實際領域事件ID/狀態/順序和可閱讀內容。只靠所有字幕檔都有或ID相符不證實際意思正確；重要決策內容須以各語言的真實完整操作比較。這些契約可先適用單語作者端，未有多語或配音需求則不必提前建立龐大翻譯基礎設施。
