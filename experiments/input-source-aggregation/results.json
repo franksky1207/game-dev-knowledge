@@ -1,0 +1,226 @@
+{
+  "browser": "151.0.7922.34",
+  "outcomes": [
+    {
+      "mode": "boolean",
+      "steps": [
+        {
+          "label": "key-A-on",
+          "state": "移動中",
+          "starts": 1,
+          "stops": 0,
+          "sources": [
+            "key:KeyA"
+          ],
+          "hint": "移動：KeyA / ArrowLeft"
+        },
+        {
+          "label": "arrow-on",
+          "state": "移動中",
+          "starts": 1,
+          "stops": 0,
+          "sources": [
+            "key:KeyA",
+            "key:ArrowLeft"
+          ],
+          "hint": "移動：KeyA / ArrowLeft"
+        },
+        {
+          "label": "A-released-arrow-still-held",
+          "state": "已停止",
+          "starts": 1,
+          "stops": 1,
+          "sources": [
+            "key:ArrowLeft"
+          ],
+          "hint": "移動：KeyA / ArrowLeft"
+        },
+        {
+          "label": "all-released",
+          "state": "已停止",
+          "starts": 1,
+          "stops": 1,
+          "sources": [],
+          "hint": "移動：KeyA / ArrowLeft"
+        },
+        {
+          "label": "key-pointer-held",
+          "state": "移動中",
+          "starts": 2,
+          "stops": 1,
+          "sources": [
+            "key:KeyA",
+            "pointer:1"
+          ],
+          "hint": "移動：KeyA / ArrowLeft"
+        },
+        {
+          "label": "key-released-pointer-held",
+          "state": "已停止",
+          "starts": 2,
+          "stops": 2,
+          "sources": [
+            "pointer:1"
+          ],
+          "hint": "移動：KeyA / ArrowLeft"
+        },
+        {
+          "label": "all-released-2",
+          "state": "已停止",
+          "starts": 2,
+          "stops": 2,
+          "sources": [],
+          "hint": "移動：KeyA / ArrowLeft"
+        },
+        {
+          "label": "remap-while-old-key-held",
+          "state": "移動中",
+          "starts": 3,
+          "stops": 2,
+          "sources": [
+            "key:KeyA"
+          ],
+          "hint": "移動：KeyJ / ArrowLeft"
+        },
+        {
+          "label": "old-key-release-after-remap",
+          "state": "移動中",
+          "starts": 3,
+          "stops": 2,
+          "sources": [
+            "key:KeyA"
+          ],
+          "hint": "移動：KeyJ / ArrowLeft"
+        },
+        {
+          "label": "new-key-on",
+          "state": "移動中",
+          "starts": 3,
+          "stops": 2,
+          "sources": [
+            "key:KeyA",
+            "key:KeyJ"
+          ],
+          "hint": "移動：KeyJ / ArrowLeft"
+        },
+        {
+          "label": "new-key-released",
+          "state": "已停止",
+          "starts": 3,
+          "stops": 3,
+          "sources": [
+            "key:KeyA"
+          ],
+          "hint": "移動：KeyJ / ArrowLeft"
+        }
+      ]
+    },
+    {
+      "mode": "sources",
+      "steps": [
+        {
+          "label": "key-A-on",
+          "state": "移動中",
+          "starts": 1,
+          "stops": 0,
+          "sources": [
+            "key:KeyA"
+          ],
+          "hint": "移動：KeyA / ArrowLeft"
+        },
+        {
+          "label": "arrow-on",
+          "state": "移動中",
+          "starts": 1,
+          "stops": 0,
+          "sources": [
+            "key:KeyA",
+            "key:ArrowLeft"
+          ],
+          "hint": "移動：KeyA / ArrowLeft"
+        },
+        {
+          "label": "A-released-arrow-still-held",
+          "state": "移動中",
+          "starts": 1,
+          "stops": 0,
+          "sources": [
+            "key:ArrowLeft"
+          ],
+          "hint": "移動：KeyA / ArrowLeft"
+        },
+        {
+          "label": "all-released",
+          "state": "已停止",
+          "starts": 1,
+          "stops": 1,
+          "sources": [],
+          "hint": "移動：KeyA / ArrowLeft"
+        },
+        {
+          "label": "key-pointer-held",
+          "state": "移動中",
+          "starts": 2,
+          "stops": 1,
+          "sources": [
+            "key:KeyA",
+            "pointer:1"
+          ],
+          "hint": "移動：KeyA / ArrowLeft"
+        },
+        {
+          "label": "key-released-pointer-held",
+          "state": "移動中",
+          "starts": 2,
+          "stops": 1,
+          "sources": [
+            "pointer:1"
+          ],
+          "hint": "移動：KeyA / ArrowLeft"
+        },
+        {
+          "label": "all-released-2",
+          "state": "已停止",
+          "starts": 2,
+          "stops": 2,
+          "sources": [],
+          "hint": "移動：KeyA / ArrowLeft"
+        },
+        {
+          "label": "remap-while-old-key-held",
+          "state": "已停止",
+          "starts": 3,
+          "stops": 3,
+          "sources": [],
+          "hint": "移動：KeyJ / ArrowLeft"
+        },
+        {
+          "label": "old-key-release-after-remap",
+          "state": "已停止",
+          "starts": 3,
+          "stops": 3,
+          "sources": [],
+          "hint": "移動：KeyJ / ArrowLeft"
+        },
+        {
+          "label": "new-key-on",
+          "state": "移動中",
+          "starts": 4,
+          "stops": 3,
+          "sources": [
+            "key:KeyJ"
+          ],
+          "hint": "移動：KeyJ / ArrowLeft"
+        },
+        {
+          "label": "new-key-released",
+          "state": "已停止",
+          "starts": 4,
+          "stops": 4,
+          "sources": [],
+          "hint": "移動：KeyJ / ArrowLeft"
+        }
+      ]
+    }
+  ]
+}

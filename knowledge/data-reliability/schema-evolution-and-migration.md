@@ -87,3 +87,12 @@
 [隔離實證](../../experiments/columnar-schema-lineage/README.md)：pyarrow25.0.1 實際寫讀三個合成Parquet、4筆資料。舊版檔案排第一時新版 note 欄消失；反轉順序出現 note。指定完整schema雖不漏欄，但「來源無欄」與「來源有欄、值為null」均投影成null。普通 schema.equals 不比metadata；統一同名int64金額欄時先遇到的單位標註獲保留，反轉輸入則反轉單位，仍成功讀取，混合原始值不當加總503（明確換算為分才可能是800）。本實驗按每檔來源版本嚴格核對 schema+metadata，拒絕冒用同版本的異單位欄，保留來源欄位不存在／觀測null／實際值狀態；safe cast 確實拒絕整數溢位與decimal精度損失，但單位相容性仍需領域契約判斷。兩次結果位元一致，未使用Iceberg、正式資料或大規模資料集。
 
 因此：先取各檔固定版本及 schema 證據，再以明確的規則轉為目標表，而非以首檔、最新檔或寬鬆型別聯集代替正式遷移。欄位重新命名要使用穩定ID或已裁決對照，不能靠相似欄名猜測；同名欄語意改變應重新定義版本。保存必要原始欄存在性及不同缺值原因，避免一次投影後無法回復。只比較業務所需 metadata（不把無意義生成器差異當領域衝突）；未列已知生產版本、未知單位、無法無損轉換需阻擋或另製候選，不能默默丟欄/補0。正式發布前核對觀測成員與[分母口徑](../data-visualization/simultaneous-comparison.md)，而非只驗證資料能讀取或 schema 結構相同。
+### 確定順序和一致快照：查詢／排名／分頁／匯出需要兩個契約
+
+排序本身不保證可重現資料集。關聯查詢未指定ORDER BY，不保證物理順序；只按非唯一分數排序也不保證同分者的順序。[SQLite SELECT 官方說明](https://sqlite.org/lang_select.html)、[PostgreSQL 15 LIMIT/OFFSET](https://www.postgresql.org/docs/15/queries-limit.html)均區分此事。需要唯一輸出（分頁、精確讀回、截取N項、重現報告）時，以既定業務排序鍵＋穩定ID保證全序，明定空值與字串collation、必要單位/精度。若領域規則允許同名次、同門檻同時入選，不能拿內部ID暗中改變勝負；區分穩定顯示順序與正式排名/等值政策。
+
+即使順序確定，資料在不同頁面讀取間改變也會造成不同版本混用。OFFSET依賴目前前面筆數，插入／刪除會移動頁界；keyset按最後一項完整排序鍵續讀，適合可變清單及減少大offset，但仍不是快照。後續插入或已看項目排序鍵變更可能改變成員或再次出現。要匯出、進行跨頁查詢比對或固定結果候選時，應先鎖定資料版本/查詢參數、快照或已核對ID集合及必要版本。互動即時清單若允許更新則清楚提供更新/重新整理行為，不默認同一批結果始終固定。跨請求不適合長期保留資料庫讀交易時，可依產品情境使用有限壽命快照、版本化資料集、固定查詢結果或原子生成的輸出；不能聲稱keyset游標隱含一致資料版本。
+
+[本庫實測](../../experiments/snapshot-pagination/README.md)SQLite3.55.0真WAL兩連線、5筆合成資料：`reverse_unordered_selects`驗出無排序可逆轉；兩種合法強制索引對同分第一名b/a可能不同，增加ID排序後恆為a。初頁a,b後另一連線插入x在前及y在中，同一讀快照第二頁c,d不變；即時OFFSET第二頁b,c重覆b；即時keyset第二頁c,y雖不重覆b，卻混進新成員；之後已看過的a改分從前面移到游標後又能讀到a。兩次輸出一致；非PostgreSQL、任意規劃器、自動化權限或效能保證。[SQLite reverse_unordered_selects](https://www.sqlite.org/pragma.html#pragma_reverse_unordered_selects)亦明示此檢查非所有查詢都能反轉。此類定點測試應核對全成員ID、順序及版本，與[分母血緣](../data-visualization/simultaneous-comparison.md)和[交易權威](atomic-command-persistence.md)互補。
+
+快照亦有維護成本。[SQLite WAL官方說明](https://www.sqlite.org/wal.html)指出讀者持有舊end mark會限制checkpoint。相同實驗新增第二個暫存庫：清空WAL後持有讀快照1筆，另一連線提交16次追加；PASSIVE checkpoint回(0,16,0)，65,952 bytes WAL未能回收，快照1筆而即時17筆。結束讀交易後TRUNCATE checkpoint成功、WAL0 bytes。0 busy不表示所有frames已checkpoint；需看進度、實際儲存與讀交易生命週期。長輸出若可在合理時限內固定版本並物化，再釋放來源快照以供低速下載、互動或重試，通常比長期持有活讀交易更符合資源責任。此是局部合成證據，不等於所有裝置或資料庫的容量保證。

@@ -1,0 +1,223 @@
+{
+  "matplotlib": "3.10.8",
+  "sympy": "1.14.0",
+  "tesseract": "tesseract 5.5.0",
+  "cases": [
+    {
+      "name": "power",
+      "authored_latex": "x^{2}",
+      "PSM7": "x2",
+      "PSM6": "x2",
+      "image_size": [
+        116,
+        101
+      ],
+      "value_at_3": "9"
+    },
+    {
+      "name": "double",
+      "authored_latex": "2x",
+      "PSM7": "2X",
+      "PSM6": "2X",
+      "image_size": [
+        123,
+        88
+      ],
+      "value_at_3": "6"
+    },
+    {
+      "name": "subscript",
+      "authored_latex": "x_{2}",
+      "PSM7": "X2",
+      "PSM6": "X2",
+      "image_size": [
+        111,
+        88
+      ],
+      "value_at_3": null
+    },
+    {
+      "name": "suffix",
+      "authored_latex": "x2",
+      "PSM7": "x2",
+      "PSM6": "x2",
+      "image_size": [
+        123,
+        88
+      ],
+      "value_at_3": null
+    },
+    {
+      "name": "frac_whole",
+      "authored_latex": "\\frac{1}{x+1}",
+      "PSM7": "a",
+      "PSM6": "i x+1",
+      "image_size": [
+        166,
+        131
+      ],
+      "value_at_3": "1/4"
+    },
+    {
+      "name": "frac_partial",
+      "authored_latex": "\\frac{1}{x}+1",
+      "PSM7": "+41",
+      "PSM6": "1 Lid",
+      "image_size": [
+        208,
+        123
+      ],
+      "value_at_3": "4/3"
+    },
+    {
+      "name": "root_whole",
+      "authored_latex": "\\sqrt{x+1}",
+      "PSM7": "vVx+1",
+      "PSM6": "vVx+1",
+      "image_size": [
+        268,
+        116
+      ],
+      "value_at_3": "2"
+    },
+    {
+      "name": "root_partial",
+      "authored_latex": "\\sqrt{x}+1",
+      "PSM7": "Vx+1",
+      "PSM6": "Vx+1",
+      "image_size": [
+        271,
+        101
+      ],
+      "value_at_3": "1 + sqrt(3)"
+    },
+    {
+      "name": "neg_square",
+      "authored_latex": "-x^2",
+      "PSM7": "—\\2",
+      "PSM6": "—\\2",
+      "image_size": [
+        173,
+        101
+      ],
+      "value_at_3": "-9"
+    },
+    {
+      "name": "square_neg",
+      "authored_latex": "(-x)^2",
+      "PSM7": "(—x)?",
+      "PSM6": "(—x)?",
+      "image_size": [
+        226,
+        111
+      ],
+      "value_at_3": "9"
+    },
+    {
+      "name": "ratio_nested",
+      "authored_latex": "\\frac{1}{\\frac{x}{2}}",
+      "PSM7": "",
+      "PSM6": "i X 2",
+      "image_size": [
+        76,
+        156
+      ],
+      "value_at_3": "2/3"
+    },
+    {
+      "name": "ratio_other",
+      "authored_latex": "\\frac{\\frac{1}{x}}{2}",
+      "PSM7": "",
+      "PSM6": "1 x 2",
+      "image_size": [
+        76,
+        156
+      ],
+      "value_at_3": "1/6"
+    },
+    {
+      "name": "division_alt",
+      "authored_latex": "1/(x+1)",
+      "PSM7": "1/(x + 1)",
+      "PSM6": "1/(x + 1)",
+      "image_size": [
+        331,
+        101
+      ],
+      "value_at_3": "1/4"
+    },
+    {
+      "name": "power_alt_markup",
+      "authored_latex": "x^2",
+      "PSM7": "x2",
+      "PSM6": "x2",
+      "image_size": [
+        116,
+        101
+      ],
+      "value_at_3": "9"
+    }
+  ],
+  "different_semantic_collisions": [
+    {
+      "pair": [
+        "ratio_nested",
+        "ratio_other"
+      ],
+      "mode": "PSM7",
+      "recognized": ""
+    }
+  ],
+  "visual_same_markup_aliases": [
+    [
+      "power",
+      "power_alt_markup"
+    ]
+  ],
+  "structure_loss_counterexamples": [
+    {
+      "pair": [
+        "frac_whole",
+        "frac_partial"
+      ],
+      "flattened": "1x+1",
+      "values": [
+        "1/4",
+        "4/3"
+      ]
+    },
+    {
+      "pair": [
+        "root_whole",
+        "root_partial"
+      ],
+      "flattened": "x+1",
+      "values": [
+        "2",
+        "1 + sqrt(3)"
+      ]
+    },
+    {
+      "pair": [
+        "neg_square",
+        "square_neg"
+      ],
+      "flattened": "-x2",
+      "values": [
+        "-9",
+        "9"
+      ]
+    },
+    {
+      "pair": [
+        "ratio_nested",
+        "ratio_other"
+      ],
+      "flattened": "1x2",
+      "values": [
+        "2/3",
+        "1/6"
+      ]
+    }
+  ]
+}

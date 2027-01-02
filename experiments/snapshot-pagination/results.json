@@ -1,0 +1,70 @@
+{
+  "sqlite": "3.55.0",
+  "unordered_forward": [
+    "b",
+    "a",
+    "c",
+    "d",
+    "e"
+  ],
+  "unordered_reverse": [
+    "e",
+    "d",
+    "c",
+    "a",
+    "b"
+  ],
+  "tie_forced_index_desc": [
+    "b"
+  ],
+  "tie_forced_index_asc": [
+    "a"
+  ],
+  "total_order_index_desc": [
+    "a"
+  ],
+  "total_order_index_asc": [
+    "a"
+  ],
+  "initial_page": [
+    "a",
+    "b"
+  ],
+  "snapshot_second_page": [
+    "c",
+    "d"
+  ],
+  "live_offset_second_page": [
+    "b",
+    "c"
+  ],
+  "live_keyset_second_page": [
+    "c",
+    "y"
+  ],
+  "keyset_after_mutation": [
+    "c",
+    "y",
+    "d",
+    "a",
+    "e"
+  ],
+  "held_snapshot": {
+    "checkpoint": [
+      0,
+      16,
+      0
+    ],
+    "wal_bytes": 65952,
+    "frozen_count": 1,
+    "live_count": 17
+  },
+  "released_snapshot": {
+    "checkpoint": [
+      0,
+      0,
+      0
+    ],
+    "wal_bytes": 0
+  }
+}

@@ -96,3 +96,14 @@ W3C [WCAG2.2 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-mini
 - `content-visibility:hidden`、hidden 及直接卸載有不同語意於操作失效、離屏效能、合法內容保留與真實權限；CSS不是保密或授權邊界。
 
 [隔離操作與實圖](../../experiments/content-discoverability/README.md) 實跑 Chromium 390×844 四種方法：離屏 auto 初始AX有標題、腳本 window.find 真正選取文字且 anchor 能抵達；hidden 原生片段只捲到空容器，無內容；until-found 原始AX無標題，實點 fragment 觸發 beforematch 並揭露、回復AX；DOM未掛載連 fragment 目標也不存在。until-found 的 window.find() 回 true 卻未揭露/選取，顯示不能用腳本代理搜尋成功來宣稱實際原生 Find-in-Page通過。這是行為反例而非效能量測或完整AT認證。真正比較大量列表時亦須測搜尋結果排序、重新篩選、回到先前閱讀位置、深連結及切換視窗大小後的目標識別，以及估計高度是否造成捲動跳躍。
+
+## 多種輸入隨時可接續：聚合「動作」，不是保存最後事件
+
+同一移動、閃避、選取或遊戲互動如果支援兩個按鍵、螢幕按鈕與手把，不能收到任何一個 keyup/pointerup 就解除整個動作。2027-01-03 查閱 [XAG 107](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/107/) 與 [Godot 4.4 InputEvent官方文件](https://docs.godotengine.org/en/4.4/tutorials/inputs/inputevent.html)，實際讀取固定 [Godot 4.4 stable 4c311cbee68c0b66ff8ebb8b0defdd9979dd2a41](https://github.com/godotengine/godot/tree/4c311cbee68c0b66ff8ebb8b0defdd9979dd2a41)、[MIT授權](https://github.com/godotengine/godot/blob/4c311cbee68c0b66ff8ebb8b0defdd9979dd2a41/LICENSE.txt)。
+
+- [input.cpp L865–899](https://github.com/godotengine/godot/blob/4c311cbee68c0b66ff8ebb8b0defdd9979dd2a41/core/input/input.cpp#L865-L899) 先按裝置與綁定事件更新，再重算動作狀態，僅在全體狀態真正變化才記錄 pressed/released frame；[L1382–1403](https://github.com/godotengine/godot/blob/4c311cbee68c0b66ff8ebb8b0defdd9979dd2a41/core/input/input.cpp#L1382-L1403) 對數位輸入取OR、類比強度取最大值，避免兩個同動作來源相加任意增速。這不是唯一合法聚合，對互斥方向或多軸應依玩法定義，不機械複製。
+- [L562–574](https://github.com/godotengine/godot/blob/4c311cbee68c0b66ff8ebb8b0defdd9979dd2a41/core/input/input.cpp#L562-L574) 手把斷線清除該裝置來源並重算；[input_map.cpp L196–228](https://github.com/godotengine/godot/blob/4c311cbee68c0b66ff8ebb8b0defdd9979dd2a41/core/input/input_map.cpp#L196-L228) 新增相同事件會去重，erase單筆時可釋放仍按住的動作，而清空整個映射則另有不同控制流程。故採用引擎API的應用仍需明確定義重綁期間的活動狀態與驗收，不假定任意API組合自動滿足使用者意圖。以上為原始碼證據，未執行Godot、不宣稱特定引擎有缺陷。
+- 設定資料可分持久的 action ID、實體輸入映射、顯示文字、操作上下文與替代方式。字元型快捷鍵和實體位置型控制不同；不要把 code=KeyA 無條件顯示成所有鍵盤上的 A。映射及重置後，操作提示、教學、畫面按鈕與原入口應投影同一設定。清理舊狀態時可先釋放並要求重新按鍵，或依玩法有明確重新協調；不可讓解除綁定的原鍵永遠維持動作。
+- XAG107倡議降低持續、重複、同時按壓及多點手勢負擔；對非核心控制可以提供單擊切換、同意圖的手勢替代。若玩法刻意依時序輸入，不自行改難度或獎勵，先研究必要的同效替代。尤其不能只替換步驟的某個按鈕仍要求玩家記住複雜組合；應考慮完整使用者意圖。
+
+[隔離實際輸入測試](../../experiments/input-source-aggregation/README.md)：390×844 Chromium 11定點×2組，A與左鍵／畫面按住按鈕同時控制移動，單boolean放開一個會誤停共2種，A持續按住時切換映射還會發生舊keyup失效及殘留；來源集合組兩種替代輸入仍生效，換綁安全停止、J正常開始及停止，已無殘留來源。測試的是鍵盤與滑鼠，不是實體手把、鍵盤排列、手機多點觸控或完整遊戲。實際產品還須驗證上下文切換、焦點移出、pointercancel、多裝置拔除、背景暫停及真正可完成的操作，而不只是設定頁能改按鍵。

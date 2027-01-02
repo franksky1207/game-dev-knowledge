@@ -15,3 +15,30 @@
 3. 文字／公式原始辨識結果、校正值、修改原因與來源版次分離；對高風險資料（負號、小數、指數、變數、單位、多欄題幹與選項）採明確確認或獨立公式／算術檢查。低信心可用來排序人工複核但高信心不能放行業務權威。
 4. OCR結果是候選內容，不是事實；圖形與公式需保留原結構、關係及定義域，另用[符號等價](../mathematical-methods/symbolic-equivalence.md)、[幾何構造](../mathematical-methods/robust-geometric-construction.md)及[量與單位](../mathematical-methods/quantity-semantics.md)判定。檢索正規化與原文映射也要分離，見[分段取證](../information-retrieval/lexical-retrieval.md)。
 5. 逐步分離 OCR字元／閱讀順序、文檔結構、數學／業務語意三項驗收；真正中文、手寫、複雜分數及公式、低品質來源需要合適資料與模型實測，不把本英語合成結果當全域錯誤分布或採用決策。
+### 數學辨識不是一般文字 OCR：關係、排版、數學語意三層查證
+
+一般 OCR 即使正確辨識大部分字元，仍未必保存上下標、分母範圍、根號範圍、括號、矩陣、分段或對齊結構。數學公式有二維關係及上下文語意；「字元看似一致」、「可重新排成很像的圖」、「對應原題的數學結構及定義域」是不同驗收目標。
+
+實務建議：有原始 TeX/MathML/編輯模型時優先取用，不重新辨識截圖；只有圖像/手寫時保留原圖座標、辨識候選（顯式 `unknown`）、結構樹/關係圖、校對狀態、確定式及定義域。按實際用途檢查：
+
+- **轉錄**：相鄰/上下標/分數/根號/括號的結構與原圖一致，不能僅憑低 token edit rate；保留無語意差異的支援格式同義詞正規化。
+- **再呈現**：以可信 renderer 比較實際圖形，檢查重要關係是否維持，不能只看整體圖像相似度。視覺完全相同可以有不同 markup（例 `x^{2}` 和 `x^2`），不能以原字串完全一致作唯一評估。
+- **教育或數學運算**：先由校對的結構建立受限數學語意/定義域，再用[符號等價驗證](../mathematical-methods/symbolic-equivalence.md)、數值反例及適當證明。不能把 OCR 結果的自信度、可解析或渲染相似當作內容正確。對分母、指數、負號、不等號、根號涵蓋範圍及圖文引用等高風險關係設明確人工校對入口；「尚未確認」不可直接作為正式題庫答案權威。
+
+[隔離實畫實驗](../../experiments/math-ocr-semantics/README.md)：Matplotlib MathText3.10.8 渲染14個原創式，真實本機 Tesseract5.5.0 eng、PSM6與7各跑14次，SymPy1.14.0 使用獨立手建數學 AST 核對語意反例。一般 OCR 把 x² 和平面 x2 都讀為 x2，上下標 x₂ 讀為 X2；兩個巢狀分數在PSM7均空白，PSM6仍失去分數關係。分數及根號亦出現字元/結構遺失。圖像實際比較已檢視，非專用數學 OCR 模型的對照基準，不能據此評估現有專用模型。
+
+另將符號語意刻意扁平化，四組不同式都會得到相同文字而數值在 x=3 不同：
+
+| 原始關係 | 同一扁平輸出 | 數值反例 |
+|---|---|---|
+| 1/(x+1) 與 1/x+1 | 1x+1 | 1/4 vs 4/3 |
+| √(x+1) 與 √x+1 | x+1 | 2 vs 1+√3 |
+| −x² 與 (−x)² | −x2 | −9 vs 9 |
+| 1/(x/2) 與 (1/x)/2 | 1x2 | 2/3 vs 1/6 |
+
+此扁平化為自行構造的反例而不是 Tesseract 真實輸出；少量替換即可造成數學意義不同，反例可證不等，但單點相同不能證等價。
+
+成熟資料與方法：
+- [Deng 等人 ICML 2017 原論文](https://proceedings.mlr.press/v70/deng17a.html)：image-to-markup 以完整圖像網格對應 LaTeX 結構，注意空間和輸出順序不可一概假設由左至右；研究的圖像/字串評估與實際數學正確性仍不同。
+- [CROHME 2016 主辦單位任務資料](https://tc11.cvc.uab.es/datasets/ICFHR-CROHME-2016_1/task_1_1)及[原作者論文](https://www.cs.rit.edu/~rlaz/files/icfhr_crohme2016.pdf)：評估數學符號分割、辨識、空間關係及整式；這種分層評估比只算文字 edit distance 更能診斷錯誤來源。
+- 實讀 [MathWriting 固定 SHA c44fd359ce786bf536bf25f1add33835474b1036](https://github.com/google-research/google-research/tree/c44fd359ce786bf536bf25f1add33835474b1036/mathwriting) 的 archive README 與 `mathwriting_code_examples.ipynb`：InkML保留筆畫位置/時間而非符號分割；label/normalizedLabel分開，已正規化語法同義詞與版面無法呈現項目；tokenizer 對 LaTeX command 分組、其他字元逐一分組後算 edit error（命名 CER），本質仍是序列轉錄評估，非數學等價檢查。作者的分割說明為部分書寫者只在驗證/測試出現，同時另依式子分割；不可誤述全部訓練測試書寫者完全獨立。2024資料含不同來源授權 Google資料 CC BY-NC-SA4.0、Wikipedia 來源式 CC BY-SA4.0，程式 Apache-2.0；本次只讀原始碼與資料契約，未下載/使用任何資料或模型。專業模型應另用實際目標（繁中版面、印刷/手寫、掃描品質、題型）且未泄漏的評估集合驗證，不能用本小例代替。
