@@ -55,6 +55,14 @@ Workbox 能降低重複實作成本，但是否等候啟用、何時清理、如
 
 [工程衍生真Chromium及可重現原型](https://github.com/franksky1207/wandao-stories/tree/6d1153b3fd8d3b30a7e47f19c910364072cdbb4e/research/u3/supplement/b-engine)：真實5檔、兩個入口與兩代版本，18/18定點含暫停/重載續傳、跨頁未變hash零重抓、兩分頁增量只抓一次、損壞修復、舊版pin、離線重載及clear保護其他project/cache及獨立存檔；獨立複核重新實跑18/18。另[資產稽核](https://github.com/franksky1207/wandao-stories/tree/6d1153b3fd8d3b30a7e47f19c910364072cdbb4e/research/u3/supplement/b-audit)由實際發布清冊、閉包與資產hash識別5,290邏輯檔；同名不同內容raw索引需另列alias。這是全量靜態分類＋小型實際瀏覽器機制測試，非全量下載或實體Safari/PWA驗收；原型重hash有較高成本、Range與ESM、冷啟、quota/fence及GC仍需正式驗收。小檔封包只在量測RTT/請求成本有實益時引入，逐成員verify且不得額外保存整包重複bytes。參考成熟前作[固定程式版本](https://github.com/franksky1207/teacher-hell/tree/77a9536b39fbf266333ff30e2ce9739e15fa4f6c)的cache hash、release marker與pin（原始碼/23定點驗證，非本產品直接套用）；[Service Workers](https://w3c.github.io/ServiceWorker/)、[WebKit Storage](https://webkit.org/blog/14403/updates-to-storage-policy/)、[WHATWG Storage](https://storage.spec.whatwg.org/)。持久許可和quota上限不保證永不被逐出，不同瀏覽器、安裝PWA或private容器不承諾跨分區共用。
 
+### 大規模驗證、清除世代與實際離線傳輸
+
+- 內容驗證應以去重hash為單位，每個未驗/損壞body實際驗SHA及長度；已驗證的同內容不重新傳輸。不以存在cache key當成完整性。避免每次新增檔案重掃全部清冊；單次鍵集合比對、current/active/previous清冊中SHA→大小可計算已儲存內容量，僅未知hash讀metadata。實際browser storage estimate包含其他額外成本，不能與payload大小或解碼記憶體混為一談。完整cold rehash可分4～6等有界工作（依裝置實測而非固定公式），每個工作一次body，取消時等全部工作settle才釋放writer；壞body不能標記已驗。實際IPC與快取讀取成本可能比SHA本身更重要。
+- **Cache handle不是名稱本身。** Chromium實測：開啟名為X的Cache物件、刪除X、重新開啟同名X，舊handle仍可寫入其已脫離的舊Cache，新Cache不會看到該內容。跨分頁clear/update後每次writer操作與進場需重新開啟正式名稱、確認active/pending，不能只持有跨世代物件。fallback租約續期須只允許未過期本owner續期，失效的舊owner不能在後繼寫入者離開後重獲續期；每次持久狀態切換前重新驗fence。保留活躍版本pin及最近可回復版本，回收已離開客戶端的pin與無引用內容。
+- 離線測試不只切DevTools/Playwright offline開關：Worker請求可能仍到測試HTTP伺服器；讓真傳輸層拒絕連線並量測成功response bytes不增加，再關閉及重開browser、啟動既有安裝、驗證整體流程。另做同長度壞內容、部分下載取消、寫入QuotaExceededError注入、活躍舊頁及實際存檔隔離。故障注入是可重現反例，非真OS配額／Safari驅逐測試。
+
+[正式工程衍生來源與可重現驗證](https://github.com/franksky1207/wandao-stories/tree/953ad37af3cb31ab547993a142b7623ab9972075/tests/resources)：正式清冊5304邏輯/5303 unique hash、約627.962MB，確實逐檔驗證。先前全hash串行實測約42.667秒，同一完整已下載Chromium profile 4有界工作隔離計算15.190秒、5303/5303、0壞hash，觀察in-flight body大小峰值4,052,604B；這不是端到端總延遲、RSS或真機效能。正式gate另須量測版控、UI、實際進場。原本5檔小型隔離例仍保留為反例，不以此替代正式大規模測試。來源為使用者自有程式，未複製第三方實作或遊戲規格。
+
 ## 發布前後如何收集證據
 
 - 區分建置來源 commit、產物 manifest、部署版本、實際公開頁與客戶端控制的 Worker；診斷可記錄 release ID、cache/manifest 版本、實際回應資源 hash、失敗原因（不收集私人狀態），與[可觀測性與長尾診斷](observability-and-tail-latency.md)互補。
