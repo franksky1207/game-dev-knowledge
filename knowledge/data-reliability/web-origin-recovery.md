@@ -28,3 +28,12 @@
 - 壓力及中斷驗收應分開：小型故障注入可確認abort與提示，不能冒稱裝置真容量、雲端成功同步或實體事故。清除origin的隔離演練必須以使用者授權的測試資料環境模擬，不操作真使用者瀏覽器或刪真正資料。實際恢復仍遵守[安全匯入](../security-privacy/bounded-import-and-data-minimization.md)與[來源信任](../security-privacy/release-trust-boundary.md)。
 
 來源2027-01-03查閱W3C/WHATWG；其餘為跨域整合及隔離自編實驗。非正式產品、安全認證或法令合規。
+## 可攜備份的秘密、認證及合法恢復是三種契約
+
+來源資料完整性雜湊可發現損壞，但不能保護下載備份的私人內容或證明具權限的人製作；封裝驗證有效也不等於可無條件覆蓋更晚版本的現行正式存檔。若產品需要可攜加密備份，優先評估成熟、經審查的格式/函式庫及使用者管理方式；已合法保護的資料也不要在未授權情況下額外製作備份或送出。
+
+[NIST SP800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/final)的GCM屬具關聯資料的認證加密（AEAD）；[W3C WebCrypto Level 2 固定2026-12-16工作草案](https://www.w3.org/TR/2026/WD-webcrypto-2-20261216/)明定AES-GCM IV、additionalData、tag及PBKDF2參數，舊正式[WebCrypto API](https://www.w3.org/TR/webcrypto-1/)也有對應原語。認證的非加密關聯資料仍可被讀到，可用來綁定格式版本、必要KDF描述與範圍等，但敏感個人資料不應放在公開header。通常隨機salt與IV可連同密文保存；保證同key不重用IV及KDF/金鑰生命周期是正式安全責任，不能使用固定IV、登入時鐘或檔名當唯一性來源，也不從內容checksum直接衍生秘密。
+
+若以使用者密碼生成便攜備份金鑰，密碼強度和選擇適合現有威脅、平台能力的KDF及參數非常重要。備份可被離線取得時，嘗試密碼的風險不由登入服務的限速解除；不要直接把普通SHA256當密碼KDF，記錄並保護版本化參數，認證前也應先對外部封裝長度、格式、支援的算法和成本上限設界線，防止不可信遠端輸入指定昂貴的運算。成熟標準、相容性、實際裝置成本及安全審查需要另做，原型迭代值不能直接成為正式設定。[OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)是密碼儲存的參考，不等同可攜備份完整設計。提供使用者理解的密碼保管/復原界線，不能保證忘記密碼後仍能解開真正加密資料；沒有適用的安全需求則不必強加會增加資料遺失風險的密碼流程。
+
+[合成隔離實證](../../experiments/encrypted-backup-envelope/README.md)使用Node24.24.0真WebCrypto、亂數salt/IV及PBKDF2/AES-GCM：相同資料兩次匯出密文不同，合法還原讀回正確；錯密碼、修改密文、修改接受範圍內header revision、header空白改變、混用另一匯出header/cipher皆拒絕；超額KDF參數在KDF前拒絕，有效認證但業務值不合法亦拒絕。真舊備份可以成功解密而仍需恢復政策，不能自動覆蓋現行新版。兩次實驗布林證據一致（封裝本體不要求位元一致）。未驗證真瀏覽器、正式格式、密碼安全成本、金鑰管理或完整原子還原。實際流程要在解密、驗證schema/來源版本、使用者確認及交易接管等全部通過後才提交恢復，失敗不得修改現行存檔。與[來源信任](../security-privacy/release-trust-boundary.md)、[有界外部輸入](../security-privacy/bounded-import-and-data-minimization.md)及原備份權威共同使用。

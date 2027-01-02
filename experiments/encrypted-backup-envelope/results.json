@@ -1,0 +1,16 @@
+{
+  "node": "v24.24.0",
+  "ciphertextVaries": true,
+  "saltAndIvDiffer": true,
+  "validRestore": true,
+  "rejected": {
+    "wrongPassword": true,
+    "modifiedCipher": true,
+    "modifiedSupportedRevisionAAD": true,
+    "changedHeaderWhitespaceAAD": true,
+    "headerCipherFromDifferentExport": true,
+    "excessiveKdfRejectedBeforeWork": true,
+    "validAuthInvalidBusinessRejected": true
+  },
+  "validOldBackupStillRequiresPolicy": true
+}

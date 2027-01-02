@@ -110,3 +110,17 @@ Mantel-Haenszel共通勝算比可以依已知能力分層比較A與B。然而[ET
 - [Cronbach 1951 原論文](https://doi.org/10.1007/BF02310555)（實際分數變異式）；[Sijtsma 2009](https://link.springer.com/article/10.1007/s11336-008-9101-0)（係數用途及常見誤解）；[Shrout & Fleiss 1979 ICC原論文](https://pubmed.ncbi.nlm.nih.gov/18839484/)（選擇係數需依測量設計）。
 - [Brennan 2001 Generalizability Theory](https://link.springer.com/book/10.1007/978-1-4757-3456-0) 書籍出版及章節資訊，及 [Brennan 2000 performance assessments 原論文頁](https://doi.org/10.1177/01466210022031796)與檢索所得[原文片段](https://www.na-mic.org/w/img_auth.php/1/15/Generalizability_theory_and_example.pdf)（完整PDF直接開啟受限，未冒稱通讀）。D-study為簡化方差分解，並非以本合成例重新估計真實誤差。
 - 實讀 CRAN [psych 2.6.9，固定 f0e9e6f5beeaf5206c2b846f45a94edabb294d76，GPL≥2](https://github.com/cran/psych/tree/f0e9e6f5beeaf5206c2b846f45a94edabb294d76) 的 `R/alpha.R`：原分數係數使用共變異矩陣 trace/sum；`R/ICC.R` 分開 ICC2/ICC3與多人平均式，絕對式含評分者 MS 項、相對式不含。未安裝執行 R psych，實驗自行按公式與 NumPy核對，無缺失處理或完整套件等價聲明。
+### 成長量及低基線選擇：回歸平均不是介入效益
+
+選取當次最低分的學生、表現最差的操作情境或延遲最大的裝置再重測時，必須區分持續真實差異、測量波動、不同測驗尺度/條件及介入。回歸平均表示有誤差的極端觀測往後重新測量，其條件期望可能較接近參照平均；並不保證每個個體變好、每個低分均由誤差造成，也不能據此否認實際成長。
+
+在簡化模型 pre=T+e₁、post=T+e₂，真值T固定、兩次零均值誤差與T互相獨立時，gain=e₂−e₁；cov(pre,gain)=−Var(e₁)，故即使沒有任何實質成長，gain對pre的線性回歸也可有負斜率。這是共享基線項及模型假設產生的關係，不是低程度自然較會進步的普遍定律。若真值變化、誤差相關、篩選方式或測驗尺度不同，不能直接沿用公式。
+
+[隔離精確示例](../../experiments/baseline-selection/README.md)：穩定T∈{−1,+1}，三次獨立誤差各取±e（第一次用於選擇，一次新獨立基線，一次後測）。每組16個等機率情況，用Fraction全枚舉且實際SciPy1.17.0 `linregress` 核對斜率：
+- e=.5、1、2時，整體真成長與平均增量皆0，但最低原基線組重測平均增量+.5、+1、+2；最高組則相反。gain-pre斜率−.2、−.5、−.8。
+- e=1，選 pre≤0，兩個符合資格的均勻隨機分派策略下都無介入效果，對照與處理組仍各有+1/3平均增量，組間差0；若另加入真實+.5的處理，平均增量為5/6而對照仍1/3，差恰+.5。
+- 同一選定群使用另一份與選擇誤差獨立的基線，本模型的平均後測差為0（需真正獨立且同尺度，不代表實際重測必無練習、共同誤差或趨勢）。
+
+實務保留原始分、選樣依據、兩次共同尺度或適當連結的證據、題目版本/環境、區間和時間窗；先定義比較真實基線與實際效應，不能只對最低值追蹤後宣稱修正成功。對照同樣符合資格群體、比較相同時點的合法資料，必要時使用設計先行的隨機分派/適當配對及預先指定基線調整；多個基線測量可減少某些獨立誤差，卻不是因果效應或測量等化的自動替代。參考[因果介入](../mathematical-methods/causal-policy-evaluation.md)及前述同尺度/信度限制。描述原始成長、相對位置 z、基線調整後介入平均效應應分開報告。
+
+來源：[Barnett、van der Pols、Dobson 2005 原研究方法](https://doi.org/10.1093/ije/dyh299)及其[2015公式更正](https://doi.org/10.1093/ije/dyv161)（不得直接抄舊錯式，本例自行由獨立誤差代數推導）；[Vickers & Altman 2001](https://doi.org/10.1136/bmj.323.7321.1123)比較隨機試驗不同基線分析；[ETS 1981 Measurement Error and SAT Score Change 原研究](https://www.ets.org/research/policy_research_reports/publications/report/1981/hvyr.html)提醒自我選擇重測與分數誤差同時存在。只讀正式論文/報告頁與可取得部分，未使用真實考試資料、未估計任何學習者或班級成長。
