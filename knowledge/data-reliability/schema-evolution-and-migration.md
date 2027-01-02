@@ -55,28 +55,28 @@
 
 此為**實際 JSON Schema validator、SQLite 交易及備份 API + 合成來源資料**；注入例外不是實際殺程序、斷電、磁碟毀損或跨裝置測試，沒有驗證 Protobuf／Avro／Ajv 運行、研究中的大型 schema 自動相容性或真實歷史進度。所有語義升級需另立正式契約，不能直接用試作把使用者資料改成預設值。
 
-## 主要來源（2027-01-02）
+## 解析與來源身分
 
-- JSON Schema 官方[annotations](https://json-schema.org/understanding-json-schema/reference/annotations)及[object](https://json-schema.org/understanding-json-schema/reference/object)，2020-12 validator 用於隔離實驗；Ajv [資料變更選項](https://ajv.js.org/guide/modifying-data.html)與固定原碼。
-- Protobuf 官方[proto3 更新語言指南](https://protobuf.dev/programming-guides/proto3/)、[ProtoJSON](https://protobuf.dev/programming-guides/json/)、[Field Presence](https://protobuf.dev/programming-guides/field_presence/)、[非 canonical 序列化](https://protobuf.dev/programming-guides/serialization-not-canonical/)，以及上述固定原碼。
-- Apache Avro 官方[規格](https://avro.apache.org/docs/1.12.0/specification/)，schema resolution 及上述固定原碼（Apache-2.0）。
-- SQLite 官方[Online Backup API](https://www.sqlite.org/backup.html)及[Atomic Commit](https://www.sqlite.org/atomiccommit.html)；Python 現有 jsonschema 4.26.0 實際執行（[專案](https://github.com/python-jsonschema/jsonschema)），本實驗使用 Draft202012Validator，未修改其內部行為。原碼／規格確認及本庫實驗均非正式產品採納。
+### 文字解析的契約先於schema：重複鍵、隱式型別與不合法數字
 
+設定檔、作者資料、研究結果及文件front matter的可讀格式仍可能在進入業務模型前失去資訊。[RFC8259 JSON](https://www.rfc-editor.org/rfc/rfc8259)指出物件名稱應唯一，重複名的接收行為並未可靠一致；[YAML 1.2.2](https://yaml.org/spec/1.2.2/)要求mapping鍵唯一，但[1.1→1.2變更](https://yaml.org/spec/1.2.2/ext/changes/)也改變yes/on等布林及octal表示。與型別化交換同理，能解析或通過JSON Schema不代表原始文字所表示的資料已無歧義。若解析器先覆寫重複鍵，後續schema已看不到消失的鍵和值。
 
-### 綜合決策：遷移、編輯、交換輸出與恢復
+本機PyYAML6.0.3實讀 yaml/constructor.py 的BaseConstructor.construct_mapping逐一建鍵後直接map賦值，SafeConstructor.construct_mapping先flatten_mapping再呼叫父方法；safe_load的安全構造器目的並不是保證作者的欄位唯一或YAML1.2核心型別。[Python3.12 json](https://docs.python.org/3.12/library/json.html)提供object_pairs_hook、parse_constant、parse_float等介面，預設允許部分非標準非有限數值；必須視需求採適當嚴格profile。設定只攔NaN/Infinity字面extension仍可能在大指數轉float時產生inf，精確貨幣/ID等另需明確表示及範圍檢查，不能依賴float。
 
-先問目標是「同一權威的結構演進」「使用者校正既有資料」「外部工具閱讀/執行」「在另一裝置恢復原作者工作」哪一類。不要把這四種工作混成一個序列化/解序列化函式：
+[隔離驗證](../../experiments/structured-parser-contract/README.md)：Python3.12.16、PyYAML6.0.3、jsonschema4.26.0及tomllib實跑。合成JSON/YAML cap=1000後再一個cap=10都保留10且通過schema；同名JSON經Unicode escape亦如此。PyYAML的yes→bool、00123→octal剖析為83、日期→date；yes及true亦可碰撞為同布林鍵。正確引用的文字三值配型別schema可保留原意。Python JSON預設可讀NaN及1e9999變inf，明確非有限限制需兩個邊界。原型提前檢查唯一字串鍵、拒絕此profile未允許的YAML merge與非有限JSON，9案全拒絕，正常正例通過；tomllib重複鍵亦拒絕。第二次結果一致。原型仍使用PyYAML scalar resolver，非通用YAML1.2、安全輸入或任意精度實作。
 
-| 目的 | 優先保持 | 成功證據與失敗處理 |
-|---|---|---|
-| 正式資料/文件遷移 | 穩定資料/主題ID、原義、數值精度、必要版本/收據、依賴及作者裁決 | 固定舊權威讀回與新格式語義核對、受影響引用或業務不變條件、writer世代與原子遷移；不清楚則保留原資料而非猜預設。 |
-| 人工或AI修訂/清理 | 舊值與當前合法目標的實際依賴、操作意圖、可重現規則與必要審查來源 | 預覽選定範圍/值，提交前再次核對穩定ID、預期欄位及相關版本，不同來源衝突則比較或拒絕，不重放過期票據。 |
-| 外部閱讀/報表/操作 | 該用途真正需要的型別、日期單位、精確原值或明確顯示投影 | 真正輸出檔讀回與必要來源比對，公式作者意圖及當前計算結果分開；必要時明確靜態資料版/可運算公式版；不附私人歷史或不支援內容而假裝無損。 |
-| 備份/恢復 | 可重建必要資料與當時一致快照、外部失效域中的檔案 | 實際從空儲存區恢復、來源/目前版本比較、覆蓋需明確選擇、舊writer與已處理事件不能復活。缺備份不能保證復原。 |
+工程契約應由讀取格式版本/loader詳細設定、內部權威型別及商業schema共同組成。若正式資料採有限子集，明文規範唯一字串鍵、重複判定位置（包含逸出解碼後的鍵）、是否允許merge／引用／隱式型別、非有限及精度界限；對維護者提供有意義的來源檔案/欄位錯誤，不默默決定取第一或最後。原本可合法使用某格式的資料不能因小子集拒絕就自動刪掉特性，應先依有權裁決的schema版本進行遷移。對可能不信任的資料還須採[有界輸入](../security-privacy/bounded-import-and-data-minimization.md)等資源與安全措施；本輪不執行任何第三方程式或安全攻擊。
+### 建立永久實體ID時，不與內容版本、來源鍵及排序混用
 
-內容hash是其中一種版本證據，但必須先確定**在哪一層、以何種型別正規化**。同樣JSON資料的原始bytes、語意物件、可交換的canonical bytes有不同承諾。[RFC8785 JCS](https://www.rfc-editor.org/rfc/rfc8785.html)（2027-01-03查閱）在I-JSON基礎上規範可簽署的序列化／屬性排序，數值仍受IEEE754 double範圍精度限制，Unicode canonicalization也不是對字串自動NFC；[RFC7493 I-JSON](https://www.rfc-editor.org/rfc/rfc7493.html)建議超出可互通精度以字串代表。測Node既有環境（原創一行定點比對）：JSON.parse讀9007199254740992及9007199254740993後兩者均為9007199254740992，JSON.stringify和SHA相同；把兩數以字串保留則不同。物件換key順序，原JSON.stringify hash可不同；'e'+combining acute與既成é也有不同bytes。可重現：對兩個上述JSON字串parse後比較序列化；對{ x:1,y:2 }與{ y:2,x:1 }直接stringify比對。不是執行JCS工具或密碼協定，不自行以sort_keys宣稱標準合規；只能說明hash鏈前若已丟型別精度，hash無法救回原資料。此外，字串保留精確數值也不代表能直接拿來運算，計算時要明定單位及精度，不以輸出文本推定量綱。
+資料編輯、角色裝備、作者工具、知識庫段落、跨設備匯入及重播常需要多種識別資訊：永久實體ID、外部來源／其既有主鍵、變更版本、事件命令ID、內容digest。來源內容、名稱、路徑、顯示順序及資產編碼都可變，不應因此新建同一實體ID；反過來內容相同的兩個獨立實體也不應自動被合併。內容定址適合不可變blob及版本證據；持久實體ID及來源映射適合可變資料及匯入去重。跨來源的身份匹配無法由兩個UUID相等／不等單獨決定，應由正式來源主鍵與具權限的合併流程判斷。
 
-最小成本驗收以一組合法往返＋一組容易誤判的實際反例為起點，按風險擴大；每種前述目的的獨立不變條件均有責任，不為形式一致要求每次所有資料執行完整測試。可重用的證據路徑集中於[知識文件結構比較及試算表型別](../document-publishing/structured-document-conversion.md)、[來源定位與權威追溯](../ai-engineering/artifact-provenance.md)、[選擇性校正和三方比較](../ui-ux/action-discovery-and-reversibility.md)、[部分修訂及原子命令](atomic-command-persistence.md)及[空儲存恢復](web-origin-recovery.md)。需要來歷、缺失原因、正確性或復原的不同情境，按問題讀相關節點，不把每次知識提煉全部抄入同一份規格。
+[RFC9562 UUID](https://www.rfc-editor.org/rfc/rfc9562.html)區分隨機UUIDv4、命名空間加名字的v5、具有毫秒時間前綴的v7；各有可用條件與安全／時間責任。以確定性命名ID匯入既有資料時，採固定業務namespace及真正不可變、來源原生的主鍵；對多欄複合鍵明定可逆或無歧義的編碼，保留原始命名契約版本，修改其編碼或namespace不是小重構，而是身份遷移。隨機ID可用於新創建的無先存主鍵實體，不表示碰撞無可能，最終儲存仍需唯一性及原子分配。UUIDv5使用SHA1與版位元，不是密碼驗證或內容信任憑證；可穩定推算的名稱ID可能有識別及關聯風險，不適合作秘密。v7前綴可改善特定排序／索引策略，但同毫秒生成、跨節點、來源時間校正等有實作限制，不能代替正式事件序列、發生／提交時間或跨裝置因果關係，亦會披露時間信息。此段不主張UUID本身具有授權或匿名化作用。
+
+[Python3.12 uuid](https://docs.python.org/3.12/library/uuid.html)及本機stdlib uuid5實碼以namespace bytes與UTF-8 name做SHA1，再設version bit。[合成實證](../../experiments/identity-name-contract/README.md)：兩複合鍵("a:b","c")／("a","b:c")以冒號串接生成相同v5；改用明確限定為字串序列的序列化則不同。相同不變來源key在內容改版後ID不變、內容SHA變；拿標題做v5名字則改標題即改ID。Unicode「é」及分解表示原字串ID不同；僅在明確NFC身份政策下才被視為相同。三個依RFC位元配置自建、並非真v7生成器的合成ID，事件順序1/2/3按UUID排序卻3/2/1（同毫秒及模擬回撥），用來反駁「有時間前綴等於正式事件排序」。第二次輸出一致，未執行真v7生成或測碰撞、分散式實作及資料庫效能。與[文字身分正規化](../security-privacy/text-identity-normalization.md)、[有序事件投影](ordered-projection-replay.md)及[可追溯內容](../ai-engineering/artifact-provenance.md)互補。
+
+實讀CPython v3.14.0固定 [ebf955d / Lib/uuid.py L832–905](https://github.com/python/cpython/blob/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Lib/uuid.py#L832-L905)（PSF license，2027-01-03）：該版uuid7以程序內last_timestamp及42-bit counter管理同毫秒遞增，偵測回撥會把嵌入時間推進至上一時間加一，counter溢位也推進時間，並另保留安全亂數尾。這提供指定實作的單調策略與時間欄位可能不同於直接牆時計讀值的具體例證；不能據此宣稱不同程序／節點共用counter、真實發生時間或全域事件順序。環境僅Python3.12，沒有執行此新版實作。
+
+## 版本化資料集與固定輸出
 
 ### 多檔資料集：實體 schema 相容不等於資料語意一致
 
@@ -96,12 +96,25 @@
 [本庫實測](../../experiments/snapshot-pagination/README.md)SQLite3.55.0真WAL兩連線、5筆合成資料：`reverse_unordered_selects`驗出無排序可逆轉；兩種合法強制索引對同分第一名b/a可能不同，增加ID排序後恆為a。初頁a,b後另一連線插入x在前及y在中，同一讀快照第二頁c,d不變；即時OFFSET第二頁b,c重覆b；即時keyset第二頁c,y雖不重覆b，卻混進新成員；之後已看過的a改分從前面移到游標後又能讀到a。兩次輸出一致；非PostgreSQL、任意規劃器、自動化權限或效能保證。[SQLite reverse_unordered_selects](https://www.sqlite.org/pragma.html#pragma_reverse_unordered_selects)亦明示此檢查非所有查詢都能反轉。此類定點測試應核對全成員ID、順序及版本，與[分母血緣](../data-visualization/simultaneous-comparison.md)和[交易權威](atomic-command-persistence.md)互補。
 
 快照亦有維護成本。[SQLite WAL官方說明](https://www.sqlite.org/wal.html)指出讀者持有舊end mark會限制checkpoint。相同實驗新增第二個暫存庫：清空WAL後持有讀快照1筆，另一連線提交16次追加；PASSIVE checkpoint回(0,16,0)，65,952 bytes WAL未能回收，快照1筆而即時17筆。結束讀交易後TRUNCATE checkpoint成功、WAL0 bytes。0 busy不表示所有frames已checkpoint；需看進度、實際儲存與讀交易生命週期。長輸出若可在合理時限內固定版本並物化，再釋放來源快照以供低速下載、互動或重試，通常比長期持有活讀交易更符合資源責任。此是局部合成證據，不等於所有裝置或資料庫的容量保證。
-### 文字解析的契約先於schema：重複鍵、隱式型別與不合法數字
 
-設定檔、作者資料、研究結果及文件front matter的可讀格式仍可能在進入業務模型前失去資訊。[RFC8259 JSON](https://www.rfc-editor.org/rfc/rfc8259)指出物件名稱應唯一，重複名的接收行為並未可靠一致；[YAML 1.2.2](https://yaml.org/spec/1.2.2/)要求mapping鍵唯一，但[1.1→1.2變更](https://yaml.org/spec/1.2.2/ext/changes/)也改變yes/on等布林及octal表示。與型別化交換同理，能解析或通過JSON Schema不代表原始文字所表示的資料已無歧義。若解析器先覆寫重複鍵，後續schema已看不到消失的鍵和值。
+## 綜合決策：遷移、編輯、交換輸出與恢復
 
-本機PyYAML6.0.3實讀 yaml/constructor.py 的BaseConstructor.construct_mapping逐一建鍵後直接map賦值，SafeConstructor.construct_mapping先flatten_mapping再呼叫父方法；safe_load的安全構造器目的並不是保證作者的欄位唯一或YAML1.2核心型別。[Python3.12 json](https://docs.python.org/3.12/library/json.html)提供object_pairs_hook、parse_constant、parse_float等介面，預設允許部分非標準非有限數值；必須視需求採適當嚴格profile。設定只攔NaN/Infinity字面extension仍可能在大指數轉float時產生inf，精確貨幣/ID等另需明確表示及範圍檢查，不能依賴float。
+先問目標是「同一權威的結構演進」「使用者校正既有資料」「外部工具閱讀/執行」「在另一裝置恢復原作者工作」哪一類。不要把這四種工作混成一個序列化/解序列化函式：
 
-[隔離驗證](../../experiments/structured-parser-contract/README.md)：Python3.12.16、PyYAML6.0.3、jsonschema4.26.0及tomllib實跑。合成JSON/YAML cap=1000後再一個cap=10都保留10且通過schema；同名JSON經Unicode escape亦如此。PyYAML的yes→bool、00123→octal剖析為83、日期→date；yes及true亦可碰撞為同布林鍵。正確引用的文字三值配型別schema可保留原意。Python JSON預設可讀NaN及1e9999變inf，明確非有限限制需兩個邊界。原型提前檢查唯一字串鍵、拒絕此profile未允許的YAML merge與非有限JSON，9案全拒絕，正常正例通過；tomllib重複鍵亦拒絕。第二次結果一致。原型仍使用PyYAML scalar resolver，非通用YAML1.2、安全輸入或任意精度實作。
+| 目的 | 優先保持 | 成功證據與失敗處理 |
+|---|---|---|
+| 正式資料/文件遷移 | 穩定資料/主題ID、原義、數值精度、必要版本/收據、依賴及作者裁決 | 固定舊權威讀回與新格式語義核對、受影響引用或業務不變條件、writer世代與原子遷移；不清楚則保留原資料而非猜預設。 |
+| 人工或AI修訂/清理 | 舊值與當前合法目標的實際依賴、操作意圖、可重現規則與必要審查來源 | 預覽選定範圍/值，提交前再次核對穩定ID、預期欄位及相關版本，不同來源衝突則比較或拒絕，不重放過期票據。 |
+| 外部閱讀/報表/操作 | 該用途真正需要的型別、日期單位、精確原值或明確顯示投影 | 真正輸出檔讀回與必要來源比對，公式作者意圖及當前計算結果分開；必要時明確靜態資料版/可運算公式版；不附私人歷史或不支援內容而假裝無損。 |
+| 備份/恢復 | 可重建必要資料與當時一致快照、外部失效域中的檔案 | 實際從空儲存區恢復、來源/目前版本比較、覆蓋需明確選擇、舊writer與已處理事件不能復活。缺備份不能保證復原。 |
 
-工程契約應由讀取格式版本/loader詳細設定、內部權威型別及商業schema共同組成。若正式資料採有限子集，明文規範唯一字串鍵、重複判定位置（包含逸出解碼後的鍵）、是否允許merge／引用／隱式型別、非有限及精度界限；對維護者提供有意義的來源檔案/欄位錯誤，不默默決定取第一或最後。原本可合法使用某格式的資料不能因小子集拒絕就自動刪掉特性，應先依有權裁決的schema版本進行遷移。對可能不信任的資料還須採[有界輸入](../security-privacy/bounded-import-and-data-minimization.md)等資源與安全措施；本輪不執行任何第三方程式或安全攻擊。
+內容hash是其中一種版本證據，但必須先確定**在哪一層、以何種型別正規化**。同樣JSON資料的原始bytes、語意物件、可交換的canonical bytes有不同承諾。[RFC8785 JCS](https://www.rfc-editor.org/rfc/rfc8785.html)（2027-01-03查閱）在I-JSON基礎上規範可簽署的序列化／屬性排序，數值仍受IEEE754 double範圍精度限制，Unicode canonicalization也不是對字串自動NFC；[RFC7493 I-JSON](https://www.rfc-editor.org/rfc/rfc7493.html)建議超出可互通精度以字串代表。測Node既有環境（原創一行定點比對）：JSON.parse讀9007199254740992及9007199254740993後兩者均為9007199254740992，JSON.stringify和SHA相同；把兩數以字串保留則不同。物件換key順序，原JSON.stringify hash可不同；'e'+combining acute與既成é也有不同bytes。可重現：對兩個上述JSON字串parse後比較序列化；對{ x:1,y:2 }與{ y:2,x:1 }直接stringify比對。不是執行JCS工具或密碼協定，不自行以sort_keys宣稱標準合規；只能說明hash鏈前若已丟型別精度，hash無法救回原資料。此外，字串保留精確數值也不代表能直接拿來運算，計算時要明定單位及精度，不以輸出文本推定量綱。
+
+最小成本驗收以一組合法往返＋一組容易誤判的實際反例為起點，按風險擴大；每種前述目的的獨立不變條件均有責任，不為形式一致要求每次所有資料執行完整測試。可重用的證據路徑集中於[知識文件結構比較及試算表型別](../document-publishing/structured-document-conversion.md)、[來源定位與權威追溯](../ai-engineering/artifact-provenance.md)、[選擇性校正和三方比較](../ui-ux/action-discovery-and-reversibility.md)、[部分修訂及原子命令](atomic-command-persistence.md)及[空儲存恢復](web-origin-recovery.md)。需要來歷、缺失原因、正確性或復原的不同情境，按問題讀相關節點，不把每次知識提煉全部抄入同一份規格。
+
+## 主要來源（2027-01-02）
+
+- JSON Schema 官方[annotations](https://json-schema.org/understanding-json-schema/reference/annotations)及[object](https://json-schema.org/understanding-json-schema/reference/object)，2020-12 validator 用於隔離實驗；Ajv [資料變更選項](https://ajv.js.org/guide/modifying-data.html)與固定原碼。
+- Protobuf 官方[proto3 更新語言指南](https://protobuf.dev/programming-guides/proto3/)、[ProtoJSON](https://protobuf.dev/programming-guides/json/)、[Field Presence](https://protobuf.dev/programming-guides/field_presence/)、[非 canonical 序列化](https://protobuf.dev/programming-guides/serialization-not-canonical/)，以及上述固定原碼。
+- Apache Avro 官方[規格](https://avro.apache.org/docs/1.12.0/specification/)，schema resolution 及上述固定原碼（Apache-2.0）。
+- SQLite 官方[Online Backup API](https://www.sqlite.org/backup.html)及[Atomic Commit](https://www.sqlite.org/atomiccommit.html)；Python 現有 jsonschema 4.26.0 實際執行（[專案](https://github.com/python-jsonschema/jsonschema)），本實驗使用 Draft202012Validator，未修改其內部行為。原碼／規格確認及本庫實驗均非正式產品採納。

@@ -1,0 +1,122 @@
+{
+  "python": "3.12.16",
+  "source_sha256": {
+    "asyncio.taskgroups": "1d2bcd2da66524b45024841b94100cd6e7a7825a1b8f8ee125bf16b4ad0ca9bc",
+    "asyncio.tasks": "6f6aad82d597fea1800004075b9a2481604da0035f1143af1eb267823ec460e3",
+    "asyncio.timeouts": "3e40ca0dca3e54776579797837cd4936d73d04aae09fe0cf83ce1e5449d00163",
+    "asyncio.threads": "39d37295383641565f0c08bd992e2f661dc8051eb17e890b834fce96bde0910e",
+    "concurrent.futures._base": "8c6d5f09f7c535d40fa1c30ebfcb35e0601c2abf32286a82cf151af7ddf72473",
+    "concurrent.futures.thread": "fe940a20adc4d3e66a8ea42a4c7e6c16957b011e8ada50c4e7a7bddbcbbffa0d"
+  },
+  "gather_first_error": {
+    "events": [
+      [
+        "first_error",
+        false
+      ],
+      [
+        "owner_released",
+        false
+      ],
+      [
+        "write",
+        false
+      ]
+    ],
+    "aggregate_cancel_after_exception": false
+  },
+  "taskgroup_join": {
+    "while_cleanup_pending": {
+      "parent_done": false,
+      "owner_lock": true
+    },
+    "events": [
+      [
+        "cancel_requested",
+        true
+      ],
+      [
+        "cleanup_done",
+        true
+      ],
+      [
+        "group_error_after_drain",
+        1,
+        true
+      ],
+      [
+        "owner_released",
+        false
+      ]
+    ]
+  },
+  "thread_uncooperative": {
+    "cooperative": false,
+    "events": [
+      [
+        "awaiter_cancelled",
+        false,
+        true
+      ],
+      [
+        "group_error_after_coroutine_drain",
+        false,
+        true
+      ],
+      [
+        "owner_released",
+        false
+      ]
+    ],
+    "at_release": {
+      "producer_end_marker": false,
+      "file_exists": false
+    },
+    "after_producer_end_marker": {
+      "producer_end_marker": true,
+      "file_exists": true,
+      "body": "late-example-body\n"
+    }
+  },
+  "thread_cooperative_join": {
+    "cooperative": true,
+    "events": [
+      [
+        "awaiter_cancelled",
+        false,
+        true
+      ],
+      [
+        "producer_end_marker",
+        true,
+        true
+      ],
+      [
+        "group_error_after_coroutine_drain",
+        true,
+        true
+      ],
+      [
+        "owner_released",
+        false
+      ]
+    ],
+    "at_release": {
+      "producer_end_marker": true,
+      "file_exists": false
+    },
+    "after_producer_end_marker": {
+      "producer_end_marker": true,
+      "file_exists": false,
+      "body": null
+    }
+  },
+  "shield_timeout": {
+    "caller_timeout": {
+      "task_done": false,
+      "producer_done": false,
+      "cancelled": false
+    },
+    "later_producer_result": "done"
+  }
+}

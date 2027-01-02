@@ -52,25 +52,17 @@
 
 本例純記憶體同步模型，不測 transaction、真正網路、鎖、跨分頁或真實時序；真瀏覽器的相關定點問題另見[原子命令實驗](../../experiments/idb-atomic-commands/README.md)。模型和候選者雖用不同資料表示，仍可能有共同規格誤解；覆蓋計數及 mutation 結果只能顯示**針對刻意錯誤的辨識能力**。嚴謹工程需以正式規則、另外設計的端到端測試及必要的真人或真機查核補足。
 
-## 來源與確認層次（2027-01-02）
-
-- Claessen & Hughes, 2000，[QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs](https://research.chalmers.se/en/publication/155860)，原始論文／作者機構索引；只引用連結與方法，非重發布論文。
-- fast-check 固定 SHA/MIT，以上精選原始碼及官方文檔；原始碼確認、未執行。
-- Hypothesis 官方 Stateful tests、FoundationDB 8.0.1 [Simulation and Testing](https://apple.github.io/foundationdb/testing.html)、官方 Engineering 說明；外部專案方法描述，未在本庫執行。
-- 本庫原創簡化實驗、固定種子和完整反例 trace；合成測試證據，不代表任何正式產品測過此套 oracle。
-
-
-### 依改動風險選最有辨識力的驗收
+## 依改動風險選最有辨識力的驗收
 
 驗收先辨識權威改變在哪一層，再組合必要證據，避免一套工具全包：純數值或資料轉換，先做[獨立答案、變形關係與故意錯誤](oracle-quality.md)；跨工作線與 API／舊新版本，先確認[消費者契約及實際權威](consumer-contract-versions.md)，不可把訊息相容當交易成功；非同步交易以本篇模型縮減故障序列，再以[真正持久化及切點](../data-reliability/atomic-command-persistence.md)查回；增量查詢、摘要或索引另檢查[事件投影、重播及時間窗口](../data-reliability/ordered-projection-replay.md)的 checkpoint 與源版本。最後以[變更影響圖](changed-impact-testing.md)和確實可再用的既有證據定位必要回歸；性能與資源比較採[對照、配對及量測層次](../performance-resources/paired-performance-regression.md)，不將單次波動當退化。人類使用品質、真機、自動化證據的限制與所有未驗條件仍需清楚標示。
-### 排程證據要報真正探索到的範圍，不能只報 seed 或成功次數
+## 排程證據要報真正探索到的範圍，不能只報 seed 或成功次數
 
 2027-01-03 查 Microsoft Coyote main [2772c205](https://github.com/microsoft/coyote/tree/2772c205cf1dc2e7e66b31157ac9ce58834e61db)，[version.props](https://github.com/microsoft/coyote/blob/2772c205cf1dc2e7e66b31157ac9ce58834e61db/Common/version.props) 1.8.0，[MIT](https://github.com/microsoft/coyote/blob/2772c205cf1dc2e7e66b31157ac9ce58834e61db/LICENSE)。這套 C# 控制式並行測試工具利用測試時重寫／受控原語選擇交錯；[官方原理](https://microsoft.github.io/coyote/overview/how/)與[重寫限制](https://microsoft.github.io/coyote/docs/concepts/binary-rewriting/)指出未受控依賴仍限制重播。[DFSStrategy.cs L54–182](https://github.com/microsoft/coyote/blob/2772c205cf1dc2e7e66b31157ac9ce58834e61db/Source/Core/Testing/Interleaving/DFSStrategy.cs#L54-L182)確實保存各深度操作 ID 與已試選擇；[ExecutionTrace.cs L53–97](https://github.com/microsoft/coyote/blob/2772c205cf1dc2e7e66b31157ac9ce58834e61db/Source/Core/Runtime/ExecutionTrace.cs#L53-L97)記錄操作 ID／序列 ID、排程點及其他非確定性選擇，不只保存 RNG seed。重要的是 [TestReport.GetVerdict L580–658](https://github.com/microsoft/coyote/blob/2772c205cf1dc2e7e66b31157ac9ce58834e61db/Source/Test/SystematicTesting/Reports/TestReport.cs#L580-L658)把未受控呼叫、無排程決策、截斷、取消、未如期探索分開列為不完整；若已探索若干路徑才逾時則可只列 warning，達請求迭代數亦不要求搜尋空間已窮盡。因此其 `Complete` 是特定測試配置的報告判定，非全系統形式證明。以上只讀實際原始碼，未執行 Coyote。
 
 本庫延伸[隔離排程實驗](../../experiments/model-based-command-traces/schedule-replay.py)（Python 3.12.16 真實 asyncio Tasks、人工注入 await 許可點；執行 `python experiments/model-based-command-traces/schedule-replay.py`，輸出見[結果](../../experiments/model-based-command-traces/schedule-replay-results.json)）。二個工作者各兩個有先後條件的控制點共 6 種合法交錯；交易前再次檢查接管世代的版本 6/6，故意只在 await 前檢查的版本 2/6 發現過期寫入。額外加入與業務不相干的遙測點，合法交錯擴為 30，正確版 30/30、故意錯誤 10/30。以同一 seed=1，沒有遙測時先完成 A 提交、後 B 接管，新增遙測候選改變選擇順序時卻使 B 在 A 提交前接管，故意錯誤由通過變失敗；記錄每步 ready 集合與選擇可對同一程式精確重播，改版後 ready 不符即報 divergence，而非默認舊重播已通過。負向對照：若遙測 ID 排在既有候選最後，受此 Python `Random.choice` 行為影響，測得 30/30 seed 的業務順序仍相同；單一「seed 可重播」成功示例不能證明任何增量改版都穩定。這是兩個受控工作者的完整列舉，不包含作業系統排程、未受控網路、實際 DB 或跨瀏覽器；兩次執行結果逐 bytes 相同。
 
 實務上可先找真正有共享權威、跨 await 更新的少量邊界，按**合法交錯、實際被探索、截斷與未受控**分列，不把普通流程重複 N 次當成並行驗收；保留業務不變條件及具語義名稱的排程 trace，程式改版時必須重新驗證該 trace 的合法性。對於能證明獨立且不共享時間、資源或副作用的診斷工作，才考慮合併等價交錯減少驗收成本；不能僅因最終值相同便忽略順序型副作用。涉及真實存檔，仍需[實際中斷、交易與收據實驗](../data-reliability/atomic-command-persistence.md)。
-### 組合覆蓋：依真正合法可執行情境，給高風險交互較深驗收
+## 組合覆蓋：依真正合法可執行情境，給高風險交互較深驗收
 
 對多參數產品（裝置／輸入方式／功能模式／資料邊界／舊新版／連線或其他選項），t-way covering array 可減少遍歷完整笛卡兒積，補足單獨測各參數的盲點。先定義代表等價類及合法限制；覆蓋分母是**至少存在一個合法完整情境的 t 個參數值組合**。不能先生成無限制 pairwise，再刪掉違反限制的整列，因該列可能也是其他合法 pair 的唯一見證。測試 API 應明確拒絕的非法輸入，需另外安排反例，不能用「合法情境限制」跳過。覆蓋輸入組合不等於執行到相同分支、驗證正確結果或完整使用者旅程；不能替代可重現狀態序列、必要視覺驗收及權威資料獨立 oracle。
 
@@ -89,3 +81,10 @@ NIST [SP 800-142](https://csrc.nist.gov/pubs/sp/800/142/final)（Kuhn 等，2010
 全合法210列辨識7/7；114非法負向檢驗均拒絕、不改狀態。事後以一個 pairwise 未覆蓋的合法 triple（portrait＋touch＋result）建立純 triple 錯誤，12列 pairwise 與22列混合強度都未發現，32列全3-way有2列、全合法有8列辨識。這是刻意依缺口挑選的診斷，非 held-out 真實缺陷率；同樣也不代表每一項未覆蓋 triple 都有實際 bug。數學上若某純 t 因子故障只需其組合成立且每列 oracle 都有效，完整可行 t-way 足以提供至少一個觸發見證；實際程式則需要有關流程、狀態、非同步、測試品質達到此前提。
 
 實用取捨：從已通過的案例集量測確實覆蓋的互動，把舊反例及使用者驗收要求固定種子；依改動權威與風險決定特定參數組需要3-way或更深，其他可由較低強度充分代表。矩陣未曾包含的因素、長程序列和真機環境不會因列數增加自動出現。尤其真實硬體／長時間活動很昂貴時，要考慮配置切換成本、時間與共用橋接流程，不以最少測試列等同最省總驗收成本。對已結案數百關或已驗證玩法，有必要重新覆蓋其**實際受影響契約**而非無條件全量重跑；已知重大交互及正式使用者要求不得因省算力被削弱。
+
+## 來源與確認層次（2027-01-02）
+
+- Claessen & Hughes, 2000，[QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs](https://research.chalmers.se/en/publication/155860)，原始論文／作者機構索引；只引用連結與方法，非重發布論文。
+- fast-check 固定 SHA/MIT，以上精選原始碼及官方文檔；原始碼確認、未執行。
+- Hypothesis 官方 Stateful tests、FoundationDB 8.0.1 [Simulation and Testing](https://apple.github.io/foundationdb/testing.html)、官方 Engineering 說明；外部專案方法描述，未在本庫執行。
+- 本庫原創簡化實驗、固定種子和完整反例 trace；合成測試證據，不代表任何正式產品測過此套 oracle。

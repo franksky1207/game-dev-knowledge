@@ -1,0 +1,56 @@
+{
+  "node": "v24.24.0",
+  "firstFailure": [
+    [
+      "aggregate_error",
+      true
+    ],
+    [
+      "release",
+      false
+    ],
+    [
+      "write",
+      false
+    ]
+  ],
+  "cooperativeDrain": [
+    [
+      "aggregate_error",
+      true
+    ],
+    [
+      "abort_requested",
+      true
+    ],
+    [
+      "cleanup_complete",
+      true
+    ],
+    [
+      "all_settled",
+      true,
+      "rejected",
+      "rejected"
+    ],
+    [
+      "release",
+      false
+    ]
+  ],
+  "detachedChild": [
+    [
+      "wrapper_settled",
+      true,
+      "fulfilled"
+    ],
+    [
+      "release",
+      false
+    ],
+    [
+      "detached_write",
+      false
+    ]
+  ]
+}

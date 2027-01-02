@@ -1,0 +1,994 @@
+{
+  "grid": 24,
+  "initial_repair": 576,
+  "initial_full": 576,
+  "groups": {
+    "local-raise": {
+      "cases": 32,
+      "repair": 16,
+      "full": 18432,
+      "max_repair": 16
+    },
+    "local-restore": {
+      "cases": 32,
+      "repair": 8,
+      "full": 18432,
+      "max_repair": 8
+    },
+    "disconnect-barrier": {
+      "cases": 1,
+      "repair": 288,
+      "full": 288,
+      "max_repair": 288
+    },
+    "restore-barrier": {
+      "cases": 1,
+      "repair": 288,
+      "full": 576,
+      "max_repair": 288
+    },
+    "global-double": {
+      "cases": 1,
+      "repair": 1150,
+      "full": 576,
+      "max_repair": 1150
+    },
+    "global-restore": {
+      "cases": 1,
+      "repair": 575,
+      "full": 576,
+      "max_repair": 575
+    },
+    "heterogeneous": {
+      "cases": 1,
+      "repair": 1150,
+      "full": 576,
+      "max_repair": 1150
+    },
+    "hetero-local-raise": {
+      "cases": 32,
+      "repair": 2530,
+      "full": 18432,
+      "max_repair": 700
+    },
+    "hetero-local-restore": {
+      "cases": 32,
+      "repair": 1265,
+      "full": 18432,
+      "max_repair": 350
+    }
+  },
+  "rows": [
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 16,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 8,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "disconnect-barrier",
+      "changes": 24,
+      "repair_pops": 288,
+      "full_pops": 288,
+      "reachable": 288
+    },
+    {
+      "label": "restore-barrier",
+      "changes": 24,
+      "repair_pops": 288,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "global-double",
+      "changes": 1104,
+      "repair_pops": 1150,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "global-restore",
+      "changes": 1104,
+      "repair_pops": 575,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "heterogeneous",
+      "changes": 1104,
+      "repair_pops": 1150,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 650,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 325,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 252,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 126,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 700,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 350,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 8,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 4,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 12,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 6,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 564,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 282,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 4,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 2,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 94,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 47,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 152,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 76,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 4,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 2,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 16,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 8,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 2,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 1,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 2,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 1,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 0,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-raise",
+      "changes": 1,
+      "repair_pops": 70,
+      "full_pops": 576,
+      "reachable": 576
+    },
+    {
+      "label": "hetero-local-restore",
+      "changes": 1,
+      "repair_pops": 35,
+      "full_pops": 576,
+      "reachable": 576
+    }
+  ]
+}

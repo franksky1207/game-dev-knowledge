@@ -58,7 +58,7 @@ NumPy[2.3 sum](https://numpy.org/doc/2.3/reference/generated/numpy.sum.html)及[
 
 固定樣本 p-value 或信賴區間通常只在預定分析時點具有相應的長期錯誤率。若邊收資料邊觀察、達到顯著就停，或從許多候選中挑最好再以同一資料宣布效果，已改變推論過程。這與完全確定性的功能測試、精確恒等式證明、修正真正缺陷後進行受影響回歸不同；後者應照常做必要驗收，並不自動適用統計多重比較修正。
 
-對同一個統計問題可預先固定樣本與停止條件；確需分階段提前判斷時，事先規劃正式中期分析及錯誤預算（簡單 Bonferroni 按時點分配可保守控制）；更靈活的監看可採合適 sequential design、anytime-valid p-values 或 confidence sequences，需核對資料生成、假設、停止和多重決策條件。不可從固定時點的 CI 重新命名為 confidence sequence。固定備擇的 likelihood-ratio 可透過 Ville inequality 控制序列邊界，在簡明 null 下其非負 martingale 的首次越界有機率上限；但任意事後換備擇、餘資料分布或挑指標會破壞此保證。
+對同一個統計問題可預先固定樣本與停止條件；確需分階段提前判斷時，事先規劃正式中期分析及錯誤預算（簡單 Bonferroni 按時點分配可保守控制）；更靈活的監看可採合適 sequential design、anytime-valid p-values 或 confidence sequences，需核對資料生成、假設、停止和多重決策條件。不可從固定時點的 CI 重新命名為 confidence sequence。固定備擇的 likelihood-ratio 可透過 Ville inequality 控制序列邊界，在簡明 null 下其非負 martingale 的首次越界有機率上限；但任意事後換備擇、改變資料分布或挑指標會破壞此保證。
 
 [精確隔離實驗](../../experiments/sequential-evidence/README.md)：獨立公平 Bernoulli、正向單尾二項精確檢定，預設上限100筆，虛無假設為真。利用存活路線動態計數求「任一次報顯著」機率，不用抽樣近似。結果：
 
@@ -78,3 +78,18 @@ NumPy[2.3 sum](https://numpy.org/doc/2.3/reference/generated/numpy.sum.html)及[
 本機真實 SciPy `false_discovery_control` 對預先合成 p=[.001,.012,.020,.060,.150]：BH在.05有3個，BY有1個，Bonferroni有1個。實讀本機源碼，BH 依序將排序後p乘 m/i、從右向左累積最小後還原原序；BY加調和數因子。不要把無效 p（例如未處理的停止偏差）交給修正器後宣布合法。候選探索與最終證據分離，保留全部決策族與測試歷史、效應大小、不確定性及無效/失敗結果；使用者價值不能只由統計顯著性決定。
 
 來源：[Johari、Pekelis、Walsh 等 Always Valid Inference 原論文](https://arxiv.org/abs/1512.04922)；[Howard 等 Time-uniform confidence sequences，2021](https://doi.org/10.1214/20-AOS1991)；[Benjamini–Hochberg 1995原論文](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x)；[SciPy1.17.0源碼](https://github.com/scipy/scipy/tree/v1.17.0/scipy/stats)（BSD3），實際本機同版工具，只執行原創微小精確反例，未重跑原論文或比較真實介入政策。
+### 推論單位的重要性：重複觀測不等於獨立樣本
+
+同一瀏覽器反覆影格、同一玩家多局、同一學生多題、同一資料作者的變體、同群組共用一個策略都可能相依。統計推論的獨立層級由隨機分派與資料生成決定，而非檔案行數。若每組只有一個分派單位，組間效果可能與該單位特性不可區分；增加同一單位的測次並不補足獨立對照。
+
+對 k 個獨立、等大小 m 的群，簡化模型 X_ij=U_i+E_ij、獨立群效應及各自獨立殘差，其均數方差 = σ²_U/k + σ²_E/(km)。組內相關 ρ=σ²_U/(σ²_U+σ²_E)，與假設全部獨立且相同邊際方差相比，design effect=1+(m−1)ρ。此式限於此等群模型；異大小、權重、其他依賴結構、時序、巢狀、跨學生/題目雙重聚群需另外選擇相應估計。不能把 effective n 公式無條件套用各種指標、設定和設計。
+
+[隔離實驗](../../experiments/clustered-observations/README.md)假定群效應±2、個別殘差±1（獨立均勻二元），ρ=.8：
+- 8群×20筆：160行但均值真方差81/160=.50625，錯當160獨立列得1/32=.03125，低估16.2倍；同模型等效獨立n約9.88。
+- 固定8群從20增至100筆，方差僅.50625→.50125；改為40群×20才降至.10125。3群2筆的小例用512組獨立符號全枚舉確認解析式。
+- 實際 SciPy1.17.0 `bootstrap`，同一合成160筆資料、8群等大小平衡，逐列重抽樣的描述性SE .176、95%百分位區間±.3375；以整個cluster mean作樣本的SE .718、區間±1.5。只有8個群，不能把此區間視為已具可靠母體覆蓋，例子僅顯示不同抽樣單位的差距。
+- 同樣的8組 A/B 成對資料，平均改善.5，兩版本共同大幅波動；維持配對的重抽樣區間約.425–.575，無視配對分開抽樣則−1.5–2.5。忽略相關也可能過度保守（不一概是低估不確定性）。
+
+實務記錄獨立單位、組內測量、相同情境配對及群組分派；先確定估計的是誰的平均（每群等權vs每觀察加權）。依資料用 cluster/bootstrap、時序區塊、合適階層模型或穩健方差，並處理群數少、缺失及不平衡；工具的 `paired=True` 只保留索引配對，不自動識別所有群結構。實際獨立群稀少時保留探索性敘述，不增加無意義的同一群內大量重複。
+
+來源：[Hurlbert 1984 pseudoreplication 原論文](https://doi.org/10.2307/1942661)、[Kish公式模型說明（Statistics Canada 1999）](https://www150.statcan.gc.ca/n1/en/pub/12-001-x/1999001/article/4718-eng.pdf)、[Cameron & Miller 2015 cluster-robust inference](https://escholarship.org/uc/item/1jq5d0pq)（不同群數、多重聚群等限制）；本機實讀 SciPy1.17.0 [`stats/_resampling.py`](https://github.com/scipy/scipy/blob/v1.17.0/scipy/stats/_resampling.py)（BSD3）`_bootstrap_resample`重抽最後軸的索引、paired路徑改重抽同一索引再映射所有樣本。實驗為原創精確模型及小型同資料工具對比（非正式遊戲/真人效能或教育統計）。

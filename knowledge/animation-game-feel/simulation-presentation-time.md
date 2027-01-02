@@ -71,3 +71,13 @@ Godot 4.4.1 的 MainTimerSync 由 elapsed 及 accumulator 計算 physics_steps �
 - [WHATWG HTML animation frames](https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animation-frames)、[MDN requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)，持續演進之 Web 平台規範與參考文件。
 
 正式離線成長的事件切點及時間守恆另見[真實時間與數學推進](../game-systems/deterministic-time.md)。
+
+### 鏡頭追隨是獨立的呈現狀態：測試讀取次數、構圖及投影一致性
+
+2D 跟隨鏡頭不必每一刻把角色置中。可將死區（主體小位移不駛鏡）、適當預看（前方空間）、追隨阻尼、場景邊界及瞬移/換場分開設計。[Unity Cinemachine Position Composer 3.1](https://docs.unity.cn/Packages/com.unity.cinemachine%403.1/api/Unity.Cinemachine.CinemachinePositionComposer.html) 支援畫面構圖、依水平/垂直方向阻尼與位置預測；[官方 Position Composer 3.0 說明](https://docs.unity.cn/Packages/com.unity.cinemachine%403.0/manual/CinemachinePositionComposer.html) 特別警告預測容易放大追蹤目標的動態雜訊。這些不是所有作品需要的強制效果；在狹小手機畫面、短橫向、頻繁反向或精密拖曳時可能造成較差體驗。以穩定語意/腳點做追蹤目標、相機外觀與碰撞/正式位置分離；若要看清前方危險/互動點，先保證構圖空間及即時控制，不單靠更高lookahead。
+
+[Godot 4.5-stable固定876b290的Camera2D實碼 L124–210](https://github.com/godotengine/godot/blob/876b290332ec6f2e6d173d08162a02aa7e6ca46d/scene/2d/camera_2d.cpp#L124-L210) 中，拖曳死區依 zoom 與畫面大小限制目標相機位置，邊界可先限制欲追隨位置，再對平滑位置進行線性步進。其L191–195註解明確承認目前在取得 transform 時平滑更新，某些影格可能多次被呼叫而使結果不一致；L665–692另設 reset smoothing 及 align。這是該固定版本的實碼及作者註明的問題，不代表已在所有引擎場景重現或新版本必然仍有該問題。[授權 MIT](https://github.com/godotengine/godot/blob/876b290332ec6f2e6d173d08162a02aa7e6ca46d/LICENSE.txt)。
+
+簡單原創數值反例（非Godot測試）：鏡頭由0追目標100固定不動，速率k=8，每步加上剩餘差×kΔt。0.2秒後30/60/120Hz各得到約84.45/82.04/80.91；若每格取兩次并都變更平滑，60Hz得到約96.78。固定目標時 x ← goal+(x−goal)×exp(−kΔt) 三種步長皆約79.81，然而**即使用精確公式，重覆為同一影格套用兩個完整Δt仍不對**。變動目標、碰撞、不同時點採樣及硬邊界仍使結果改變；別宣稱公式能完全消除掉幀差或追蹤延遲。
+
+自家實作建議把 update camera(dt, snapshot) 放唯一呈現更新階段，讀取投影只使用已算好的畫面快照（逆投影點擊、標記、剔除、疊圖共同使用同一個實際鏡頭，更新何時發生另有清楚契約）。場景切換或瞬移有明確切換/重置策略，不沿用舊世界的積累位置。量測相同合法移動於30/60/120Hz、跳幀、零/多讀取、反向、停止、zoom/旋轉與極限畫面，核對主體真正在畫面上的位置、遮擋、輸入誤差、鏡頭位移及玩家感受。像素相位問題見[投影後取整](../rendering-vfx/pixel-phase-stability.md)；此處優先解決時間與讀取副作用，不以重新取整掩蓋相機狀態錯誤。

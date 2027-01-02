@@ -1,0 +1,49 @@
+{
+  "stdlib_uuid_version": "3.12",
+  "ambiguous_delimiter_ids": [
+    "62091fee-ee70-57ba-9bb4-c0f0b18e5997",
+    "62091fee-ee70-57ba-9bb4-c0f0b18e5997"
+  ],
+  "structured_tuple_ids": [
+    "744011e7-f05e-57d8-8fe3-b0d9da7556fa",
+    "1a0bd2ff-86e9-5cd6-85e9-065756252047"
+  ],
+  "same_namespace_name_is_deterministic": true,
+  "different_namespaces_distinct": true,
+  "stable_source_ids": [
+    "19505a64-c9a8-58ea-8a45-68abbb79c561",
+    "19505a64-c9a8-58ea-8a45-68abbb79c561"
+  ],
+  "edited_content_hashes": [
+    "f0ca77db7b599e55d632535f6534ade94f934f94cb3e86fd6993c96bfcb3e17e",
+    "9bfeecc2c0d7ae0c11f118cd49b249cc543537db31fd34d40882786d8bb9eaf2"
+  ],
+  "unstable_title_ids": [
+    "8f14e953-a6d8-5970-a9ac-71593ceafe49",
+    "c0d72cfb-5cc2-52e6-b453-59d33598f22b"
+  ],
+  "unicode_exact_names_distinct": true,
+  "nfc_names_equal_under_explicit_contract": true,
+  "synthetic_v7_event_order": [
+    {
+      "seq": 1,
+      "id": "00000000-03e8-7fff-8000-000000000005",
+      "embedded_ms": 1000
+    },
+    {
+      "seq": 2,
+      "id": "00000000-03e8-7001-8000-00000000000a",
+      "embedded_ms": 1000
+    },
+    {
+      "seq": 3,
+      "id": "00000000-03e7-7000-8000-000000000000",
+      "embedded_ms": 999
+    }
+  ],
+  "sort_uuid_order": [
+    3,
+    2,
+    1
+  ]
+}

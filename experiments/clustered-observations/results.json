@@ -1,0 +1,89 @@
+{
+  "scipy": "1.17.0",
+  "numpy": "2.3.5",
+  "theoretical": [
+    {
+      "k": 3,
+      "m": 2,
+      "true_mean_variance": "3/2",
+      "naive_iid_mean_variance": "5/6",
+      "design_effect": "9/5",
+      "effective_n_under_this_model": "10/3",
+      "exact_sign_enumerations": 512
+    },
+    {
+      "k": 8,
+      "m": 1,
+      "true_mean_variance": "5/8",
+      "naive_iid_mean_variance": "5/8",
+      "design_effect": "1",
+      "effective_n_under_this_model": "8"
+    },
+    {
+      "k": 8,
+      "m": 5,
+      "true_mean_variance": "21/40",
+      "naive_iid_mean_variance": "1/8",
+      "design_effect": "21/5",
+      "effective_n_under_this_model": "200/21"
+    },
+    {
+      "k": 8,
+      "m": 20,
+      "true_mean_variance": "81/160",
+      "naive_iid_mean_variance": "1/32",
+      "design_effect": "81/5",
+      "effective_n_under_this_model": "800/81"
+    },
+    {
+      "k": 8,
+      "m": 100,
+      "true_mean_variance": "401/800",
+      "naive_iid_mean_variance": "1/160",
+      "design_effect": "401/5",
+      "effective_n_under_this_model": "4000/401"
+    },
+    {
+      "k": 40,
+      "m": 20,
+      "true_mean_variance": "81/800",
+      "naive_iid_mean_variance": "1/160",
+      "design_effect": "81/5",
+      "effective_n_under_this_model": "4000/81"
+    }
+  ],
+  "illustrative_bootstrap": {
+    "same_data_mean": 0.0,
+    "naive_rows": {
+      "se_of_bootstrap_distribution": 0.1762518311614536,
+      "percentile_95": [
+        -0.3375,
+        0.3375
+      ]
+    },
+    "whole_cluster_means": {
+      "se_of_bootstrap_distribution": 0.71843157330321,
+      "percentile_95": [
+        -1.5,
+        1.5
+      ]
+    }
+  },
+  "paired_bootstrap": {
+    "same_observed_mean_difference": 0.5,
+    "paired": {
+      "se_of_bootstrap_distribution": 0.0349489349939733,
+      "percentile_95": [
+        0.42499999999999993,
+        0.5750000000000001
+      ]
+    },
+    "independent": {
+      "se_of_bootstrap_distribution": 1.0115026203792234,
+      "percentile_95": [
+        -1.5,
+        2.5
+      ]
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "numpy": "2.3.5",
+  "alpha": {
+    "all_A_duplicate": {
+      "alpha": "1",
+      "covariance_rank": 1,
+      "correlation_total_with_target_B": 0.0
+    },
+    "two_independent_dimensions": {
+      "alpha": "6/7",
+      "covariance_rank": 2,
+      "correlation_total_with_target_B": 0.7071067811865476
+    },
+    "constant_total_undefined": null
+  },
+  "scoring_agreement": {
+    "Pearson": 1.0,
+    "mean_offset": 3,
+    "pass_counts_at_3": [
+      2,
+      4
+    ],
+    "MS_person": "10/3",
+    "MS_rater": "18",
+    "MS_residual": "0",
+    "ICC_consistency_single": "1",
+    "ICC_absolute_single": "10/37"
+  },
+  "generalizability": {
+    "1_items_1_raters": {
+      "relative_error_variance": "6",
+      "absolute_error_variance": "20",
+      "G_relative": "2/5",
+      "Phi_absolute": "1/6",
+      "enumerated_sign_scenarios": 64
+    },
+    "2_items_1_raters": {
+      "relative_error_variance": "7/2",
+      "absolute_error_variance": "25/2",
+      "G_relative": "8/15",
+      "Phi_absolute": "8/33",
+      "enumerated_sign_scenarios": 1024
+    },
+    "1_items_2_raters": {
+      "relative_error_variance": "5",
+      "absolute_error_variance": "33/2",
+      "G_relative": "4/9",
+      "Phi_absolute": "8/41",
+      "enumerated_sign_scenarios": 1024
+    },
+    "2_items_2_raters": {
+      "relative_error_variance": "11/4",
+      "absolute_error_variance": "19/2",
+      "G_relative": "16/27",
+      "Phi_absolute": "8/27",
+      "enumerated_sign_scenarios": 65536
+    },
+    "4_items_1_raters": {
+      "relative_error_variance": "9/4",
+      "absolute_error_variance": "35/4",
+      "G_relative": "16/25",
+      "Phi_absolute": "16/51"
+    },
+    "1_items_4_raters": {
+      "relative_error_variance": "9/2",
+      "absolute_error_variance": "59/4",
+      "G_relative": "8/17",
+      "Phi_absolute": "16/75"
+    },
+    "4_items_2_raters": {
+      "relative_error_variance": "13/8",
+      "absolute_error_variance": "6",
+      "G_relative": "32/45",
+      "Phi_absolute": "2/5"
+    }
+  }
+}

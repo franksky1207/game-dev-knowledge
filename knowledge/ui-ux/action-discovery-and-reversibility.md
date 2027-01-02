@@ -69,6 +69,16 @@
 
 [原創三方校正實證](../../experiments/structured-review/README.md)7組合成結構及真正git文字合併正反例；真Chromium 390×844及1280×900各執行比較→選建議→模擬後續編輯→拒絕陳舊選擇，資料不變、清除舊選取、顯示最新原文→明確選擇保留目前文字→同批另一項合法備註上限10→12完成，外來補註保留，兩視口0 JS錯誤及0橫向溢出。模型以可信記憶體內票據及同步提交呈現，不是正式CRDT、真多人、持久化、真人UX、VS Code實境或實機驗收；正式產品需相同事務內驗證所有依賴與授權再提交，不以fixture代替。
 
+### 多工作線宣告式合併：欄位管理責任與覆寫權限
+
+不同工作者長期維護同一份資料、文件投影、資源設定的不同區域時，只用整份JSON覆寫、最新版本勝出或整物件revision衝突，可能造成無意義的相互覆蓋／反覆重試。除了前述選擇性回復及JSON Patch先決條件，可考慮為每個可獨立管理的欄位／具名集合記錄管理者與其明確意圖。這適用於有穩定欄位schema且存在長期、有限責任分工的宣告式配置，不必為每個短期編輯、單使用者表單或所有文件導入複雜欄級權威。
+
+[Kubernetes 1.35 Server-Side Apply](https://v1-35.docs.kubernetes.io/docs/reference/using-api/server-side-apply/)提供成熟對照：某管理者apply的內容不是整物件快照，而是其要管理的欄位；欄值已由其他管理者且試圖改變時產生衝突，相同值可以共同管理，放棄共有欄位管理權不會立即刪除其值。某管理者先前有聲明、此次省略且無他人繼續管理的欄位可能刪除或回到預設，故「省略」不是一律不修改；update則屬不同運作契約、不因managed-field衝突必然失敗。[API概念](https://kubernetes.io/docs/reference/using-api/api-concepts/)另提供resourceVersion先決條件偵測失去更新，欄級管理與讀取版本不是替代手段。
+
+2027-01-03實讀 [structured-merge-diff v6.4.2 固定15d0754](https://github.com/kubernetes-sigs/structured-merge-diff/tree/15d075473efece0367330fd20a7cc2aad2eeb998) ([Apache-2.0](https://github.com/kubernetes-sigs/structured-merge-diff/blob/15d075473efece0367330fd20a7cc2aad2eeb998/LICENSE))：[merge/update.go L131–157](https://github.com/kubernetes-sigs/structured-merge-diff/blob/15d075473efece0367330fd20a7cc2aad2eeb998/merge/update.go#L131-L157)以修改／新增欄位和他人管理集合交集建立衝突，非force且有衝突則拒絕，強制時更新其他管理集合；[L209–279](https://github.com/kubernetes-sigs/structured-merge-diff/blob/15d075473efece0367330fd20a7cc2aad2eeb998/merge/update.go#L209-L279)合併typed value、計算此次field set、依前次責任prune並補回仍有人管理的欄位。官方schema另區分整體atomic list/map/struct、關鍵欄位辨識的associative list及granular欄；從atomic改至granular時無法自然推回細欄管理責任，需另定遷移。
+
+可借鑑的最小工作流：主協調者明定可管理範圍與欄位粒度、穩定集合ID、目前管理者及合法轉交契約；明確區分單次partial修改（省略=沒有意圖）與完整的管理責任聲明（省略=可能放棄之前管理）。發生同欄不同值時保留目前值並呈現衝突來源，允許接受目前值、放棄責任或經授權逐欄轉交；不能把force當通用排除衝突模式。共享管理需要維護身份與作用域，管理者識別只是一種責任證據，不是安全認證、寫入授權或對外行動的同意。整組變更仍須經權威版本、跨欄不變式、存檔及必要稽核驗證；不同欄互不衝突不代表組合一定合法。原工作已退役時可按明確範圍清理責任記錄，但不無條件刪除共用內容。此次只做固定原始碼和官方契約研究，未運行Kubernetes／structured-merge-diff、未聲稱上述輕量原則等同完整實作。與[版本與遷移](../data-reliability/schema-evolution-and-migration.md)及[原子命令](../data-reliability/atomic-command-persistence.md)互補。
+
 ## 創作畫布、時間軸與數值控制：吸附是操作幫手，不是資料限制
 
 成熟畫布實作 [Excalidraw snapping.ts](https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/snapping.ts)（2027-01-03唯讀 master，未固定版本、未執行套件）及 [tldraw 官方 snapping 說明](https://tldraw.dev/sdk-features/snapping) 均採螢幕閾值換算畫布座標（距離8 CSS px／縮放倍數），由候選點、邊線、間距等決定校正量，再呈現實際對齊指示。此為來源實作與設計例，不預設8px適用所有裝置；CSS px也不是裝置實體像素或固定毫米。縮放0.5/1/2時，8 CSS px 對應場景16/8/4單位，讓操控距離不因畫布縮放而失衡。

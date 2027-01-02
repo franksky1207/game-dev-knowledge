@@ -56,3 +56,26 @@ GOV.UK 官方[Task list研究說明](https://design-system.service.gov.uk/compon
 重要的是讓作者在當下知道下一步的代價：縮圖可用但原資料不在線，能挑選而不能承諾輸出；「連結使用」是否會因來源更新而改變既有作品，「複製使用」是否獨立及如何追查來源，「固定某版本」是否有完整證據與內容能再取得。顯示下載／解碼／原檔缺失及引用版本的狀態，不任意重定向同名素材。對正式作品的已核對資產，若允許連到可變來源，後續採用／建置時仍須鎖定真實來源版本，版本變更要有受影響範圍與重新驗收；參考[產物來源追溯](../ai-engineering/artifact-provenance.md)與[版本資源權威](../performance-resources/web-release-cache-consistency.md)。一般資料夾更名和搜索分類調整則不該造成正式使用內容無關變動。
 
 驗收情境：同素材置入兩個集合，其中一方重新分類；切換兩個資料來源各保留最近選取；原檔暫時不在線但預覽存在；同名不同來源、相同內容不同授權；原檔搬移、來源更新、固定版不可取得；虛擬變體未發行與實際衍生版；從引用回原內容／版本及從原內容找出實際使用位置。操作證據須包含實際成功採用與合法建置，不單靠圖庫瀏覽正常。以上為文件及固定原碼推導，未自行重做素材管理引擎、安裝第三方工具或測真人創作者工作。
+
+## 人類中斷實證：恢復介面位置不等於恢復工作思路
+
+2027-01-03查閱原始人機互動研究：
+
+- Altmann、Trafton，CogSci 2004 [Task interruption: Resumption lag and the role of cues](https://escholarship.org/uc/item/18b4r661)：其複雜資源分配任務的中斷後第一次有效動作約3.8秒，未中斷行動間距約1.9秒；中斷前提供相關情境提示可降低復原延遲。這是特定實驗數值，不是所有工作中斷成本。
+- Parnin、Rugaber，Software Quality Journal 2011 [原作者全文](https://chrisparnin.me/pdf/parnin-sqj11.pdf)（DOI 10.1007/s11219-010-9104-9），分析86位程式開發者約10,000次工作片段另有414人問卷，只有約10%在中斷後不到一分鐘開始編輯，約7%編輯前不需移動看其他地方。資料來源能觀察編輯／導覽，不一定觀察到所有其他工具中的工作；作者也討論未觀察到的導航與正在進行相關工作，不應將這些統計直接算成全社會浪費時間。
+- Parnin、DeLine，CHI 2010 [作者研究摘要](https://www.microsoft.com/en-us/research/publication/evaluating-cues-for-resuming-interrupted-programming-tasks/)（DOI 10.1145/1753326.1753342），371人調查及控制實驗：聚合程式符號與按時間排序的程式片段兩類自動提示，作者報告完成率為只靠筆記組的兩倍；參與者更偏好按時間排序的片段。此處依實際作者摘要，未取得可核對每組的完整原始數據，不能估算絕對成功率或將喜好等同效率。
+- [Mercury，UIST 2019 原始研究全文](https://www.microsoft.com/en-us/research/wp-content/uploads/2019/07/uist2019-mercury.pdf) 以10位訪談、78人問卷及20人實驗研究程式工作跨裝置。將主工作區資料衍生為手機可處理的短查找／程式情境判斷，完成後帶回主環境；20人研究有17人喜歡此方向、平均每人17個微任務，每項74秒，亦有資料不相關、案例過簡單重複、手機讀程式困難的負面回饋。作者明示實驗室、單一大型企業專業開發者、未與其他手機工作方式對照、長期實境未驗，且指出碎片時間工作可能侵占休息。這些研究沒有要求所有桌機功能縮到手機、沒有要求每人都在零碎空檔工作，也不能拿74秒替使用者制定配額。
+
+可轉化的設計取捨：在安全中斷之前提供輕量自然checkpoint（目前目標、已完成而非只看過的結果、下一個待決定項、必要內容定位），不把整套操作錄影、完整私人草稿或所有活動記錄當成復原資料；在接續時提供當前真值與近期有意義變更，而不只開最近文件／返回畫面。長期跨裝置工作可把同一權威的必要檢視、比較、短暫確認或記下想法留在適合手機的界面，精密構圖、大量資料整理、多視窗研究等仍允許回桌機，不必強制行動端具與桌機完全相同布局。復原提示與短任務都是可選擇的幫助；不能擅自通知使用者每個可用空檔、以AI猜測的目標重新啟動不可逆操作或把預覽變成正式修改。
+
+驗收時除機械路徑及資料狀態，另外量測從看見接續入口到第一次真正合法有效行動的時間、需重查來源／重讀說明／重輸入次數及錯誤行動。這些是可啟用後續真人研究的指標，不是以自動化暫停／點擊時間冒稱心理恢復。若玩家刻意暫停、工作者休息、目標已取消或沒有有效可做工作，系統應讓其安然離開，不以任務提示製造持續工作壓力。
+
+### 成熟工作環境：可收回的任務聚焦，而非永遠隱藏不常用資料
+
+Eclipse [Mylyn Task-Focused Interface](https://help.eclipse.org/latest/topic/org.eclipse.mylyn.help.ui/Mylyn/User_Guide/Task-Focused-Interface.html) 及 [FAQ](https://help.eclipse.org/latest/topic/org.eclipse.mylyn.help.ui/Mylyn/FAQ/FAQ.html) 把工作身分對應到task context，依實際編輯及瀏覽投影相關資訊，使用者仍可關閉聚焦或明確加入新的資源。2027-01-03實讀其已封存分庫固定 [60c11bdaa6452a016574cae870f8b4464614bbd7](https://github.com/eclipse-mylyn/org.eclipse.mylyn.context/tree/60c11bdaa6452a016574cae870f8b4464614bbd7)（[EPL-2.0授權](https://github.com/eclipse-mylyn/org.eclipse.mylyn.context/blob/60c11bdaa6452a016574cae870f8b4464614bbd7/LICENSE)；現行專案已合併到新儲存庫，此證據不代表最新所有行為）：
+
+- [InteractionContextManager.java L159–194](https://github.com/eclipse-mylyn/org.eclipse.mylyn.context/blob/60c11bdaa6452a016574cae870f8b4464614bbd7/org.eclipse.mylyn.context.core/src/org/eclipse/mylyn/internal/context/core/InteractionContextManager.java#L159-L194) 啟動前按handle讀載入或既有context，生命週期通知；[L430–467](https://github.com/eclipse-mylyn/org.eclipse.mylyn.context/blob/60c11bdaa6452a016574cae870f8b4464614bbd7/org.eclipse.mylyn.context.core/src/org/eclipse/mylyn/internal/context/core/InteractionContextManager.java#L430-L467) 停用時先保存、從active context移除、暫停捕捉及通知。工作環境被切換不等於原任務完成。
+- [DegreeOfInterest.java L91–160](https://github.com/eclipse-mylyn/org.eclipse.mylyn.context/blob/60c11bdaa6452a016574cae870f8b4464614bbd7/org.eclipse.mylyn.context.core/src/org/eclipse/mylyn/internal/context/core/DegreeOfInterest.java#L91-L160) 對編輯、選取、命令、明確調整、預測與傳播分開計算，既有操作分數加權、扣除activity decay，而非只算最近使用時間；decay使用context中的使用者事件數與創建事件數差。用途是使用者工作相關度投影，並非資料授權或任務優先級驗證。沒有執行該程式，也不移植原權重公式。
+- [Task editor文件](https://help.eclipse.org/latest/topic/org.eclipse.mylyn.help.ui/Mylyn/User_Guide/Task-Editor.html) 含選擇性附上task context供他人查閱；[FAQ Task-Focused UI](https://help.eclipse.org/latest/topic/org.eclipse.mylyn.help.ui/Mylyn/FAQ/Task-Focused-UI.html) 明示可將私人內容移除後再分享、且長工作中Active Search仍有調整問題。聚焦／恢復是本機援助，不自動承諾分享或傳送工作上下文。
+
+對複雜作者工具、遊戲任務管理或研究工作區，可借鏡「經常使用／最近操作／使用者明確保留／系統關聯推薦」不同訊號，而非首頁以單一分數排序所有功能。只有需要時提供依目前任務聚焦的可撤回視角；完整探索與未見過資源仍有自然入口，保留人工固定重要資源。頻繁查看並不代表重要，低頻但關鍵規範、尚未處理的合法前置不能僅靠熱度被藏掉；切換閒時或離開多日也不應單憑牆鐘消除仍有效的工作目的。關聯推薦顯示為建議，依權限／版本重新檢查，明確追蹤與業務完成保持獨立。若記錄行為以改善個人復原，只保存必要的本地身分與動作語意；分享、同步、傳出工作內容及自動通知需明確允許，不能以任務推薦為由擴張資料用途。先以簡單可預期的選取及檢索驗證價值，再決定是否值得引入複雜分數，不因歷史研究工具具完整模型就全部照搬。
