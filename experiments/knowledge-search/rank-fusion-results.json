@@ -1,0 +1,1802 @@
+{
+  "ref": "3993eca837d2fe41870b04450b3f38b9ee6d77ca",
+  "documents": 64,
+  "segments": 333,
+  "lists_depth": 20,
+  "k": 60,
+  "groups": [
+    {
+      "positive": 12,
+      "summary": {
+        "bigram": {
+          "top1": 10,
+          "recall_first3": 11,
+          "mrr5": 0.875
+        },
+        "trigram": {
+          "top1": 4,
+          "recall_first3": 5,
+          "mrr5": 0.3611
+        },
+        "document": {
+          "top1": 9,
+          "recall_first3": 11,
+          "mrr5": 0.8333
+        },
+        "rrf2": {
+          "top1": 5,
+          "recall_first3": 8,
+          "mrr5": 0.5583
+        },
+        "rrf3": {
+          "top1": 5,
+          "recall_first3": 8,
+          "mrr5": 0.5625
+        },
+        "duplicated": {
+          "top1": 4,
+          "recall_first3": 8,
+          "mrr5": 0.5167
+        }
+      },
+      "rows": [
+        {
+          "query": "同一筆扣款傳回逾時重試不可以扣兩次",
+          "relevant": [
+            "data-reliability/atomic-command-persistence"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "ai-engineering/model-based-regression",
+                "data-reliability/atomic-command-persistence",
+                "data-reliability/async-lifecycle-and-replay",
+                "game-systems/content-composition-contracts",
+                "performance-resources/observability-and-tail-latency"
+              ],
+              "rr": 0.5
+            },
+            "trigram": {
+              "top5": [
+                "education-learning/item-diagnostics",
+                "ai-engineering/model-based-regression",
+                "game-systems/procedural-content-diversity",
+                "game-systems/content-composition-contracts"
+              ],
+              "rr": 0
+            },
+            "document": {
+              "top5": [
+                "data-reliability/atomic-command-persistence",
+                "ai-engineering/model-based-regression",
+                "performance-resources/observability-and-tail-latency",
+                "data-reliability/async-lifecycle-and-replay",
+                "rendering-vfx/retained-rendering"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "ai-engineering/model-based-regression",
+                "game-systems/content-composition-contracts",
+                "game-systems/procedural-content-diversity",
+                "education-learning/item-diagnostics",
+                "data-reliability/atomic-command-persistence"
+              ],
+              "rr": 0.2
+            },
+            "rrf3": {
+              "top5": [
+                "ai-engineering/model-based-regression",
+                "game-systems/content-composition-contracts",
+                "game-systems/procedural-content-diversity",
+                "data-reliability/atomic-command-persistence",
+                "data-reliability/async-lifecycle-and-replay"
+              ],
+              "rr": 0.25
+            },
+            "duplicated": {
+              "top5": [
+                "ai-engineering/model-based-regression",
+                "game-systems/content-composition-contracts",
+                "game-systems/procedural-content-diversity",
+                "education-learning/item-diagnostics",
+                "data-reliability/atomic-command-persistence"
+              ],
+              "rr": 0.2
+            }
+          }
+        },
+        {
+          "query": "兩台裝置離線各花80元如何防止超支",
+          "relevant": [
+            "data-reliability/local-first-and-convergence"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "data-reliability/local-first-and-convergence",
+                "data-reliability/atomic-command-persistence",
+                "performance-resources/web-release-cache-consistency",
+                "security-privacy/bounded-import-and-data-minimization",
+                "education-learning/retrieval-practice"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "data-reliability/local-first-and-convergence",
+                "performance-resources/texture-representation-budgets",
+                "data-reliability/atomic-command-persistence",
+                "player-experience/exploration-wayfinding",
+                "player-experience/experience-evidence"
+              ],
+              "rr": 1.0
+            },
+            "document": {
+              "top5": [
+                "data-reliability/local-first-and-convergence",
+                "data-reliability/atomic-command-persistence",
+                "performance-resources/web-release-cache-consistency",
+                "education-learning/retrieval-practice",
+                "narrative-interaction/stateful-story-graphs"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "data-reliability/local-first-and-convergence",
+                "data-reliability/atomic-command-persistence",
+                "performance-resources/texture-representation-budgets",
+                "player-experience/exploration-wayfinding",
+                "education-learning/retrieval-practice"
+              ],
+              "rr": 1.0
+            },
+            "rrf3": {
+              "top5": [
+                "data-reliability/local-first-and-convergence",
+                "data-reliability/atomic-command-persistence",
+                "education-learning/retrieval-practice",
+                "performance-resources/texture-representation-budgets",
+                "player-experience/exploration-wayfinding"
+              ],
+              "rr": 1.0
+            },
+            "duplicated": {
+              "top5": [
+                "data-reliability/local-first-and-convergence",
+                "data-reliability/atomic-command-persistence",
+                "performance-resources/texture-representation-budgets",
+                "player-experience/exploration-wayfinding",
+                "ui-ux/adaptive-pane-architecture"
+              ],
+              "rr": 1.0
+            }
+          }
+        },
+        {
+          "query": "紀錄目前頁面多欄清單排序後原本選項焦點",
+          "relevant": [
+            "ui-ux/interaction-continuity"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "ui-ux/interaction-continuity",
+                "ui-ux/adaptive-pane-architecture",
+                "narrative-interaction/stateful-story-graphs",
+                "performance-resources/web-release-cache-consistency",
+                "animation-game-feel/simulation-presentation-time"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "ui-ux/interaction-continuity",
+                "document-publishing/structured-document-conversion",
+                "animation-game-feel/simulation-presentation-time",
+                "narrative-interaction/stateful-story-graphs"
+              ],
+              "rr": 1.0
+            },
+            "document": {
+              "top5": [
+                "ui-ux/adaptive-pane-architecture",
+                "ui-ux/interaction-continuity",
+                "data-visualization/simultaneous-comparison",
+                "document-publishing/structured-document-conversion",
+                "performance-resources/asset-readiness-prefetch"
+              ],
+              "rr": 0.5
+            },
+            "rrf2": {
+              "top5": [
+                "ui-ux/interaction-continuity",
+                "narrative-interaction/stateful-story-graphs",
+                "animation-game-feel/simulation-presentation-time",
+                "document-publishing/structured-document-conversion",
+                "ui-ux/adaptive-pane-architecture"
+              ],
+              "rr": 1.0
+            },
+            "rrf3": {
+              "top5": [
+                "ui-ux/interaction-continuity",
+                "narrative-interaction/stateful-story-graphs",
+                "document-publishing/structured-document-conversion",
+                "animation-game-feel/simulation-presentation-time",
+                "ui-ux/adaptive-pane-architecture"
+              ],
+              "rr": 1.0
+            },
+            "duplicated": {
+              "top5": [
+                "ui-ux/interaction-continuity",
+                "animation-game-feel/simulation-presentation-time",
+                "narrative-interaction/stateful-story-graphs",
+                "document-publishing/structured-document-conversion",
+                "ui-ux/adaptive-pane-architecture"
+              ],
+              "rr": 1.0
+            }
+          }
+        },
+        {
+          "query": "根 css 變數繼承後覆寫主題失效",
+          "relevant": [
+            "ui-ux/design-token-architecture"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "ui-ux/design-token-architecture",
+                "game-systems/content-composition-contracts",
+                "art-direction/procedural-visual-language",
+                "education-learning/assessment-authority",
+                "rendering-vfx/retained-rendering"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "education-learning/assessment-authority",
+                "document-publishing/assessment-print-layout",
+                "ui-ux/design-token-architecture",
+                "game-systems/deterministic-time",
+                "game-systems/economy-progression"
+              ],
+              "rr": 0.3333333333333333
+            },
+            "document": {
+              "top5": [
+                "ui-ux/design-token-architecture",
+                "game-systems/content-composition-contracts",
+                "art-direction/procedural-visual-language",
+                "art-direction/perceptual-palette",
+                "education-learning/assessment-authority"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "ui-ux/design-token-architecture",
+                "education-learning/assessment-authority",
+                "document-publishing/assessment-print-layout",
+                "art-direction/procedural-visual-language",
+                "game-systems/deterministic-time"
+              ],
+              "rr": 1.0
+            },
+            "rrf3": {
+              "top5": [
+                "ui-ux/design-token-architecture",
+                "education-learning/assessment-authority",
+                "art-direction/procedural-visual-language",
+                "game-systems/content-composition-contracts",
+                "game-systems/deterministic-time"
+              ],
+              "rr": 1.0
+            },
+            "duplicated": {
+              "top5": [
+                "education-learning/assessment-authority",
+                "ui-ux/design-token-architecture",
+                "document-publishing/assessment-print-layout",
+                "game-systems/deterministic-time",
+                "game-systems/economy-progression"
+              ],
+              "rr": 0.5
+            }
+          }
+        },
+        {
+          "query": "滑鼠和觸控版上圖表標示碰撞必填有哪些位置",
+          "relevant": [
+            "data-visualization/adaptive-labels"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "data-visualization/adaptive-labels",
+                "ui-ux/first-time-experience",
+                "education-learning/math-visual-interaction",
+                "ui-ux/interaction-continuity",
+                "game-systems/authoritative-events"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "ui-ux/first-time-experience"
+              ],
+              "rr": 0
+            },
+            "document": {
+              "top5": [
+                "ui-ux/first-time-experience",
+                "data-visualization/adaptive-labels",
+                "ui-ux/interaction-continuity",
+                "education-learning/math-visual-interaction",
+                "game-systems/authoritative-events"
+              ],
+              "rr": 0.5
+            },
+            "rrf2": {
+              "top5": [
+                "ui-ux/first-time-experience",
+                "data-visualization/adaptive-labels",
+                "education-learning/math-visual-interaction",
+                "ui-ux/interaction-continuity",
+                "game-systems/authoritative-events"
+              ],
+              "rr": 0.5
+            },
+            "rrf3": {
+              "top5": [
+                "ui-ux/first-time-experience",
+                "data-visualization/adaptive-labels",
+                "education-learning/math-visual-interaction",
+                "ui-ux/interaction-continuity",
+                "game-systems/authoritative-events"
+              ],
+              "rr": 0.5
+            },
+            "duplicated": {
+              "top5": [
+                "ui-ux/first-time-experience",
+                "data-visualization/adaptive-labels",
+                "education-learning/math-visual-interaction",
+                "ui-ux/interaction-continuity",
+                "game-systems/authoritative-events"
+              ],
+              "rr": 0.5
+            }
+          }
+        },
+        {
+          "query": "CAST 一像素科學圖表線條畫質壓縮",
+          "relevant": [
+            "performance-resources/texture-representation-budgets"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "performance-resources/texture-representation-budgets",
+                "data-visualization/adaptive-labels",
+                "rendering-vfx/panorama-framing",
+                "education-learning/math-visual-interaction",
+                "ui-ux/action-discovery-and-reversibility"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "performance-resources/texture-representation-budgets",
+                "ui-ux/action-discovery-and-reversibility",
+                "rendering-vfx/panorama-framing"
+              ],
+              "rr": 1.0
+            },
+            "document": {
+              "top5": [
+                "performance-resources/texture-representation-budgets",
+                "rendering-vfx/panorama-framing",
+                "data-visualization/adaptive-labels",
+                "education-learning/math-visual-interaction",
+                "education-learning/ai-distractor-design"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "performance-resources/texture-representation-budgets",
+                "rendering-vfx/panorama-framing",
+                "ui-ux/action-discovery-and-reversibility",
+                "data-visualization/adaptive-labels",
+                "education-learning/math-visual-interaction"
+              ],
+              "rr": 1.0
+            },
+            "rrf3": {
+              "top5": [
+                "performance-resources/texture-representation-budgets",
+                "rendering-vfx/panorama-framing",
+                "ui-ux/action-discovery-and-reversibility",
+                "data-visualization/adaptive-labels",
+                "education-learning/math-visual-interaction"
+              ],
+              "rr": 1.0
+            },
+            "duplicated": {
+              "top5": [
+                "performance-resources/texture-representation-budgets",
+                "ui-ux/action-discovery-and-reversibility",
+                "rendering-vfx/panorama-framing",
+                "data-visualization/adaptive-labels",
+                "education-learning/math-visual-interaction"
+              ],
+              "rr": 1.0
+            }
+          }
+        },
+        {
+          "query": "兩個場景音效同時播放切換音量不突變",
+          "relevant": [
+            "audio-design/audio-lifecycle"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "audio-design/audio-lifecycle",
+                "narrative-interaction/stage-data",
+                "performance-resources/asset-readiness-prefetch",
+                "art-direction/scene-led-interfaces",
+                "education-learning/math-visual-interaction"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "audio-design/audio-lifecycle",
+                "art-direction/procedural-visual-language",
+                "performance-resources/asset-readiness-prefetch",
+                "art-direction/scene-led-interfaces"
+              ],
+              "rr": 1.0
+            },
+            "document": {
+              "top5": [
+                "audio-design/audio-lifecycle",
+                "narrative-interaction/stage-data",
+                "performance-resources/asset-readiness-prefetch",
+                "art-direction/scene-led-interfaces",
+                "animation-game-feel/interruptible-motion"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "audio-design/audio-lifecycle",
+                "performance-resources/asset-readiness-prefetch",
+                "art-direction/scene-led-interfaces",
+                "art-direction/procedural-visual-language",
+                "narrative-interaction/stage-data"
+              ],
+              "rr": 1.0
+            },
+            "rrf3": {
+              "top5": [
+                "audio-design/audio-lifecycle",
+                "performance-resources/asset-readiness-prefetch",
+                "art-direction/scene-led-interfaces",
+                "art-direction/procedural-visual-language",
+                "narrative-interaction/stage-data"
+              ],
+              "rr": 1.0
+            },
+            "duplicated": {
+              "top5": [
+                "audio-design/audio-lifecycle",
+                "performance-resources/asset-readiness-prefetch",
+                "art-direction/procedural-visual-language",
+                "art-direction/scene-led-interfaces",
+                "narrative-interaction/stage-data"
+              ],
+              "rr": 1.0
+            }
+          }
+        },
+        {
+          "query": "教學同時不同種類題目讓學童分辨解法",
+          "relevant": [
+            "education-learning/retrieval-practice"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "education-learning/retrieval-practice",
+                "education-learning/item-diagnostics",
+                "ui-ux/first-time-experience",
+                "education-learning/interactive-content-events",
+                "education-learning/assessment-authority"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "game-systems/procedural-content-diversity"
+              ],
+              "rr": 0
+            },
+            "document": {
+              "top5": [
+                "education-learning/retrieval-practice",
+                "data-visualization/adaptive-labels",
+                "education-learning/assessment-authority",
+                "education-learning/ai-distractor-design",
+                "education-learning/item-diagnostics"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "game-systems/procedural-content-diversity",
+                "education-learning/retrieval-practice",
+                "education-learning/item-diagnostics",
+                "ui-ux/first-time-experience",
+                "education-learning/interactive-content-events"
+              ],
+              "rr": 0.5
+            },
+            "rrf3": {
+              "top5": [
+                "game-systems/procedural-content-diversity",
+                "education-learning/retrieval-practice",
+                "education-learning/item-diagnostics",
+                "education-learning/assessment-authority",
+                "education-learning/ai-distractor-design"
+              ],
+              "rr": 0.5
+            },
+            "duplicated": {
+              "top5": [
+                "game-systems/procedural-content-diversity",
+                "education-learning/retrieval-practice",
+                "education-learning/item-diagnostics",
+                "ui-ux/first-time-experience",
+                "education-learning/interactive-content-events"
+              ],
+              "rr": 0.5
+            }
+          }
+        },
+        {
+          "query": "斜率倒數選項重複如何測出題目非法",
+          "relevant": [
+            "education-learning/assessment-authority"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "education-learning/assessment-authority",
+                "education-learning/interactive-content-events",
+                "education-learning/ai-distractor-design",
+                "security-privacy/bounded-import-and-data-minimization",
+                "player-experience/exploration-wayfinding"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "education-learning/interactive-content-events"
+              ],
+              "rr": 0
+            },
+            "document": {
+              "top5": [
+                "education-learning/assessment-authority",
+                "education-learning/interactive-content-events",
+                "mathematical-methods/symbolic-equivalence",
+                "education-learning/ai-distractor-design",
+                "education-learning/item-diagnostics"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "education-learning/interactive-content-events",
+                "education-learning/assessment-authority",
+                "education-learning/ai-distractor-design",
+                "security-privacy/bounded-import-and-data-minimization",
+                "player-experience/exploration-wayfinding"
+              ],
+              "rr": 0.5
+            },
+            "rrf3": {
+              "top5": [
+                "education-learning/interactive-content-events",
+                "education-learning/assessment-authority",
+                "education-learning/ai-distractor-design",
+                "mathematical-methods/symbolic-equivalence",
+                "education-learning/item-diagnostics"
+              ],
+              "rr": 0.5
+            },
+            "duplicated": {
+              "top5": [
+                "education-learning/interactive-content-events",
+                "education-learning/assessment-authority",
+                "education-learning/ai-distractor-design",
+                "security-privacy/bounded-import-and-data-minimization",
+                "player-experience/exploration-wayfinding"
+              ],
+              "rr": 0.5
+            }
+          }
+        },
+        {
+          "query": "總體收益平均相同結果不同長尾等待",
+          "relevant": [
+            "game-systems/economy-progression"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "game-systems/economy-progression",
+                "performance-resources/observability-and-tail-latency",
+                "game-systems/procedural-content-diversity",
+                "ai-engineering/model-based-regression",
+                "game-systems/deterministic-time"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "ai-engineering/model-based-regression",
+                "game-systems/procedural-content-diversity",
+                "mathematical-methods/navigation-topology",
+                "game-systems/deterministic-time",
+                "ui-ux/taste-design-method"
+              ],
+              "rr": 0
+            },
+            "document": {
+              "top5": [
+                "game-systems/economy-progression",
+                "performance-resources/observability-and-tail-latency",
+                "game-systems/deterministic-time",
+                "performance-resources/web-release-cache-consistency",
+                "game-systems/procedural-content-diversity"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "ai-engineering/model-based-regression",
+                "game-systems/procedural-content-diversity",
+                "game-systems/deterministic-time",
+                "mathematical-methods/navigation-topology",
+                "player-experience/experience-evidence"
+              ],
+              "rr": 0
+            },
+            "rrf3": {
+              "top5": [
+                "game-systems/procedural-content-diversity",
+                "game-systems/deterministic-time",
+                "ai-engineering/model-based-regression",
+                "player-experience/experience-evidence",
+                "game-systems/meaningful-progression"
+              ],
+              "rr": 0
+            },
+            "duplicated": {
+              "top5": [
+                "ai-engineering/model-based-regression",
+                "game-systems/procedural-content-diversity",
+                "mathematical-methods/navigation-topology",
+                "game-systems/deterministic-time",
+                "player-experience/experience-evidence"
+              ],
+              "rr": 0
+            }
+          }
+        },
+        {
+          "query": "離線期間計算領取獎勵產率永久改變",
+          "relevant": [
+            "game-systems/deterministic-time"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "animation-game-feel/simulation-presentation-time",
+                "security-privacy/bounded-import-and-data-minimization",
+                "game-systems/economy-progression",
+                "data-reliability/local-first-and-convergence",
+                "narrative-interaction/stateful-story-graphs"
+              ],
+              "rr": 0
+            },
+            "trigram": {
+              "top5": [
+                "animation-game-feel/simulation-presentation-time",
+                "security-privacy/bounded-import-and-data-minimization"
+              ],
+              "rr": 0
+            },
+            "document": {
+              "top5": [
+                "animation-game-feel/simulation-presentation-time",
+                "game-systems/economy-progression",
+                "narrative-interaction/stateful-story-graphs",
+                "game-systems/resource-network-solving",
+                "data-reliability/local-first-and-convergence"
+              ],
+              "rr": 0
+            },
+            "rrf2": {
+              "top5": [
+                "animation-game-feel/simulation-presentation-time",
+                "security-privacy/bounded-import-and-data-minimization",
+                "game-systems/economy-progression",
+                "data-reliability/local-first-and-convergence",
+                "narrative-interaction/stateful-story-graphs"
+              ],
+              "rr": 0
+            },
+            "rrf3": {
+              "top5": [
+                "animation-game-feel/simulation-presentation-time",
+                "security-privacy/bounded-import-and-data-minimization",
+                "game-systems/economy-progression",
+                "narrative-interaction/stateful-story-graphs",
+                "data-reliability/local-first-and-convergence"
+              ],
+              "rr": 0
+            },
+            "duplicated": {
+              "top5": [
+                "animation-game-feel/simulation-presentation-time",
+                "security-privacy/bounded-import-and-data-minimization",
+                "game-systems/economy-progression",
+                "data-reliability/local-first-and-convergence",
+                "narrative-interaction/stateful-story-graphs"
+              ],
+              "rr": 0
+            }
+          }
+        },
+        {
+          "query": "同一個真假負例先縮減命令用於模型回歸測試",
+          "relevant": [
+            "ai-engineering/model-based-regression"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "ai-engineering/model-based-regression",
+                "ui-ux/cjk-typography",
+                "mathematical-methods/agent-based-simulation",
+                "narrative-interaction/stateful-story-graphs",
+                "information-retrieval/lexical-retrieval"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "education-learning/math-visual-interaction",
+                "ui-ux/design-token-architecture",
+                "data-reliability/async-lifecycle-and-replay",
+                "ai-engineering/multi-perspective-quality",
+                "ai-engineering/agent-task-evidence"
+              ],
+              "rr": 0
+            },
+            "document": {
+              "top5": [
+                "ai-engineering/model-based-regression",
+                "game-systems/content-composition-contracts",
+                "ui-ux/cjk-typography",
+                "data-reliability/async-lifecycle-and-replay",
+                "mathematical-methods/constraint-optimization"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "data-reliability/async-lifecycle-and-replay",
+                "narrative-interaction/stateful-story-graphs",
+                "ai-engineering/multi-perspective-quality",
+                "ai-engineering/agent-task-evidence",
+                "education-learning/math-visual-interaction"
+              ],
+              "rr": 0
+            },
+            "rrf3": {
+              "top5": [
+                "data-reliability/async-lifecycle-and-replay",
+                "game-systems/content-composition-contracts",
+                "narrative-interaction/stateful-story-graphs",
+                "ai-engineering/agent-task-evidence",
+                "ai-engineering/multi-perspective-quality"
+              ],
+              "rr": 0
+            },
+            "duplicated": {
+              "top5": [
+                "data-reliability/async-lifecycle-and-replay",
+                "education-learning/math-visual-interaction",
+                "ai-engineering/multi-perspective-quality",
+                "ai-engineering/agent-task-evidence",
+                "narrative-interaction/stateful-story-graphs"
+              ],
+              "rr": 0
+            }
+          }
+        },
+        {
+          "query": "Hadoop MapReduce 編排工作節點",
+          "relevant": [],
+          "results": {
+            "bigram": {
+              "top5": [
+                "data-reliability/async-lifecycle-and-replay",
+                "rendering-vfx/retained-rendering",
+                "document-publishing/structured-document-conversion",
+                "narrative-interaction/stateful-story-graphs",
+                "game-systems/meaningful-progression"
+              ],
+              "rr": 0
+            },
+            "trigram": {
+              "top5": [
+                "data-reliability/async-lifecycle-and-replay"
+              ],
+              "rr": 0
+            },
+            "document": {
+              "top5": [
+                "data-reliability/async-lifecycle-and-replay",
+                "rendering-vfx/retained-rendering",
+                "document-publishing/structured-document-conversion",
+                "narrative-interaction/stateful-story-graphs",
+                "game-systems/meaningful-progression"
+              ],
+              "rr": 0
+            },
+            "rrf2": {
+              "top5": [
+                "data-reliability/async-lifecycle-and-replay",
+                "rendering-vfx/retained-rendering",
+                "document-publishing/structured-document-conversion",
+                "narrative-interaction/stateful-story-graphs",
+                "game-systems/meaningful-progression"
+              ],
+              "rr": 0
+            },
+            "rrf3": {
+              "top5": [
+                "data-reliability/async-lifecycle-and-replay",
+                "rendering-vfx/retained-rendering",
+                "document-publishing/structured-document-conversion",
+                "narrative-interaction/stateful-story-graphs",
+                "game-systems/meaningful-progression"
+              ],
+              "rr": 0
+            },
+            "duplicated": {
+              "top5": [
+                "data-reliability/async-lifecycle-and-replay",
+                "rendering-vfx/retained-rendering",
+                "document-publishing/structured-document-conversion",
+                "narrative-interaction/stateful-story-graphs",
+                "game-systems/meaningful-progression"
+              ],
+              "rr": 0
+            }
+          }
+        },
+        {
+          "query": "n-gon 3D 網格拓樸四邊面轉換",
+          "relevant": [],
+          "results": {
+            "bigram": {
+              "top5": [
+                "mathematical-methods/navigation-topology",
+                "game-systems/procedural-content-diversity",
+                "rendering-vfx/procedural-effects",
+                "mathematical-methods/agent-based-simulation",
+                "document-publishing/structured-document-conversion"
+              ],
+              "rr": 0
+            },
+            "trigram": {
+              "top5": [
+                "rendering-vfx/procedural-effects",
+                "mathematical-methods/agent-based-simulation",
+                "ai-engineering/agent-task-evidence",
+                "rendering-vfx/panorama-framing",
+                "player-experience/adaptive-pacing"
+              ],
+              "rr": 0
+            },
+            "document": {
+              "top5": [
+                "mathematical-methods/navigation-topology",
+                "rendering-vfx/panorama-framing",
+                "rendering-vfx/procedural-effects",
+                "game-systems/procedural-content-diversity",
+                "mathematical-methods/agent-based-simulation"
+              ],
+              "rr": 0
+            },
+            "rrf2": {
+              "top5": [
+                "rendering-vfx/procedural-effects",
+                "mathematical-methods/agent-based-simulation",
+                "game-systems/procedural-content-diversity",
+                "ai-engineering/agent-task-evidence",
+                "rendering-vfx/panorama-framing"
+              ],
+              "rr": 0
+            },
+            "rrf3": {
+              "top5": [
+                "rendering-vfx/procedural-effects",
+                "mathematical-methods/agent-based-simulation",
+                "game-systems/procedural-content-diversity",
+                "rendering-vfx/panorama-framing",
+                "ai-engineering/agent-task-evidence"
+              ],
+              "rr": 0
+            },
+            "duplicated": {
+              "top5": [
+                "rendering-vfx/procedural-effects",
+                "mathematical-methods/agent-based-simulation",
+                "ai-engineering/agent-task-evidence",
+                "rendering-vfx/panorama-framing",
+                "game-systems/procedural-content-diversity"
+              ],
+              "rr": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "positive": 10,
+      "summary": {
+        "bigram": {
+          "top1": 9,
+          "recall_first3": 9,
+          "mrr5": 0.925
+        },
+        "trigram": {
+          "top1": 5,
+          "recall_first3": 6,
+          "mrr5": 0.57
+        },
+        "document": {
+          "top1": 7,
+          "recall_first3": 9,
+          "mrr5": 0.825
+        },
+        "rrf2": {
+          "top1": 6,
+          "recall_first3": 7,
+          "mrr5": 0.7
+        },
+        "rrf3": {
+          "top1": 7,
+          "recall_first3": 8,
+          "mrr5": 0.775
+        },
+        "duplicated": {
+          "top1": 6,
+          "recall_first3": 7,
+          "mrr5": 0.6833
+        }
+      },
+      "rows": [
+        {
+          "query": "手指很寬手機橫直轉換原本的編輯草稿搜尋結果不能清掉",
+          "relevant": [
+            "ui-ux/adaptive-pane-architecture"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "data-reliability/local-first-and-convergence",
+                "ui-ux/interaction-continuity",
+                "document-publishing/structured-document-conversion",
+                "ui-ux/adaptive-pane-architecture",
+                "ui-ux/taste-design-method"
+              ],
+              "rr": 0.25
+            },
+            "trigram": {
+              "top5": [
+                "data-reliability/local-first-and-convergence",
+                "player-experience/experience-evidence",
+                "data-reliability/atomic-command-persistence",
+                "ai-engineering/model-based-regression",
+                "performance-resources/web-release-cache-consistency"
+              ],
+              "rr": 0
+            },
+            "document": {
+              "top5": [
+                "ui-ux/taste-design-method",
+                "ui-ux/adaptive-pane-architecture",
+                "ui-ux/action-discovery-and-reversibility",
+                "data-reliability/local-first-and-convergence",
+                "data-reliability/schema-evolution-and-migration"
+              ],
+              "rr": 0.5
+            },
+            "rrf2": {
+              "top5": [
+                "data-reliability/local-first-and-convergence",
+                "document-publishing/structured-document-conversion",
+                "data-reliability/atomic-command-persistence",
+                "player-experience/experience-evidence",
+                "ui-ux/taste-design-method"
+              ],
+              "rr": 0
+            },
+            "rrf3": {
+              "top5": [
+                "data-reliability/local-first-and-convergence",
+                "ui-ux/taste-design-method",
+                "document-publishing/structured-document-conversion",
+                "player-experience/experience-evidence",
+                "data-reliability/atomic-command-persistence"
+              ],
+              "rr": 0
+            },
+            "duplicated": {
+              "top5": [
+                "data-reliability/local-first-and-convergence",
+                "data-reliability/atomic-command-persistence",
+                "player-experience/experience-evidence",
+                "document-publishing/structured-document-conversion",
+                "ai-engineering/model-based-regression"
+              ],
+              "rr": 0
+            }
+          }
+        },
+        {
+          "query": "長中文專有名詞和小數百分比出現在行末如何避免斷開和水平捲動",
+          "relevant": [
+            "ui-ux/cjk-typography"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "ui-ux/cjk-typography",
+                "data-visualization/simultaneous-comparison",
+                "information-retrieval/lexical-retrieval",
+                "data-visualization/adaptive-labels",
+                "animation-game-feel/interruptible-motion"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "ui-ux/cjk-typography",
+                "data-visualization/simultaneous-comparison",
+                "information-retrieval/lexical-retrieval",
+                "document-publishing/structured-document-conversion",
+                "mathematical-methods/sensitivity-and-comparison"
+              ],
+              "rr": 1.0
+            },
+            "document": {
+              "top5": [
+                "ui-ux/cjk-typography",
+                "data-visualization/simultaneous-comparison",
+                "information-retrieval/lexical-retrieval",
+                "data-visualization/adaptive-labels",
+                "data-reliability/schema-evolution-and-migration"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "ui-ux/cjk-typography",
+                "data-visualization/simultaneous-comparison",
+                "information-retrieval/lexical-retrieval",
+                "mathematical-methods/sensitivity-and-comparison",
+                "animation-game-feel/interruptible-motion"
+              ],
+              "rr": 1.0
+            },
+            "rrf3": {
+              "top5": [
+                "ui-ux/cjk-typography",
+                "data-visualization/simultaneous-comparison",
+                "information-retrieval/lexical-retrieval",
+                "mathematical-methods/sensitivity-and-comparison",
+                "animation-game-feel/interruptible-motion"
+              ],
+              "rr": 1.0
+            },
+            "duplicated": {
+              "top5": [
+                "ui-ux/cjk-typography",
+                "data-visualization/simultaneous-comparison",
+                "information-retrieval/lexical-retrieval",
+                "mathematical-methods/sensitivity-and-comparison",
+                "document-publishing/structured-document-conversion"
+              ],
+              "rr": 1.0
+            }
+          }
+        },
+        {
+          "query": "點了選單指令預覽但尚未確認不能真的改資料再按復原",
+          "relevant": [
+            "ui-ux/action-discovery-and-reversibility"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "ui-ux/action-discovery-and-reversibility",
+                "data-visualization/adaptive-labels",
+                "data-reliability/atomic-command-persistence",
+                "narrative-interaction/stateful-story-graphs",
+                "game-systems/economy-progression"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "ai-engineering/model-based-regression",
+                "data-visualization/adaptive-labels",
+                "data-reliability/atomic-command-persistence",
+                "data-reliability/local-first-and-convergence",
+                "rendering-vfx/procedural-effects"
+              ],
+              "rr": 0
+            },
+            "document": {
+              "top5": [
+                "ui-ux/action-discovery-and-reversibility",
+                "data-visualization/adaptive-labels",
+                "narrative-interaction/stateful-story-graphs",
+                "data-reliability/local-first-and-convergence",
+                "data-reliability/atomic-command-persistence"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "data-visualization/adaptive-labels",
+                "data-reliability/atomic-command-persistence",
+                "ai-engineering/model-based-regression",
+                "ui-ux/action-discovery-and-reversibility",
+                "data-reliability/local-first-and-convergence"
+              ],
+              "rr": 0.25
+            },
+            "rrf3": {
+              "top5": [
+                "data-visualization/adaptive-labels",
+                "ui-ux/action-discovery-and-reversibility",
+                "data-reliability/atomic-command-persistence",
+                "ai-engineering/model-based-regression",
+                "data-reliability/local-first-and-convergence"
+              ],
+              "rr": 0.5
+            },
+            "duplicated": {
+              "top5": [
+                "data-visualization/adaptive-labels",
+                "ai-engineering/model-based-regression",
+                "data-reliability/atomic-command-persistence",
+                "ui-ux/action-discovery-and-reversibility",
+                "data-reliability/local-first-and-convergence"
+              ],
+              "rr": 0.25
+            }
+          }
+        },
+        {
+          "query": "給定課堂不同學生首次無提示表現怎樣判斷題目鑑別和公平",
+          "relevant": [
+            "education-learning/item-diagnostics"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "education-learning/item-diagnostics",
+                "education-learning/assessment-authority",
+                "education-learning/retrieval-practice",
+                "ui-ux/first-time-experience",
+                "education-learning/ai-distractor-design"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "education-learning/item-diagnostics",
+                "education-learning/retrieval-practice"
+              ],
+              "rr": 1.0
+            },
+            "document": {
+              "top5": [
+                "education-learning/item-diagnostics",
+                "education-learning/assessment-authority",
+                "education-learning/retrieval-practice",
+                "education-learning/ai-distractor-design",
+                "player-experience/exploration-wayfinding"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "education-learning/item-diagnostics",
+                "education-learning/retrieval-practice",
+                "education-learning/assessment-authority",
+                "ui-ux/first-time-experience",
+                "education-learning/ai-distractor-design"
+              ],
+              "rr": 1.0
+            },
+            "rrf3": {
+              "top5": [
+                "education-learning/item-diagnostics",
+                "education-learning/retrieval-practice",
+                "education-learning/assessment-authority",
+                "education-learning/ai-distractor-design",
+                "player-experience/exploration-wayfinding"
+              ],
+              "rr": 1.0
+            },
+            "duplicated": {
+              "top5": [
+                "education-learning/item-diagnostics",
+                "education-learning/retrieval-practice",
+                "education-learning/assessment-authority",
+                "ui-ux/first-time-experience",
+                "education-learning/ai-distractor-design"
+              ],
+              "rr": 1.0
+            }
+          }
+        },
+        {
+          "query": "兩份算式七個測試點結果相同但不能證明函數相等",
+          "relevant": [
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "mathematical-methods/symbolic-equivalence",
+                "data-reliability/local-first-and-convergence",
+                "ai-engineering/model-based-regression",
+                "ai-engineering/artifact-provenance",
+                "ai-engineering/agent-task-evidence"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "ai-engineering/artifact-provenance",
+                "mathematical-methods/symbolic-equivalence",
+                "ai-engineering/model-based-regression",
+                "rendering-vfx/stable-visual-slots",
+                "player-experience/exploration-wayfinding"
+              ],
+              "rr": 0.5
+            },
+            "document": {
+              "top5": [
+                "mathematical-methods/symbolic-equivalence",
+                "data-reliability/local-first-and-convergence",
+                "education-learning/math-visual-interaction",
+                "rendering-vfx/stable-visual-slots",
+                "education-learning/assessment-authority"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "mathematical-methods/symbolic-equivalence",
+                "ai-engineering/artifact-provenance",
+                "ai-engineering/model-based-regression",
+                "ai-engineering/agent-task-evidence",
+                "rendering-vfx/stable-visual-slots"
+              ],
+              "rr": 1.0
+            },
+            "rrf3": {
+              "top5": [
+                "mathematical-methods/symbolic-equivalence",
+                "ai-engineering/artifact-provenance",
+                "rendering-vfx/stable-visual-slots",
+                "ai-engineering/model-based-regression",
+                "player-experience/experience-evidence"
+              ],
+              "rr": 1.0
+            },
+            "duplicated": {
+              "top5": [
+                "mathematical-methods/symbolic-equivalence",
+                "ai-engineering/artifact-provenance",
+                "ai-engineering/model-based-regression",
+                "rendering-vfx/stable-visual-slots",
+                "ai-engineering/agent-task-evidence"
+              ],
+              "rr": 1.0
+            }
+          }
+        },
+        {
+          "query": "三個參數逐一固定試算找不到交互作用貢獻變異",
+          "relevant": [
+            "mathematical-methods/sensitivity-and-comparison"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "mathematical-methods/sensitivity-and-comparison",
+                "game-systems/economy-progression",
+                "game-systems/meaningful-progression",
+                "mathematical-methods/navigation-topology",
+                "information-retrieval/lexical-retrieval"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "mathematical-methods/sensitivity-and-comparison",
+                "game-systems/economy-progression",
+                "game-systems/meaningful-progression",
+                "mathematical-methods/navigation-topology",
+                "information-retrieval/lexical-retrieval"
+              ],
+              "rr": 1.0
+            },
+            "document": {
+              "top5": [
+                "mathematical-methods/sensitivity-and-comparison",
+                "game-systems/economy-progression",
+                "mathematical-methods/navigation-topology",
+                "mathematical-methods/agent-based-simulation",
+                "game-systems/meaningful-progression"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "mathematical-methods/sensitivity-and-comparison",
+                "game-systems/economy-progression",
+                "game-systems/meaningful-progression",
+                "mathematical-methods/navigation-topology",
+                "information-retrieval/lexical-retrieval"
+              ],
+              "rr": 1.0
+            },
+            "rrf3": {
+              "top5": [
+                "mathematical-methods/sensitivity-and-comparison",
+                "game-systems/economy-progression",
+                "game-systems/meaningful-progression",
+                "mathematical-methods/navigation-topology",
+                "information-retrieval/lexical-retrieval"
+              ],
+              "rr": 1.0
+            },
+            "duplicated": {
+              "top5": [
+                "mathematical-methods/sensitivity-and-comparison",
+                "game-systems/economy-progression",
+                "game-systems/meaningful-progression",
+                "mathematical-methods/navigation-topology",
+                "information-retrieval/lexical-retrieval"
+              ],
+              "rr": 1.0
+            }
+          }
+        },
+        {
+          "query": "有多個不可兼得條件不用綜合分數找合法配置是否最佳",
+          "relevant": [
+            "mathematical-methods/constraint-optimization"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "mathematical-methods/constraint-optimization",
+                "education-learning/assessment-authority",
+                "game-systems/authoritative-events",
+                "game-systems/procedural-content-diversity",
+                "mathematical-methods/sensitivity-and-comparison"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "mathematical-methods/constraint-optimization",
+                "education-learning/assessment-authority",
+                "document-publishing/assessment-print-layout",
+                "education-learning/math-visual-interaction",
+                "mathematical-methods/sensitivity-and-comparison"
+              ],
+              "rr": 1.0
+            },
+            "document": {
+              "top5": [
+                "mathematical-methods/constraint-optimization",
+                "game-systems/economy-progression",
+                "game-systems/resource-network-solving",
+                "education-learning/assessment-authority",
+                "game-systems/procedural-content-diversity"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "mathematical-methods/constraint-optimization",
+                "education-learning/assessment-authority",
+                "mathematical-methods/sensitivity-and-comparison",
+                "game-systems/procedural-content-diversity",
+                "game-systems/economy-progression"
+              ],
+              "rr": 1.0
+            },
+            "rrf3": {
+              "top5": [
+                "mathematical-methods/constraint-optimization",
+                "education-learning/assessment-authority",
+                "game-systems/economy-progression",
+                "game-systems/procedural-content-diversity",
+                "mathematical-methods/sensitivity-and-comparison"
+              ],
+              "rr": 1.0
+            },
+            "duplicated": {
+              "top5": [
+                "mathematical-methods/constraint-optimization",
+                "education-learning/assessment-authority",
+                "mathematical-methods/sensitivity-and-comparison",
+                "game-systems/procedural-content-diversity",
+                "game-systems/economy-progression"
+              ],
+              "rr": 1.0
+            }
+          }
+        },
+        {
+          "query": "網路資源預先抓取卻阻礙玩家真正下一頁解碼如何衡量",
+          "relevant": [
+            "performance-resources/asset-readiness-prefetch"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "performance-resources/asset-readiness-prefetch",
+                "game-systems/content-composition-contracts",
+                "ai-engineering/third-party-tools",
+                "audio-design/audio-lifecycle",
+                "ai-engineering/multi-perspective-quality"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "ai-engineering/third-party-tools",
+                "player-experience/exploration-wayfinding",
+                "security-privacy/bounded-import-and-data-minimization",
+                "game-systems/content-composition-contracts",
+                "performance-resources/asset-readiness-prefetch"
+              ],
+              "rr": 0.2
+            },
+            "document": {
+              "top5": [
+                "performance-resources/asset-readiness-prefetch",
+                "security-privacy/bounded-import-and-data-minimization",
+                "audio-design/audio-lifecycle",
+                "game-systems/content-composition-contracts",
+                "ai-engineering/third-party-tools"
+              ],
+              "rr": 1.0
+            },
+            "rrf2": {
+              "top5": [
+                "ai-engineering/third-party-tools",
+                "performance-resources/asset-readiness-prefetch",
+                "game-systems/content-composition-contracts",
+                "player-experience/exploration-wayfinding",
+                "security-privacy/bounded-import-and-data-minimization"
+              ],
+              "rr": 0.5
+            },
+            "rrf3": {
+              "top5": [
+                "performance-resources/asset-readiness-prefetch",
+                "ai-engineering/third-party-tools",
+                "game-systems/content-composition-contracts",
+                "player-experience/exploration-wayfinding",
+                "security-privacy/bounded-import-and-data-minimization"
+              ],
+              "rr": 1.0
+            },
+            "duplicated": {
+              "top5": [
+                "ai-engineering/third-party-tools",
+                "game-systems/content-composition-contracts",
+                "performance-resources/asset-readiness-prefetch",
+                "player-experience/exploration-wayfinding",
+                "security-privacy/bounded-import-and-data-minimization"
+              ],
+              "rr": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "query": "反覆開啟相同頁籤先前非同步回傳如何避免改寫剛開的畫面",
+          "relevant": [
+            "data-reliability/async-lifecycle-and-replay"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "data-reliability/async-lifecycle-and-replay",
+                "ai-engineering/model-based-regression",
+                "ui-ux/action-discovery-and-reversibility",
+                "ui-ux/interaction-continuity",
+                "player-experience/long-term-experience"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "data-reliability/async-lifecycle-and-replay",
+                "animation-game-feel/simulation-presentation-time",
+                "ai-engineering/model-based-regression",
+                "performance-resources/observability-and-tail-latency",
+                "mathematical-methods/navigation-topology"
+              ],
+              "rr": 1.0
+            },
+            "document": {
+              "top5": [
+                "ai-engineering/model-based-regression",
+                "data-reliability/async-lifecycle-and-replay",
+                "mathematical-methods/navigation-topology",
+                "ui-ux/action-discovery-and-reversibility",
+                "security-privacy/bounded-import-and-data-minimization"
+              ],
+              "rr": 0.5
+            },
+            "rrf2": {
+              "top5": [
+                "data-reliability/async-lifecycle-and-replay",
+                "ai-engineering/model-based-regression",
+                "animation-game-feel/simulation-presentation-time",
+                "mathematical-methods/navigation-topology",
+                "ui-ux/interaction-continuity"
+              ],
+              "rr": 1.0
+            },
+            "rrf3": {
+              "top5": [
+                "data-reliability/async-lifecycle-and-replay",
+                "ai-engineering/model-based-regression",
+                "mathematical-methods/navigation-topology",
+                "ui-ux/interaction-continuity",
+                "animation-game-feel/simulation-presentation-time"
+              ],
+              "rr": 1.0
+            },
+            "duplicated": {
+              "top5": [
+                "data-reliability/async-lifecycle-and-replay",
+                "ai-engineering/model-based-regression",
+                "animation-game-feel/simulation-presentation-time",
+                "mathematical-methods/navigation-topology",
+                "performance-resources/observability-and-tail-latency"
+              ],
+              "rr": 1.0
+            }
+          }
+        },
+        {
+          "query": "成品圖像雜湊相同但來源授權未證實",
+          "relevant": [
+            "ai-engineering/artifact-provenance"
+          ],
+          "results": {
+            "bigram": {
+              "top5": [
+                "ai-engineering/artifact-provenance",
+                "ai-engineering/third-party-tools",
+                "game-systems/authoritative-events",
+                "performance-resources/texture-representation-budgets",
+                "art-direction/procedural-visual-language"
+              ],
+              "rr": 1.0
+            },
+            "trigram": {
+              "top5": [
+                "ai-engineering/third-party-tools",
+                "rendering-vfx/stable-visual-slots",
+                "game-systems/authoritative-events"
+              ],
+              "rr": 0
+            },
+            "document": {
+              "top5": [
+                "art-direction/procedural-visual-language",
+                "game-systems/authoritative-events",
+                "rendering-vfx/stable-visual-slots",
+                "ai-engineering/artifact-provenance",
+                "art-direction/scene-led-interfaces"
+              ],
+              "rr": 0.25
+            },
+            "rrf2": {
+              "top5": [
+                "ai-engineering/third-party-tools",
+                "game-systems/authoritative-events",
+                "rendering-vfx/stable-visual-slots",
+                "ai-engineering/artifact-provenance",
+                "performance-resources/texture-representation-budgets"
+              ],
+              "rr": 0.25
+            },
+            "rrf3": {
+              "top5": [
+                "game-systems/authoritative-events",
+                "ai-engineering/third-party-tools",
+                "rendering-vfx/stable-visual-slots",
+                "ai-engineering/artifact-provenance",
+                "art-direction/procedural-visual-language"
+              ],
+              "rr": 0.25
+            },
+            "duplicated": {
+              "top5": [
+                "ai-engineering/third-party-tools",
+                "game-systems/authoritative-events",
+                "rendering-vfx/stable-visual-slots",
+                "ai-engineering/artifact-provenance",
+                "performance-resources/texture-representation-budgets"
+              ],
+              "rr": 0.25
+            }
+          }
+        },
+        {
+          "query": "費米子蒙地卡羅符號問題研究",
+          "relevant": [],
+          "results": {
+            "bigram": {
+              "top5": [
+                "mathematical-methods/symbolic-equivalence",
+                "player-experience/long-term-experience",
+                "art-direction/procedural-visual-language",
+                "game-systems/meaningful-progression",
+                "data-reliability/async-lifecycle-and-replay"
+              ],
+              "rr": 0
+            },
+            "trigram": {
+              "top5": [],
+              "rr": 0
+            },
+            "document": {
+              "top5": [
+                "information-retrieval/lexical-retrieval",
+                "mathematical-methods/symbolic-equivalence",
+                "security-privacy/bounded-import-and-data-minimization",
+                "education-learning/assessment-authority",
+                "art-direction/procedural-visual-language"
+              ],
+              "rr": 0
+            },
+            "rrf2": {
+              "top5": [
+                "mathematical-methods/symbolic-equivalence",
+                "player-experience/long-term-experience",
+                "art-direction/procedural-visual-language",
+                "game-systems/meaningful-progression",
+                "data-reliability/async-lifecycle-and-replay"
+              ],
+              "rr": 0
+            },
+            "rrf3": {
+              "top5": [
+                "mathematical-methods/symbolic-equivalence",
+                "art-direction/procedural-visual-language",
+                "information-retrieval/lexical-retrieval",
+                "player-experience/long-term-experience",
+                "mathematical-methods/agent-based-simulation"
+              ],
+              "rr": 0
+            },
+            "duplicated": {
+              "top5": [
+                "mathematical-methods/symbolic-equivalence",
+                "player-experience/long-term-experience",
+                "art-direction/procedural-visual-language",
+                "game-systems/meaningful-progression",
+                "data-reliability/async-lifecycle-and-replay"
+              ],
+              "rr": 0
+            }
+          }
+        },
+        {
+          "query": "鹵素阻燃反應化學動力學",
+          "relevant": [],
+          "results": {
+            "bigram": {
+              "top5": [
+                "player-experience/experience-evidence",
+                "education-learning/item-diagnostics",
+                "game-systems/meaningful-progression",
+                "animation-game-feel/simulation-presentation-time",
+                "animation-game-feel/interruptible-motion"
+              ],
+              "rr": 0
+            },
+            "trigram": {
+              "top5": [],
+              "rr": 0
+            },
+            "document": {
+              "top5": [
+                "animation-game-feel/interruptible-motion",
+                "player-experience/experience-evidence",
+                "animation-game-feel/simulation-presentation-time",
+                "education-learning/constrained-assembly",
+                "game-systems/meaningful-progression"
+              ],
+              "rr": 0
+            },
+            "rrf2": {
+              "top5": [
+                "player-experience/experience-evidence",
+                "education-learning/item-diagnostics",
+                "game-systems/meaningful-progression",
+                "animation-game-feel/simulation-presentation-time",
+                "animation-game-feel/interruptible-motion"
+              ],
+              "rr": 0
+            },
+            "rrf3": {
+              "top5": [
+                "player-experience/experience-evidence",
+                "animation-game-feel/interruptible-motion",
+                "animation-game-feel/simulation-presentation-time",
+                "education-learning/item-diagnostics",
+                "game-systems/meaningful-progression"
+              ],
+              "rr": 0
+            },
+            "duplicated": {
+              "top5": [
+                "player-experience/experience-evidence",
+                "education-learning/item-diagnostics",
+                "game-systems/meaningful-progression",
+                "animation-game-feel/simulation-presentation-time",
+                "animation-game-feel/interruptible-motion"
+              ],
+              "rr": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

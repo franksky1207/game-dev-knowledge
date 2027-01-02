@@ -1,0 +1,62 @@
+{
+  "matplotlib": "3.10.8",
+  "samples": 11,
+  "data": {
+    "Pole: 1/(x-.17)": {
+      "sample only": {
+        "cross_cut_segment_count": 1,
+        "finite_segments": 10
+      },
+      "threshold dy>3": {
+        "cross_cut_segment_count": 0,
+        "finite_segments": 7
+      },
+      "domain branches": {
+        "cross_cut_segment_count": 0,
+        "finite_segments": 138
+      }
+    },
+    "Hole: (x\u00b2-.17\u00b2)/(x-.17)": {
+      "sample only": {
+        "cross_cut_segment_count": 1,
+        "finite_segments": 10
+      },
+      "threshold dy>3": {
+        "cross_cut_segment_count": 1,
+        "finite_segments": 10
+      },
+      "domain branches": {
+        "cross_cut_segment_count": 0,
+        "finite_segments": 138
+      }
+    },
+    "Jump at .17": {
+      "sample only": {
+        "cross_cut_segment_count": 1,
+        "finite_segments": 10
+      },
+      "threshold dy>3": {
+        "cross_cut_segment_count": 1,
+        "finite_segments": 10
+      },
+      "domain branches": {
+        "cross_cut_segment_count": 0,
+        "finite_segments": 138
+      }
+    },
+    "Steep continuous line": {
+      "sample only": {
+        "cross_cut_segment_count": 1,
+        "finite_segments": 10
+      },
+      "threshold dy>3": {
+        "cross_cut_segment_count": 0,
+        "finite_segments": 0
+      },
+      "domain branches": {
+        "cross_cut_segment_count": 1,
+        "finite_segments": 10
+      }
+    }
+  }
+}

@@ -11,6 +11,8 @@
 
 - [透明合成與圖集取樣](alpha-atlas-sampling.md)
 
+- [距離場與跨尺寸符號](distance-field-shapes.md)
+
 ## 關聯知識與實驗
 
 - [事件權威與視覺代理](../game-systems/authoritative-events.md)

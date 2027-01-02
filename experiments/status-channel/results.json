@@ -1,0 +1,308 @@
+[
+  {
+    "mode": "every-update",
+    "browser": "151.0.7922.34",
+    "writes": 104,
+    "transitions": [
+      "驗證中 0%",
+      "驗證中 1%",
+      "驗證中 2%",
+      "驗證中 3%",
+      "驗證中 4%",
+      "驗證中 5%",
+      "驗證中 6%",
+      "驗證中 7%",
+      "驗證中 8%",
+      "驗證中 9%",
+      "驗證中 10%",
+      "驗證中 11%",
+      "驗證中 12%",
+      "驗證中 13%",
+      "驗證中 14%",
+      "驗證中 15%",
+      "驗證中 16%",
+      "驗證中 17%",
+      "驗證中 18%",
+      "驗證中 19%",
+      "驗證中 20%",
+      "驗證中 21%",
+      "驗證中 22%",
+      "驗證中 23%",
+      "驗證中 24%",
+      "驗證中 25%",
+      "驗證中 26%",
+      "驗證中 27%",
+      "驗證中 28%",
+      "驗證中 29%",
+      "驗證中 30%",
+      "驗證中 31%",
+      "驗證中 32%",
+      "驗證中 33%",
+      "驗證中 34%",
+      "驗證中 35%",
+      "驗證中 36%",
+      "驗證中 37%",
+      "驗證中 38%",
+      "驗證中 39%",
+      "驗證中 40%",
+      "驗證中 41%",
+      "驗證中 42%",
+      "驗證中 43%",
+      "驗證中 44%",
+      "驗證中 45%",
+      "驗證中 46%",
+      "驗證中 47%",
+      "驗證中 48%",
+      "驗證中 49%",
+      "驗證中 50%",
+      "驗證中 51%",
+      "驗證中 52%",
+      "驗證中 53%",
+      "驗證中 54%",
+      "驗證中 55%",
+      "驗證中 56%",
+      "驗證中 57%",
+      "驗證中 58%",
+      "驗證中 59%",
+      "驗證中 60%",
+      "驗證中 61%",
+      "驗證中 62%",
+      "驗證中 63%",
+      "驗證中 64%",
+      "驗證中 65%",
+      "驗證中 66%",
+      "驗證中 67%",
+      "驗證中 68%",
+      "驗證中 69%",
+      "驗證中 70%",
+      "驗證中 71%",
+      "驗證中 72%",
+      "驗證中 73%",
+      "驗證中 74%",
+      "驗證中 75%",
+      "驗證中 76%",
+      "驗證中 77%",
+      "驗證中 78%",
+      "驗證中 79%",
+      "驗證中 80%",
+      "驗證中 81%",
+      "驗證中 82%",
+      "驗證中 83%",
+      "驗證中 84%",
+      "驗證中 85%",
+      "驗證中 86%",
+      "驗證中 87%",
+      "驗證中 88%",
+      "驗證中 89%",
+      "驗證中 90%",
+      "驗證中 91%",
+      "驗證中 92%",
+      "驗證中 93%",
+      "驗證中 94%",
+      "驗證中 95%",
+      "驗證中 96%",
+      "驗證中 97%",
+      "驗證中 98%",
+      "驗證中 99%",
+      "完成 100%",
+      "驗證中 0%",
+      "驗證中 31%",
+      "已中止，等待處理"
+    ],
+    "beforeStale": 101,
+    "afterStale": 101,
+    "focus": "edit",
+    "value": 31,
+    "current": "失敗 31%",
+    "status": "已中止，等待處理",
+    "alert": "檔案損壞，請重試",
+    "ax": [
+      {
+        "role": "progressbar",
+        "name": "資源驗證",
+        "value": 31,
+        "properties": [
+          {
+            "name": "valuemin",
+            "value": {
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "name": "valuemax",
+            "value": {
+              "type": "number",
+              "value": 100
+            }
+          },
+          {
+            "name": "valuetext",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ]
+      },
+      {
+        "role": "status",
+        "name": "",
+        "properties": [
+          {
+            "name": "live",
+            "value": {
+              "type": "token",
+              "value": "polite"
+            }
+          },
+          {
+            "name": "atomic",
+            "value": {
+              "type": "boolean",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "role": "alert",
+        "name": "",
+        "properties": [
+          {
+            "name": "live",
+            "value": {
+              "type": "token",
+              "value": "assertive"
+            }
+          },
+          {
+            "name": "atomic",
+            "value": {
+              "type": "boolean",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "role": "textbox",
+        "name": "備註",
+        "properties": [
+          {
+            "name": "focused",
+            "value": {
+              "type": "booleanOrUndefined",
+              "value": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "milestone",
+    "browser": "151.0.7922.34",
+    "writes": 8,
+    "transitions": [
+      "驗證中 0%",
+      "驗證中 25%",
+      "驗證中 50%",
+      "驗證中 75%",
+      "驗證完成 100%",
+      "驗證中 0%",
+      "驗證中 31%",
+      "已中止，等待處理"
+    ],
+    "beforeStale": 5,
+    "afterStale": 5,
+    "focus": "edit",
+    "value": 31,
+    "current": "失敗 31%",
+    "status": "已中止，等待處理",
+    "alert": "檔案損壞，請重試",
+    "ax": [
+      {
+        "role": "progressbar",
+        "name": "資源驗證",
+        "value": 31,
+        "properties": [
+          {
+            "name": "valuemin",
+            "value": {
+              "type": "number",
+              "value": 0
+            }
+          },
+          {
+            "name": "valuemax",
+            "value": {
+              "type": "number",
+              "value": 100
+            }
+          },
+          {
+            "name": "valuetext",
+            "value": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ]
+      },
+      {
+        "role": "status",
+        "name": "",
+        "properties": [
+          {
+            "name": "live",
+            "value": {
+              "type": "token",
+              "value": "polite"
+            }
+          },
+          {
+            "name": "atomic",
+            "value": {
+              "type": "boolean",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "role": "alert",
+        "name": "",
+        "properties": [
+          {
+            "name": "live",
+            "value": {
+              "type": "token",
+              "value": "assertive"
+            }
+          },
+          {
+            "name": "atomic",
+            "value": {
+              "type": "boolean",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "role": "textbox",
+        "name": "備註",
+        "properties": [
+          {
+            "name": "focused",
+            "value": {
+              "type": "booleanOrUndefined",
+              "value": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

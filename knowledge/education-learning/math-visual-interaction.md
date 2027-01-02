@@ -53,3 +53,33 @@ Perseus 的 [`use-draggable.ts`](https://github.com/Khan/perseus/blob/8f505194cd
 ## 來源、授權及限制
 
 2027-01-02查閱。JSXGraph 1.14.4 [package](https://github.com/jsxgraph/jsxgraph/blob/b9e4ea3ccdea20f3b2433ccbd8258f7e603e7c5b/package.json)為MIT或LGPL-3.0-or-later雙授權；KaTeX 0.19.8 [LICENSE](https://github.com/KaTeX/KaTeX/blob/4b17ac0ef1737398e62fd3946dccb0c23f39dfe0/LICENSE)為MIT；MathJax 4.1.2 [LICENSE](https://github.com/mathjax/MathJax-src/blob/df47dee9b6f0dac7f677cd3784da3445f2a28270/LICENSE) Apache-2.0；MathLive 0.112.1 [package](https://github.com/arnog/mathlive/blob/94a552714057e5a2fb2325f5105812be7ba6f67e/package.json)記載MIT（此次另嘗試取得根LICENSE路徑404，正式導入仍須查看完整授權與相關字型、依賴）。Perseus固定SHA MIT已核對。引用設計原理與源碼位置，未安裝或執行上述外部程式；本庫原型完全獨立、無外部內容或題庫。真實Safari/Android/報讀器、教育成效、實際教材匯出及遊戲整合未驗證。
+
+
+## 作者圖可畫出，不代表題目有唯一答案
+
+[OpenStax Algebra and Trigonometry 2e §10.1](https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-1-non-right-triangles-law-of-sines) 的SSA三角形說明了同一組兩邊與非夾角可以有0、1或2種形狀；反正弦的主值不足以枚舉另一個可能角。更一般地，單一合法圖就是存在性見證，並不能證明唯一性、題目沒有贅解、所有條件必要、或答案列表完整。
+
+一種可重用的題型設計流程：先依目標能力產生參數，獨立求解與驗證所有可能分支，再逐題檢查所問量的值集合及顯示精度。**構造解唯一與所問量唯一不同**：鏡射構造可能有兩個不同座標，卻同樣滿足所求長度；反之固定一張圖可能隱藏另一個合法的答案。多解題可保留全部解；原本要求唯一答案的題不能任意加隱藏條件，應讓參數重新取樣或明寫新條件。選擇題還需檢查干擾選項是否也合法、取整後是否相同，以及替代圖文不得暗中限定分支。
+
+原創[SSA作者驗證實驗](../../experiments/ssa-authoring/README.md)：令已知角方向有 cos α=c, sin α=s>0，已知 b 為 A 到 C 長度，未知 x 為 A 到 B 的長度。取 A=(0,0)、B=(x,0)、C=(bc,bs)，已知 a 為 BC。由距離平方得到
+
+$$(x-bc)^2=a^2-b^2s^2.$$
+
+判定非負的判別量及根的正負即可，不必先算反三角函數或實際開根。正切點只算一次、x=0不構成三角形。作者用正弦／餘弦為有理數的六方向、a,b∈1..30，得到5400組候選；圓交點根符號與獨立高度分類完全一致。其中345組為二解，單用asin主值全漏第二解。在銳角 cos=12/13,sin=5/13 的900組，雖嘗試β與π−β兩分支，浮點直接以角度相加判斷仍有30組不一致（零第三角的退化邊界）。不意味所有float演算法會有此錯，僅指本實驗的直譯策略。這些為合成原創驗證，沒有正式教材或施測。一般代數數構造可考慮帶隔離區間的精確表示：[SageMath官方代數數文件](https://doc.sagemath.org/html/en/reference/number_fields/sage/rings/qqbar.html)說明用近似區間先證不等、必要時再精確計算；區間含根及其唯一性本身也要有效，不能把未驗證區間當證據。此次只查文件，沒有執行Sage；任意角、三角超越數、一般多變數約束仍需不同且有證據的求解器。
+
+資料來源2027-01-03查閱官方教材及文件；未複製教材題目、圖或第三方程式。與[精確幾何構造](../mathematical-methods/robust-geometric-construction.md)及[符號等價及定義域](../mathematical-methods/symbolic-equivalence.md)交叉使用，保留構造分支而非僅依賴視覺。
+
+
+## 函數圖的拓撲不能由取樣自動猜出
+
+原始函數的定義域、極點、分段區間及端點歸屬，必須進入圖形模型。直接算有限取樣點再畫連續折線，會跨越未抽到的極點、可去不連續或不相等的左右極限；把小數距離或高度差超過門檻的段落切掉也會錯刪陡峭但連續的圖。對原本是離散時間資料，像同樣「缺失」的點也可能有不同語意：沒有觀測、確定為0、尚未到時間、依法不允許顯示等應分開。
+
+參考 [Wolfram Exclusions 官方文件](https://reference.wolfram.com/language/ref/Exclusions.html)（2007／2016更新）設計把顯式排除條件與可自動分析的不連續／奇點分開，品質及效能模式可能改變自動排除行為；[SageMath 2D plotting 官方文件](https://doc.sagemath.org/html/en/reference/plotting/sage/plot/plot.html)分開adaptive refinement深度、指定exclude及偵測極點等策略。[Matplotlib官方缺值範例](https://matplotlib.org/stable/gallery/lines_bars_and_markers/masked_demo.html)則說明NaN或mask會打斷折線，刪除點再連線不會產生斷點。這些是官方方法，不是任意函式、取樣版本或輸出圖都保證正確。
+
+建議順序：
+1. 有明確模型，先解析求出定義域及各連續分支（原始式未化簡的分母限制也要保留，見[符號等價](../mathematical-methods/symbolic-equivalence.md)）。
+2. 在各分支內獨立取樣並按螢幕誤差做自適應細分，設定深度／資源上限。到達不確定區時可中斷並標記未知，不自稱不存在奇點。分支內取樣密度與跨分支禁止連線是兩種不同契約。
+3. 端點包含／排除以實心／空心點及必要文字或資料語意呈現。若端點接近或超出視域，可放大、局部圖、另列條件，不把空點塗成實心。漸近線若必要另有樣式，不冒充函數值。
+4. 驗證向量路徑真正有斷開、縮放維持域、端點恰好在視窗邊界、教師與學生版都從同模型輸出；若未知黑箱函數只做有限觀測，不能聲稱證明連續性及全部極點。
+
+[本庫隔離實驗](../../experiments/function-domain-plot/README.md)，使用既有 Matplotlib 3.10.8，四組原創函數生成實際[比較圖](../../experiments/function-domain-plot/comparison.png)。11點直接折線讓極點、空點及跳躍三種各出現一條錯誤跨切分點線段；固定Δy>3限制消除了極點跨線，卻仍錯畫空點、跳躍，並把真正連續的60(x−0.17)全部10條線段刪光。明確定義域分支及端點標記的三個斷例跨切點線段全0、連續線保留全部10段。實驗中的斷點由作者明確提供而非自動尋找；分段圖用較密取樣，不是效能公平比較或通用解析算法。已目視實際成圖；無真實學生、印表、輔具或正式產品驗收。查閱2027-01-03，未執行Wolfram或Sage，Matplotlib本機既有套件；未複製教材或來源圖。

@@ -1,0 +1,58 @@
+[
+  {
+    "scenario": "ordinary",
+    "events": [
+      "transitionrun",
+      "transitionend"
+    ],
+    "naive": 1,
+    "safe": 1,
+    "changes": [],
+    "focus": "return",
+    "active": true,
+    "reduced": false
+  },
+  {
+    "scenario": "reduced-from-start",
+    "events": [],
+    "naive": 0,
+    "safe": 1,
+    "changes": [],
+    "focus": "return",
+    "active": true,
+    "reduced": true
+  },
+  {
+    "scenario": "reduced-during-motion",
+    "events": [
+      "transitionrun",
+      "transitioncancel"
+    ],
+    "naive": 0,
+    "safe": 1,
+    "changes": [
+      true
+    ],
+    "focus": "return",
+    "active": true,
+    "reduced": true
+  },
+  {
+    "scenario": "remove-during-motion",
+    "events": [
+      "transitionrun",
+      "transitioncancel"
+    ],
+    "naive": 0,
+    "safe": 1,
+    "changes": [],
+    "focus": "return",
+    "active": true,
+    "reduced": false
+  },
+  {
+    "scenario": "WAAPI cancel",
+    "result": "rejected",
+    "name": "AbortError"
+  }
+]

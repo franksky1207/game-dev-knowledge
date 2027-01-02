@@ -1,0 +1,262 @@
+{
+  "texture_size": 16,
+  "range_in_source_texels": 4.0,
+  "samples_reference_per_pixel": 1024,
+  "results": {
+    "circle_8": {
+      "raster_coverage": {
+        "mae": 0.021657,
+        "area_error_pixels": 0.0681,
+        "max": 0.191031
+      },
+      "sdf": {
+        "mae": 0.006411,
+        "area_error_pixels": 0.3228,
+        "max": 0.06026
+      },
+      "analytic_sdf": {
+        "mae": 0.006773,
+        "area_error_pixels": 0.3522,
+        "max": 0.059268
+      }
+    },
+    "circle_16": {
+      "raster_coverage": {
+        "mae": 0.021799,
+        "area_error_pixels": -0.0009,
+        "max": 0.175473
+      },
+      "sdf": {
+        "mae": 0.002637,
+        "area_error_pixels": -0.4984,
+        "max": 0.05099
+      },
+      "analytic_sdf": {
+        "mae": 0.002163,
+        "area_error_pixels": 0.0608,
+        "max": 0.042091
+      }
+    },
+    "circle_32": {
+      "raster_coverage": {
+        "mae": 0.035525,
+        "area_error_pixels": -0.0083,
+        "max": 0.363736
+      },
+      "sdf": {
+        "mae": 0.001823,
+        "area_error_pixels": -1.5977,
+        "max": 0.077433
+      },
+      "analytic_sdf": {
+        "mae": 0.000985,
+        "area_error_pixels": 0.429,
+        "max": 0.046155
+      }
+    },
+    "circle_64": {
+      "raster_coverage": {
+        "mae": 0.041837,
+        "area_error_pixels": -0.1044,
+        "max": 0.46221
+      },
+      "sdf": {
+        "mae": 0.001819,
+        "area_error_pixels": -7.1231,
+        "max": 0.134187
+      },
+      "analytic_sdf": {
+        "mae": 0.000503,
+        "area_error_pixels": 0.7183,
+        "max": 0.043516
+      }
+    },
+    "circle_128": {
+      "raster_coverage": {
+        "mae": 0.045266,
+        "area_error_pixels": -0.3308,
+        "max": 0.525369
+      },
+      "sdf": {
+        "mae": 0.00192,
+        "area_error_pixels": -30.9366,
+        "max": 0.235401
+      },
+      "analytic_sdf": {
+        "mae": 0.000275,
+        "area_error_pixels": 0.1879,
+        "max": 0.042534
+      }
+    },
+    "square_8": {
+      "raster_coverage": {
+        "mae": 0.038905,
+        "area_error_pixels": 0.0468,
+        "max": 0.161912
+      },
+      "sdf": {
+        "mae": 0.005786,
+        "area_error_pixels": 0.3631,
+        "max": 0.107411
+      },
+      "analytic_sdf": {
+        "mae": 0.005707,
+        "area_error_pixels": 0.3503,
+        "max": 0.114688
+      }
+    },
+    "square_16": {
+      "raster_coverage": {
+        "mae": 0.024134,
+        "area_error_pixels": 0.2732,
+        "max": 0.181985
+      },
+      "sdf": {
+        "mae": 0.00234,
+        "area_error_pixels": -0.1125,
+        "max": 0.077945
+      },
+      "analytic_sdf": {
+        "mae": 0.001364,
+        "area_error_pixels": 0.2091,
+        "max": 0.042656
+      }
+    },
+    "square_32": {
+      "raster_coverage": {
+        "mae": 0.035333,
+        "area_error_pixels": -0.0284,
+        "max": 0.421043
+      },
+      "sdf": {
+        "mae": 0.002381,
+        "area_error_pixels": -2.2345,
+        "max": 0.353869
+      },
+      "analytic_sdf": {
+        "mae": 0.000777,
+        "area_error_pixels": -0.394,
+        "max": 0.075391
+      }
+    },
+    "square_64": {
+      "raster_coverage": {
+        "mae": 0.043225,
+        "area_error_pixels": 2.1275,
+        "max": 0.547778
+      },
+      "sdf": {
+        "mae": 0.002746,
+        "area_error_pixels": -7.3198,
+        "max": 0.912419
+      },
+      "analytic_sdf": {
+        "mae": 0.000177,
+        "area_error_pixels": -0.1344,
+        "max": 0.054531
+      }
+    },
+    "square_128": {
+      "raster_coverage": {
+        "mae": 0.046932,
+        "area_error_pixels": 10.7504,
+        "max": 0.72453
+      },
+      "sdf": {
+        "mae": 0.00284,
+        "area_error_pixels": -27.747,
+        "max": 1.0
+      },
+      "analytic_sdf": {
+        "mae": 0.000197,
+        "area_error_pixels": 1.4326,
+        "max": 0.1975
+      }
+    },
+    "thin_8": {
+      "raster_coverage": {
+        "mae": 0.016684,
+        "area_error_pixels": 1.0678,
+        "max": 0.23955
+      },
+      "sdf": {
+        "mae": 0.027349,
+        "area_error_pixels": 1.7504,
+        "max": 0.391522
+      },
+      "analytic_sdf": {
+        "mae": 0.02728,
+        "area_error_pixels": 1.7459,
+        "max": 0.402313
+      }
+    },
+    "thin_16": {
+      "raster_coverage": {
+        "mae": 0.007006,
+        "area_error_pixels": 0.3042,
+        "max": 0.132791
+      },
+      "sdf": {
+        "mae": 0.002095,
+        "area_error_pixels": 0.273,
+        "max": 0.07093
+      },
+      "analytic_sdf": {
+        "mae": 0.003303,
+        "area_error_pixels": 0.8455,
+        "max": 0.107969
+      }
+    },
+    "thin_32": {
+      "raster_coverage": {
+        "mae": 0.00943,
+        "area_error_pixels": 1.2166,
+        "max": 0.320707
+      },
+      "sdf": {
+        "mae": 0.002187,
+        "area_error_pixels": -1.3601,
+        "max": 0.223249
+      },
+      "analytic_sdf": {
+        "mae": 0.000744,
+        "area_error_pixels": 0.7621,
+        "max": 0.156094
+      }
+    },
+    "thin_64": {
+      "raster_coverage": {
+        "mae": 0.018204,
+        "area_error_pixels": 3.7064,
+        "max": 0.768329
+      },
+      "sdf": {
+        "mae": 0.002621,
+        "area_error_pixels": -8.1224,
+        "max": 0.928105
+      },
+      "analytic_sdf": {
+        "mae": 0.000182,
+        "area_error_pixels": 0.4151,
+        "max": 0.023125
+      }
+    },
+    "thin_128": {
+      "raster_coverage": {
+        "mae": 0.018935,
+        "area_error_pixels": 12.5052,
+        "max": 0.784212
+      },
+      "sdf": {
+        "mae": 0.002476,
+        "area_error_pixels": -34.9168,
+        "max": 1.0
+      },
+      "analytic_sdf": {
+        "mae": 9e-05,
+        "area_error_pixels": -0.4799,
+        "max": 0.08293
+      }
+    }
+  }
+}

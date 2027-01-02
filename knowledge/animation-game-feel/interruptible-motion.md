@@ -44,11 +44,23 @@ Motion 官方文件也把 physics-based 或 visualDuration spring 的 velocity c
 
 操作先由權威允許、立即有反應、視覺再追隨；若演出不可跳過或一定需完成，這是產品明確規則，不應只是動畫庫沒有實作 cancel。手勢跟隨、快速反向、重點標示、traversal 及裝置方向改變要能 safely retarget，而不是只測一段未被中斷的完美動畫。
 
+
+
 ## 五、減少非必要動態及驗收
 
 WCAG 2.2 2.3.3（AAA）處理使用者互動所觸發的非必要 motion animation 可被停用；W3C 技術 C39/SCR40 用 prefers-reduced-motion 支援 CSS/JS 方案。這不表示所有產品需要同級標準或必須刪除所有動畫；需區分必要功能與可移除之動態。保留操作焦點、位置/選擇/錯誤/成功意義、必要遊戲資訊及合法活動流程，減少非必要 camera shake、平行視差、反覆彈跳等，靜態標記／簡潔文字／適當淡化等可作替代；不只在 CSS 關動畫但 JS 計時器、遊戲相機、VFX 仍強制運行。
 
 同一代表情境比較：常速與快速切換、反向、觸控拖曳／放手、鍵盤、低/高刷新率、中斷返回、尺寸重排、遮擋邊界、低動態設定時的資訊可見與操作可行；並核對實際視覺、真人主觀回饋、輸入到回饋時間、事件順序、幀間隔 p50/p95 與重覆回呼／timer cleanup。必要資訊及動態偏好都要有明確責任。不要為了顯得活潑而把每個按鈕、數字與重要狀態都使用長 spring。
+
+### 低動態偏好執行期切換及 CSS/WAAPI 結束反例（2027-01-03）
+
+閱讀 W3C [Media Queries Level 5 2026-02-19 WD](https://www.w3.org/TR/2026/WD-mediaqueries-5-20260219/)、[CSS Transitions Level 1 2026-01-08 WD](https://www.w3.org/TR/2026/WD-css-transitions-1-20260108/) 及 [Web Animations Level 1 2023-06-05 WD](https://www.w3.org/TR/2023/WD-web-animations-1-20230605/)；各為對應草案，並非所有瀏覽器功能一致，W3C[文件授權](https://www.w3.org/copyright/document-license/)。實際 Chromium 驗證結果另列。
+
+- 低動態偏好可在執行中變更：CSS 藉媒體查詢回應，JS 相機／程序特效應以 matchMedia 初值與 change 更新當下效果，離場解除監聽。不把 OS 偏好當效能低階，也不在開啟時刪除核心玩法與必要訊息。
+- 已開始的 CSS Transition 不保證因只改 duration 或 easing 而停下。需要中途終止時用無相應 transition-property、取消相應動畫物件等明確途徑。零時長可能根本沒有 transitionend；途中節省動態或移除元素則可能只有 transitioncancel。若使用 WAAPI，cancel 會拒絕當前 finished promise，取消與正常完成不同；要正確處理 AbortError 及世代，不能因此發出成功領域事件。
+- 視窗已關閉時立即更新互動權限、inert 及焦點，再依需要保留純離場視覺。正式資料、交易結果及回復的真實來源不由動畫事件決定；純視覺清理可配合當前世代的動畫完成、取消或合理 fallback。子元素的冒泡事件、多屬性轉場、異常移除及連續反向均要驗收，不把任何 end 事件都當整體完成。
+
+[隔離瀏覽器實證](../../experiments/motion-lifecycle/README.md)：正常、初始低動態、中途低動態、途中移除四例，單靠 transitionend 結束通過 1/4，立即分離互動狀態 4/4（inert 及焦點）。另 WAAPI cancel 僅得到 AbortError 拒絕。當 CSS 明確 transition-property:none 時，中途改 prefers-reduced-motion 實際觸發 change 並轉為 transitioncancel；不宣稱任意 CSS 設定都相同。合成 Chromium，不是跨瀏覽器、真人不適或正式產品驗收。
 
 ## 來源與可追溯性
 

@@ -10,6 +10,10 @@ AI工作流程、測試、量產、第三方工具與品質控制。
 - [代理任務契約與證據](agent-task-evidence.md)
 - [產物來源與追溯](artifact-provenance.md)
 
+- [測試 oracle、變異與變形不變量](oracle-quality.md)
+
+- [變更影響與精準選測](changed-impact-testing.md)
+
 ## 關聯知識與實驗
 
 - [Taste Skill設計與實證方法](../ui-ux/taste-design-method.md)

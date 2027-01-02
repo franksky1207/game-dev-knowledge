@@ -53,3 +53,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 experiments/knowledge-search/fts5-probe.py
 ```
 
 單次測量的效能隨硬體／其他工作變動，不要求逐位元相等；檢查順位、故障反例及固定快照。含外部 content 故意遺漏索引、完整性檢出與 rebuild；不是正式知識搜尋服務，未更動查詢工具。詳[正式知識](../../knowledge/information-retrieval/lexical-retrieval.md#可拋棄的實體倒排與正文一致性)。
+
+### 候選排名融合反例
+
+沿用上述兩組歷史獨立 AI 相關性標註，固定 3993eca837d2fe41870b04450b3f38b9ee6d77ca，三個 lexical 排名清單比較 RRF (k=60，每清單最多20候選)。不是語意模型、真人搜尋或完整相關性標註。結果顯示弱候選及重複投票有負作用，沒有改正式搜尋工具。見 [程式](rank-fusion.py)、[結果](rank-fusion-results.json)與[結論](../../knowledge/information-retrieval/lexical-retrieval.md#排名融合不是無條件改善)。
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 experiments/knowledge-search/rank-fusion.py
+```

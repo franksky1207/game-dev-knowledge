@@ -1,0 +1,245 @@
+{
+  "assumptions": "metadata estimates only; no compression, index overhead, HTTP or full pack bytes; deterministic file identities/size and stable grouping; same member hashes are assumed verified",
+  "rows": [
+    {
+      "caseName": "changed",
+      "mode": "ordinal",
+      "groupSize": 4,
+      "count": 1024,
+      "totalBytes": 5236224,
+      "individual": {
+        "coldReq": 1024,
+        "changedReq": 9,
+        "changedBytes": 71980
+      },
+      "packs": {
+        "coldReq": 256,
+        "changedReqByPackHash": 9,
+        "changedBytesByPackHash": 200062,
+        "neededReq": 9,
+        "neededBytes": 200062,
+        "peakPackBodyBytes": 26366
+      }
+    },
+    {
+      "caseName": "changed",
+      "mode": "ordinal",
+      "groupSize": 16,
+      "count": 1024,
+      "totalBytes": 5236224,
+      "individual": {
+        "coldReq": 1024,
+        "changedReq": 9,
+        "changedBytes": 71980
+      },
+      "packs": {
+        "coldReq": 64,
+        "changedReqByPackHash": 9,
+        "changedBytesByPackHash": 731352,
+        "neededReq": 9,
+        "neededBytes": 731352,
+        "peakPackBodyBytes": 85784
+      }
+    },
+    {
+      "caseName": "changed",
+      "mode": "ordinal",
+      "groupSize": 64,
+      "count": 1024,
+      "totalBytes": 5236224,
+      "individual": {
+        "coldReq": 1024,
+        "changedReq": 9,
+        "changedBytes": 71980
+      },
+      "packs": {
+        "coldReq": 16,
+        "changedReqByPackHash": 9,
+        "changedBytesByPackHash": 2941280,
+        "neededReq": 9,
+        "neededBytes": 2941280,
+        "peakPackBodyBytes": 331360
+      }
+    },
+    {
+      "caseName": "changed",
+      "mode": "stable",
+      "groupSize": 4,
+      "count": 1024,
+      "totalBytes": 5236224,
+      "individual": {
+        "coldReq": 1024,
+        "changedReq": 9,
+        "changedBytes": 71980
+      },
+      "packs": {
+        "coldReq": 256,
+        "changedReqByPackHash": 9,
+        "changedBytesByPackHash": 200062,
+        "neededReq": 9,
+        "neededBytes": 200062,
+        "peakPackBodyBytes": 26366
+      }
+    },
+    {
+      "caseName": "changed",
+      "mode": "stable",
+      "groupSize": 16,
+      "count": 1024,
+      "totalBytes": 5236224,
+      "individual": {
+        "coldReq": 1024,
+        "changedReq": 9,
+        "changedBytes": 71980
+      },
+      "packs": {
+        "coldReq": 64,
+        "changedReqByPackHash": 9,
+        "changedBytesByPackHash": 731352,
+        "neededReq": 9,
+        "neededBytes": 731352,
+        "peakPackBodyBytes": 85784
+      }
+    },
+    {
+      "caseName": "changed",
+      "mode": "stable",
+      "groupSize": 64,
+      "count": 1024,
+      "totalBytes": 5236224,
+      "individual": {
+        "coldReq": 1024,
+        "changedReq": 9,
+        "changedBytes": 71980
+      },
+      "packs": {
+        "coldReq": 16,
+        "changedReqByPackHash": 9,
+        "changedBytesByPackHash": 2941280,
+        "neededReq": 9,
+        "neededBytes": 2941280,
+        "peakPackBodyBytes": 331360
+      }
+    },
+    {
+      "caseName": "changed+insert",
+      "mode": "ordinal",
+      "groupSize": 4,
+      "count": 1025,
+      "totalBytes": 5239724,
+      "individual": {
+        "coldReq": 1025,
+        "changedReq": 10,
+        "changedBytes": 75480
+      },
+      "packs": {
+        "coldReq": 257,
+        "changedReqByPackHash": 257,
+        "changedBytesByPackHash": 5239724,
+        "neededReq": 9,
+        "neededBytes": 197315,
+        "peakPackBodyBytes": 26378
+      }
+    },
+    {
+      "caseName": "changed+insert",
+      "mode": "ordinal",
+      "groupSize": 16,
+      "count": 1025,
+      "totalBytes": 5239724,
+      "individual": {
+        "coldReq": 1025,
+        "changedReq": 10,
+        "changedBytes": 75480
+      },
+      "packs": {
+        "coldReq": 65,
+        "changedReqByPackHash": 65,
+        "changedBytesByPackHash": 5239724,
+        "neededReq": 9,
+        "neededBytes": 742145,
+        "peakPackBodyBytes": 85832
+      }
+    },
+    {
+      "caseName": "changed+insert",
+      "mode": "ordinal",
+      "groupSize": 64,
+      "count": 1025,
+      "totalBytes": 5239724,
+      "individual": {
+        "coldReq": 1025,
+        "changedReq": 10,
+        "changedBytes": 75480
+      },
+      "packs": {
+        "coldReq": 17,
+        "changedReqByPackHash": 17,
+        "changedBytesByPackHash": 5239724,
+        "neededReq": 9,
+        "neededBytes": 2954393,
+        "peakPackBodyBytes": 330528
+      }
+    },
+    {
+      "caseName": "changed+insert",
+      "mode": "stable",
+      "groupSize": 4,
+      "count": 1025,
+      "totalBytes": 5239724,
+      "individual": {
+        "coldReq": 1025,
+        "changedReq": 10,
+        "changedBytes": 75480
+      },
+      "packs": {
+        "coldReq": 257,
+        "changedReqByPackHash": 10,
+        "changedBytesByPackHash": 203562,
+        "neededReq": 10,
+        "neededBytes": 203562,
+        "peakPackBodyBytes": 26366
+      }
+    },
+    {
+      "caseName": "changed+insert",
+      "mode": "stable",
+      "groupSize": 16,
+      "count": 1025,
+      "totalBytes": 5239724,
+      "individual": {
+        "coldReq": 1025,
+        "changedReq": 10,
+        "changedBytes": 75480
+      },
+      "packs": {
+        "coldReq": 65,
+        "changedReqByPackHash": 10,
+        "changedBytesByPackHash": 734852,
+        "neededReq": 10,
+        "neededBytes": 734852,
+        "peakPackBodyBytes": 85784
+      }
+    },
+    {
+      "caseName": "changed+insert",
+      "mode": "stable",
+      "groupSize": 64,
+      "count": 1025,
+      "totalBytes": 5239724,
+      "individual": {
+        "coldReq": 1025,
+        "changedReq": 10,
+        "changedBytes": 75480
+      },
+      "packs": {
+        "coldReq": 17,
+        "changedReqByPackHash": 10,
+        "changedBytesByPackHash": 2944780,
+        "neededReq": 10,
+        "neededBytes": 2944780,
+        "peakPackBodyBytes": 331360
+      }
+    }
+  ]
+}

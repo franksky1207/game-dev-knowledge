@@ -16,6 +16,8 @@
 - [資產就緒及條件式預取](asset-readiness-prefetch.md)
 - [Web發布與離線快取一致性](web-release-cache-consistency.md)
 
+- [資源封包與傳輸完整性](resource-pack-transport.md)
+
 ## 關聯知識與實驗
 
 - [程序化效果](../rendering-vfx/procedural-effects.md)

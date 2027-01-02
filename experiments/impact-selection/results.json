@@ -1,0 +1,671 @@
+{
+  "baseline": {
+    "locale": "TW",
+    "season": "normal",
+    "gallery": [
+      "a.css",
+      "b.css"
+    ],
+    "quote": 20,
+    "plain": "base",
+    "independent": "fixed"
+  },
+  "evidence": {
+    "locale": {
+      "files": [
+        "catalog.json",
+        "regions/tw.json"
+      ],
+      "misses": [],
+      "dirs": []
+    },
+    "season": {
+      "files": [],
+      "misses": [
+        "flags/season.txt"
+      ],
+      "dirs": []
+    },
+    "gallery": {
+      "files": [],
+      "misses": [],
+      "dirs": [
+        "assets"
+      ]
+    },
+    "quote": {
+      "files": [
+        "rate.json"
+      ],
+      "misses": [],
+      "dirs": []
+    },
+    "plain": {
+      "files": [
+        "common.json"
+      ],
+      "misses": [],
+      "dirs": []
+    },
+    "independent": {
+      "files": [],
+      "misses": [],
+      "dirs": []
+    }
+  },
+  "cases": [
+    {
+      "change": "language-index",
+      "patch": {
+        "catalog.json": "{\"lang\":\"en\"}"
+      },
+      "observably_changed": [
+        "locale"
+      ],
+      "selection": {
+        "static": {
+          "selected": [
+            "locale"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "trace-positive": {
+          "selected": [
+            "locale"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "conservative": {
+          "selected": [
+            "locale"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "full": {
+          "selected": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ],
+          "missed": [],
+          "surplus": [
+            "gallery",
+            "independent",
+            "plain",
+            "quote",
+            "season"
+          ]
+        }
+      }
+    },
+    {
+      "change": "regional-data",
+      "patch": {
+        "regions/tw.json": "TW2"
+      },
+      "observably_changed": [
+        "locale"
+      ],
+      "selection": {
+        "static": {
+          "selected": [],
+          "missed": [
+            "locale"
+          ],
+          "surplus": []
+        },
+        "trace-positive": {
+          "selected": [
+            "locale"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "conservative": {
+          "selected": [
+            "locale"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "full": {
+          "selected": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ],
+          "missed": [],
+          "surplus": [
+            "gallery",
+            "independent",
+            "plain",
+            "quote",
+            "season"
+          ]
+        }
+      }
+    },
+    {
+      "change": "inactive-region",
+      "patch": {
+        "regions/en.json": "EN2"
+      },
+      "observably_changed": [],
+      "selection": {
+        "static": {
+          "selected": [],
+          "missed": [],
+          "surplus": []
+        },
+        "trace-positive": {
+          "selected": [],
+          "missed": [],
+          "surplus": []
+        },
+        "conservative": {
+          "selected": [],
+          "missed": [],
+          "surplus": []
+        },
+        "full": {
+          "selected": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ],
+          "missed": [],
+          "surplus": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ]
+        }
+      }
+    },
+    {
+      "change": "new-optional-file",
+      "patch": {
+        "flags/season.txt": "winter"
+      },
+      "observably_changed": [
+        "season"
+      ],
+      "selection": {
+        "static": {
+          "selected": [],
+          "missed": [
+            "season"
+          ],
+          "surplus": []
+        },
+        "trace-positive": {
+          "selected": [],
+          "missed": [
+            "season"
+          ],
+          "surplus": []
+        },
+        "conservative": {
+          "selected": [
+            "season"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "full": {
+          "selected": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ],
+          "missed": [],
+          "surplus": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote"
+          ]
+        }
+      }
+    },
+    {
+      "change": "new-directory-member",
+      "patch": {
+        "assets/c.css": "c"
+      },
+      "observably_changed": [
+        "gallery"
+      ],
+      "selection": {
+        "static": {
+          "selected": [],
+          "missed": [
+            "gallery"
+          ],
+          "surplus": []
+        },
+        "trace-positive": {
+          "selected": [],
+          "missed": [
+            "gallery"
+          ],
+          "surplus": []
+        },
+        "conservative": {
+          "selected": [
+            "gallery"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "full": {
+          "selected": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ],
+          "missed": [],
+          "surplus": [
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ]
+        }
+      }
+    },
+    {
+      "change": "renamed-directory-member",
+      "patch": {
+        "assets/a.css": null,
+        "assets/c.css": "a"
+      },
+      "observably_changed": [
+        "gallery"
+      ],
+      "selection": {
+        "static": {
+          "selected": [],
+          "missed": [
+            "gallery"
+          ],
+          "surplus": []
+        },
+        "trace-positive": {
+          "selected": [],
+          "missed": [
+            "gallery"
+          ],
+          "surplus": []
+        },
+        "conservative": {
+          "selected": [
+            "gallery"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "full": {
+          "selected": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ],
+          "missed": [],
+          "surplus": [
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ]
+        }
+      }
+    },
+    {
+      "change": "directory-content-same-name",
+      "patch": {
+        "assets/b.css": "b2"
+      },
+      "observably_changed": [],
+      "selection": {
+        "static": {
+          "selected": [],
+          "missed": [],
+          "surplus": []
+        },
+        "trace-positive": {
+          "selected": [],
+          "missed": [],
+          "surplus": []
+        },
+        "conservative": {
+          "selected": [
+            "gallery"
+          ],
+          "missed": [],
+          "surplus": [
+            "gallery"
+          ]
+        },
+        "full": {
+          "selected": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ],
+          "missed": [],
+          "surplus": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ]
+        }
+      }
+    },
+    {
+      "change": "delete-regional-data",
+      "patch": {
+        "regions/tw.json": null
+      },
+      "observably_changed": [
+        "locale"
+      ],
+      "selection": {
+        "static": {
+          "selected": [],
+          "missed": [
+            "locale"
+          ],
+          "surplus": []
+        },
+        "trace-positive": {
+          "selected": [
+            "locale"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "conservative": {
+          "selected": [
+            "locale"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "full": {
+          "selected": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ],
+          "missed": [],
+          "surplus": [
+            "gallery",
+            "independent",
+            "plain",
+            "quote",
+            "season"
+          ]
+        }
+      }
+    },
+    {
+      "change": "rate",
+      "patch": {
+        "rate.json": "11"
+      },
+      "observably_changed": [
+        "quote"
+      ],
+      "selection": {
+        "static": {
+          "selected": [
+            "quote"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "trace-positive": {
+          "selected": [
+            "quote"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "conservative": {
+          "selected": [
+            "quote"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "full": {
+          "selected": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ],
+          "missed": [],
+          "surplus": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "season"
+          ]
+        }
+      }
+    },
+    {
+      "change": "common",
+      "patch": {
+        "common.json": "{\"plain\":\"new\"}"
+      },
+      "observably_changed": [
+        "plain"
+      ],
+      "selection": {
+        "static": {
+          "selected": [
+            "plain"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "trace-positive": {
+          "selected": [
+            "plain"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "conservative": {
+          "selected": [
+            "plain"
+          ],
+          "missed": [],
+          "surplus": []
+        },
+        "full": {
+          "selected": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ],
+          "missed": [],
+          "surplus": [
+            "gallery",
+            "independent",
+            "locale",
+            "quote",
+            "season"
+          ]
+        }
+      }
+    },
+    {
+      "change": "docs-only",
+      "patch": {
+        "docs/README.md": "new guide"
+      },
+      "observably_changed": [],
+      "selection": {
+        "static": {
+          "selected": [],
+          "missed": [],
+          "surplus": []
+        },
+        "trace-positive": {
+          "selected": [],
+          "missed": [],
+          "surplus": []
+        },
+        "conservative": {
+          "selected": [],
+          "missed": [],
+          "surplus": []
+        },
+        "full": {
+          "selected": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ],
+          "missed": [],
+          "surplus": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ]
+        }
+      }
+    },
+    {
+      "change": "unknown-config",
+      "patch": {
+        "build/settings.json": "different"
+      },
+      "observably_changed": [],
+      "selection": {
+        "static": {
+          "selected": [],
+          "missed": [],
+          "surplus": []
+        },
+        "trace-positive": {
+          "selected": [],
+          "missed": [],
+          "surplus": []
+        },
+        "conservative": {
+          "selected": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ],
+          "missed": [],
+          "surplus": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ]
+        },
+        "full": {
+          "selected": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ],
+          "missed": [],
+          "surplus": [
+            "gallery",
+            "independent",
+            "locale",
+            "plain",
+            "quote",
+            "season"
+          ]
+        }
+      }
+    }
+  ],
+  "totals": {
+    "static": {
+      "selected": 3,
+      "missed": 5,
+      "surplus": 0
+    },
+    "trace-positive": {
+      "selected": 5,
+      "missed": 3,
+      "surplus": 0
+    },
+    "conservative": {
+      "selected": 15,
+      "missed": 0,
+      "surplus": 7
+    },
+    "full": {
+      "selected": 72,
+      "missed": 0,
+      "surplus": 64
+    }
+  }
+}

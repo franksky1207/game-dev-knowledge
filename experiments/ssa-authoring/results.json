@@ -1,0 +1,131 @@
+{
+  "acute12-5-13": {
+    "cases": 900,
+    "counts": {
+      "0": 163,
+      "1": 467,
+      "2": 270,
+      "naive_mismatch": 270,
+      "two_branch_float_mismatch": 30
+    },
+    "examples": [
+      {
+        "a": 1,
+        "actual_count": 2,
+        "b": 2,
+        "float_two": 2,
+        "naive": 1
+      },
+      {
+        "a": 2,
+        "actual_count": 2,
+        "b": 3,
+        "float_two": 2,
+        "naive": 1
+      },
+      {
+        "a": 2,
+        "actual_count": 2,
+        "b": 4,
+        "float_two": 2,
+        "naive": 1
+      }
+    ]
+  },
+  "acute3-4-5": {
+    "cases": 900,
+    "counts": {
+      "0": 354,
+      "1": 471,
+      "2": 75,
+      "naive_mismatch": 75,
+      "two_branch_float_mismatch": 0
+    },
+    "examples": [
+      {
+        "a": 5,
+        "actual_count": 2,
+        "b": 6,
+        "float_two": 2,
+        "naive": 1
+      },
+      {
+        "a": 6,
+        "actual_count": 2,
+        "b": 7,
+        "float_two": 2,
+        "naive": 1
+      },
+      {
+        "a": 7,
+        "actual_count": 2,
+        "b": 8,
+        "float_two": 2,
+        "naive": 1
+      }
+    ]
+  },
+  "acute8-15-17": {
+    "cases": 900,
+    "counts": {
+      "0": 394,
+      "1": 466,
+      "2": 40,
+      "naive_mismatch": 40,
+      "two_branch_float_mismatch": 0
+    },
+    "examples": [
+      {
+        "a": 8,
+        "actual_count": 2,
+        "b": 9,
+        "float_two": 2,
+        "naive": 1
+      },
+      {
+        "a": 9,
+        "actual_count": 2,
+        "b": 10,
+        "float_two": 2,
+        "naive": 1
+      },
+      {
+        "a": 10,
+        "actual_count": 2,
+        "b": 11,
+        "float_two": 2,
+        "naive": 1
+      }
+    ]
+  },
+  "obtuse12-5-13": {
+    "cases": 900,
+    "counts": {
+      "0": 465,
+      "1": 435,
+      "naive_mismatch": 0,
+      "two_branch_float_mismatch": 0
+    },
+    "examples": []
+  },
+  "obtuse3-4-5": {
+    "cases": 900,
+    "counts": {
+      "0": 465,
+      "1": 435,
+      "naive_mismatch": 0,
+      "two_branch_float_mismatch": 0
+    },
+    "examples": []
+  },
+  "right": {
+    "cases": 900,
+    "counts": {
+      "0": 465,
+      "1": 435,
+      "naive_mismatch": 0,
+      "two_branch_float_mismatch": 0
+    },
+    "examples": []
+  }
+}

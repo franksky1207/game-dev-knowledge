@@ -1,0 +1,41 @@
+{
+  "environment": "v24.24.0",
+  "scope": "Synthetic local ephemeral Ed25519 keys, fixed fixture JSON serialization. No network, no real updater.",
+  "rows": [
+    {
+      "id": "valid-current",
+      "hashOnly": true,
+      "signedFreshnessCheck": "accept-update"
+    },
+    {
+      "id": "corrupt-byte",
+      "hashOnly": false,
+      "signedFreshnessCheck": "reject-content-mismatch"
+    },
+    {
+      "id": "replaced-manifest-and-content",
+      "hashOnly": true,
+      "signedFreshnessCheck": "reject-untrusted-signature"
+    },
+    {
+      "id": "validly-signed-old-version",
+      "hashOnly": true,
+      "signedFreshnessCheck": "reject-rollback"
+    },
+    {
+      "id": "validly-signed-expired",
+      "hashOnly": true,
+      "signedFreshnessCheck": "reject-expired-metadata"
+    },
+    {
+      "id": "mix-and-match-same-version",
+      "hashOnly": true,
+      "signedFreshnessCheck": "reject-version-equivocation"
+    },
+    {
+      "id": "validly-signed-manifest-wrong-artifact",
+      "hashOnly": false,
+      "signedFreshnessCheck": "reject-content-mismatch"
+    }
+  ]
+}

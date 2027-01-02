@@ -39,6 +39,11 @@
 | [SQLite FTS5](https://www.sqlite.org/fts5.html)、[CGAL](https://doc.cgal.org/)、[Shewchuk](https://www.cs.cmu.edu/~quake/robust.html)、[Penrose](https://penrose.cs.cmu.edu/) | 2027-01-03：實體索引漂移、精確幾何判定與約束構圖；細節及版本授權見正文 | [索引](../knowledge/information-retrieval/lexical-retrieval.md)、[幾何](../knowledge/mathematical-methods/robust-geometric-construction.md) |
 | W3C Pointer Events／WCAG、Khronos WebGL、Godot | 2027-01-03：拖曳意圖、alpha 與圖集取樣；實際瀏覽器隔離實驗 | [互動](../knowledge/ui-ux/interaction-continuity.md)、[渲染](../knowledge/rendering-vfx/alpha-atlas-sampling.md) |
 
+| WCAG、WAI-ARIA、CSS Transitions、WAAPI、RFC9110/9111/9530、WebCrypto | 2027-01-03：狀態與低動態；封包、Range、內容完整性 | [通知](../knowledge/ui-ux/status-feedback.md)、[動態](../knowledge/animation-game-feel/interruptible-motion.md)、[封包](../knowledge/performance-resources/resource-pack-transport.md) |
+| OpenStax、SageMath、Wolfram、Matplotlib、PIT、Valve、msdfgen、RRF原論文 | 2027-01-03：幾何作者驗證、作圖、測試oracle、距離場與候選融合；版本及證據見正文 | [數學圖文](../knowledge/education-learning/math-visual-interaction.md)、[oracle](../knowledge/ai-engineering/oracle-quality.md)、[距離場](../knowledge/rendering-vfx/distance-field-shapes.md)、[檢索](../knowledge/information-retrieval/lexical-retrieval.md) |
+
+| TUF、SRI、Bazel、Jest、Google研究 | 2027-01-03：清冊信任與回退、測試選擇和相依；原始版本及限制見正文 | [信任邊界](../knowledge/security-privacy/release-trust-boundary.md)、[選測](../knowledge/ai-engineering/changed-impact-testing.md) |
+
 ## 成熟產品、開發者與官方工程方法
 
 | 原始來源 | 查閱項目（2027-01-02） | 主要知識 |

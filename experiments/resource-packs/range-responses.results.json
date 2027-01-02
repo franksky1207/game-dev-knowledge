@@ -1,0 +1,36 @@
+{
+  "browser": "151.0.7922.34",
+  "first": {
+    "status": 206,
+    "etag": "\"v1\"",
+    "contentRange": "bytes 0-3/8",
+    "body": "ABCD"
+  },
+  "same": {
+    "status": 206,
+    "etag": "\"v1\"",
+    "contentRange": "bytes 4-7/8",
+    "body": "EFGH"
+  },
+  "changed": {
+    "status": 200,
+    "etag": "\"v2\"",
+    "contentRange": null,
+    "body": "abcdefgh"
+  },
+  "noValidator": {
+    "status": 206,
+    "etag": "\"v2\"",
+    "contentRange": "bytes 4-7/8",
+    "body": "efgh"
+  },
+  "invalid": {
+    "status": 416,
+    "etag": "\"v2\"",
+    "contentRange": "bytes */8",
+    "body": ""
+  },
+  "partialCacheError": "TypeError",
+  "partialPresent": false,
+  "unsafeConcatenation": "ABCDefgh"
+}

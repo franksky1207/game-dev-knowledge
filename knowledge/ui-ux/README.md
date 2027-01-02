@@ -17,6 +17,8 @@
 - [適應式多欄與工作情境](adaptive-pane-architecture.md)
 - [命令入口、可逆操作及行動發現](action-discovery-and-reversibility.md)
 
+- [狀態回饋、進度及低干擾通知](status-feedback.md)
+
 ## 關聯知識與實驗
 
 - [藝術方向與場景主導介面](../art-direction/scene-led-interfaces.md)
