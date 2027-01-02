@@ -11,7 +11,7 @@
 | [動畫與Game Feel](animation-game-feel/README.md) | 動態回饋、視聽強度、控制、節奏、模擬與呈現時間 |
 | [音訊設計與互動回饋](audio-design/README.md) | 音訊生命週期、混音、轉場、聲部預算 |
 | [遊戲系統與數學](game-systems/README.md) | 權威事件、長期進展、資源網路、連續推進、資料式及程序化內容 |
-| [數學方法與推理驗證](mathematical-methods/README.md) | 敏感度、離散多目標、符號等價、導航拓樸、幾何構造、量與單位及個體模擬 |
+| [數學方法與推理驗證](mathematical-methods/README.md) | 敏感度、離散多目標、符號等價、導航拓樸、幾何構造、量與單位、因果介入及個體模擬 |
 | [遊戲設計與玩家心理](player-experience/README.md) | 自主、節奏、趣味、長期體驗、探索與空間認知 |
 | [教育、評量與學習科學](education-learning/README.md) | 互動評量、學習、數學圖文、題目診斷及自適應組裝、學習事件 |
 | [資料視覺化](data-visualization/README.md) | 資料標籤適配、圖表閱讀、可同時對照的資料 |

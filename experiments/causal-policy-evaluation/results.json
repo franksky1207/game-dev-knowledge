@@ -1,0 +1,89 @@
+{
+  "countermodels": [
+    {
+      "model": "causal",
+      "joint": {
+        "00": "1/2",
+        "01": "0",
+        "10": "0",
+        "11": "1/2"
+      },
+      "association": "1",
+      "ATE": "1",
+      "interventions": {
+        "0": "0",
+        "1": "1"
+      },
+      "stratified": null,
+      "clipped_ipw": "1"
+    },
+    {
+      "model": "confounded",
+      "joint": {
+        "00": "1/2",
+        "01": "0",
+        "10": "0",
+        "11": "1/2"
+      },
+      "association": "1",
+      "ATE": "0",
+      "interventions": {
+        "0": "1/2",
+        "1": "1/2"
+      },
+      "stratified": null,
+      "clipped_ipw": "1"
+    }
+  ],
+  "overlap_cases": [
+    {
+      "weak_hint_probability": "1/2",
+      "strong_hint_probability": "1/2",
+      "observational_risk_difference": "1/10",
+      "true_ATE": "1/10",
+      "standardization": "1/10",
+      "clipped_ipw": "1/10",
+      "ipw": "1/10"
+    },
+    {
+      "weak_hint_probability": "9/10",
+      "strong_hint_probability": "1/10",
+      "observational_risk_difference": "-19/50",
+      "true_ATE": "1/10",
+      "standardization": "1/10",
+      "clipped_ipw": "1/10",
+      "ipw": "1/10"
+    },
+    {
+      "weak_hint_probability": "99/100",
+      "strong_hint_probability": "1/100",
+      "observational_risk_difference": "-61/125",
+      "true_ATE": "1/10",
+      "standardization": "1/10",
+      "clipped_ipw": "-181/590",
+      "ipw": "1/10"
+    },
+    {
+      "weak_hint_probability": "1",
+      "strong_hint_probability": "0",
+      "observational_risk_difference": "-1/2",
+      "true_ATE": "1/10",
+      "standardization": null,
+      "clipped_ipw": "-1/2",
+      "ipw": null
+    }
+  ],
+  "completion_selection": {
+    "full_randomized_effect": "0",
+    "complete_only_difference": "-1/2",
+    "completion_by_arm": {
+      "0": "1/2",
+      "1": "1"
+    }
+  },
+  "countermodels_compatible_ate_grid": [
+    "0",
+    "1/2",
+    "1"
+  ]
+}

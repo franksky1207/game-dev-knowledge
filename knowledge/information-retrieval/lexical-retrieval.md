@@ -51,3 +51,19 @@ BM25令重複字詞的得分逐漸飽和、考慮文件長度及字詞跨文件�
 本庫[固定快照排名融合](../../experiments/knowledge-search/README.md#候選排名融合反例)證明有負面案例：使用既有兩組獨立AI標註的12與10正例、20候選及 k=60，strong bigram MRR@5 為 .875／.925；bigram＋trigram 為 .5583／.7000；再加文件排名 .5625／.7750。重複 trigram 更可能把弱檢索擴大。此為稀疏檢索的局部比較，不能據此否定語意重排或其他融合配置；也不把候選排名視為答案證據。採用融合前要分開驗證各候選、真正互補性、無答案時的證據門檻與成本；不要把多次同質搜尋誤寫成獨立證據。
 
 新增[78正文獨立查詢複核](../../experiments/knowledge-search/README.md#78-正文新增主題獨立檢索組自然需求改寫仍有落差)：12正例首筆8、前三9、兩負例仍回候選；四項近失以原始英文術語、明確契約及索引二次定位改善但不列為原本命中。新增選用的原文視窗只輸出候選原始行與文字指紋，提高取證便利，不是自動判斷答案。
+
+### 搜尋結果要回到正確原文：正規化偏移、命中範圍與高亮
+
+搜尋鍵正規化不可直接替換權威文字，亦不可把搜尋鍵偏移直接拿去畫原文高亮。Unicode相容映射可能擴張（ligature → 多個字元）、收縮（分解音標 → 合成字元），PDF／長文跨行或去除連字又增加偏移差異。原始文字、查詢正規化鍵、命中範圍與顯示位置應可追溯；參考[正規化與權威ID](../security-privacy/text-identity-normalization.md)及[跨語字元與文字簇](../ui-ux/cjk-typography.md)。
+
+實際原始碼：2027-01-03 唯讀取得 [Mozilla PDF.js 702008699f1cc9771e08bb4ba8a9953e0bb4c181](https://github.com/mozilla/pdf.js/tree/702008699f1cc9771e08bb4ba8a9953e0bb4c181) [Apache-2.0 LICENSE](https://github.com/mozilla/pdf.js/blob/702008699f1cc9771e08bb4ba8a9953e0bb4c181/LICENSE)，未安裝／執行第三方程式。
+- [pdf_find_controller.js L95–206、362–418](https://github.com/mozilla/pdf.js/blob/702008699f1cc9771e08bb4ba8a9953e0bb4c181/web/pdf_find_controller.js#L95-L206) 搜尋對抽取文本進行 NFD、特定相容字元與其他規則，保存位置差異，包含換行造成的空格等特殊情境；[L362–418](https://github.com/mozilla/pdf.js/blob/702008699f1cc9771e08bb4ba8a9953e0bb4c181/web/pdf_find_controller.js#L362-L418) getOriginalIndex 把 normalized match 頭尾轉回原位置，這是實際程式不只存命中 key 的證據。
+- [L793–802](https://github.com/mozilla/pdf.js/blob/702008699f1cc9771e08bb4ba8a9953e0bb4c181/web/pdf_find_controller.js#L793-L802) 使用 mapped offset/length 保存頁內結果，[text_highlighter.js L103–151、273–298](https://github.com/mozilla/pdf.js/blob/702008699f1cc9771e08bb4ba8a9953e0bb4c181/web/text_highlighter.js#L103-L151) 再轉為文字層各div位置；[L273–298](https://github.com/mozilla/pdf.js/blob/702008699f1cc9771e08bb4ba8a9953e0bb4c181/web/text_highlighter.js#L273-L298) 清除舊命中並按當前匹配重畫。PDF本身抽取文字及字型、段落順序可能有不確定性；不能由個別實作直接推廣到任意DOM或所有搜尋鍵策略。
+
+可重用契約：
+1. 正式結果返回固定的文件/段落 ID、版本及原文範圍；正規化命中經映射才畫來源片段，不將原文字串就地改寫以配合高亮。
+2. 若擴張/壓縮一個來源簇，多個正規化位置可對應同一原簇；呈現高亮整個原簇及明確寬鬆搜尋性質，必要時合併重複範圍，避免把 x² 與 x2 的寬鬆命中冒充公式等價。上下文依原文截取，避免切開 UTF-16 surrogate 或 grapheme。
+3. 對可長期追溯的命中保留偏移單位及正規化版本（UTF16/Unicode scalar/bytes不可互換）；文章版本已不同、映射不完整或抽取錯誤就重新查索引、回傳完整候選片段／標示無法精確定位，而非不相干的高亮。
+4. 原碼位元組比例及跨邊界正規化有較複雜情境；簡單逐 grapheme 正規化及其映射只能在對應策略確實可組合時採用，必要時用整體變換的可靠追蹤或重新求證。不可因此實作宣稱涵蓋所有 Unicode/語系。DOM高亮使用文字節點及合法 mark 元素而非未轉義 innerHTML；保留原文、語意與可輔助閱讀；新增畫面提醒不替代結果名稱、語境及實際定位。
+
+[新隔離 Chromium 證據](../../experiments/normalized-highlight/README.md)：同一原創6組 Unicode文本／7個命中。在來源「甲 ﬁ 乙 ＡＢ」NFKC後搜尋 AB，錯誤直用偏移只標Ｂ，原映射標ＡＢ；合成音標收縮的「甲 e加音標 乙 AB」直用偏移標空白+A，映射標AB；ligature 尋找 i 直接標空白，映射標整個ﬁ。x² 與 x2 均被此寬鬆鍵找到，但各自原文保留。實際 mark 可見且每例完整DOM文字不變，目視實圖。自編範例用 Segmenter 分簇、對照整體正規化確保此次能組合；若不相等則拒絕，而非假稱普遍算法。未測複雜語系、跨元件長文、真人檢索品質、實際 PDF.js或AT。

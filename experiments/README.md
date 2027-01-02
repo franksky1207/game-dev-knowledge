@@ -22,8 +22,8 @@
 
 ## 數學、教育及資料視覺化
 
-- **推理及數學建模**：[符號等價](symbolic-equality/README.md)、[逐步方程推理](algebra-step-relations/README.md)、[穩健幾何判定](geometry-predicates/README.md)、[量和單位](quantity-semantics/README.md)、[敏感度／配對](sensitivity-paired/README.md)、[最佳化界限](pareto-constraints/README.md)
-- **圖形及教學呈現**：[圖表標籤](chart-label-placement/README.md)、[數學圖形](geometry-view/README.md)、[函數域與繪圖](function-domain-plot/README.md)、[幾何標註布局](diagram-label-layout/README.md)
+- **推理及數學建模**：[符號等價](symbolic-equality/README.md)、[逐步方程推理](algebra-step-relations/README.md)、[穩健幾何判定](geometry-predicates/README.md)、[量和單位](quantity-semantics/README.md)、[敏感度／配對](sensitivity-paired/README.md)、[最佳化界限](pareto-constraints/README.md)、[因果政策估計](causal-policy-evaluation/README.md)
+- **圖形及教學呈現**：[圖表標籤](chart-label-placement/README.md)、[統計分母血緣](denominator-lineage/README.md)、[數學圖形](geometry-view/README.md)、[函數域與繪圖](function-domain-plot/README.md)、[幾何標註布局](diagram-label-layout/README.md)
 - **評量與學習**：[評量題目變體](assessment-variants/README.md)、[多模態構念](modality-task-contract/README.md)、[變體語意家族](semantic-variant-families/README.md)、[SSA唯一性](ssa-authoring/README.md)、[題目診斷](item-diagnostics/README.md)、[學習歷程](knowledge-tracing/README.md)、[題組約束](constrained-assembly/README.md)、[複習間隔模型](retention-interval/README.md)、[跨群表現尺度](cohort-standardization/README.md)
 
 ## 資料可靠性、安全與效能
@@ -35,6 +35,6 @@
 ## 文件創作、出版及檢索
 
 - **作者互動、版本與輸出**：[語意文檔往返](document-roundtrip/README.md)、[教育文件分頁](assessment-print/README.md)、[版本依賴投影](edition-dependency-projection/README.md)、[語意搬移](semantic-doc-move/README.md)、[選取映射](editor-selection-map/README.md)、[結構化貼上](structured-paste/README.md)、[PDF標記順序](tagged-pdf-order/README.md)、[PDF導航與書籤](pdf-outline-navigation/README.md)、[試算表往返](spreadsheet-roundtrip/README.md)
-- **查詢**：[知識查詢比較](knowledge-search/README.md)
+- **查詢**：[知識查詢比較](knowledge-search/README.md)、[正規化原文高亮](normalized-highlight/README.md)
 
 皆是隔離實驗或經明確標記的來源實碼／工程衍生證據，而非一律正式遊戲或真機驗收。新增實驗時保留可重現方式、結果及主題連結，按價值擴展結構。

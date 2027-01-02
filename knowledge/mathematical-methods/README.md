@@ -9,6 +9,7 @@
 - [路徑、導航拓樸與合法抵達](navigation-topology.md)：空間狀態、啟發式、完整性及路網。
 - [穩健幾何判定與精確構造](robust-geometric-construction.md)：近退化、誤差、精確構造與幾何圖稿。
 - [量、單位與語意型別](quantity-semantics.md)
+- [因果介入及政策效益](causal-policy-evaluation.md)
 - 應用：[遊戲系統與數學](../game-systems/README.md)、[教育評量](../education-learning/README.md)、[資料視覺化](../data-visualization/README.md)。
 
 [返回知識索引](../README.md)｜[管理入口](../../management/README.md)

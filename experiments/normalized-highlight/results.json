@@ -1,0 +1,156 @@
+[
+  {
+    "source": "甲 ﬁ 乙 ＡＢ",
+    "query": "AB",
+    "normalized": "甲 fi 乙 ab",
+    "hits": [
+      {
+        "at": 7,
+        "queryLength": 2,
+        "rawDirect": "Ｂ",
+        "mapped": [
+          6,
+          8
+        ],
+        "original": "ＡＢ",
+        "layout": {
+          "w": 40,
+          "h": 27,
+          "visible": true,
+          "sourcePreserved": true
+        }
+      }
+    ]
+  },
+  {
+    "source": "甲 é 乙 AB",
+    "query": "AB",
+    "normalized": "甲 é 乙 ab",
+    "hits": [
+      {
+        "at": 6,
+        "queryLength": 2,
+        "rawDirect": " A",
+        "mapped": [
+          7,
+          9
+        ],
+        "original": "AB",
+        "layout": {
+          "w": 25.78125,
+          "h": 27,
+          "visible": true,
+          "sourcePreserved": true
+        }
+      }
+    ]
+  },
+  {
+    "source": "甲 ﬁ 乙",
+    "query": "i",
+    "normalized": "甲 fi 乙",
+    "hits": [
+      {
+        "at": 3,
+        "queryLength": 1,
+        "rawDirect": " ",
+        "mapped": [
+          2,
+          3
+        ],
+        "original": "ﬁ",
+        "layout": {
+          "w": 12.046875,
+          "h": 27,
+          "visible": true,
+          "sourcePreserved": true
+        }
+      }
+    ]
+  },
+  {
+    "source": "👩🏽‍🚀 Ａ",
+    "query": "A",
+    "normalized": "👩🏽‍🚀 a",
+    "hits": [
+      {
+        "at": 8,
+        "queryLength": 1,
+        "rawDirect": "Ａ",
+        "mapped": [
+          8,
+          9
+        ],
+        "original": "Ａ",
+        "layout": {
+          "w": 20,
+          "h": 27,
+          "visible": true,
+          "sourcePreserved": true
+        }
+      }
+    ]
+  },
+  {
+    "source": "平方 x² 與 x2",
+    "query": "x2",
+    "normalized": "平方 x2 與 x2",
+    "hits": [
+      {
+        "at": 3,
+        "queryLength": 2,
+        "rawDirect": "x²",
+        "mapped": [
+          3,
+          5
+        ],
+        "original": "x²",
+        "layout": {
+          "w": 17.59375,
+          "h": 27,
+          "visible": true,
+          "sourcePreserved": true
+        }
+      },
+      {
+        "at": 8,
+        "queryLength": 2,
+        "rawDirect": "x2",
+        "mapped": [
+          8,
+          10
+        ],
+        "original": "x2",
+        "layout": {
+          "w": 22.03125,
+          "h": 27,
+          "visible": true,
+          "sourcePreserved": true
+        }
+      }
+    ]
+  },
+  {
+    "source": "甲 𠮷 乙",
+    "query": "𠮷",
+    "normalized": "甲 𠮷 乙",
+    "hits": [
+      {
+        "at": 2,
+        "queryLength": 2,
+        "rawDirect": "𠮷",
+        "mapped": [
+          2,
+          4
+        ],
+        "original": "𠮷",
+        "layout": {
+          "w": 20,
+          "h": 27,
+          "visible": true,
+          "sourcePreserved": true
+        }
+      }
+    ]
+  }
+]

@@ -53,7 +53,18 @@
         "checkVisible": false,
         "focus": "save"
       },
-      "reconciled": null
+      "reconciled": null,
+      "responseLost": {
+        "confirmed": "C修改",
+        "current": "C修改",
+        "pending": "",
+        "draft": "C修改",
+        "status": "失敗",
+        "saveDisabled": false,
+        "checkVisible": false,
+        "focus": "draft"
+      },
+      "confirmedAfterLoss": null
     },
     {
       "mode": "explicit",
@@ -116,7 +127,27 @@
         "status": "已核對原資料，仍有未提交草稿",
         "saveDisabled": false,
         "checkVisible": false,
-        "focus": ""
+        "focus": "draft"
+      },
+      "responseLost": {
+        "confirmed": "C修改",
+        "current": "C修改",
+        "pending": "",
+        "draft": "G後續草稿",
+        "status": "連線中斷，結果尚未確認；草稿仍保留",
+        "saveDisabled": true,
+        "checkVisible": true,
+        "focus": "draft"
+      },
+      "confirmedAfterLoss": {
+        "confirmed": "F已提交但回應遺失",
+        "current": "F已提交但回應遺失",
+        "pending": "",
+        "draft": "G後續草稿",
+        "status": "已核對原資料，仍有未提交草稿",
+        "saveDisabled": false,
+        "checkVisible": false,
+        "focus": "draft"
       }
     }
   ],
@@ -136,6 +167,22 @@
       "accepted": true
     },
     {
+      "mode": "blind",
+      "path": "/save",
+      "attempt": 3,
+      "value": "F已提交但回應遺失",
+      "accepted": true,
+      "responseLost": true
+    },
+    {
+      "mode": "blind",
+      "path": "/save",
+      "attempt": 4,
+      "value": "F已提交但回應遺失",
+      "accepted": true,
+      "responseLost": true
+    },
+    {
       "mode": "explicit",
       "path": "/save",
       "attempt": 1,
@@ -153,16 +200,37 @@
       "mode": "explicit",
       "path": "/state",
       "value": "C修改"
+    },
+    {
+      "mode": "explicit",
+      "path": "/save",
+      "attempt": 3,
+      "value": "F已提交但回應遺失",
+      "accepted": true,
+      "responseLost": true
+    },
+    {
+      "mode": "explicit",
+      "path": "/save",
+      "attempt": 4,
+      "value": "F已提交但回應遺失",
+      "accepted": true,
+      "responseLost": true
+    },
+    {
+      "mode": "explicit",
+      "path": "/state",
+      "value": "F已提交但回應遺失"
     }
   ],
   "models": {
     "blind": {
-      "value": "C修改",
-      "attempts": 2
+      "value": "F已提交但回應遺失",
+      "attempts": 4
     },
     "explicit": {
-      "value": "C修改",
-      "attempts": 2
+      "value": "F已提交但回應遺失",
+      "attempts": 4
     }
   }
 }

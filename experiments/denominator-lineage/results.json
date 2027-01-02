@@ -1,0 +1,101 @@
+{
+  "pandas": "2.2.3",
+  "python": "3.12.16",
+  "unsafe_join_rows": 9,
+  "safe_join_rows": 8,
+  "duplicate_rejected": true,
+  "pandas_null_matched": true,
+  "sqlite_null_matched": false,
+  "group_dropna_rows": 5,
+  "group_keepna_rows": 6,
+  "stats": [
+    {
+      "group": "A",
+      "eligible": 3,
+      "known": 2,
+      "default_sum": 1,
+      "strict_sum": 1
+    },
+    {
+      "group": "B",
+      "eligible": 1,
+      "known": 1,
+      "default_sum": 1,
+      "strict_sum": 1
+    },
+    {
+      "group": "C",
+      "eligible": 1,
+      "known": 0,
+      "default_sum": 0,
+      "strict_sum": null
+    },
+    {
+      "group": null,
+      "eligible": 1,
+      "known": 1,
+      "default_sum": 0,
+      "strict_sum": 0
+    }
+  ],
+  "unobserved_single_category_min_count_sum": null,
+  "unobserved_multikey_category_min_count_sum": 0,
+  "known_rate": 0.5,
+  "fill_unknown_zero_rate": 0.3333333333333333,
+  "A_B_weighted_rate": 0.6666666666666666,
+  "A_B_unweighted_mean_of_rates": 0.75,
+  "unchanged_row_count_masks_wrong_membership": true,
+  "receipt": {
+    "profile": "synthetic-rate-v1",
+    "input_projected_rows_sha256": "7936cb62a4fd0874328b0dfd0b38a269e9550e03af84922f4a8439b113c16cc0",
+    "input_schema": {
+      "group_categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "outcome": "Int64"
+    },
+    "lookup_sha256": "08f39946d12b61591a8b1378993ad9ce972345d4776e0633b004aaa0401e77fd",
+    "membership": {
+      "input": {
+        "size": 8,
+        "sha256": "8679a3310014b037333d1e539c47b32361b3f01ae0554253c0908e341ebb0cfd"
+      },
+      "eligible": {
+        "size": 6,
+        "sha256": "7aadc84cb9456c7d1c66c0312f22dde956276900bb3d3929fdc12984eb4f2935"
+      },
+      "known": {
+        "size": 4,
+        "sha256": "bac216500ca5559ac860c05d9b5290d858d7cc9e86c36fa6d1c26776b32e34ef"
+      }
+    },
+    "excluded": {
+      "eligibility_unknown": [
+        "r7"
+      ],
+      "ineligible": [
+        "r5"
+      ],
+      "outcome_unknown": [
+        "r3",
+        "r8"
+      ]
+    },
+    "join": {
+      "unmatched": [
+        "r6",
+        "r7"
+      ],
+      "duplicate_policy": "reject"
+    },
+    "lineage": {
+      "result": "direct aggregation",
+      "eligibility": "indirect filter",
+      "group": "indirect group",
+      "key": "indirect join"
+    }
+  }
+}
