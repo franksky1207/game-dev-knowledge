@@ -1,0 +1,70 @@
+{
+  "training_correlated_surface": {
+    "n": 6,
+    "ambiguous_three_points": 0,
+    "ambiguous_two_points": 2,
+    "models": {
+      "context_shortcut": {
+        "classification_correct": 6,
+        "answer_correct": 6,
+        "false_classification_correct_answer": 0
+      },
+      "format_shortcut": {
+        "classification_correct": 6,
+        "answer_correct": 6,
+        "false_classification_correct_answer": 0
+      },
+      "relation_check": {
+        "classification_correct": 6,
+        "answer_correct": 6,
+        "false_classification_correct_answer": 0
+      }
+    }
+  },
+  "test_crossed_surface_structure": {
+    "n": 81,
+    "ambiguous_three_points": 0,
+    "ambiguous_two_points": 27,
+    "models": {
+      "context_shortcut": {
+        "classification_correct": 27,
+        "answer_correct": 36,
+        "false_classification_correct_answer": 9
+      },
+      "format_shortcut": {
+        "classification_correct": 27,
+        "answer_correct": 36,
+        "false_classification_correct_answer": 9
+      },
+      "relation_check": {
+        "classification_correct": 81,
+        "answer_correct": 81,
+        "false_classification_correct_answer": 0
+      }
+    }
+  },
+  "inverse_two_point_example": {
+    "observations": [
+      [
+        "2",
+        "3"
+      ],
+      [
+        "3",
+        "2"
+      ],
+      [
+        "4",
+        "3/2"
+      ]
+    ],
+    "two_point_candidates_and_target": {
+      "inverse": "6/5",
+      "affine_nonzero": "0"
+    },
+    "three_point_candidates": [
+      "inverse"
+    ],
+    "true_target": "6/5"
+  }
+}

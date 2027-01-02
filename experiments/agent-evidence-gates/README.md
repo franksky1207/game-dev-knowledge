@@ -26,3 +26,5 @@ python3 experiments/agent-evidence-gates/agent-evidence-gates.py /tmp/agent-gate
 ## 限制
 
 評估器與 ground truth 都由研究者設計，所以分層判定的零誤收／拒是**針對人工挑選反例的驗收**，不是統計泛化、產品安規或模型排行榜。沒有真的 SWE-bench／τ-bench 評估、不測任何真實代理、人類使用者、完整資料授權、API 邏輯或工具隱藏副作用。正式部署前應用由獨立評估者另外設計的任務、真實狀態讀回及必要安全邊界驗收，不能直接用這份 fixture 替產品完成宣告。
+
+另有[架構邊界測試](architecture-boundary.py)及[結果](architecture-boundary-results.json)，靜態圖切割與真正權威資料操作分開。

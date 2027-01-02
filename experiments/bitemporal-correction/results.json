@@ -1,0 +1,137 @@
+{
+  "sqlite": "3.55.0",
+  "boundary_probes": {
+    "valid_9_known_15": 10,
+    "valid_9_known_20": 10,
+    "valid_10_known_19": 10,
+    "valid_10_known_20": 12,
+    "valid_12_known_15": 10,
+    "valid_12_known_21": 12,
+    "valid_31_known_25": 12,
+    "valid_32_known_24": 12,
+    "valid_32_known_25": 15,
+    "valid_33_known_26": 15
+  },
+  "stale_rejected": true,
+  "rollback_preserves_history": true,
+  "overlap_rejected": true,
+  "narrow_correction_probes": [
+    12,
+    14,
+    14,
+    12,
+    15
+  ],
+  "original_report_at_15": 10,
+  "corrected_as_known_21": 12,
+  "corrected_as_known_28": 14,
+  "cross_two_segment_probes": [
+    12,
+    16,
+    16,
+    16,
+    15
+  ],
+  "independent_cells_checked": 1640,
+  "history": [
+    [
+      "p",
+      1,
+      1000000000,
+      1,
+      20,
+      10,
+      "original"
+    ],
+    [
+      "p",
+      1,
+      10,
+      20,
+      1000000000,
+      10,
+      "retained segment"
+    ],
+    [
+      "p",
+      10,
+      1000000000,
+      20,
+      25,
+      12,
+      "retroactive authorized correction"
+    ],
+    [
+      "p",
+      10,
+      32,
+      25,
+      28,
+      12,
+      "retained segment"
+    ],
+    [
+      "p",
+      32,
+      1000000000,
+      25,
+      35,
+      15,
+      "future policy starts"
+    ],
+    [
+      "p",
+      10,
+      11,
+      28,
+      1000000000,
+      12,
+      "retained segment"
+    ],
+    [
+      "p",
+      11,
+      13,
+      28,
+      1000000000,
+      14,
+      "second retro correction narrow interval"
+    ],
+    [
+      "p",
+      13,
+      32,
+      28,
+      35,
+      12,
+      "retained segment"
+    ],
+    [
+      "p",
+      13,
+      31,
+      35,
+      1000000000,
+      12,
+      "retained segment"
+    ],
+    [
+      "p",
+      31,
+      34,
+      35,
+      1000000000,
+      16,
+      "authorized correction crossing two active segments"
+    ],
+    [
+      "p",
+      34,
+      1000000000,
+      35,
+      1000000000,
+      15,
+      "retained segment"
+    ]
+  ]
+}

@@ -15,6 +15,8 @@
 
 - [民用時間與周期事件](civil-time-recurrence.md)
 
+- [有效時間及雙時間更正](temporal-corrections.md)
+
 ## 關聯知識
 
 - [權威事件](../game-systems/authoritative-events.md)

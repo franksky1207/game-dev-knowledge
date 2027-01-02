@@ -72,3 +72,25 @@ MCP 2026-07-28 [Tools 規格](https://modelcontextprotocol.io/specification/2026
 - 通用證據應包含實際變更前後、權威讀回、測試／實作版本和具體可重現的驗收範圍。合法替代解要能通過；漏洞型證據如 skip、過期輸出、錯資源等要失敗；空測試清單不得冒稱完整 F2P。正式產品的人類視覺及使用價值仍依[多維品質](multi-perspective-quality.md)。
 
 **證據層次：** SWE-bench、tau2-bench 固定 SHA 原始碼與官方／論文資料；未安裝、未跑 benchmark。MCP 官方規格確認，不等於本庫已實作 MCP server 或正式代理。上述隔離研究自行設計 fixtures、公式與比較。原始論文及資料集各自的授權與 benchmark 使用條件以作者條款為準；只保存來源連結及提煉知識，不搬入測試題庫、模型輸出或未獲授權資料。
+## 可執行的架構界線：權威寫入不能只靠工作分工或路徑命名
+
+平行AI開發容易把「模組各自能跑」誤當整體契約一致，特別是正式資料、設定配置、共用存檔、交易、內容讀取及 UI 分工。對重要邊界可建立少量 architecture fitness checks：界定可直接存取的 gateway、禁止跨層寫入的區域、可接受的 callback／能力介面、隔離測試依賴，以及真正的權威結果。不要建立大量沒有明確危害的路徑規則，也不以檔案數、class 數或消除全部循環作統一品質目標。
+
+成熟例：**dependency-cruiser** main [93139deb](https://github.com/sverweij/dependency-cruiser/tree/93139debe05d8a7150d564683bc09b3d2793db4a)（`package.json` 18.9.1、MIT，2027-01-03），[規則文件](https://github.com/sverweij/dependency-cruiser/blob/93139debe05d8a7150d564683bc09b3d2793db4a/doc/rules-reference.md)可宣告禁止 direct/reachable、無法解析的依賴、模組／資料夾循環等；[reachable.mjs L104–155、L218–235](https://github.com/sverweij/dependency-cruiser/blob/93139debe05d8a7150d564683bc09b3d2793db4a/src/analyze/derive/reachable.mjs#L104-L155)實碼建立正反向 resolved dependency maps，再 BFS 計算可達性及[路徑見證](https://github.com/sverweij/dependency-cruiser/blob/93139debe05d8a7150d564683bc09b3d2793db4a/src/analyze/derive/reachable.mjs#L218-L235)。其 [Acorn ES6 提取器 L10–28](https://github.com/sverweij/dependency-cruiser/blob/93139debe05d8a7150d564683bc09b3d2793db4a/src/extract/acorn/extract-es6-deps.mjs#L10-L28)能錄入 literal／無 placeholder 的 template 動態 import，任意計算表達式不在這個處理分支，故不得把一種靜態圖解析當全部 runtime 依賴（該工具另有 SWC、TS 及其他語言／模式）。[ArchUnit 官方](https://www.archunit.org/userguide/html/000_Index.html)提供 Java bytecode 層次及循環等約束，說明可按語言使用實際程式結構而非手工圖。兩工具皆未安裝或執行。
+
+自行提煉一個可跨工程使用的技術：若 UI 合法需 `UI→service→repository`，單純禁止 UI 直接 import repository 會漏 `UI→helper→repository`；禁止 UI 到 repository 的任何可達性又會錯誤禁止合法 service。可先從依賴圖排除被正式批准的 gateway 節點，檢查剩餘圖是否仍從 UI 可達 repository，輸出實際繞行路徑作定位。這是**本庫提出的圖切割檢查**，不是聲稱 dependency-cruiser 已內建該規則，也不能將 service 節點視為天然安全。若 gateway 同時暴露不合法函式，或有 mutable repository capability 被註入 UI，依然需更細的 API、權威契約和運作測試。對授權重要的工程，這類靜態 guardrail 也不是執行期安全 sandbox。
+
+[隔離實證](../../experiments/agent-evidence-gates/architecture-boundary.py)（Python3.12.16，`python experiments/agent-evidence-gates/architecture-boundary.py`，[原始結果](../../experiments/agent-evidence-gates/architecture-boundary-results.json)）八個原創小型模組結構，寫入本機隔離目錄，受限的 AST 收集已知 literal imports 及單種 computed import 警示；各案例以實際全新子程序執行並讀回暫存 JSON ledger（不具原子資料庫或安全權限契約）。正式期待顯示、實際餘額100→80、唯一 receipt 同時正確。
+
+| 模型 | 直接禁止 import | 排除 gateway 再找繞行路徑 | 最小 runtime 契約 |
+|---|---|---|---|
+| 合法 UI→service→repo | 通過 | 通過 | 通過 |
+| 直接 UI→repo | 擋住 | 擋住 | 缺收據失敗 |
+| UI→helper→repo | **漏** | 擋住 | 缺收據失敗 |
+| computed dynamic import | 未見 | 未見（另報待查） | 缺收據失敗 |
+| UI 自己維護餘額 | 未見 | 未見 | 畫面80，真正餘額100，失敗 |
+| composition root 把寬 writer 交給 UI | 未見 | 未見 | 缺收據失敗 |
+| 注入受限 service 能力 | 通過 | 通過 | 通過 |
+| 直接繞行又偽造合法格式 receipt | 擋住 | 擋住 | **最小結果查驗錯誤接受** |
+
+兩次執行結果逐 bytes 相同。最後一例提醒權威不應允許一般 caller 自報 `receipt` 就算認證，若受敵意程式／外部攻擊可能操控同儲存或權限，需真正的服務端授權及隔離；本實驗只針對合作開發的架構 drift 及簡化契約辨識，不證明產品免遭惡意程式。配合[合法狀態與確實執行的 oracle](model-based-regression.md)、[權威原子命令](../data-reliability/atomic-command-persistence.md)、[變更影響檢查](changed-impact-testing.md)，可在共享契約先設好後容許其他工作線平行，不要求每次重新驗收整個產品。

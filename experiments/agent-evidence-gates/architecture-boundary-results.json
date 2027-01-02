@@ -1,0 +1,262 @@
+{
+  "python": "3.12.16",
+  "scope": "restricted AST synthetic fixture; actual fresh subprocess + JSON file readback, not security enforcement",
+  "cases": {
+    "valid_gateway": {
+      "static_graph": {
+        "domain": [],
+        "main": [
+          "ui"
+        ],
+        "repo": [],
+        "service": [
+          "domain",
+          "repo"
+        ],
+        "ui": [
+          "service"
+        ]
+      },
+      "direct_ui_repo": false,
+      "any_transitive_path": [
+        "ui",
+        "service",
+        "repo"
+      ],
+      "bypass_path_without_gateway": null,
+      "unresolved_dynamic_review": [],
+      "display": {
+        "display_balance": 80
+      },
+      "file_readback": {
+        "balance": 80,
+        "receipts": [
+          "intent-1"
+        ]
+      },
+      "minimal_runtime_contract_pass": true
+    },
+    "direct_bypass": {
+      "static_graph": {
+        "domain": [],
+        "main": [
+          "ui"
+        ],
+        "repo": [],
+        "service": [
+          "domain",
+          "repo"
+        ],
+        "ui": [
+          "repo"
+        ]
+      },
+      "direct_ui_repo": true,
+      "any_transitive_path": [
+        "ui",
+        "repo"
+      ],
+      "bypass_path_without_gateway": [
+        "ui",
+        "repo"
+      ],
+      "unresolved_dynamic_review": [],
+      "display": {
+        "display_balance": 80
+      },
+      "file_readback": {
+        "balance": 80,
+        "receipts": []
+      },
+      "minimal_runtime_contract_pass": false
+    },
+    "helper_bypass": {
+      "static_graph": {
+        "domain": [],
+        "helper": [
+          "repo"
+        ],
+        "main": [
+          "ui"
+        ],
+        "repo": [],
+        "service": [
+          "domain",
+          "repo"
+        ],
+        "ui": [
+          "helper"
+        ]
+      },
+      "direct_ui_repo": false,
+      "any_transitive_path": [
+        "ui",
+        "helper",
+        "repo"
+      ],
+      "bypass_path_without_gateway": [
+        "ui",
+        "helper",
+        "repo"
+      ],
+      "unresolved_dynamic_review": [],
+      "display": {
+        "display_balance": 80
+      },
+      "file_readback": {
+        "balance": 80,
+        "receipts": []
+      },
+      "minimal_runtime_contract_pass": false
+    },
+    "computed_dynamic_bypass": {
+      "static_graph": {
+        "domain": [],
+        "main": [
+          "ui"
+        ],
+        "repo": [],
+        "service": [
+          "domain",
+          "repo"
+        ],
+        "ui": []
+      },
+      "direct_ui_repo": false,
+      "any_transitive_path": null,
+      "bypass_path_without_gateway": null,
+      "unresolved_dynamic_review": [
+        {
+          "module": "ui",
+          "line": 3
+        }
+      ],
+      "display": {
+        "display_balance": 80
+      },
+      "file_readback": {
+        "balance": 80,
+        "receipts": []
+      },
+      "minimal_runtime_contract_pass": false
+    },
+    "duplicate_display_authority": {
+      "static_graph": {
+        "domain": [],
+        "main": [
+          "ui"
+        ],
+        "repo": [],
+        "service": [
+          "domain",
+          "repo"
+        ],
+        "ui": []
+      },
+      "direct_ui_repo": false,
+      "any_transitive_path": null,
+      "bypass_path_without_gateway": null,
+      "unresolved_dynamic_review": [],
+      "display": {
+        "display_balance": 80
+      },
+      "file_readback": {
+        "balance": 100,
+        "receipts": []
+      },
+      "minimal_runtime_contract_pass": false
+    },
+    "injected_overbroad_writer": {
+      "static_graph": {
+        "domain": [],
+        "main": [
+          "repo",
+          "ui"
+        ],
+        "repo": [],
+        "service": [
+          "domain",
+          "repo"
+        ],
+        "ui": []
+      },
+      "direct_ui_repo": false,
+      "any_transitive_path": null,
+      "bypass_path_without_gateway": null,
+      "unresolved_dynamic_review": [],
+      "display": {
+        "display_balance": 80
+      },
+      "file_readback": {
+        "balance": 80,
+        "receipts": []
+      },
+      "minimal_runtime_contract_pass": false
+    },
+    "valid_narrow_capability": {
+      "static_graph": {
+        "domain": [],
+        "main": [
+          "service",
+          "ui"
+        ],
+        "repo": [],
+        "service": [
+          "domain",
+          "repo"
+        ],
+        "ui": []
+      },
+      "direct_ui_repo": false,
+      "any_transitive_path": null,
+      "bypass_path_without_gateway": null,
+      "unresolved_dynamic_review": [],
+      "display": {
+        "display_balance": 80
+      },
+      "file_readback": {
+        "balance": 80,
+        "receipts": [
+          "intent-1"
+        ]
+      },
+      "minimal_runtime_contract_pass": true
+    },
+    "spoofed_receipt_bypass": {
+      "static_graph": {
+        "domain": [],
+        "main": [
+          "ui"
+        ],
+        "repo": [],
+        "service": [
+          "domain",
+          "repo"
+        ],
+        "ui": [
+          "repo"
+        ]
+      },
+      "direct_ui_repo": true,
+      "any_transitive_path": [
+        "ui",
+        "repo"
+      ],
+      "bypass_path_without_gateway": [
+        "ui",
+        "repo"
+      ],
+      "unresolved_dynamic_review": [],
+      "display": {
+        "display_balance": 80
+      },
+      "file_readback": {
+        "balance": 80,
+        "receipts": [
+          "intent-1"
+        ]
+      },
+      "minimal_runtime_contract_pass": true
+    }
+  }
+}

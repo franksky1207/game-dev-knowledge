@@ -79,3 +79,34 @@ Eclipse [Mylyn Task-Focused Interface](https://help.eclipse.org/latest/topic/org
 - [Task editor文件](https://help.eclipse.org/latest/topic/org.eclipse.mylyn.help.ui/Mylyn/User_Guide/Task-Editor.html) 含選擇性附上task context供他人查閱；[FAQ Task-Focused UI](https://help.eclipse.org/latest/topic/org.eclipse.mylyn.help.ui/Mylyn/FAQ/Task-Focused-UI.html) 明示可將私人內容移除後再分享、且長工作中Active Search仍有調整問題。聚焦／恢復是本機援助，不自動承諾分享或傳送工作上下文。
 
 對複雜作者工具、遊戲任務管理或研究工作區，可借鏡「經常使用／最近操作／使用者明確保留／系統關聯推薦」不同訊號，而非首頁以單一分數排序所有功能。只有需要時提供依目前任務聚焦的可撤回視角；完整探索與未見過資源仍有自然入口，保留人工固定重要資源。頻繁查看並不代表重要，低頻但關鍵規範、尚未處理的合法前置不能僅靠熱度被藏掉；切換閒時或離開多日也不應單憑牆鐘消除仍有效的工作目的。關聯推薦顯示為建議，依權限／版本重新檢查，明確追蹤與業務完成保持獨立。若記錄行為以改善個人復原，只保存必要的本地身分與動作語意；分享、同步、傳出工作內容及自動通知需明確允許，不能以任務推薦為由擴張資料用途。先以簡單可預期的選取及檢索驗證價值，再決定是否值得引入複雜分數，不因歷史研究工具具完整模型就全部照搬。
+
+## 智能建議的出現時機、可拒絕與採用粒度
+
+智能輔助應提高使用者完成工作的能力，不只是建議更多、接受率更高。2027-01-03查閱 [Amershi等 CHI 2019 HAX](https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/)（研究將既有設計準則整理後由49位設計從業者對20種AI產品評估；不是所有產品的真實效率證明），以及 [後續HAX Toolkit](https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/)。適用於創作、文字修訂、研究建議及遊戲／應用中的智慧引導：先使能力、限制、何時出現有預期；當系統判斷不佳時容易叫出、忽略、局部拒絕、修正；長期的偏好學習可回退及關閉，不能把每次短暫採納解釋為永久同意或履行結果。
+
+對高風險決策，更多解釋本身未必降低過度依賴。[Buçinca等 CSCW 2021 原始實驗](https://iis.seas.harvard.edu/papers/2021/bucinca21trust.pdf)（DOI 10.1145/3449287，199人，六組條件）在選擇食物替換的特定決策任務，使用可控制錯誤分布的模擬AI，比較無AI、即時解釋／不確定提示、主動索取建議、先自己選再看AI及等待方案。較要求先思考的條件降低錯誤時盲採AI的傾向，仍未消除過度依賴，且更有效的干預評價反而較低，也對認知動機較高的參與者較有利。研究並未驗證所有生成式AI／教材／工程決策，不能將加入固定等待或增加確認次數當通用安全方案；尤其不要捏造「正在運算」訊息來延遲使用者。真正高價值的人工判斷應聚焦來源與有意義的不一致，並降低低價值摩擦。
+
+成熟編輯器可供更細取捨。讀取 [GitHub Copilot 產品責任說明](https://docs.github.com/en/copilot/responsible-use/inline-suggestions) 與 [IDE建議操作](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions)：建議可整段、部分採用、拒絕或繼續正常輸入。實讀 [VS Code固定3d82c900](https://github.com/microsoft/vscode/tree/3d82c900b387d9694f7bdc6ebda7218fb334b910) MIT的 [inlineCompletionsSource.ts L213–235、L380–396](https://github.com/microsoft/vscode/blob/3d82c900b387d9694f7bdc6ebda7218fb334b910/src/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsSource.ts#L380-L396) 在非同步建議前後檢查取消、document version與生命週期，舊文件建議不能當作目前有效；[inlineCompletionsModel.ts L510–521](https://github.com/microsoft/vscode/blob/3d82c900b387d9694f7bdc6ebda7218fb334b910/src/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.ts#L510-L521) 區別explicit reject與自動停止及清除來源；[L1020–1085](https://github.com/microsoft/vscode/blob/3d82c900b387d9694f7bdc6ebda7218fb334b910/src/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.ts#L1020-L1085) 逐字／逐行採用使用語言配置或行分隔；實際該方法在特殊snippet無法部分採用時退回完整accept。本段只核對固定實碼，不宣稱實際UI總會讓使用者誤採或所有建議 provider皆如此。對自研機制的引申是：若某候選無法安全拆分，要清楚標示／提供完整預覽及相應採用方式，不把「接受一部分」暗中擴張為整組正式變更。沒有執行套件、不宣稱Copilot生成品質。
+
+實用決策：
+
+- 低風險、自主可逆、正在輸入的補全可隨情境出現，清楚區分ghost preview及正式文本；保留原輸入、快速拒絕、略過或局部採用。使用者繼續正常操作不等於接受。
+- 影響多人、正式權威或大範圍資料的建議，在確認前呈現真正變更範圍、來源版本、可檢查證據與失敗代價；需要獨立判斷時才提供先選自身看法再比較、明確差異複核或從原始證據核對。不以額外重複確認取代真實一致性驗證。
+- 非同步生成期間允許使用者繼續其他可安全工作；舊候選保留為僅供參考或取消，不自動投影成當前建議；局部採用後剩餘候選重新驗證，正式變更仍遵守[可逆與選擇性校正](action-discovery-and-reversibility.md)及[來源證據](../ai-engineering/artifact-provenance.md)。
+- 接受率、速度與滿意度不足以證明幫助有效。應測正確建議被採納、錯誤建議被拒絕／修正、部分採用是否維持資料合法、需求原目標完成、額外查證及修復時間、拒絕後是否能自然續行；使用自動化能驗證變更與時序，不替代具有真正領域任務的人類評估。模型置信／拒答與校準仍是另一研究問題。
+
+## 大量選擇並非原罪：區分探索與決策的阻力
+
+2027-01-03查閱兩份原始統合分析。[Scheibehenne、Greifeneder、Todd (2010)](https://scheibehenne.de/ScheibehenneGreifenederTodd2010.pdf) 納入50個發表與未發表實驗的63種條件、5,036人，平均選擇過載效應接近零、研究間差異很大，故「越少選項越好」不是可直接採用的法則。[Chernev、Böckenholt、Goodman (2015)](https://chernev.com/wp-content/uploads/2017/02/ChoiceOverload_JCP_2015.pdf) 分析99個觀察、53研究／21篇文章、7,202人，支持決策難度、選擇組合複雜性、不確定偏好及省力目標等因素影響過載；納入這些調節因素時可見選項規模影響。此為消費決策研究，不能據此預定任何遊戲清單的最佳選項數、壓縮所有探索自由或將留存當品質。兩項研究的平均效應差異有其選取研究與調節模型背景，不把較新的結論機械否定前者。
+
+對素材、任務、技能、教材與複雜工具：
+
+- 目標明確、已熟悉選項時，保留快速直達與完整清單，不一定需要逐層篩選或推薦。
+- 目標尚未成形、選項差異多時，提供能理解的分面類別與可比較特徵、可改變的篩選及目前合法下一步；減少同時需要理解的屬性，而非直接刪除選項。
+- 探索本身有價值時，延伸與偶遇不同內容不一定是浪費時間；要快速完成已知目標時，反覆閱讀同資料和返回查找才是明顯摩擦。應依使用者任務評估，不以停留較久一律判定差。
+
+原始實證 [Yee等 CHI 2003，Faceted Metadata for Image Search and Browsing](https://flamenco.berkeley.edu/papers/flamenco03.pdf) 以32位藝術史學生、約35,000張藝術圖比較分面瀏覽與基準關鍵字搜尋，整體偏好分面約九成、感覺更了解集合；但單一已知概念「玫瑰」兩組偏好15/16幾乎各半。分面在較複雜題目較受青睞，**沒有更快**：兩個指定任務平均約12分06秒／9分 vs 9分30秒／7分45秒，研究者也說分面查詢較慢且5/32次測試有系統故障重啟。這是歷史介面、特定受試者與資料集，不直接證明現代行動圖庫；它支持同時測探索收穫、查找正確性、步驟及效能，不只看完成秒數或卡片數量。
+
+分面至少要讓使用者清楚知道「目前選了什麼、仍有何可選、怎樣回到較寬集合」。例如資料有三個合法素材：水彩/城市、油畫/城市、水彩/森林；已選城市且水彩，目前一項。若同一材質分面允許OR，則材質顯示候選「油畫1」應依城市條件而保留、點入後有兩種材質；若將目前水彩條件也套在候選計數，油畫會錯顯0，使使用者無法擴大查找。相反地，跨類型條件若是AND不能用集合總量假裝兩類已符合。這是三筆自行推導的邏輯例，不是引擎量測。低頻未分類、特殊標籤及空集合應可查，明示篩選原因、一鍵合理清除或回訪前一合法結果，不要回傳未授權內容。顯示數字須指明是同分面可新增結果、替換該分面結果或目前已篩結果，以免不同OR/AND操作造成誤解。檢索正規化與查詢問題應參照[文字檢索](../information-retrieval/lexical-retrieval.md)。
+
+品質驗收用相同素材及使用者目標比較關鍵字、分面與合適的直接選擇入口：簡單已知概念、複合屬性、尚未形成偏好的探索、回到之前篩選、0結果及正確解除一個條件。人類實測方可確認知識發現、偏好、認知負擔；機器可先查實際合法命中、候選數、順序保存及渲染速度。避免光因使用者選擇比較多次就宣稱遊戲更有自主性，也不因縮小清單就宣稱更直觀。

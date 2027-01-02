@@ -118,3 +118,5 @@
 - Protobuf 官方[proto3 更新語言指南](https://protobuf.dev/programming-guides/proto3/)、[ProtoJSON](https://protobuf.dev/programming-guides/json/)、[Field Presence](https://protobuf.dev/programming-guides/field_presence/)、[非 canonical 序列化](https://protobuf.dev/programming-guides/serialization-not-canonical/)，以及上述固定原碼。
 - Apache Avro 官方[規格](https://avro.apache.org/docs/1.12.0/specification/)，schema resolution 及上述固定原碼（Apache-2.0）。
 - SQLite 官方[Online Backup API](https://www.sqlite.org/backup.html)及[Atomic Commit](https://www.sqlite.org/atomiccommit.html)；Python 現有 jsonschema 4.26.0 實際執行（[專案](https://github.com/python-jsonschema/jsonschema)），本實驗使用 Draft202012Validator，未修改其內部行為。原碼／規格確認及本庫實驗均非正式產品採納。
+
+追溯性有效區間與當時已知資料的雙時間修正見[雙時間更正](temporal-corrections.md)。

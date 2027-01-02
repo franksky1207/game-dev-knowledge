@@ -136,3 +136,15 @@ Chu、Zheng、Fan 的 [What makes people think a puzzle is fun to solve?（CogSc
 成熟實作可參考 Shattered Pixel Dungeon [Generator.java，固定f04c9b0](https://github.com/00-Evan/shattered-pixel-dungeon/blob/f04c9b092c9ebd8f7b2bb1e23fc67c30a39c3200/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/items/Generator.java#L625-L769)（[GPL-3.0授權](https://github.com/00-Evan/shattered-pixel-dungeon/blob/f04c9b092c9ebd8f7b2bb1e23fc67c30a39c3200/LICENSE.txt)，僅研究架構）。其一般類別牌袋用剩餘類別權重抽樣後減1，空袋於兩組初始配額間切換；子類別另存預設、剩餘、種子與抽取次數。有些用途明確走不消耗子類袋的預設權重，避免特殊來源改變原本期望分布；資料耗盡時另有替代類別。實際原始碼在每次有種子的子類抽樣時重新建立對應亂數生成器、跳過已抽次數，保存/恢復同時處理剩餘、袋標記、種子與次數（L900–955）；不是單靠一個seed就足夠。其 undoDrop 的作用是補回權重，不保證原順序；外部加入、轉換與替代也使上面的四牌數學公式不能直接套用該遊戲。此回合只讀固定原始碼，沒有編譯執行或評估其玩家體驗。
 
 自行推導的實作取捨：把「某類型的長尾上界、主題覆蓋」和「出現次序的不確定性」分開測。依語意分開難度、主題、背景等亂數來源，別因裝飾多抽一次就改變關卡結果；保存牌袋剩餘與版本，或按事件ID/種子/次數產生可重播選擇，並在已確認的選題/事件承諾點一併寫入，不以畫面重開或失敗重試偷換順序。初始化/跳過/取消/合法補回要明確定義，避免有意外近似重抽路徑；異常或版本變更保留遷移策略。若用分袋混合主題提升覆蓋，不代表學習者已熟練全部主題，仍須獨立驗證題目難度、目標與學習成果。
+### 多工生成與可重播亂數：seed 以外的版本及身份
+
+教育題目變體、程序化內容、獨立模擬或自動測試，常需要同一輸入在不同作業順序下可重現。共用一個 mutable RNG 時，任何新增的預覽、平行任務先後順序、額外抽樣或失敗重試，都可能消耗串流而影響後續工作。以位置自動生成多條串流仍要明定位置和穩定工作身分的對應；否則新插入工作會改變其他工作的初始狀態。
+
+[NumPy NEP19](https://numpy.org/neps/nep-0019-rng-policy.html)、[Parallel random number generation](https://numpy.org/doc/stable/reference/random/parallel.html)、[Compatibility policy](https://numpy.org/doc/stable/reference/random/compatibility.html)區分位元生成器與生成分布操作、固定環境及呼叫序列等限制；[Python random 重現性](https://docs.python.org/3/library/random.html#notes-on-reproducibility)也不對全部演算法或 multi-thread 固定序列作無條件保證。2027-01-03實際使用既有 NumPy2.3.5 PCG64；未安裝套件或測所有版本，非密碼學用途。
+
+[小型實驗](../../experiments/random-stream-contract/README.md)四個原創工作ID，新增一項並倒序後：
+- 共用串流及位置 spawn 兩組僅1/4原ID仍獲得同5筆整數（中間工作恰巧仍同位置；一開始錯誤斷言0/4被實際結果否決）。
+- 用穩定工作ID及明確版本的 canonical encoding作SeedSequence entropy映射時4/4皆保持；並不是證明數學獨立性或碰撞不可能。
+- 保存合法 bit_generator.state 再載入可接續下一組結果；僅重用初始seed反而重播第一組。應保留生成器及演算法版本、參數、確切輸入或已定案結果，必要時保留合法checkpoint及工作身份。工作重試需辨別是在重播原先結果還是新的合法抽樣，不由重新渲染或錯誤回呼自動改變。
+
+適用於內容作者、可再現驗收及隔離模擬；不能作為正式玩家隨機交易、不可預測安全令牌、跨平台一致性或各生成器品質假設。不同用途（正式權威、純視覺、非正式實驗）應分離串流及權限，並以實際前後版本驗收證據確認。
