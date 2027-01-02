@@ -1,0 +1,215 @@
+{
+  "browser": "151.0.7922.34",
+  "results": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "anchor",
+      "state": {
+        "edges": {
+          "label": {
+            "top": -91,
+            "bottom": -63
+          },
+          "error": {
+            "top": -29,
+            "bottom": -5
+          },
+          "input": {
+            "top": 0,
+            "bottom": 38
+          },
+          "header": {
+            "top": 0,
+            "bottom": 52
+          }
+        },
+        "active": "answer",
+        "value": "數",
+        "visible": {
+          "label": false,
+          "error": false,
+          "input": false
+        },
+        "scroll": 1367
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "context",
+      "state": {
+        "edges": {
+          "label": {
+            "top": 64,
+            "bottom": 92
+          },
+          "error": {
+            "top": 126,
+            "bottom": 150
+          },
+          "input": {
+            "top": 155,
+            "bottom": 193
+          },
+          "header": {
+            "top": 0,
+            "bottom": 52
+          }
+        },
+        "active": "answer",
+        "value": "數",
+        "visible": {
+          "label": true,
+          "error": true,
+          "input": true
+        },
+        "scroll": 1212
+      }
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "mode": "anchor",
+      "state": {
+        "edges": {
+          "label": {
+            "top": -91,
+            "bottom": -63
+          },
+          "error": {
+            "top": -29,
+            "bottom": -5
+          },
+          "input": {
+            "top": 0,
+            "bottom": 38
+          },
+          "header": {
+            "top": 0,
+            "bottom": 52
+          }
+        },
+        "active": "answer",
+        "value": "數",
+        "visible": {
+          "label": false,
+          "error": false,
+          "input": false
+        },
+        "scroll": 1367
+      }
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "mode": "context",
+      "state": {
+        "edges": {
+          "label": {
+            "top": 64,
+            "bottom": 92
+          },
+          "error": {
+            "top": 126,
+            "bottom": 150
+          },
+          "input": {
+            "top": 155,
+            "bottom": 193
+          },
+          "header": {
+            "top": 0,
+            "bottom": 52
+          }
+        },
+        "active": "answer",
+        "value": "數",
+        "visible": {
+          "label": true,
+          "error": true,
+          "input": true
+        },
+        "scroll": 1212
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "mode": "anchor",
+      "state": {
+        "edges": {
+          "label": {
+            "top": -91,
+            "bottom": -63
+          },
+          "error": {
+            "top": -29,
+            "bottom": -5
+          },
+          "input": {
+            "top": 0,
+            "bottom": 38
+          },
+          "header": {
+            "top": 0,
+            "bottom": 52
+          }
+        },
+        "active": "answer",
+        "value": "數",
+        "visible": {
+          "label": false,
+          "error": false,
+          "input": false
+        },
+        "scroll": 1367
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "mode": "context",
+      "state": {
+        "edges": {
+          "label": {
+            "top": 64,
+            "bottom": 92
+          },
+          "error": {
+            "top": 126,
+            "bottom": 150
+          },
+          "input": {
+            "top": 155,
+            "bottom": 193
+          },
+          "header": {
+            "top": 0,
+            "bottom": 52
+          }
+        },
+        "active": "answer",
+        "value": "數",
+        "visible": {
+          "label": true,
+          "error": true,
+          "input": true
+        },
+        "scroll": 1212
+      }
+    }
+  ]
+}

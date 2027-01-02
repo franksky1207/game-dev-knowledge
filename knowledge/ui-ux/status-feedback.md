@@ -47,3 +47,11 @@
 由此衍生的**應用層**契約：若通知需要等待 DOM attach，在等待前捕獲業務 owner 或世代，離場、清除或重新建立後核對；僅確認目前有某個 announcer 已接到 DOM 不等於舊訊息仍合法。例如來源 A 提交通知、暫未掛入，來源切換 B，若晚回呼只依現用容器寫入，可能將 A 的完成誤報給 B。框架的全域通用公告有正當跨頁用途，不應把所有通知都綁死場景；有意義的跨場景事件需明確登記持續 owner，而非場景解除一律取消。
 
 [自製 Chromium 反例](../../experiments/announcement-owner/README.md)：延遲30ms後只確認目前容器已掛入，舊及新兩則都出現在同一新 log 中；capture owner＋世代核對只留下新公告，皆未移走原焦點。未執行 React Aria 本身，不將抽象反例稱作該固定版 bug；未做真人 AT 發聲。採用通用公告器前仍應依產品情境確定優先級、老化、已讀及世代隔離。
+
+## 錯誤回復的定位目標，是看懂問題再完成修正
+
+2027-01-03 實讀 [GOV.UK Error message](https://design-system.service.gov.uk/components/error-message/) 與 [Error summary](https://design-system.service.gov.uk/components/error-summary/) 官方設計與原碼。該指引區分真正可修正的欄位錯誤與服務故障／資格不符，並要求保留已輸入資料。前者需指出問題及修法；後者不應將使用者正確欄位標紅、叫他重填。錯誤摘要對多欄表單有價值，簡單單欄且可原位理解則不宜增加視窗或重複打斷。提交後有明確錯誤才轉移注意；背景即時檢查不宜任意搶焦點。
+
+實讀 [GOV.UK Frontend固定62070ee7343e6b35f3cca7d8bc3524a12fa6219a 的 error-summary.mjs L45–149](https://github.com/alphagov/govuk-frontend/blob/62070ee7343e6b35f3cca7d8bc3524a12fa6219a/packages/govuk-frontend/src/govuk/components/error-summary/error-summary.mjs#L45-L149)，[MIT授權](https://github.com/alphagov/govuk-frontend/blob/62070ee7343e6b35f3cca7d8bc3524a12fa6219a/LICENSE.txt)。重點：摘要跳連結時先找最相關題目legend/label並捲動，而非直接捲入input、使其上方文字無法閱讀；接著聚焦input避免第二次捲動。radio/checkbox採相關legend，其他欄位須考量題幹離input是否太遠；原碼甚至以視口一半為判斷以減少難以看到input／軟鍵盤遮擋的問題。這不是任何產品都用一半當硬上限；輸入位置、真實視口、標籤、重要錯誤提示皆須驗。
+
+[小型真瀏覽器原型](../../experiments/error-context-navigation/README.md) 三視口兩組（390×844、844×390、1280×900），原生fragment雖已正確focus input、草稿「數」也沒丟失，卻將其置於top=0、被52px header整個遮住，label及error均在上方不可見。先捲題目label到安全區，再focus input且preventScroll後，三視口的問題、錯誤及input全部可見。實際查看844×390的改良前後截圖：原版點摘要只看到空白及較細焦點框，改良版可直接閱讀並修正。這不是GOV.UK套件實跑、所有CSS方案比較或AT/真機軟鍵盤認證。對超長題幹、可摺疊段落、虛擬化或分頁，先確保合法目標掛載及可讀，再移動焦點，並應允許再返回摘要；不能只測activeElement或scrollTop。

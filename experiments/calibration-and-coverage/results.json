@@ -1,0 +1,110 @@
+{
+  "sklearn": "1.8.0",
+  "aggregate_masks_subgroups": {
+    "overall": {
+      "N": 200,
+      "rate": 0.8,
+      "mean_score": 0.8,
+      "exact_score_group_ECE": "0",
+      "brier": 0.16,
+      "sklearn_curve": [
+        [
+          0.8000000000000006,
+          0.8
+        ]
+      ]
+    },
+    "A": {
+      "N": 100,
+      "rate": 0.95,
+      "mean_score": 0.7999999999999998,
+      "exact_score_group_ECE": "3/20",
+      "brier": 0.07,
+      "sklearn_curve": [
+        [
+          0.7999999999999985,
+          0.95
+        ]
+      ]
+    },
+    "B": {
+      "N": 100,
+      "rate": 0.65,
+      "mean_score": 0.7999999999999998,
+      "exact_score_group_ECE": "3/20",
+      "brier": 0.25000000000000006,
+      "sklearn_curve": [
+        [
+          0.7999999999999985,
+          0.65
+        ]
+      ]
+    }
+  },
+  "brier_not_calibration": {
+    "constant": {
+      "N": 200,
+      "rate": 0.5,
+      "mean_score": 0.5,
+      "exact_score_group_ECE": "0",
+      "brier": 0.25,
+      "sklearn_curve": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    "informative": {
+      "N": 200,
+      "rate": 0.5,
+      "mean_score": 0.5000000000000001,
+      "exact_score_group_ECE": "1/10",
+      "brier": 0.10000000000000002,
+      "sklearn_curve": [
+        [
+          0.19999999999999962,
+          0.1
+        ],
+        [
+          0.7999999999999985,
+          0.9
+        ]
+      ]
+    }
+  },
+  "ranking": {
+    "before_AUC": 0.9,
+    "monotone_transform_AUC": 0.9
+  },
+  "isotonic_ties": [
+    0.5,
+    0.5
+  ],
+  "risk_coverage": [
+    {
+      "threshold": "0",
+      "coverage": "1",
+      "error": "1/5"
+    },
+    {
+      "threshold": "4/5",
+      "coverage": "1/2",
+      "error": "3/10"
+    },
+    {
+      "threshold": "99/100",
+      "coverage": "0",
+      "error": null
+    }
+  ],
+  "conformal": {
+    "n": 19,
+    "k": 18,
+    "marginal_coverage": "9/10",
+    "ordinary_group_coverage": "1",
+    "rare_group_coverage": "0",
+    "shifted_test21_coverage": "0",
+    "alpha_0.01_rank": 20
+  }
+}

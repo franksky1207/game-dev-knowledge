@@ -37,3 +37,44 @@ AI摘要、教育教材勘誤、研究引用、共編評論若只保存頁碼／
 自行整合：引用票據保留來源URI/commit/內容hash、穩定段落或資料ID、必要上下文、明確位置單位及實際來源版本。內容更新後應區分「同版本且精確驗證」「版本已變但有唯一可檢查候選」「多重歧義」「失去來源／無匹配」；對新版本的語義校訂，要重新閱讀並確認相關上下文，候選唯一不等於原判斷必然仍適用。段落消失不默默移到別頁同一句；可呈現原版及候選並標示當前修正未執行。JS string length/index用UTF-16 code units，Unicode code point及使用者看到的grapheme cluster皆不同；文字正規化（合字、換行、HTML文字節點與PDF文字流）必須有明確映射，不可把固定字數當成通用offset。長文及中文數學符號等須以實際呈現與讀回驗證。
 
 [原創定位反例](../../experiments/annotation-anchor/README.md)：繁中加emoji「正確資料」位置為UTF-16 11、code point 9、grapheme 8，誤把9當JS索引會選出「標：正確」；重排保留stable ID及段落hash仍命中，插字後一候選需要確認，重複上下文為兩候選、換字、改上下文及刪原段均拒絕自動重定位。它是原創字串與資料定位模型，不是實測Hypothesis、PDF、HTML或正式資料修改。與[選擇性復原及校正](../ui-ux/action-discovery-and-reversibility.md)互補，不能用過去引用證據代替當下執行權限與資料版本。
+## 可重現建置、內容清冊與實際發布的不同證據
+
+同一 source commit、同一輸出檔案集合、逐 bytes 相同的封包、實際使用者收到的版本，是四個不同判斷。通用的[可重現建置指南](https://reproducible-builds.org/docs/archives/)及 [SOURCE_DATE_EPOCH](https://reproducible-builds.org/specs/source-date-epoch/)處理時戳、檔案順序、owner/mode、建置路徑等環境差異；設定此變數只對支援的建置工具有效。資源清冊的內容去重可避免壓縮封包重新排序便被當成所有素材變更，但仍應獨立驗證封包真實 digest，且不能只看 hash 清單而不查檔名唯一性、類型與執行語義。保留來源 commit 的正常 provenance 不需為使不同 commit 封包強行等值而剝除。[版本快取契約](../performance-resources/web-release-cache-consistency.md)另負責真實部署讀回、跨頁及原子版本切換；本節不以本機建置重現冒稱公開發布通過。
+
+2027-01-03 定點原始碼：
+
+- **Git 2.56.1** [03b41523](https://github.com/git/git/tree/03b41523c576f26ad34085378717a0c1b287470f)（[GPLv2](https://github.com/git/git/blob/03b41523c576f26ad34085378717a0c1b287470f/COPYING)）：[archive.c L511–551](https://github.com/git/git/blob/03b41523c576f26ad34085378717a0c1b287470f/archive.c#L511-L551)取 commit 時間、可由 `--mtime` 覆寫；tree 沒有 commit 資訊時取目前時間。通常以該 tree 的屬性，`--worktree-attributes` 例外。[archive-zip.c L590–650](https://github.com/git/git/blob/03b41523c576f26ad34085378717a0c1b287470f/archive-zip.c#L590-L650)ZIP 註解寫入 commit ID，並以 localtime 生成 DOS 時間；因此同 tree 或固定 `--mtime` 不保證不同 commit 的 ZIP 相同，同 commit 也需留意時區。[官方 archive](https://git-scm.com/docs/git-archive)另允許加入未追蹤檔案、export-subst 等，source tree 與真正輸出集合不能直接畫等號。
+- **CPython 3.12.16**（[PSF/Python license](https://github.com/python/cpython/blob/v3.12.16/LICENSE)）[ZipInfo.from_file](https://github.com/python/cpython/blob/v3.12.16/Lib/zipfile/__init__.py#L561-L597)取實際檔案 mtime、mode；[zipapp.py L133–145](https://github.com/python/cpython/blob/v3.12.16/Lib/zipapp.py#L133-L145)有排序，但仍以 `ZipFile.write` 採來源檔案 metadata；若自行產生入口則 `writestr`。本機實際執行此版並記錄模組 SHA-256，不能將其他新版本的 SOURCE_DATE_EPOCH 支援倒推回此版本。不任意更改 archive mode：程式腳本、symlink、資料檔、靜態 HTTP 檔案具有不同的正式語義。
+
+[隔離實驗](../../experiments/provenance-check/reproducible-artifacts.py)（`python experiments/provenance-check/reproducible-artifacts.py`，[原始結果](../../experiments/provenance-check/reproducible-artifacts-results.json)）以三個相同內容的合成檔案，真 Git 2.56.1、Python 3.12.16、zlib 1.4 實測兩次一致：
+
+| 改變項目 | 檔名＋內容SHA-256集合 | ZIP實際bytes |
+|---|---|---|
+| ZipFile 僅 mtime、僅成員排列、僅 mode | 各相同 | 各不同 |
+| 固定排序、顯式 UTC 時間、宣告相同 mode／壓縮參數 | 相同 | 相同 |
+| zipapp 設定 SOURCE_DATE_EPOCH，但來源 mtime 差1小時 | 相同 | 不同 |
+| git archive 固定 commit、dirty worktree | 相同 | 相同 |
+| 同 commit，TZ=UTC 改 UTC-8 | 相同 | 不同 |
+| git archive 同 tree 不同 commit，且固定 `--mtime` | 相同，成員 metadata 也相同 | 不同；commit comment 不同 |
+| 固定 commit，選 `--worktree-attributes` 或 `--add-file` | 拒絕原清單等值，實際少/多檔 | 不同 |
+
+附負向控制：ZIP 中兩個 `same.txt` 含不同內容，Python 由名稱查回只得後者，遍歷各 ZipInfo 才看見兩份；因此 build manifest 必須拒絕歧義路徑及重複成員，不能先轉唯一 key 的 map 再驗證，並處理正式用途必要的路徑安全與成員類型。本實驗未解壓任何外部封包，也未執行建置產物。單機同版本、同壓縮工具的結果只證明設計控制及反例，不是多環境工具鏈獨立重建或簽章證明。
+
+可採最小工程契約：固定來源及生成器參數；以排序的實際檔案路徑、必要類型／mode、size＋hash 描述輸出語義；有封包分發便另存實際封包 digest、metadata／壓縮版本；有清冊驗證再確認導出集合與合法動態引用；真正上線後要以外部讀回核對該份清冊與必要實際資產，不以本機成功替代。重建 bytes 不同先辨識來歷標記／非功能 metadata 與實際內容差異，不自動認定發布遭竄改或全部功能失效；真正需要位元完全重現時才擴大獨立環境比較，省去不必要的全專案重測。
+
+同樣的合成資料在 Python gzip 封裝中，header 的原始檔名與 mtime 可讓壓縮檔SHA變動而解壓內容不變；這是另一線實際本機 gzip 核對所得的補充。固定封裝時間只為可重建，不應冒稱真實建立/發布時間；保留來源與產物兩份契約。
+
+最小 gzip 重現（Python 標準庫；自編資料、同環境）：
+
+```python
+from io import BytesIO
+import gzip
+def pack(name, t):
+    output = BytesIO()
+    with gzip.GzipFile(fileobj=output, mode='wb', filename=name, mtime=t, compresslevel=6) as f:
+        f.write(b'v,1\n')
+    return output.getvalue()
+a,b = pack('a',1),pack('b',2)
+assert a != b and gzip.decompress(a) == gzip.decompress(b)
+assert pack('',0) == pack('',0)
+```

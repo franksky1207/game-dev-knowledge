@@ -1,0 +1,76 @@
+{
+  "gdal": "GDAL 3.10.3, released 2025/04/01",
+  "authority_axis_mapping": [
+    1,
+    2
+  ],
+  "traditional_axis_mapping": [
+    2,
+    1
+  ],
+  "input_lon_lat": [
+    20,
+    50
+  ],
+  "intended_webmercator_xy": [
+    2226389.8158654715,
+    6446275.841017161
+  ],
+  "swapped_still_valid_xy": [
+    5565974.539663678,
+    2273030.9269876895
+  ],
+  "coordinate_separation_m": 5344978.881146229,
+  "comparison_rectangles": [
+    {
+      "latitude": 0,
+      "webmercator_m2": 12392658216.37442,
+      "equal_area_m2": 12308463893.975243,
+      "ratio": 1.006840359863296
+    },
+    {
+      "latitude": 60,
+      "webmercator_m2": 25167701627.923733,
+      "equal_area_m2": 6123140878.746098,
+      "ratio": 4.11026009793157
+    }
+  ],
+  "dateline_output_geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+      [
+        [
+          179.0,
+          10.0
+        ],
+        [
+          180.0,
+          10.0
+        ]
+      ],
+      [
+        [
+          -180.0,
+          10.0
+        ],
+        [
+          -179.0,
+          10.0
+        ]
+      ]
+    ]
+  },
+  "dateline_projected_unsplit_m": 39852377.70399194,
+  "dateline_projected_split_m": 222638.9815865457,
+  "wrapped_bbox": [
+    179,
+    10,
+    -179,
+    10
+  ],
+  "wrapped_bbox_probe": {
+    "-179.5": true,
+    "0": false,
+    "179.5": true
+  }
+}

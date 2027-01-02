@@ -1,0 +1,48 @@
+{
+  "sympy": "1.14.0",
+  "same_markup_different_contract": {
+    "real": {
+      "presentation": "<mi>x</mi>",
+      "content": "<ci>x</ci>"
+    },
+    "positive": {
+      "presentation": "<mi>x</mi>",
+      "content": "<ci>x</ci>"
+    },
+    "sqrt_x_squared_real": "Abs(x)",
+    "sqrt_x_squared_positive": "x"
+  },
+  "subscript_ambiguity": {
+    "symbol": {
+      "presentation": "<msub><mi>x</mi><mi>2</mi></msub>",
+      "content": "<ci><mml:msub><mml:mi>x</mml:mi><mml:mi>2</mml:mi></mml:msub></ci>"
+    },
+    "indexed": {
+      "presentation": "<msub><mi>x</mi><mn>2</mn></msub>",
+      "content": "<indexed><indexedbase><ci>x</ci></indexedbase><cn>2</cn></indexed>"
+    },
+    "presentation_leaves": [
+      "x2",
+      "x2"
+    ],
+    "content_equal": false
+  },
+  "invisible_times": {
+    "presentation": "<mrow><mn>2</mn><mo>&InvisibleTimes;</mo><mi>x</mi></mrow>",
+    "raw_xml_parse": false,
+    "normalized_leaf_codepoints": [
+      "0x32",
+      "0x2062",
+      "0x78"
+    ],
+    "drop_format_character": "2x"
+  },
+  "parallel_markup": {
+    "same_visible_tree": true,
+    "well_formed_both": true,
+    "authority_check_good": true,
+    "authority_check_stale": false,
+    "intended_at_x3": "1/4",
+    "stale_content_at_x3": "4/3"
+  }
+}

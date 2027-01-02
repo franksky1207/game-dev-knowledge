@@ -42,3 +42,17 @@
 - [Deng 等人 ICML 2017 原論文](https://proceedings.mlr.press/v70/deng17a.html)：image-to-markup 以完整圖像網格對應 LaTeX 結構，注意空間和輸出順序不可一概假設由左至右；研究的圖像/字串評估與實際數學正確性仍不同。
 - [CROHME 2016 主辦單位任務資料](https://tc11.cvc.uab.es/datasets/ICFHR-CROHME-2016_1/task_1_1)及[原作者論文](https://www.cs.rit.edu/~rlaz/files/icfhr_crohme2016.pdf)：評估數學符號分割、辨識、空間關係及整式；這種分層評估比只算文字 edit distance 更能診斷錯誤來源。
 - 實讀 [MathWriting 固定 SHA c44fd359ce786bf536bf25f1add33835474b1036](https://github.com/google-research/google-research/tree/c44fd359ce786bf536bf25f1add33835474b1036/mathwriting) 的 archive README 與 `mathwriting_code_examples.ipynb`：InkML保留筆畫位置/時間而非符號分割；label/normalizedLabel分開，已正規化語法同義詞與版面無法呈現項目；tokenizer 對 LaTeX command 分組、其他字元逐一分組後算 edit error（命名 CER），本質仍是序列轉錄評估，非數學等價檢查。作者的分割說明為部分書寫者只在驗證/測試出現，同時另依式子分割；不可誤述全部訓練測試書寫者完全獨立。2024資料含不同來源授權 Google資料 CC BY-NC-SA4.0、Wikipedia 來源式 CC BY-SA4.0，程式 Apache-2.0；本次只讀原始碼與資料契約，未下載/使用任何資料或模型。專業模型應另用實際目標（繁中版面、印刷/手寫、掃描品質、題型）且未泄漏的評估集合驗證，不能用本小例代替。
+#### 公式互通：呈現樹、內容註解與作者數學權威的契約
+
+數學內容可用 MathML Presentation 樹表達分數/上下標/運算符佈局，Content Markup 表示運算與數學物件語意，並以 `semantics`／`annotation-xml` 的平行標記保留替代表示（[MathML3 第4、5章](https://www.w3.org/TR/MathML3/chapter5.html)）。[MathML4 2026-10-22 工作草案](https://www.w3.org/TR/2026/WD-mathml4-20261022/)另用 `intent`、`arg`輔助表達作者意圖與消歧；它主要改善數學解讀/語音導覽，不能以有 intent 保證 CAS 計算正確或現有輔具支援。草案不是全面相容性宣告。
+
+教材及數位創作可使用同一作者權威 AST（含變數角色、型別、假設、定義域、單位、來源版本），分別產生可比較的呈現、內容、輔助閱讀資料與必要 TeX。若從外部匯入或人工編輯，保留來源及核驗狀態；同一表示重新輸出成功不證明其他表示仍一致。採修訂/摘要綁定、結構與領域驗證、必要視覺及數學差異檢查；`annotation-xml`出現不代表語意已被驗證，也不宜用不可見註解暗藏答案或改變可見式。複製/文字索引需要區分可見表示、可搜尋表示與可計算結構，不能將所有文字或不可見 Unicode 格式符號無條件移除當作中間數學模型。
+
+[小型實際驗證](../../experiments/mathml-authority-roundtrip/README.md)（SymPy1.14.0 實際雙 printer + Python XML，無外部輸入）：
+
+- 實數 x 與正數 x 的 Presentation 均 `<mi>x</mi>`、Content均 `<ci>x</ci>`，但 √(x²) 按原假設分別為 |x| 與 x。形式標記不一定涵蓋 CAS 已知假設；需附作者數學契約。
+- `Symbol('x_2')` 與 `IndexedBase('x')[2]` 均呈現 msub、扁平文字 x2（實際標籤mi與mn不同），內容生成結構不同。這不是像素等價或所有TOOL標準相容的聲明；它暴露將普通下標名稱誤認為可索引物件的風險。SymPy這裡的 content 擴展物件不應自動假設每個交換端理解。
+- 2x 的 Presentation 實際包含 `&InvisibleTimes;`，在無 MathML entity 定義的嚴格 XML 片段解析器無法直接讀取；對本例明確映射 U+2062 後可正常解析、移除它則只剩「2x」。需依輸入格式與命名空間正規處理，不使用不受限的字串替換匯入未知 XML。
+- 以同一可見 1/(x+1) 配正確 content 或舊版 1/x+1 的 content，兩份 XML均 well-formed、可見樹完全相同；作者 AST 重新產生的預期標記比對拒絕舊註解，x=3的數值反例為1/4 vs4/3。這是固定規格的結構核對，不是通用等價判斷或 schema 驗證。
+
+源碼：本機 SymPy1.14.0 `printing/mathml.py`（[固定版本](https://github.com/sympy/sympy/blob/sympy-1.14.0/sympy/printing/mathml.py)，BSD-3-Clause）：兩種 Symbol printer都以 `sym.name`拆上下標，不存完整 assumptions；presentation Indexed printer使用 `msub`，乘法 printer依係數/項目加入運算符。這些是實際印出及本機源碼觀察，不代表驗證了所有 Content MathML 標準、外部匯入、MathML4 intent 支援或實體裝置語音。原始輸出例、重現方式及限制見實驗。

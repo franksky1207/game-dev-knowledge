@@ -7,6 +7,8 @@
 - [資料標籤自適應配置](adaptive-labels.md)
 - [固定比較基準及同時閱讀](simultaneous-comparison.md)
 
+- [地理座標、投影與跨界](geospatial-coordinate-contract.md)
+
 ## 關聯知識
 
 - [多輸入與可用性](../ui-ux/interaction-continuity.md)

@@ -16,6 +16,8 @@ AI工作流程、測試、量產、第三方工具與品質控制。
 
 - [消費端契約、提供端及共存版本](consumer-contract-versions.md)
 
+- [校準、選擇性輸出與保形覆蓋](calibration-and-coverage.md)
+
 ## 關聯知識與實驗
 
 - [Taste Skill設計與實證方法](../ui-ux/taste-design-method.md)

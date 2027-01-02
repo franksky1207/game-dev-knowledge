@@ -76,3 +76,15 @@ Caves of Qud 開發者兩篇公開原始論文及訪談說明如何實作這類�
 - 多語或單語批次創作的可重用性來自穩定語意、足夠上下文及可驗證事實，不靠生成一套複雜 DSL。即使翻譯共用，正式敘事及領域結果仍須依各情境確認，而不以字串相似度刪除有效內容。
 
 2027-01-03 官方規格閱讀及跨域提煉；並非實際作者工具、翻譯品質或第三方引擎的驗收。
+
+## 可組合角色行為：記得進度與重新檢查的取捨
+
+若作者需要多種互動角色、虛擬導覽員或工作流程的長時間動作，可用明確有限狀態機表達互斥生命週期，再以行為樹組合查條件、動作與備援。這不是每個簡單NPC都需一套AI引擎；固定規劃或一兩個狀態往往更可靠。行為樹每步可能成功、失敗、仍在執行，前置條件需區分「只在開始驗一次」與「整個執行期間仍須成立」，不可因圖形有一條依賴邊就假定會持續驗證。
+
+實讀 Godot 4.6用 [LimboAI v1.7.0 e7b056e](https://github.com/limbonaut/limboai/tree/e7b056e521395faeedf1d4b00cd4c6ddb08b7da5)（[MIT](https://github.com/limbonaut/limboai/blob/e7b056e521395faeedf1d4b00cd4c6ddb08b7da5/LICENSE.md)）：
+- [BTSequence](https://github.com/limbonaut/limboai/blob/e7b056e521395faeedf1d4b00cd4c6ddb08b7da5/bt/tasks/composites/bt_sequence.cpp) 從記憶中的索引繼續，前置成功節點不在每次進度更新重執行。[BTDynamicSequence](https://github.com/limbonaut/limboai/blob/e7b056e521395faeedf1d4b00cd4c6ddb08b7da5/bt/tasks/composites/bt_dynamic_sequence.cpp) 每次從首節點檢查，並在本次停止於先前節點且舊節點仍RUNNING時呼叫abort。注意是先執行新分支的該步、再判斷舊runner是否取消，不是自然保證非同步外部操作互斥。
+- [BTTask L219–258](https://github.com/limbonaut/limboai/blob/e7b056e521395faeedf1d4b00cd4c6ddb08b7da5/bt/tasks/bt_task.cpp#L219-L258) 區分enter、tick、exit；非RUNNING再執行可能重啟，abort遞迴清理children、呼叫RUNNING節點的exit並重設自身狀態。exit回呼是否真的釋放資源、是否還有過期promise是作者自己的責任。Blackboard可共享資料及替換場景上下文，但不因此成為玩家存檔或永久成果的唯一權威。
+
+原創四步展品布置模型，必須維持場地仍開放的條件；第三步前合法條件變否。僅在開始檢查一遍仍做滿四步並提交；每步都重新驗證則檢查3次、完成2步後中止1次、沒有提交。另兩個原創反例：若A的舊清理發生在B已取得同一呈現owner後，無條件停止將把新owner也清除，核對舊ID／世代則保留B；若可反應的樹把永久寫入當一般成功前置節點，執行4次可能寫4筆，以同意圖收據驗冪等才1筆。非 LimboAI 引擎驗收或任何真實角色活動，僅展示規格差異。需要只在開始檢查的合法條件，可保留原意圖並按正式規則完成；不能把此例強制成所有活動中途都可取消。
+
+實務上讓條件無不必要副作用、動作有明確開始／持續／結束／取消；無法取消的正式交易應等到合法結果，非同步晚回覆先核對owner與世代，不能由行為節點的SUCCESS冒充權威交易已提交。作者可視化需顯示目前分支、為何轉換及相關條件值，不靠畫面動畫猜執行過什麼。對同一行為模板的多角色實例、反覆中斷、條件在任意步改變、失敗備援及共同資源搶占做定點回歸。[狀態故事圖](../narrative-interaction/stateful-story-graphs.md)、[可靠命令](../data-reliability/atomic-command-persistence.md)另保留持久進度的責任。2027-01-03唯讀實碼及自編小模型，沒有安裝引擎或開發任何實體控制／正式遊戲。
