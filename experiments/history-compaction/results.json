@@ -1,0 +1,49 @@
+{
+  "scope": "original single-authority ordered actor sequences with manual compaction, not CRDT/full synchronization",
+  "rows": [
+    {
+      "case": "deleted-object-old-offline-edit",
+      "unsafeResurrected": true,
+      "guarded": {
+        "state": "settled",
+        "result": "target-removed"
+      },
+      "targetExists": false
+    },
+    {
+      "case": "out-of-order-highwater-gap",
+      "pending": "gap-pending",
+      "replayedAfterGap": "second"
+    },
+    {
+      "case": "receipt-body-compaction",
+      "state": "already-consumed-result-compacted",
+      "duplicateMutation": false,
+      "exactOldReceiptAvailable": false
+    },
+    {
+      "case": "snapshot-fence-unsynced-draft-preserved",
+      "blocked": "needs-rebase",
+      "oldIntent": {
+        "actor": "offline",
+        "sequence": 1,
+        "op": "create",
+        "id": "x",
+        "value": "draft",
+        "generation": 1
+      },
+      "explicitNewIntent": "accepted",
+      "reuseOldId": "id-namespace-invalid",
+      "items": {
+        "g2-x": "draft"
+      }
+    },
+    {
+      "case": "same-sequence-different-payload",
+      "withReceipt": "different-intent",
+      "afterCompaction": "already-consumed-result-compacted",
+      "authorityUnchanged": true,
+      "limitation": "with only watermark cannot establish exact old payload or result; no successful-result claim"
+    }
+  ]
+}

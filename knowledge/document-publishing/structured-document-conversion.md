@@ -45,3 +45,25 @@
 [真 Pandoc 3.1.11.1 AST 隔離實驗](../../experiments/semantic-doc-move/README.md)使用原創繁中Markdown、有_math_、表格、fenced code及明確規格ID；移動規則段並改標題且更新真正連結後，正文語意hash不變、位置/標題差異獨立標出；ATX/Setext改寫hash相同；保留舊路徑、丟段、重複ID均被辨識，同節點數但12→21小時仍發現正文差異。此方法只對固定parser設定的AST、有限相對fragment及自訂全庫唯一H1 ID有效，不是Markdown所有方言的普遍契約，也不等同對每一字的人工複核。
 
 三方合流若一方移動同一主題、另一方修改正文，可以依不同component提出合法合併；兩方不同方式修改同一正文，需進一步審查或比較，不以檔案最新者覆蓋。同一試驗對合成base/current/incoming分類：一方搬移/改標題，另一方改正文可列互補提案；同一正文12→13與12→21明確衝突。另一反例：一側合法移除無人引用主題，另一側合法新增指向它的連結；兩側獨立驗收均通過，直接合成後連結失效。故新架構及合併後產物須實際重新解析、核對所有受影響的錨點、索引與跨文件依賴，不能只加總彼此通過的報告。已有 [來源定位及版本漂移](../ai-engineering/artifact-provenance.md) 和 [結構校正及三方比較](../ui-ux/action-discovery-and-reversibility.md)可結合需要時使用；本實驗沒有自動修改正式文件、產生實際合併檔或驗證全庫內容。
+
+
+## PDF 版面、標記結構與閱讀順序分開驗收
+
+2027-01-03 查閱 W3C [WCAG PDF3 Tag/閱讀與Tab順序](https://www.w3.org/WAI/WCAG22/Techniques/pdf/PDF3.html)、[PDF6 表格標記](https://www.w3.org/WAI/WCAG22/Techniques/pdf/PDF6.html)、[文件授權](https://www.w3.org/copyright/document-license/)，以及 [Chromium 2020 年 Chrome85 tagged PDF 工程說明](https://blog.chromium.org/2020/07/) 與 [Playwright Page.pdf 文件](https://playwright.dev/docs/api/class-page#page-pdf)。前兩者是標準適用技術，Chrome版本說明不是所有未來版本／轉換器的行為保證。Tagged PDF可讓結構及閱讀順序包含在文件裡，並非匯出時打開一個選項就等於符合 PDF/UA 或所有可及性規範。
+
+- 先在來源保留語意（真實標題、段、清單、表格header、連結名稱、語言等），版面樣式獨立；使用CSS將普通 div 做得像粗體標題，視覺可以完全一樣卻失去跳章能力。在來源及印刷兩個呈現中應從內容意義決定順序，特別是教材步驟、前後依存、數值欄標題、註解及表單，不只以畫面左右、CSS flex/grid order或頁高最佳化。
+- 真實 PDF 需核對輸出實際有 MarkInfo、StructTreeRoot 及適當階層／MCID、文件語言、頁面與閱讀順序，表格實際有TH及適切關聯、必要 alt/連結名稱及標記。標記角色、數量只說明資料存在，不保證邏輯關係完整；多頁表格、巢狀區塊、公式或複雜圖需實際 AT／PDF閱讀器驗證。別以純 pdftotext 的排序或畫面看似可閱讀作整體合規證明。
+- 圖文輸出保留契約及有語意的 DOM／文件模型；若實際渲染轉換改變了輸出順序、中文字的相容形或抽取結果，保留來源真值與結果定位，不以不受限NFKC或重新OCR取代原文字。數學符號、特殊名稱與公式的相容正規化可能有實際差異，需視用途逐項驗證。
+
+[隔離 Chromium tagged PDF 實驗](../../experiments/tagged-pdf-order/README.md)：三份原創繁中一頁PDF皆標記且 Lang=zh-Hant，實際Poppler渲染、pypdf6.21.4重新讀回。semantic與visual-only的整頁PNG像素逐點完全相同、SHA同，前者 1 H1/2 H2/2 TH、後者3類皆0（只有視覺標題及資料格）；semantic PDF中兩H2 MCIDs 3→6，CSS order反向版 6→3，實際畫面及抽取順序亦SECOND→FIRST。這是輸出結構與流程意義衝突的具體反例；來源 DOM順序本來正確，列印版不能假定會保持其邏輯順序。未做 PDF/UA完整驗證、真人AT、所有PDF讀取器、複雜表單、真教材或多頁正式文件。
+
+
+### 長文件導航：結構標題、PDF書籤與可跳轉連結是不同層
+
+2027-01-03 查閱 W3C [PDF2 文件書籤](https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF2)、[PDF9 標題](https://www.w3.org/WAI/WCAG22/Techniques/pdf/PDF9)、[PDF11 標記連結](https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF11) 與 [Playwright v1.42 增添 tagged/outline](https://playwright.dev/docs/release-notes#version-142)。長文件讀者未必從第一頁逐頁瀏覽；需要章節跳轉、重複名稱的上下文及返回位置。適當文件設有語意標題階層、可查的目錄／書籤、內部參照連結、必要反向導航或引用，實際需求決定是否加入，不訂僵化幾頁才有書籤。
+
+- 三種資料結構分別核對：tagged PDF 標題樹提供文字結構及輔具導覽；PDF outline書籤一般由閱讀器導航面板呈現；文章內連結則以 Link annotation 等轉到目的地。輸出時參數、格式轉換、ID生成或頁面重新分配可能讓其中缺漏／失效，不能只核對其中一種或只確認連結為藍色。
+- 來源標題可以在不同父章節下同名；章節階層描述上下文，來源仍有各自合法唯一 ID，輸出目標頁及位置需由實際排版編譯。不要用章節顯示文字作唯一查找索引，也不硬編相對頁碼以期待改排後仍準確。重要參照連結要指向同一權威目標，名稱或路徑重構後驗證真目的地及可讀的連結上下文。
+- 已附 tagged/outline 的PDF還要檢查所有主要書籤、層級、目的地頁與實際文字、named destination與Link annotations、必要讀取器操作及正文視覺。重複章名及不同格式輸出特別適合回歸；正式內容範圍與權限由來源判斷，不能因產生導航 metadata 透露原本不應存在的內容。
+
+[隔離真PDF實證](../../experiments/pdf-outline-navigation/README.md)：兩份原創繁中二頁文件，tagged 均true、每頁實際PNG SHA完全相同；outline true 具兩章及各一同名「案例」子項，目標頁1與2，tags-only 無任何書籤。兩份均有 first-example / second-example named destinations、Linked annotation由1→2及2→1並有 StructParent。證明這些獨立層可保留或缺失於完全相同PDF畫面；僅生成及重新讀取結構，未實際在PDF閱覽器點導覽、真人AT及完整PDF/UA合規。

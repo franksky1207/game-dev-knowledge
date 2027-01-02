@@ -44,6 +44,8 @@ Perseus 的 [`use-draggable.ts`](https://github.com/Khan/perseus/blob/8f505194cd
 
 多輸入共用資料：拖曳可快速探索，鍵盤、可聚焦精確控制或原生數字欄讓不能拖曳的人操作；圖形位置和其語意關係需要實際文字描述、圖例及有意義的更動通知。依 [WCAG 2.5.7 Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) 提供不必使用拖曳的單指替代方式（除非拖曳是本質要求），鍵盤可操作另外驗證。不要為了「可及」直接揭露答案；若任務要求從圖形自行判斷，補充文字須對應原圖可取得的觀察資訊及量測目標，不偷偷多給推導，亦不因題目顯示MathML便假設身心障礙者具相同資訊。
 
+對評量內容，等價資訊不是將待求結論說出。[WCAG 2.2 SC1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html)區別一般替代文本的等價目的與特定感官測驗例外；[ETS公平性資料](https://www.pt.ets.org/pdfs/about/fair-tests-and-communications.pdf#page=79)提醒分辨構念必要的特性與無關障礙；[DIAGRAM Center Mathematics](https://diagramcenter.org/specific-guidelines-g.html)提醒符號朗讀方式可涉及待測技能。一般幾何推理給相同已知點與關係，不直接揭露待求答案；真正測視覺辨識／符號解讀的題目需另研究等效題或合理調整，不能假稱兩者構念相同。以上為來源及方法推導，未做真人公平性或效度研究。
+
 ## 本庫隔離實證：圖形不失真、答題不失效
 
 [幾何視圖原型及實測](../../experiments/geometry-view/README.md)使用同一組原始數學點、簡單圓及直線，測原生輸入及拖曳，兩種投影各六視口（12 Chromium context）。等比例投影的圓寬高比全部1.0，包括旋轉；分別延展X、Y在實測一般視口結果為0.859375～2.688965（旋轉後可至0.661920）。兩版本同一實際斜率判分；等比例視圖不是因改評分而成功。

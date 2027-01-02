@@ -56,3 +56,13 @@ Balegas 等人的 bounded-counter 研究提供第三條路：將可消耗的權�
 - Bailis 等，2014，[Coordination Avoidance in Database Systems，arXiv:1402.2237v4](https://arxiv.org/abs/1402.2237v4)（arXiv 非專屬發布授權，以原頁為準），形式化證明及外部原型評估。
 - Balegas 等，2015，[Extending Eventually Consistent Cloud Databases for Enforcing Numeric Invariants](https://arxiv.org/abs/1503.09052)，bounded counter 與 Riak 原型外部實證；本庫未執行。
 - Automerge、Yjs 上述固定 SHA、MIT。原始碼確認；未執行第三方程式、未導入框架；相關官方文件可能隨版本演進。
+
+## 長歷史壓縮不等於忘記因果或重新授權舊操作
+
+要區分已刪正文payload、為了編輯位置或收斂仍需要的身份／因果資訊、舊交易收據、可復原版本與外部備份。若直接清除刪除標記（tombstone）並接受老副本舊upsert，原物件可能復活；若忘記已消費事件ID，可能再次產生合法外部效果。不能只以「最後更新超過N天」判定任意離線副本都已見過刪除；允許任意舊客戶端繼續合併時須保留演算法所需的因果資訊，或有可靠的所有相關副本因果穩定保證。若採權威快照世代切換使舊副本必須重建，則清楚定義不相容寫入門檻、身份不重用和如何讓合法未同步草稿再被使用，而非盲目重新提交其原交易。
+
+**成熟案例（2027-01-03唯讀）：** [既有固定Yjs 6f37fde](https://github.com/yjs/yjs/tree/6f37fde1837f6c6957df155b640165abf00ea456) [Item.js L362–392](https://github.com/yjs/yjs/blob/6f37fde1837f6c6957df155b640165abf00ea456/src/structs/Item.js#L362-L392) gc刪除的payload時，依條件保留ContentDeleted或用原id/length建GC；[GC.js](https://github.com/yjs/yjs/blob/6f37fde1837f6c6957df155b640165abf00ea456/src/structs/GC.js)仍有deleted、id與length，並非忘記所有歷史身份；[transaction-helpers.js L249–267](https://github.com/yjs/yjs/blob/6f37fde1837f6c6957df155b640165abf00ea456/src/utils/transaction-helpers.js#L249-L267)只在適用條件、未keep且gcFilter允許時回收；[UndoManager.js L240–243](https://github.com/yjs/yjs/blob/6f37fde1837f6c6957df155b640165abf00ea456/src/utils/UndoManager.js#L240-L243)保留供歷史使用的deleted結構；[官方Y.Doc](https://docs.yjs.dev/api/y.doc)及[ProseMirror binding版本說明](https://docs.yjs.dev/ecosystem/editor-bindings/prosemirror)指出恢復舊內容時可選禁GC，代價須另評估。[Automerge官方詞彙](https://automerge.org/docs/reference/glossary/)區分壓縮當前資料和保留變更歷史，僅保留現況而失去共同祖先會限制與舊文檔同步；[官方建模指南](https://automerge.org/docs/cookbook/modeling-data/)亦提醒歷史截斷的收益需實測。這些CRDT實作不等同下述單權威模型，不自行建CRDT清理器或推定任何第三方已支持任意老客戶端。
+
+在不需任意多主寫入的權威命令系統，可用明確世代／版本fence、唯一不重用身份、完整或經驗證的有序actor序列管理歷史。單一high-water只在確實消費連續序列時成立，亂序的sequence2必須等1、或建立合適的gap集合，不能直接把「已收最大值」當「所有較小值已完成」。只有確定舊事件不能再使用或已知序列消費的前提才回收事件payload；若壓縮結果收據後不能確認原intent digest及結果，不做再次副作用，也不回傳虛構的確切成功收據。對需要精確結果、對帳、授權及待回覆重試的業務保留必要證據或提供可驗證結果；一般文稿undo的深度限制不該直接套至不可逆正式交易。
+
+[原創歷史壓縮反例](../../experiments/history-compaction/README.md)5個案例：舊離線set以upsert令已刪除a復活；有明確失效契約拒絕；sequence2先到則等待1；壓縮舊收據仍能拒絕重做但失去確切結果；世代切換保留舊未同步草稿而不執行老事件、明確承接新ID才寫入，舊ID重用拒絕；同序列不同payload有收據時可拒絕，壓縮後只知該序列已消費。受控同步模型，未實測正式CRDT收斂、真離線多端、持久化或斷電。實際備份須另保留合規復原資料與必要的writer/replay fence；傳輸offset與業務連續序列也不同，投影快照的前綴與版本核對見[有序事件投影及重播](ordered-projection-replay.md)。相關：[命令交易](atomic-command-persistence.md)、[瀏覽器資料恢復](web-origin-recovery.md)。針對敏感內容，邏輯刪除、已壓縮本機payload、其他replica備份停止保有、物理清除及真正法規上的刪除是不同事實，不能由單一GC旗標宣稱資料全面消失。

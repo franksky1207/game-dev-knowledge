@@ -1,0 +1,77 @@
+{
+  "python": "3.12.16",
+  "tzdata": "# version 2026c",
+  "gap_valid": {},
+  "gap_roundtrips": [
+    {
+      "request": "2026-03-08T02:30:00-05:00",
+      "roundtrip": "2026-03-08T03:30:00-04:00"
+    },
+    {
+      "request": "2026-03-08T02:30:00-04:00",
+      "roundtrip": "2026-03-08T01:30:00-05:00"
+    }
+  ],
+  "fold_valid": {
+    "2026-11-01T05:30:00+00:00": "2026-11-01T01:30:00-04:00",
+    "2026-11-01T06:30:00+00:00": "2026-11-01T01:30:00-05:00"
+  },
+  "fold_same_tz_equal": true,
+  "fold_same_tz_seconds": 0.0,
+  "fold_utc_seconds": 3600.0,
+  "fold_python_dict_size": 1,
+  "daily": [
+    {
+      "start": "2026-03-07T09:00:00-05:00",
+      "civil_next": "2026-03-08T09:00:00-04:00",
+      "utc_24h_next": "2026-03-08T10:00:00-04:00",
+      "civil_delta_seconds": 82800.0,
+      "python_same_tz_delta": 86400.0
+    },
+    {
+      "start": "2026-10-31T09:00:00-04:00",
+      "civil_next": "2026-11-01T09:00:00-05:00",
+      "utc_24h_next": "2026-11-01T08:00:00-05:00",
+      "civil_delta_seconds": 90000.0,
+      "python_same_tz_delta": 86400.0
+    }
+  ],
+  "monthly": [
+    {
+      "month": 1,
+      "skip": 31,
+      "anchored_clamp": 31,
+      "iterated_clamp": 31
+    },
+    {
+      "month": 2,
+      "skip": null,
+      "anchored_clamp": 28,
+      "iterated_clamp": 28
+    },
+    {
+      "month": 3,
+      "skip": 31,
+      "anchored_clamp": 31,
+      "iterated_clamp": 28
+    },
+    {
+      "month": 4,
+      "skip": null,
+      "anchored_clamp": 30,
+      "iterated_clamp": 28
+    },
+    {
+      "month": 5,
+      "skip": 31,
+      "anchored_clamp": 31,
+      "iterated_clamp": 28
+    },
+    {
+      "month": 6,
+      "skip": null,
+      "anchored_clamp": 30,
+      "iterated_clamp": 28
+    }
+  ]
+}

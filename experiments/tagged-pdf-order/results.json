@@ -1,0 +1,107 @@
+[
+  {
+    "mode": "semantic",
+    "lang": "zh-Hant",
+    "marked": true,
+    "counts": {
+      "/Document": 1,
+      "/H1": 1,
+      "/NonStruct": 12,
+      "/H2": 2,
+      "/P": 2,
+      "/Table": 1,
+      "/TR": 2,
+      "/TH": 2,
+      "/TD": 2
+    },
+    "heading_mcids": [
+      {
+        "role": "/H1",
+        "mcids": [
+          1
+        ]
+      },
+      {
+        "role": "/H2",
+        "mcids": [
+          3
+        ]
+      },
+      {
+        "role": "/H2",
+        "mcids": [
+          6
+        ]
+      }
+    ],
+    "text_order": [
+      "FIRST",
+      "SECOND"
+    ],
+    "text": "研究記錄\nFIRST 第⼀步：準備\n先確認資料\nSECOND 第⼆步：執⾏\n再確認結果\n項⽬ 數量\n資源 3",
+    "raster_sha256": "56048e45c64ab4bd9d6fd5fe9acc8944c55e631ac82ffc9932d37745468703a3"
+  },
+  {
+    "mode": "css-reordered",
+    "lang": "zh-Hant",
+    "marked": true,
+    "counts": {
+      "/Document": 1,
+      "/H1": 1,
+      "/NonStruct": 12,
+      "/H2": 2,
+      "/P": 2,
+      "/Table": 1,
+      "/TR": 2,
+      "/TH": 2,
+      "/TD": 2
+    },
+    "heading_mcids": [
+      {
+        "role": "/H1",
+        "mcids": [
+          1
+        ]
+      },
+      {
+        "role": "/H2",
+        "mcids": [
+          6
+        ]
+      },
+      {
+        "role": "/H2",
+        "mcids": [
+          3
+        ]
+      }
+    ],
+    "text_order": [
+      "SECOND",
+      "FIRST"
+    ],
+    "text": "研究記錄\nSECOND 第⼆步：執⾏\n再確認結果\nFIRST 第⼀步：準備\n先確認資料\n項⽬ 數量\n資源 3",
+    "raster_sha256": "039ab9fc08725e2e228d01042b6f17e6853553369f98730696fafdd3a59bdd20"
+  },
+  {
+    "mode": "visual-only",
+    "lang": "zh-Hant",
+    "marked": true,
+    "counts": {
+      "/Document": 1,
+      "/NonStruct": 15,
+      "/P": 2,
+      "/Table": 1,
+      "/TR": 2,
+      "/TD": 4
+    },
+    "heading_mcids": [],
+    "text_order": [
+      "FIRST",
+      "SECOND"
+    ],
+    "text": "研究記錄\nFIRST 第⼀步：準備\n先確認資料\nSECOND 第⼆步：執⾏\n再確認結果\n項⽬ 數量\n資源 3",
+    "raster_sha256": "56048e45c64ab4bd9d6fd5fe9acc8944c55e631ac82ffc9932d37745468703a3",
+    "raster_pixel_identical_to_semantic": true
+  }
+]

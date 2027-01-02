@@ -13,6 +13,8 @@
 
 - [有序投影、重播與水位](ordered-projection-replay.md)
 
+- [民用時間與周期事件](civil-time-recurrence.md)
+
 ## 關聯知識
 
 - [權威事件](../game-systems/authoritative-events.md)

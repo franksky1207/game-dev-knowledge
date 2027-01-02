@@ -1,0 +1,77 @@
+[
+  {
+    "mode": "tags-only",
+    "marked": true,
+    "outline": [],
+    "named": {
+      "/first-example": 1,
+      "/second-example": 2
+    },
+    "links": [
+      {
+        "page": 1,
+        "destination": "/second-example",
+        "target_page": 2,
+        "struct_parent": 1
+      },
+      {
+        "page": 2,
+        "destination": "/first-example",
+        "target_page": 1,
+        "struct_parent": 3
+      }
+    ],
+    "raster_sha256": [
+      "2a54c87f4ff4a62b2eae8fa3944f9d8de9f8caef1c574577b6396dacf89496e2",
+      "910bebfbe0796408bc71e27a5a2a070fd371ef9c7dac05c2c9d3d5bcdfa61076"
+    ]
+  },
+  {
+    "mode": "outline",
+    "marked": true,
+    "outline": [
+      {
+        "title": "第一章 基礎",
+        "depth": 0,
+        "page": 1
+      },
+      {
+        "title": "案例",
+        "depth": 1,
+        "page": 1
+      },
+      {
+        "title": "第二章 實證",
+        "depth": 0,
+        "page": 2
+      },
+      {
+        "title": "案例",
+        "depth": 1,
+        "page": 2
+      }
+    ],
+    "named": {
+      "/first-example": 1,
+      "/second-example": 2
+    },
+    "links": [
+      {
+        "page": 1,
+        "destination": "/second-example",
+        "target_page": 2,
+        "struct_parent": 1
+      },
+      {
+        "page": 2,
+        "destination": "/first-example",
+        "target_page": 1,
+        "struct_parent": 3
+      }
+    ],
+    "raster_sha256": [
+      "2a54c87f4ff4a62b2eae8fa3944f9d8de9f8caef1c574577b6396dacf89496e2",
+      "910bebfbe0796408bc71e27a5a2a070fd371ef9c7dac05c2c9d3d5bcdfa61076"
+    ]
+  }
+]
