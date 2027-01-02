@@ -34,3 +34,11 @@ cmp /tmp/knowledge-search.json experiments/knowledge-search/results.json
 python3 tools/search-knowledge.py --ref 64bf912cc480a08b4c2e07c1c6c5d4eac963c540 --evaluate experiments/knowledge-search/holdout.json > /tmp/knowledge-holdout.json
 cmp /tmp/knowledge-holdout.json experiments/knowledge-search/holdout-results.json
 ```
+
+
+第二組獨立新增主題查詢：[74cc90e](https://github.com/franksky1207/game-dev-knowledge/tree/74cc90e8af32c24c8b2fa59be52c47d9cd2eed3c) 的49正文、233章節。新10正例+2負例，bigram章節標題3倍首筆9/10、前三10/10、MRR .9333；無標題加權章節 MRR .9500，故既有權重不是普遍最佳。兩負例仍誤匹配。此項亦為另一AI工作者先寫標註再跑，非真人驗證。見[題組](holdout74.json)／[結果](holdout74-results.json)。
+
+```sh
+python3 tools/search-knowledge.py --ref 74cc90e8af32c24c8b2fa59be52c47d9cd2eed3c --evaluate experiments/knowledge-search/holdout74.json > /tmp/knowledge-holdout74.json
+cmp /tmp/knowledge-holdout74.json experiments/knowledge-search/holdout74-results.json
+```

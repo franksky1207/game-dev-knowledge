@@ -4,12 +4,17 @@
 
 ## 目前主題
 
+### 呈現及效能
+
 - [程序化特效與介面效能](procedural-vfx-ui.md)
-- [高品質畫面與呈現成本共同驗收](visual-quality-cost.md)
+- [畫面品質與成本共同驗收](visual-quality-cost.md)
+- [可觀測性、追蹤及長尾延遲](observability-and-tail-latency.md)
 
-- [傳輸、解碼及 GPU 紋理表示](texture-representation-budgets.md)
+### 資源表示與就緒
 
+- [傳輸、解碼及 GPU 紋理](texture-representation-budgets.md)
 - [資產就緒及條件式預取](asset-readiness-prefetch.md)
+- [Web發布與離線快取一致性](web-release-cache-consistency.md)
 
 ## 關聯知識與實驗
 

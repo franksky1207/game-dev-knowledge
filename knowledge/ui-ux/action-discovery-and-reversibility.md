@@ -45,7 +45,7 @@
 
 [自製創作工具](../../experiments/command-workflow/README.md) 以2個合成圖形、可見 toolbar、searchable command dialog、Ctrl+K、群組復原／重做為樣本，實測桌機1280×900、390×844、844×390，三輪各12個記錄狀態，無 JS error。
 
-- toolbar 右移與 command palette 右移都調同一 handler、各生一次歷史；方向鍵預覽、ESC 取消皆不寫資料。 
+- toolbar 右移與 command palette 右移都調同一 handler、各生一次歷史；方向鍵預覽、ESC 取消皆不寫資料。
 - 對齊兩物件是一個歷史步；undo 還原完整對齊前座標、redo 還原對齊後，新的合法編輯清掉先前 redo。
 - 模擬較慢「刪除」查詢後立即改「移動」，晚查詢被 generation 檢查丟棄，候選只剩目前命令。
 - 模擬其他來源改變資料版本後，過期 command ticket 拒絕；上一筆 undo 的資料前提不同亦拒絕，沒有覆蓋其他來源結果。

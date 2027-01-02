@@ -5,9 +5,9 @@
 ## 目前主題
 
 - [玩法趣味與玩家長期體驗的研究問題](long-term-experience.md)
-
 - [自適應節奏與難度](adaptive-pacing.md)
 - [遊玩及長期體驗的實證](experience-evidence.md)
+- [探索與空間方向辨識](exploration-wayfinding.md)
 
 ## 關聯知識與實驗
 

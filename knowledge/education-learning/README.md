@@ -4,11 +4,18 @@
 
 ## 目前主題
 
-- [互動評量與題目權威](assessment-authority.md)
-- [提取練習、間隔與策略辨識](retrieval-practice.md)
+### 題目設計與工具
 
+- [評量契約、生成與評分](assessment-authority.md)
 - [數學圖文與互動](math-visual-interaction.md)
-- [答題診斷與公平性](item-diagnostics.md)
+- [全域限制的題組組裝](constrained-assembly.md)
+- [診斷型AI干擾選項](ai-distractor-design.md)
+- [互動作者工具與學習事件](interactive-content-events.md)
+
+### 學習與評量證據
+
+- [提取練習、間隔與策略辨識](retrieval-practice.md)
+- [答題診斷、公平性與題目統計](item-diagnostics.md)
 
 ## 關聯知識
 

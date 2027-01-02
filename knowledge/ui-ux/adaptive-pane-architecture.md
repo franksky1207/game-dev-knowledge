@@ -52,3 +52,14 @@
 同時實際操作：桌機篩選「設計」並選40，輸入未儲存草稿；390px 窄屏詳情仍顯示40與草稿，返回清單恢復 scrollTop 586、篩選與選中項；另寫42的草稿、再返回40仍能找回原草稿；橫向雙欄及320px旋轉仍維持ID/草稿；只有明按儲存才將計數0→1，展寬不重複儲存。最後由寬屏搜尋欄聚焦再縮小，保留清單操作而非強跳已選詳情。18輪未見 JS error；自適應6視口無水平溢出。
 
 此原型只驗證操作、幾何與暫存記憶體狀態，不是正式存檔、資料伺服器、瀏覽器重新整理、IME、折疊裝置、真人閱讀效率或可及性完整實測。自適應在窄屏多了一次返回清單的路徑，故同時比較需求不能盲目採此方案；這類取捨須依使用者真正任務、並行資訊必要性與操作成本決定。
+
+## 進一步：可重用元件應感知自己容器，而不只全域視口
+
+多面板中的同一份詳細卡即使在1280px桌機，也可能只佔280px側欄；單純 viewport breakpoint 會錯把窄 panel 當桌機寬元件。反過來，足夠空間的元件不應因放在單欄頁或平板擴充而強制壓小。實際可用空間應由父布局提供，局部元件選適合自身尺寸的投影。
+
+- [CSS Conditional Rules Level 5 固定 2025-10-30 WD](https://www.w3.org/TR/2025/WD-css-conditional-5-20251030/) 定義 container size query 與命名 ancestor 選取；巢狀 container queries 不必指向同一 ancestor。[CSS Containment Level 3](https://www.w3.org/TR/css-contain-3/) 的 size/inline-size containment 對應可查的軸。以 container-type:inline-size 搭配 container-name 讓查詢套用在該容器的**後代**；不能期待它直接根據自己布局自行回饋，而造成循環。
+- [W3C Miriam Suzanne 的容器查詢演講](https://www.w3.org/2022/09/meetup/speaker-miriam.html) 說明 inline-size containment 不再由子內容自然推算大小，必須有外部布局提供尺寸。注意 shrink-to-fit / intrinsic 元件原本由內容撐開，直接加 containment 可能讓框本身縮成空盒；相關規範及實例見 [MDN container-type](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/container-type)。這不是只加一行 CSS 就肯定有益。
+- [Chrome responsive layout guidance](https://developer.chrome.com/docs/modern-web-guidance/guides/css/css-layout) 建議 container queries 用於元件上下文；media queries 留給全頁布局、使用者偏好及輸入等全局條件。只需 CSS 改呈現時優先不用 JavaScript 重算，若 Canvas 實際渲染大小、資源或狀態需要重投影，使用 ResizeObserver 並處理 generation、卸載、預期尺寸及避免 cycle；[ResizeObserver 說明](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver) 明示回呼更改監測尺寸可能在下一次 layout 再觸發，以 requestAnimationFrame 延後亦不自動消除循環。
+- 不因局部縮窄重新建立業務狀態。全局 pane 導航及目的地仍由上節狀態合約管理；容器查詢主要處理元件視覺投影，不能替代草稿、聲音、計時、交易、焦點及場景生命週期。
+
+[實際容器上下文補充試驗](../../experiments/container-context/README.md) 同一份帶80px以上摘要視覺與文字／按鈕的卡片，5種父容器請求寬度280、390、480、600、760px，3視口390/844/1280，對照 viewport >=520時轉雙欄、容器實際 inline-size >=480才轉雙欄，共每策略15個面板。結果：media query 有6/15窄容器被誤用雙欄，最小正文只66px，卻全部沒有水平溢出；container query 0/15誤用、最小正文254px。另測180px寬內容撐出的 inline-block，在無 containment 時外框182px；直接加 inline-size containment 時框2px、內容180px而溢出；由父提供182px寬後恢復正常。三視口一致。隔離測試為特定布局，非容器查詢全面勝出、也未量測真機效能；根據內容需求決定斷點，不固定使用480px。

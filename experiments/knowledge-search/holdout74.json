@@ -1,0 +1,14 @@
+[
+{"query":"手指很寬手機橫直轉換原本的編輯草稿搜尋結果不能清掉","kind":"改寫","relevant":["ui-ux/adaptive-pane-architecture"]},
+{"query":"長中文專有名詞和小數百分比出現在行末如何避免斷開和水平捲動","kind":"改寫","relevant":["ui-ux/cjk-typography"]},
+{"query":"點了選單指令預覽但尚未確認不能真的改資料再按復原","kind":"改寫","relevant":["ui-ux/action-discovery-and-reversibility"]},
+{"query":"給定課堂不同學生首次無提示表現怎樣判斷題目鑑別和公平","kind":"改寫","relevant":["education-learning/item-diagnostics"]},
+{"query":"兩份算式七個測試點結果相同但不能證明函數相等","kind":"改寫","relevant":["mathematical-methods/symbolic-equivalence"]},
+{"query":"三個參數逐一固定試算找不到交互作用貢獻變異","kind":"改寫","relevant":["mathematical-methods/sensitivity-and-comparison"]},
+{"query":"有多個不可兼得條件不用綜合分數找合法配置是否最佳","kind":"改寫","relevant":["mathematical-methods/constraint-optimization"]},
+{"query":"網路資源預先抓取卻阻礙玩家真正下一頁解碼如何衡量","kind":"改寫","relevant":["performance-resources/asset-readiness-prefetch"]},
+{"query":"反覆開啟相同頁籤先前非同步回傳如何避免改寫剛開的畫面","kind":"改寫","relevant":["data-reliability/async-lifecycle-and-replay"]},
+{"query":"成品圖像雜湊相同但來源授權未證實","kind":"改寫","relevant":["ai-engineering/artifact-provenance"]},
+{"query":"費米子蒙地卡羅符號問題研究","kind":"負例","relevant":[]},
+{"query":"鹵素阻燃反應化學動力學","kind":"負例","relevant":[]}
+]

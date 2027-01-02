@@ -4,13 +4,14 @@
 
 | 問題領域 | 實驗 |
 |---|---|
-| 介面與可用性 | [HUD局部襯底](hud-scrim/README.md)、[焦點連續性](focus-continuity/README.md)、[設計代幣作用域](token-scope/README.md)、[多欄適應](adaptive-panes/README.md)、[繁中斷行](cjk-wrap/README.md)、[命令互動](command-workflow/README.md)、[感知配色](perceptual-color/README.md) |
-| 渲染、動畫與資源 | [穩定視覺槽位](stable-visual-slots/README.md)、[模擬及呈現時鐘](presentation-time/README.md)、[紋理表示預算](texture-budgets/README.md)、[緩存與預取](asset-prefetch/README.md)、[Canvas分塊快取](chunk-cache/README.md)、[可中斷動態](retarget-motion/README.md)、[環景構圖](panorama-framing/README.md) |
+| 介面與可用性 | [HUD局部襯底](hud-scrim/README.md)、[焦點連續性](focus-continuity/README.md)、[設計代幣作用域](token-scope/README.md)、[多欄適應](adaptive-panes/README.md)、[繁中斷行](cjk-wrap/README.md)、[命令互動](command-workflow/README.md)、[感知配色](perceptual-color/README.md)、[同時比較](simultaneous-comparison/README.md)、[容器查詢](container-context/README.md)、[版面錨點與CLS](layout-anchor-stability/README.md) |
+| 渲染、動畫與資源 | [穩定視覺槽位](stable-visual-slots/README.md)、[模擬及呈現時鐘](presentation-time/README.md)、[紋理表示預算](texture-budgets/README.md)、[緩存與預取](asset-prefetch/README.md)、[Canvas分塊快取](chunk-cache/README.md)、[可中斷動態](retarget-motion/README.md)、[環景構圖](panorama-framing/README.md)、[程序美術家族](procedural-visual-family/README.md) |
 | 音訊 | [淡化曲線與聲部預算](audio-envelope/README.md) |
-| 經濟與時間 | [長期經濟及首達分布](economy-progression/README.md)、[事件切點及離線推進](deterministic-time/README.md)、[節奏與難度控制](adaptive-pacing/README.md) |
-| 教育與資料視覺化 | [評量題目變體](assessment-variants/README.md)、[複習間隔模型](retention-interval/README.md)、[圖表標籤](chart-label-placement/README.md)、[數學圖形](geometry-view/README.md)、[題目診斷](item-diagnostics/README.md) |
-| 資料與驗收 | [IndexedDB原子命令](idb-atomic-commands/README.md)、[模型式回歸反例](model-based-command-traces/README.md)、[代理驗收](agent-evidence-gates/README.md)、[非同步世代](async-generation-fence/README.md)、[資料遷移](schema-migration-safety/README.md)、[產物追溯](provenance-check/README.md) |
+| 經濟與時間 | [長期經濟及首達分布](economy-progression/README.md)、[事件切點及離線推進](deterministic-time/README.md)、[節奏與難度控制](adaptive-pacing/README.md)、[內容生成分布](procedural-content-diversity/README.md) |
+| 教育與資料視覺化 | [評量題目變體](assessment-variants/README.md)、[複習間隔模型](retention-interval/README.md)、[圖表標籤](chart-label-placement/README.md)、[數學圖形](geometry-view/README.md)、[題目診斷](item-diagnostics/README.md)、[題組約束](constrained-assembly/README.md) |
+| 資料與驗收 | [IndexedDB原子命令](idb-atomic-commands/README.md)、[模型式回歸反例](model-based-command-traces/README.md)、[代理驗收](agent-evidence-gates/README.md)、[非同步世代](async-generation-fence/README.md)、[資料遷移](schema-migration-safety/README.md)、[產物追溯](provenance-check/README.md)、[安全匯入](bounded-import-and-minimal-export/README.md)、[追蹤與長尾](trace-and-latency-diagnostics/README.md)、[Web版本一致](web-release-cache-consistency/README.md) |
 | 敘事、數學與推理 | [狀態圖](story-state-graphs/README.md)、[符號等價](symbolic-equality/README.md)、[敏感度／配對](sensitivity-paired/README.md)、[最佳化界限](pareto-constraints/README.md) |
+| 文件與出版 | [語意文檔往返](document-roundtrip/README.md)、[教育文件分頁](assessment-print/README.md) |
 | 資訊檢索 | [知識查詢比較](knowledge-search/README.md) |
 
 皆是隔離實驗而非正式遊戲或真機驗收。新增實驗時保留可重現方式、結果及主題連結，按價值擴展結構。

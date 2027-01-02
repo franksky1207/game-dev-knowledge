@@ -1,0 +1,147 @@
+{
+  "scope": "synthetic 12 items, exact 6 item assembly, no human/IRT estimates",
+  "seed_cases": 128,
+  "partial_greedy_deadends": 44,
+  "lookahead_feasible": 128,
+  "lookahead_gap": {
+    "count": 128,
+    "suboptimal": 32,
+    "mean_gap": 3.3671875,
+    "max_gap": 65
+  },
+  "successful_partial_greedy_gap": {
+    "count": 84,
+    "suboptimal": 16,
+    "mean_gap": 1.2619047619047619,
+    "max_gap": 18
+  },
+  "adaptive_objective_changes_full_feasible": 128,
+  "explicit_infeasible_after_pool_removal": 128,
+  "feasible_plan_count_range": [
+    1,
+    108
+  ],
+  "first_greedy_failure": {
+    "seed": 2,
+    "pool": [
+      {
+        "id": 0,
+        "topic": 0,
+        "minutes": 1,
+        "priority": 6
+      },
+      {
+        "id": 1,
+        "topic": 0,
+        "minutes": 2,
+        "priority": 24
+      },
+      {
+        "id": 2,
+        "topic": 0,
+        "minutes": 3,
+        "priority": 48
+      },
+      {
+        "id": 3,
+        "topic": 0,
+        "minutes": 5,
+        "priority": 17
+      },
+      {
+        "id": 4,
+        "topic": 1,
+        "minutes": 4,
+        "priority": 39
+      },
+      {
+        "id": 5,
+        "topic": 1,
+        "minutes": 1,
+        "priority": 38
+      },
+      {
+        "id": 6,
+        "topic": 1,
+        "minutes": 3,
+        "priority": 28
+      },
+      {
+        "id": 7,
+        "topic": 1,
+        "minutes": 7,
+        "priority": 47
+      },
+      {
+        "id": 8,
+        "topic": 2,
+        "minutes": 9,
+        "priority": 24
+      },
+      {
+        "id": 9,
+        "topic": 2,
+        "minutes": 9,
+        "priority": 29
+      },
+      {
+        "id": 10,
+        "topic": 2,
+        "minutes": 9,
+        "priority": 18
+      },
+      {
+        "id": 11,
+        "topic": 2,
+        "minutes": 1,
+        "priority": 2
+      }
+    ],
+    "budget": 21,
+    "conflicts": [
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        8,
+        11
+      ]
+    ],
+    "witness": [
+      1,
+      2,
+      5,
+      6,
+      10,
+      11
+    ],
+    "greedy": [
+      2,
+      7,
+      4,
+      1,
+      11
+    ],
+    "full_optimal": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      11
+    ],
+    "lookahead": [
+      2,
+      4,
+      5,
+      9,
+      1,
+      11
+    ]
+  }
+}

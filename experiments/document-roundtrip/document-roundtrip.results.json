@@ -1,0 +1,154 @@
+{
+  "pandoc_version": "pandoc 3.1.11.1",
+  "input_counts": {
+    "Header": 2,
+    "Strong": 1,
+    "Emph": 1,
+    "Link": 2,
+    "Image": 1,
+    "Table": 1,
+    "Math": 2,
+    "OrderedList": 1,
+    "BulletList": 1,
+    "Note": 1,
+    "CodeBlock": 1
+  },
+  "docx_roundtrip_counts": {
+    "Header": 2,
+    "Strong": 1,
+    "Emph": 1,
+    "Link": 2,
+    "Image": 1,
+    "Table": 1,
+    "Math": 2,
+    "OrderedList": 1,
+    "BulletList": 1,
+    "Note": 1,
+    "CodeBlock": 1
+  },
+  "html_roundtrip_counts": {
+    "Header": 3,
+    "Strong": 1,
+    "Emph": 1,
+    "Link": 4,
+    "Image": 1,
+    "Table": 1,
+    "Math": 2,
+    "OrderedList": 2,
+    "BulletList": 1,
+    "Note": 0,
+    "CodeBlock": 1
+  },
+  "input": {
+    "header_ids": [
+      "proof-chapter",
+      "附加圖示"
+    ],
+    "math": [
+      [
+        "InlineMath",
+        "x^2+1"
+      ],
+      [
+        "DisplayMath",
+        "\n\\frac{1}{2} = 0.5\n"
+      ]
+    ],
+    "links": [
+      "#proof-chapter",
+      "https://example.invalid/guide_(v2)"
+    ],
+    "image_alt": [
+      [
+        "藍黃區塊的比較，左藍右黃"
+      ]
+    ],
+    "markdown_ast_version": [
+      1,
+      23,
+      1
+    ]
+  },
+  "docx_roundtrip": {
+    "header_ids": [
+      "第一章推理",
+      "附加圖示"
+    ],
+    "math": [
+      [
+        "InlineMath",
+        "x^{2} + 1"
+      ],
+      [
+        "DisplayMath",
+        "\\frac{1}{2} = 0.5"
+      ]
+    ],
+    "links": [
+      "#proof-chapter",
+      "https://example.invalid/guide_(v2)"
+    ],
+    "image_alt": [
+      [
+        "藍黃區塊的比較，左藍右黃"
+      ]
+    ],
+    "markdown_ast_version": [
+      1,
+      23,
+      1
+    ]
+  },
+  "html_roundtrip": {
+    "header_ids": [
+      "結構化原型資料",
+      "proof-chapter",
+      "附加圖示"
+    ],
+    "math": [
+      [
+        "InlineMath",
+        "x^{2} + 1"
+      ],
+      [
+        "DisplayMath",
+        "\\frac{1}{2} = 0.5"
+      ]
+    ],
+    "links": [
+      "#proof-chapter",
+      "https://example.invalid/guide_(v2)",
+      "#fn1",
+      "#fnref1"
+    ],
+    "image_alt": [
+      [
+        "藍黃區塊的比較，左藍右黃"
+      ]
+    ],
+    "markdown_ast_version": [
+      1,
+      23,
+      1
+    ]
+  },
+  "docx_package": {
+    "bookmarks": [
+      "proof-chapter",
+      "附加圖示"
+    ],
+    "internal_hyperlink_anchors": [
+      "proof-chapter"
+    ],
+    "missing_internal_bookmark_targets": [],
+    "package_parts": 17,
+    "table_count": 1,
+    "office_math_count": 2,
+    "footnotes_part": true,
+    "media_parts": 1,
+    "text_has_zh": true
+  },
+  "roundtrip_missing_heading_targets": [
+    "#proof-chapter"
+  ]
+}

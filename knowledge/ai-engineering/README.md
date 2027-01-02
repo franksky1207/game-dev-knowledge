@@ -6,9 +6,7 @@ AI工作流程、測試、量產、第三方工具與品質控制。
 
 - [第三方技能與設計工具的採納](third-party-tools.md)
 - [多維品質比較與盲點發現](multi-perspective-quality.md)
-
 - [模型式回歸及反例縮減](model-based-regression.md)
-
 - [代理任務契約與證據](agent-task-evidence.md)
 - [產物來源與追溯](artifact-provenance.md)
 

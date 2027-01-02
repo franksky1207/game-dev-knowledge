@@ -1,0 +1,142 @@
+{
+  "runtime": "v24.24.0",
+  "conditions": "synthetic deterministic latency/trace population, actual Node promise contexts; not product or network benchmark",
+  "contexts": [
+    {
+      "order": [
+        "A",
+        "B"
+      ],
+      "events": [
+        {
+          "intended": "A",
+          "globalTrace": "B",
+          "contextTrace": "A"
+        },
+        {
+          "intended": "B",
+          "globalTrace": "B",
+          "contextTrace": "B"
+        }
+      ],
+      "globalMisattributions": 1,
+      "contextMisattributions": 0
+    },
+    {
+      "order": [
+        "B",
+        "A"
+      ],
+      "events": [
+        {
+          "intended": "B",
+          "globalTrace": "B",
+          "contextTrace": "B"
+        },
+        {
+          "intended": "A",
+          "globalTrace": "B",
+          "contextTrace": "A"
+        }
+      ],
+      "globalMisattributions": 1,
+      "contextMisattributions": 0
+    }
+  ],
+  "percentiles": {
+    "a": {
+      "count": 940,
+      "p50": 10,
+      "p95": 10,
+      "p99": 10,
+      "max": 10
+    },
+    "b": {
+      "count": 60,
+      "p50": 1000,
+      "p95": 1000,
+      "p99": 1000,
+      "max": 1000
+    },
+    "arithmeticMeanOfP95": 505,
+    "countWeightedMeanOfP95": 69.4,
+    "correctMergedDistribution": {
+      "count": 1000,
+      "p50": 10,
+      "p95": 1000,
+      "p99": 1000,
+      "max": 1000
+    }
+  },
+  "load": {
+    "fixedArrival": {
+      "serviceTime": {
+        "count": 100,
+        "p50": 10,
+        "p95": 10,
+        "p99": 10,
+        "max": 10
+      },
+      "waitTime": {
+        "count": 100,
+        "p50": 0,
+        "p95": 350,
+        "p99": 390,
+        "max": 400
+      },
+      "endToEnd": {
+        "count": 100,
+        "p50": 10,
+        "p95": 360,
+        "p99": 400,
+        "max": 410
+      },
+      "arrivalCount": 100,
+      "lastFinish": 1990
+    },
+    "closedLoop": {
+      "serviceTime": {
+        "count": 80,
+        "p50": 10,
+        "p95": 10,
+        "p99": 10,
+        "max": 10
+      },
+      "waitTime": {
+        "count": 80,
+        "p50": 0,
+        "p95": 0,
+        "p99": 400,
+        "max": 400
+      },
+      "endToEnd": {
+        "count": 80,
+        "p50": 10,
+        "p95": 10,
+        "p99": 410,
+        "max": 410
+      },
+      "arrivalCount": 80,
+      "lastFinish": 1990
+    }
+  },
+  "sampling": {
+    "counts": {
+      "population": {
+        "total": 1000,
+        "errors": 10
+      },
+      "head": {
+        "total": 13,
+        "errors": 0
+      },
+      "tail": {
+        "total": 23,
+        "errors": 10
+      }
+    },
+    "headIfIndependentProbabilityNoErrorSampled": 0.90438208,
+    "trueErrorFraction": 0.01,
+    "selectedTailErrorFraction": 0.43478260869565216
+  }
+}

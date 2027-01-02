@@ -5,8 +5,8 @@
 ## 目前主題
 
 - [遊戲視覺語言與場景主導介面的比較](scene-led-interfaces.md)
-
 - [感知色盤、色域及對比](perceptual-palette.md)
+- [可重現程序美術及視覺家族](procedural-visual-language.md)
 
 ## 關聯知識與實驗
 

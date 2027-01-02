@@ -6,7 +6,6 @@
 
 - [命令、收據與可靠本機存檔](atomic-command-persistence.md)
 - [Local-first與業務不變條件](local-first-and-convergence.md)
-
 - [非同步生命週期、取消與重播](async-lifecycle-and-replay.md)
 - [資料版本演進與遷移](schema-evolution-and-migration.md)
 

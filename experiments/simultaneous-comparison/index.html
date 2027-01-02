@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>同時比較資訊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8eef0;color:#1b3340;font:16px system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:12px}button{font:inherit;min-height:44px;padding:8px;border:1px solid #83999c;border-radius:6px;color:inherit;background:#fff}h1{font-size:21px;margin:0 0 8px}p{margin:8px 0 12px}.box{background:#fff;border:1px solid #b3c3c9;border-radius:8px;overflow:auto;max-width:100%}.metric{font-weight:600}.value{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}.delta{font:13px system-ui;color:#48656c;min-height:1.35em}.up,.down{color:#48656c}.table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}.table td,.table th{border-bottom:1px solid #d4dfe2;padding:8px;text-align:right;vertical-align:top}.table th:first-child{text-align:left}.table thead th{background:#dce9e9;text-align:center;color:#16343a;position:sticky;top:0;z-index:2}.table tbody th{background:#f4f8f8}.matrix .table{min-width:660px}.matrix .table th:first-child{position:sticky;left:0;z-index:1}.matrix .table thead th:first-child{z-index:3}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cards section{background:#fff;border:1px solid #a9c1c3;border-radius:8px;padding:8px}.cards h2{font-size:18px;margin:0 0 8px}.cards .stat{border-bottom:1px solid #d4dfe2;padding:8px 0;min-height:75px}.cards .stat .metric{display:block}.cards .stat .value{display:inline-block}.box.adaptive{overflow:visible}.adaptive .table{min-width:0}
+@media(max-width:670px){
+.cards{grid-template-columns:1fr}
+.adaptive .table,.adaptive tbody,.adaptive thead{display:block}
+.adaptive tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.adaptive thead th:first-child{display:none}
+.adaptive thead{position:sticky;top:0;z-index:3;background:#dce9e9}
+.adaptive tbody th{grid-column:1/-1;text-align:left;border-bottom:0;font-size:15px}
+.adaptive tbody td{padding:6px;text-align:center}
+.adaptive tbody tr{border-bottom:1px solid #ccc}
+}
+</style></head>
+<body><main id="main"><h1>三方案資料對照</h1><button id="differences" aria-pressed="false">只看差異</button><p>差值均相對基準，正負不代表好壞。完成率差以百分點呈現；— 表示未提供資料，非數值0。</p><div id="output"></div></main>
+<script>
+const mode=new URLSearchParams(location.search).get('mode')||'adaptive';
+const data=[
+ {id:'size',label:'容量（GB）',v:[128,256,512],unit:'GB'},
+ {id:'weight',label:'重量（g）',v:[185,177,209],unit:'g'},
+ {id:'cost',label:'月費（元）',v:[299,399,299],unit:'元'},
+ {id:'time',label:'回應時間（ms）',v:[120,95,95],unit:'ms'},
+ {id:'rate',label:'完成率 (%)',v:[8300,9125,7800],unit:'%',scale:100,deltaUnit:'點'},
+ {id:'bad',label:'失敗數（次）',v:[0,3,0],unit:'次'},
+ {id:'extra',label:'附加容量（GB）',v:[null,32,0],unit:'GB'},
+ {id:'offline',label:'離線使用時間（h）',v:[24,24,null],unit:'h'},
+ {id:'quality',label:'輸出解析度（px）',v:[1080,1080,2160],unit:'px'},
+ {id:'same',label:'支援的同步數量',v:[4,4,4],unit:''},
+ {id:'same2',label:'體積（ml）',v:[20,20,20],unit:'ml'}
+];
+const names=['基準','方案 A','方案 B'];let filtered=false;
+const number=(n,m)=>n===null?'—':(m.scale?(n/m.scale).toFixed(2):String(n))+m.unit;
+function diff(m,i){let a=m.v[0],b=m.v[i];if(i===0)return '';if(a===null&&b===null)return '未提供';if(a===null)return '新增資料';if(b===null)return '未提供';let d=b-a;return (d>0?'+':'')+(m.scale?(d/m.scale).toFixed(2):String(d))+(m.deltaUnit??m.unit);}
+function cls(m,i){let a=m.v[0],b=m.v[i];return i>0&&a!==null&&b!==null?(b>a?'up':b<a?'down':''):''}
+const cell=(m,i)=>'<div data-value="'+m.id+'" data-option="'+i+'"><div class="value">'+number(m.v[i],m)+'</div><div class="delta '+cls(m,i)+'">'+diff(m,i)+'</div></div>';
+function render(){
+ const rows=data.filter(m=>!filtered||m.v.some(v=>v!==m.v[0]));let html;
+ if(mode==='cards'){html='<div class="cards">'+names.map((name,i)=>'<section><h2 data-heading="'+i+'">'+name+'</h2>'+rows.map(m=>'<div class="stat"><span class="metric">'+m.label+'</span>'+cell(m,i)+'</div>').join('')+'</section>').join('')+'</div>'}
+ else html='<div class="box '+mode+'"><table class="table" role="table" aria-label="三方案資料對照"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">度量</th>'+names.map((n,i)=>'<th role="columnheader" scope="col" data-heading="'+i+'">'+n+'</th>').join('')+'</tr></thead><tbody role="rowgroup">'+rows.map(m=>'<tr role="row"><th role="rowheader" scope="row" class="metric">'+m.label+'</th>'+names.map((_,i)=>'<td role="cell">'+cell(m,i)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ document.querySelector('#output').innerHTML=html;
+}
+document.querySelector('#differences').onclick=e=>{filtered=!filtered;e.target.setAttribute('aria-pressed',String(filtered));e.target.textContent=filtered?'顯示全部':'只看差異';render()};window.data=data;render();
+</script></body></html>

@@ -1,0 +1,64 @@
+# Web 發布、離線快取與版本一致性
+
+適用於網頁遊戲、PWA、圖文編輯器、資料工具及會長時間開啟的互動產品。**核心要求：某個開啟中的客戶端只能依賴與自身相容的資源、程式與資料契約；發布成功不等於使用者已取得一致版本。**
+
+## 分清三種快取
+
+- HTTP 快取依 URL、Vary、有效期限與驗證機制重用回應。RFC 9111 的回應 `no-cache` 可以儲存，但重用前須成功驗證；`no-store` 要求 HTTP 快取不儲存。兩者不代表開啟中的頁面會被重新載入。ETag/Last-Modified 可支援節省傳輸的條件式請求。
+- Cache Storage 是應用程式主動管理的 Request/Response 儲存區；Service Worker 可回應 HTTP 快取之外的內容。已寫入的應用快取不會因伺服器改 HTTP 標頭自動消失。不得依賴 HTTP 的 `no-store` 代替應用層敏感資料停快取政策。
+- 已執行的頁面本身還保有模組、狀態與資料結構；瀏覽器重新整理、新 Worker 控制權、快取下載完成是不同事件，不能互相冒充。
+
+## 不以 cache-first 當通用解答
+
+|內容|常見策略|適用與限制|
+|---|---|---|
+|內容尋址的公開靜態資源（同 URL 永不改內容）|長有效期，可使用 immutable；離線已驗證後重用|帶雜湊的路徑不代表舊資源仍存在。發布清理須配合使用期限。|
+|入口 HTML、現行版本清單、可變發布指標|依需要重新驗證或網路優先，離線則提供明確的完整舊版|不能拿新版 manifest 配舊版入口；離線不可假裝是最新版。|
+|可變公用資料|按業務允許的陳舊程度選 cache-first/network-first 等|資料有效期及錯誤語意取決於用途，不能一律接受舊資料。|
+|私人狀態、授權資料、交易結果|由正式資料權威管理，必要時禁止快取、分帳號及會話|不可只用 HTTP 快取或 SW 命中聲稱交易完成。|
+
+RFC 8246 的 immutable 表示回應在其新鮮期限內不會更新，是減少重驗證的聲明，不是永久保存、授權、完整性或離線可用的保證。
+
+## 更新是一個有邊界的流程
+
+1. 每個 release 產生識別碼、必要資源清單及可追溯雜湊。先上傳並核對必要資源，再切換入口指標；避免先發布 HTML、後補缺失模組。
+2. 新 Worker 安裝階段準備必要新資源，不能先刪目前仍在使用的舊版。安裝失敗不切換現行入口/控制權；未完整的暫存 cache 可在安全時清除，而非聲稱儲存區整體原子。
+3. 依產品性質選擇：預設等舊受控客戶端離開後再生效；或給玩家/使用者在安全點重新載入；或有能力維持相容資源與 writer fence 才提早接管。強制 `skipWaiting` 加 `clients.claim` 可能讓舊 HTML 的後續請求由新 Worker 處理。
+4. 舊版不可立即 purge：未關閉的頁面可能在稍後才載入新區域、語言或素材；不只啟動資源需要可用。保留必要舊資源可按受控客戶端、相容支援窗口與儲存壓力清理。不能無限制保留所有版本，也不能只憑當下 tabs 統計保證之後還原的舊頁面。
+5. 資料格式演進與資源更新分開驗證：[語義遷移及可攜資料](../data-reliability/schema-evolution-and-migration.md) 的 writer/schema fence 可避免舊版繼續寫新格式。可部署舊程式不代表資料已可安全降版。
+
+## 原始碼證據：Workbox
+
+已唯讀核對 `workbox-precaching@7.4.1`、MIT、固定 Git SHA `4ea3138a120fd2c87389b54130e25f47e0fd7089`（查閱 2027-01-02）：
+
+- [createCacheKey.ts](https://github.com/GoogleChrome/workbox/blob/4ea3138a120fd2c87389b54130e25f47e0fd7089/packages/workbox-precaching/src/utils/createCacheKey.ts)：有 revision 的 manifest 項目以額外查詢參數分隔快取鍵；無 revision 項目假設 URL 本身已版本化。這是快取索引語義，不能由 revision 字串直接推論網路回應真實完整性。
+- [PrecacheController.ts](https://github.com/GoogleChrome/workbox/blob/4ea3138a120fd2c87389b54130e25f47e0fd7089/packages/workbox-precaching/src/PrecacheController.ts)：記錄 revision、integrity、request cache mode；逐項於安裝生命週期等待，啟用時比對 manifest 清理不再需要的 cache key。
+- [PrecacheStrategy.ts](https://github.com/GoogleChrome/workbox/blob/4ea3138a120fd2c87389b54130e25f47e0fd7089/packages/workbox-precaching/src/PrecacheStrategy.ts)：有 cache miss 的網路 fallback 與 integrity 條件、成功存入判定。這不證明所有舊客戶端都能取得原本的延遲載入資源。
+
+Workbox 能降低重複實作成本，但是否等候啟用、何時清理、如何跨版本兼容及敏感資料策略仍是應用責任；不建議為不需要離線的產品強制引入 Worker。
+
+## 隔離實測：版本名稱仍可能不足
+
+[重現資料](../../experiments/web-release-cache-consistency/README.md)：實際 Chromium 在 localhost、兩代自建頁面與 Worker，舊頁保留開啟。HTTP 標頭 no-store，排除 HTTP 快取干擾；測量的不是 HTTP/CDN 行為。
+
+- 原 URL 重用＋立即接管：舊 HTML v1 取得 v2 資源（HTTP 200），成功載入卻語義錯誤。
+- 不可變舊 URL＋立即清除舊 cache 和伺服器舊檔：舊 HTML v1 延遲載入回 404，離線 503。
+- 不可變 URL、暫保留兩代快取：舊頁仍讀 v1，新頁 v2，兩者在本次隔離離線情境皆成功。
+- 不提早接管：等待中的新 Worker 不破壞舊頁，關閉舊頁才啟用。
+- 新版必要資源 404：安裝失敗，舊版仍提供一致內容；不代表失敗暫存 cache 自動清除。
+
+這是實際瀏覽器的受控最小反例，不是正式產品、CDN、桌面 Safari/iPhone、真實 PWA 或持久儲存可靠性的全面驗收。保留舊 cache 的做法也不保證新版 Worker 的所有 API 與舊資料結構相容。
+
+## 發布前後如何收集證據
+
+- 區分建置來源 commit、產物 manifest、部署版本、實際公開頁與客戶端控制的 Worker；診斷可記錄 release ID、cache/manifest 版本、實際回應資源 hash、失敗原因（不收集私人狀態），與[可觀測性與長尾診斷](observability-and-tail-latency.md)互補。
+- 驗證新開頁與長時間舊頁、跨頁接管、延遲載入、更新中網路中斷與必要資源缺失、已快取離線與尚未快取離線、舊寫入者拒絕、重新載入及安全點退出。
+- 將使用者視角的完整播放／遊玩／資料操作和內容正確性納入驗收，不能只看 HTTP 200、發版工作綠燈或 DOM 已載入。
+- 除非有明確使用情境，避免大量資產預快取；量測首入下載、Cache Storage 相對增量、離線必要性、淘汰後恢復，以及跨版本保留成本。瀏覽器可因儲存壓力淘汰資料，重要資料須另有匯出/備份。
+
+## 來源
+
+- [RFC 9111 HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html)，2022，§5.2.2.4–5.2.2.5。
+- [RFC 8246 HTTP Immutable Responses](https://www.rfc-editor.org/info/rfc8246/)，2017。
+- [Service Worker lifecycle](https://web.dev/articles/service-worker-lifecycle)，安裝、等待與接管說明。
+- [Workbox 原始碼及授權](https://github.com/GoogleChrome/workbox/tree/4ea3138a120fd2c87389b54130e25f47e0fd7089)，上述版本 MIT（僅閱讀，未執行或引入）；官方 [PWA Update](https://web.dev/learn/pwa/update)。

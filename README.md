@@ -19,7 +19,7 @@ Long-term cross-domain knowledge base for development, research and creation
 目前可按需求探索：
 - **互動與呈現**：[UI/UX](knowledge/ui-ux/README.md)、[美術](knowledge/art-direction/README.md)、[渲染](knowledge/rendering-vfx/README.md)、[動畫](knowledge/animation-game-feel/README.md)、[音訊](knowledge/audio-design/README.md)、[敘事](knowledge/narrative-interaction/README.md)。
 - **系統、體驗及創作**：[遊戲系統與數學](knowledge/game-systems/README.md)、[通用數學方法](knowledge/mathematical-methods/README.md)、[玩家體驗](knowledge/player-experience/README.md)、[教育與學習](knowledge/education-learning/README.md)、[資料視覺化](knowledge/data-visualization/README.md)。
-- **工程與知識**：[效能與資源](knowledge/performance-resources/README.md)、[可靠資料](knowledge/data-reliability/README.md)、[資訊檢索](knowledge/information-retrieval/README.md)、[AI開發工程](knowledge/ai-engineering/README.md)。
+- **工程與知識**：[效能與資源](knowledge/performance-resources/README.md)、[可靠資料](knowledge/data-reliability/README.md)、[安全與隱私](knowledge/security-privacy/README.md)、[文件出版](knowledge/document-publishing/README.md)、[資訊檢索](knowledge/information-retrieval/README.md)、[AI開發工程](knowledge/ai-engineering/README.md)。
 
 ## 研修與管理入口
 

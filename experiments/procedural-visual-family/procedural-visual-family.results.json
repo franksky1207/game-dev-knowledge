@@ -1,0 +1,1882 @@
+{
+  "version": "ornament-grammar:v1",
+  "seeds": [
+    100,
+    163
+  ],
+  "paletteTokens": [
+    {
+      "ground": "#172a33",
+      "ink": "#f0dbaa",
+      "secondary": "#9ebcaa",
+      "accent": "#c97c58"
+    },
+    {
+      "ground": "#241f31",
+      "ink": "#ecd6ad",
+      "secondary": "#b6b8e0",
+      "accent": "#c98d9d"
+    },
+    {
+      "ground": "#182f31",
+      "ink": "#e8e5b6",
+      "secondary": "#91cdbd",
+      "accent": "#cb9571"
+    }
+  ],
+  "pairedSamples": 64,
+  "fields": {
+    "globalChanges": {
+      "motif": 42,
+      "petalCount": 50,
+      "coreRadius": 64,
+      "motifReach": 64,
+      "phase": 64,
+      "curvature": 64,
+      "palette": 46,
+      "indexStyle": 36
+    },
+    "keyedChanges": {
+      "motif": 0,
+      "petalCount": 0,
+      "coreRadius": 0,
+      "motifReach": 0,
+      "phase": 0,
+      "curvature": 0,
+      "palette": 0,
+      "indexStyle": 0
+    },
+    "keyedOrnamentChanges": {
+      "ticks": 0,
+      "jewelCount": 0,
+      "jewelSize": 0
+    }
+  },
+  "distinctKeyedBaseParameterSets": 64,
+  "motifVariety": {
+    "petal": 23,
+    "orbit": 25,
+    "fan": 16
+  },
+  "all": [
+    {
+      "seed": 100,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 100,
+        "base": {
+          "motif": "petal",
+          "petalCount": 5,
+          "coreRadius": 18.51,
+          "motifReach": 57.99,
+          "phase": 4.366,
+          "curvature": 0.373,
+          "palette": 2,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 3,
+          "jewelSize": 2.745
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.586,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 101,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 101,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 8,
+          "coreRadius": 21.522,
+          "motifReach": 60.96,
+          "phase": 1.724,
+          "curvature": 0.356,
+          "palette": 1,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 4,
+          "jewelSize": 3.074
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.633,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 102,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 102,
+        "base": {
+          "motif": "petal",
+          "petalCount": 6,
+          "coreRadius": 20.706,
+          "motifReach": 60.332,
+          "phase": 1.601,
+          "curvature": 0.421,
+          "palette": 1,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 3,
+          "jewelSize": 3.651
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.622,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 103,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 103,
+        "base": {
+          "motif": "petal",
+          "petalCount": 8,
+          "coreRadius": 21.556,
+          "motifReach": 60.221,
+          "phase": 2.055,
+          "curvature": 0.291,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 16,
+          "jewelCount": 5,
+          "jewelSize": 3.332
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.564,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 104,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 104,
+        "base": {
+          "motif": "petal",
+          "petalCount": 7,
+          "coreRadius": 18.216,
+          "motifReach": 56.85,
+          "phase": 2.174,
+          "curvature": 0.381,
+          "palette": 1,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 3,
+          "jewelSize": 3.121
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.509,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 105,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 105,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 7,
+          "coreRadius": 20.061,
+          "motifReach": 57.49,
+          "phase": 2.629,
+          "curvature": 0.303,
+          "palette": 0,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 5,
+          "jewelSize": 2.918
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.664,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 106,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 106,
+        "base": {
+          "motif": "petal",
+          "petalCount": 6,
+          "coreRadius": 17.915,
+          "motifReach": 56.422,
+          "phase": 2.586,
+          "curvature": 0.29,
+          "palette": 1,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 5,
+          "jewelSize": 2.561
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.625,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 107,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 107,
+        "base": {
+          "motif": "fan",
+          "petalCount": 7,
+          "coreRadius": 22.171,
+          "motifReach": 53.622,
+          "phase": 4.917,
+          "curvature": 0.381,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 5,
+          "jewelSize": 3.259
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.761,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 108,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 108,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 8,
+          "coreRadius": 20.557,
+          "motifReach": 51.63,
+          "phase": 2.641,
+          "curvature": 0.366,
+          "palette": 1,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 16,
+          "jewelCount": 3,
+          "jewelSize": 2.964
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.625,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 109,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 109,
+        "base": {
+          "motif": "petal",
+          "petalCount": 6,
+          "coreRadius": 20.602,
+          "motifReach": 59.773,
+          "phase": 4.975,
+          "curvature": 0.325,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 3,
+          "jewelSize": 3.403
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.574,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 110,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 110,
+        "base": {
+          "motif": "fan",
+          "petalCount": 7,
+          "coreRadius": 19.096,
+          "motifReach": 54.194,
+          "phase": 2.223,
+          "curvature": 0.275,
+          "palette": 0,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 5,
+          "jewelSize": 3.871
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.749,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 111,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 111,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 7,
+          "coreRadius": 22.269,
+          "motifReach": 57.607,
+          "phase": 5.885,
+          "curvature": 0.368,
+          "palette": 0,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 16,
+          "jewelCount": 3,
+          "jewelSize": 2.841
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.662,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 112,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 112,
+        "base": {
+          "motif": "petal",
+          "petalCount": 8,
+          "coreRadius": 22.329,
+          "motifReach": 51.678,
+          "phase": 5.698,
+          "curvature": 0.334,
+          "palette": 0,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 3,
+          "jewelSize": 3.092
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.768,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 113,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 113,
+        "base": {
+          "motif": "petal",
+          "petalCount": 7,
+          "coreRadius": 21.056,
+          "motifReach": 60.683,
+          "phase": 0.922,
+          "curvature": 0.359,
+          "palette": 1,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 4,
+          "jewelSize": 3.282
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.7,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 114,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 114,
+        "base": {
+          "motif": "petal",
+          "petalCount": 8,
+          "coreRadius": 20.484,
+          "motifReach": 54.163,
+          "phase": 2.786,
+          "curvature": 0.334,
+          "palette": 1,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 4,
+          "jewelSize": 3.238
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.69,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 115,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 115,
+        "base": {
+          "motif": "petal",
+          "petalCount": 6,
+          "coreRadius": 20.416,
+          "motifReach": 51.878,
+          "phase": 5.62,
+          "curvature": 0.351,
+          "palette": 0,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 3,
+          "jewelSize": 2.524
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.674,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 116,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 116,
+        "base": {
+          "motif": "fan",
+          "petalCount": 7,
+          "coreRadius": 21.854,
+          "motifReach": 60.213,
+          "phase": 5.376,
+          "curvature": 0.283,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 3,
+          "jewelSize": 3.367
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.545,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 117,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 117,
+        "base": {
+          "motif": "petal",
+          "petalCount": 7,
+          "coreRadius": 20.847,
+          "motifReach": 58.277,
+          "phase": 0.861,
+          "curvature": 0.324,
+          "palette": 0,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 4,
+          "jewelSize": 3.721
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.152,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 118,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 118,
+        "base": {
+          "motif": "fan",
+          "petalCount": 8,
+          "coreRadius": 21.913,
+          "motifReach": 56.806,
+          "phase": 5.568,
+          "curvature": 0.312,
+          "palette": 0,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 4,
+          "jewelSize": 3.876
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.222,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 119,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 119,
+        "base": {
+          "motif": "fan",
+          "petalCount": 6,
+          "coreRadius": 22.771,
+          "motifReach": 61.518,
+          "phase": 2.589,
+          "curvature": 0.408,
+          "palette": 1,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 16,
+          "jewelCount": 4,
+          "jewelSize": 2.879
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.61,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 120,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 120,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 8,
+          "coreRadius": 17.216,
+          "motifReach": 57.193,
+          "phase": 2.596,
+          "curvature": 0.436,
+          "palette": 2,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 4,
+          "jewelSize": 2.879
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.673,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 121,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 121,
+        "base": {
+          "motif": "fan",
+          "petalCount": 6,
+          "coreRadius": 22.122,
+          "motifReach": 59.86,
+          "phase": 2.07,
+          "curvature": 0.37,
+          "palette": 1,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 16,
+          "jewelCount": 5,
+          "jewelSize": 2.639
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.783,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 122,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 122,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 5,
+          "coreRadius": 22.129,
+          "motifReach": 54.384,
+          "phase": 4.519,
+          "curvature": 0.42,
+          "palette": 1,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 5,
+          "jewelSize": 3.097
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.69,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 123,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 123,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 8,
+          "coreRadius": 22.765,
+          "motifReach": 51.49,
+          "phase": 6.128,
+          "curvature": 0.367,
+          "palette": 1,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 16,
+          "jewelCount": 3,
+          "jewelSize": 3.967
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 85.834,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 124,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 124,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 6,
+          "coreRadius": 17.927,
+          "motifReach": 54.555,
+          "phase": 1.933,
+          "curvature": 0.407,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 3,
+          "jewelSize": 3.961
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.749,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 125,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 125,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 8,
+          "coreRadius": 21.412,
+          "motifReach": 57.093,
+          "phase": 0.554,
+          "curvature": 0.446,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 4,
+          "jewelSize": 3.231
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.623,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 126,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 126,
+        "base": {
+          "motif": "petal",
+          "petalCount": 6,
+          "coreRadius": 20.489,
+          "motifReach": 60.721,
+          "phase": 1.241,
+          "curvature": 0.405,
+          "palette": 1,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 4,
+          "jewelSize": 3.691
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.695,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 127,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 127,
+        "base": {
+          "motif": "petal",
+          "petalCount": 7,
+          "coreRadius": 17.361,
+          "motifReach": 53.176,
+          "phase": 4.004,
+          "curvature": 0.341,
+          "palette": 0,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 5,
+          "jewelSize": 3.99
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.707,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 128,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 128,
+        "base": {
+          "motif": "fan",
+          "petalCount": 8,
+          "coreRadius": 18.605,
+          "motifReach": 56.351,
+          "phase": 4.111,
+          "curvature": 0.331,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 5,
+          "jewelSize": 3.295
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.688,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 129,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 129,
+        "base": {
+          "motif": "fan",
+          "petalCount": 5,
+          "coreRadius": 20.138,
+          "motifReach": 56.646,
+          "phase": 0.438,
+          "curvature": 0.421,
+          "palette": 0,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 5,
+          "jewelSize": 2.743
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.792,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 130,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 130,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 6,
+          "coreRadius": 17.271,
+          "motifReach": 57.393,
+          "phase": 2.81,
+          "curvature": 0.437,
+          "palette": 1,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 4,
+          "jewelSize": 3.979
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.695,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 131,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 131,
+        "base": {
+          "motif": "petal",
+          "petalCount": 7,
+          "coreRadius": 17.347,
+          "motifReach": 51.765,
+          "phase": 2.424,
+          "curvature": 0.292,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 5,
+          "jewelSize": 2.742
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.666,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 132,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 132,
+        "base": {
+          "motif": "petal",
+          "petalCount": 8,
+          "coreRadius": 20.911,
+          "motifReach": 61.378,
+          "phase": 0.931,
+          "curvature": 0.334,
+          "palette": 0,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 5,
+          "jewelSize": 2.989
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.759,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 133,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 133,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 6,
+          "coreRadius": 17.915,
+          "motifReach": 53.771,
+          "phase": 2.166,
+          "curvature": 0.272,
+          "palette": 1,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 5,
+          "jewelSize": 3.43
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.713,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 134,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 134,
+        "base": {
+          "motif": "petal",
+          "petalCount": 7,
+          "coreRadius": 21.496,
+          "motifReach": 58.519,
+          "phase": 3.746,
+          "curvature": 0.381,
+          "palette": 1,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 3,
+          "jewelSize": 3.875
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.758,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 135,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 135,
+        "base": {
+          "motif": "fan",
+          "petalCount": 8,
+          "coreRadius": 19.8,
+          "motifReach": 53.687,
+          "phase": 3.068,
+          "curvature": 0.334,
+          "palette": 2,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 4,
+          "jewelSize": 3.474
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.117,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 136,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 136,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 8,
+          "coreRadius": 21.031,
+          "motifReach": 56.969,
+          "phase": 1.361,
+          "curvature": 0.321,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 16,
+          "jewelCount": 4,
+          "jewelSize": 3.317
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.309,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 137,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 137,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 5,
+          "coreRadius": 18.288,
+          "motifReach": 55.902,
+          "phase": 3.99,
+          "curvature": 0.433,
+          "palette": 0,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 4,
+          "jewelSize": 2.682
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.423,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 138,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 138,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 8,
+          "coreRadius": 20.838,
+          "motifReach": 61.397,
+          "phase": 3.517,
+          "curvature": 0.359,
+          "palette": 2,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 16,
+          "jewelCount": 5,
+          "jewelSize": 3.855
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.681,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 139,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 139,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 6,
+          "coreRadius": 21.48,
+          "motifReach": 54.059,
+          "phase": 2.164,
+          "curvature": 0.43,
+          "palette": 0,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 3,
+          "jewelSize": 2.756
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.758,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 140,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 140,
+        "base": {
+          "motif": "petal",
+          "petalCount": 7,
+          "coreRadius": 20.361,
+          "motifReach": 56.678,
+          "phase": 1.889,
+          "curvature": 0.369,
+          "palette": 2,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 3,
+          "jewelSize": 3.146
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.708,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 141,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 141,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 8,
+          "coreRadius": 18.316,
+          "motifReach": 59.363,
+          "phase": 6.016,
+          "curvature": 0.301,
+          "palette": 0,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 5,
+          "jewelSize": 3.912
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.424,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 142,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 142,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 7,
+          "coreRadius": 17.009,
+          "motifReach": 51.795,
+          "phase": 3.225,
+          "curvature": 0.304,
+          "palette": 0,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 16,
+          "jewelCount": 4,
+          "jewelSize": 3.886
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.764,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 143,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 143,
+        "base": {
+          "motif": "petal",
+          "petalCount": 8,
+          "coreRadius": 19.602,
+          "motifReach": 59.894,
+          "phase": 0.904,
+          "curvature": 0.334,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 5,
+          "jewelSize": 2.613
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.632,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 144,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 144,
+        "base": {
+          "motif": "fan",
+          "petalCount": 5,
+          "coreRadius": 18.548,
+          "motifReach": 60.097,
+          "phase": 0.626,
+          "curvature": 0.39,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 3,
+          "jewelSize": 2.505
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.623,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 145,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 145,
+        "base": {
+          "motif": "fan",
+          "petalCount": 6,
+          "coreRadius": 22.894,
+          "motifReach": 55.32,
+          "phase": 5.794,
+          "curvature": 0.352,
+          "palette": 0,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 3,
+          "jewelSize": 2.818
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.732,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 146,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 146,
+        "base": {
+          "motif": "fan",
+          "petalCount": 8,
+          "coreRadius": 17.161,
+          "motifReach": 54.911,
+          "phase": 3.432,
+          "curvature": 0.334,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 4,
+          "jewelSize": 2.675
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.657,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 147,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 147,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 7,
+          "coreRadius": 22.673,
+          "motifReach": 60.177,
+          "phase": 2.511,
+          "curvature": 0.426,
+          "palette": 0,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 16,
+          "jewelCount": 4,
+          "jewelSize": 3.453
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.654,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 148,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 148,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 5,
+          "coreRadius": 21.519,
+          "motifReach": 55.102,
+          "phase": 2.049,
+          "curvature": 0.35,
+          "palette": 1,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 4,
+          "jewelSize": 3.562
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.113,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 149,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 149,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 5,
+          "coreRadius": 22.011,
+          "motifReach": 61.19,
+          "phase": 4.6,
+          "curvature": 0.321,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 3,
+          "jewelSize": 3.505
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.586,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 150,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 150,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 8,
+          "coreRadius": 22.865,
+          "motifReach": 54.23,
+          "phase": 2.133,
+          "curvature": 0.304,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 12,
+          "jewelCount": 5,
+          "jewelSize": 3.207
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.625,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 151,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 151,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 5,
+          "coreRadius": 18.693,
+          "motifReach": 60.056,
+          "phase": 1.478,
+          "curvature": 0.276,
+          "palette": 1,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 4,
+          "jewelSize": 3.011
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.463,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 152,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 152,
+        "base": {
+          "motif": "petal",
+          "petalCount": 8,
+          "coreRadius": 17.355,
+          "motifReach": 58.517,
+          "phase": 2.784,
+          "curvature": 0.278,
+          "palette": 0,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 16,
+          "jewelCount": 4,
+          "jewelSize": 3.748
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.691,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 153,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 153,
+        "base": {
+          "motif": "fan",
+          "petalCount": 5,
+          "coreRadius": 22.449,
+          "motifReach": 52.282,
+          "phase": 2.568,
+          "curvature": 0.295,
+          "palette": 0,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 3,
+          "jewelSize": 3.824
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.7,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 154,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 154,
+        "base": {
+          "motif": "fan",
+          "petalCount": 7,
+          "coreRadius": 17.351,
+          "motifReach": 53.601,
+          "phase": 5.331,
+          "curvature": 0.381,
+          "palette": 0,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 3,
+          "jewelSize": 2.972
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.518,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 155,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 155,
+        "base": {
+          "motif": "petal",
+          "petalCount": 6,
+          "coreRadius": 21.136,
+          "motifReach": 61.97,
+          "phase": 2.913,
+          "curvature": 0.395,
+          "palette": 0,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 5,
+          "jewelSize": 3.337
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.773,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 156,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 156,
+        "base": {
+          "motif": "petal",
+          "petalCount": 6,
+          "coreRadius": 17.346,
+          "motifReach": 51.606,
+          "phase": 6.118,
+          "curvature": 0.362,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 5,
+          "jewelSize": 3.897
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.781,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 157,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 157,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 5,
+          "coreRadius": 21.401,
+          "motifReach": 56.057,
+          "phase": 1.164,
+          "curvature": 0.445,
+          "palette": 0,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 16,
+          "jewelCount": 4,
+          "jewelSize": 2.651
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.769,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 158,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 158,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 7,
+          "coreRadius": 17.068,
+          "motifReach": 52.515,
+          "phase": 4.626,
+          "curvature": 0.43,
+          "palette": 1,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 4,
+          "jewelSize": 3.176
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.569,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 159,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 159,
+        "base": {
+          "motif": "orbit",
+          "petalCount": 8,
+          "coreRadius": 17.501,
+          "motifReach": 61.141,
+          "phase": 5.507,
+          "curvature": 0.29,
+          "palette": 1,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 4,
+          "jewelSize": 2.617
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.525,
+      "primaryInkBackgroundContrast": 11.243
+    },
+    {
+      "seed": 160,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 160,
+        "base": {
+          "motif": "fan",
+          "petalCount": 8,
+          "coreRadius": 21.898,
+          "motifReach": 55.997,
+          "phase": 5.158,
+          "curvature": 0.304,
+          "palette": 2,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 16,
+          "jewelCount": 3,
+          "jewelSize": 2.659
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.673,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 161,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 161,
+        "base": {
+          "motif": "petal",
+          "petalCount": 8,
+          "coreRadius": 19.986,
+          "motifReach": 57.049,
+          "phase": 4.701,
+          "curvature": 0.334,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 4,
+          "jewelSize": 2.646
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.516,
+      "primaryInkBackgroundContrast": 10.951
+    },
+    {
+      "seed": 162,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 162,
+        "base": {
+          "motif": "fan",
+          "petalCount": 5,
+          "coreRadius": 19.132,
+          "motifReach": 57.88,
+          "phase": 3.311,
+          "curvature": 0.406,
+          "palette": 0,
+          "indexStyle": "long"
+        },
+        "ornament": {
+          "ticks": 24,
+          "jewelCount": 3,
+          "jewelSize": 3.444
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.707,
+      "primaryInkBackgroundContrast": 10.893
+    },
+    {
+      "seed": 163,
+      "variant": {
+        "version": "ornament-grammar:v1",
+        "seed": 163,
+        "base": {
+          "motif": "petal",
+          "petalCount": 5,
+          "coreRadius": 22.717,
+          "motifReach": 60.382,
+          "phase": 2.323,
+          "curvature": 0.323,
+          "palette": 2,
+          "indexStyle": "short"
+        },
+        "ornament": {
+          "ticks": 20,
+          "jewelCount": 4,
+          "jewelSize": 3.206
+        },
+        "added": []
+      },
+      "optionalEnvelopeRadius": 86.642,
+      "primaryInkBackgroundContrast": 10.951
+    }
+  ],
+  "noiseSignals": {
+    "independent": {
+      "meanAdjacentDelta": 0.272,
+      "meanSecondDifference": 0.477,
+      "values": [
+        0.209,
+        0.369,
+        0.395,
+        0.436,
+        0.284,
+        0.442,
+        0.156,
+        0.284,
+        0.632,
+        0.86,
+        0.744,
+        0.354,
+        0.656,
+        0.456,
+        0.659,
+        0.716,
+        0.151,
+        0.813,
+        0.526,
+        0.946,
+        0.587,
+        0.67,
+        0.201,
+        0.399,
+        0.288,
+        0.92,
+        0.59,
+        0.324,
+        0.732,
+        0.194,
+        0.023,
+        0.865,
+        0.684,
+        0.134,
+        0.708,
+        0.588,
+        0.965,
+        0.537,
+        0.557,
+        0.366,
+        0.365,
+        0.314,
+        0.019,
+        0.299,
+        0.201,
+        0.012,
+        0.244,
+        0.841,
+        0.986,
+        0.782,
+        0.781,
+        0.366,
+        0.495,
+        0.224,
+        0.806,
+        0.781,
+        0.975,
+        0.891,
+        0.348,
+        0.112,
+        0.642,
+        0.47,
+        0.238,
+        0.266
+      ]
+    },
+    "smooth": {
+      "meanAdjacentDelta": 0.037,
+      "meanSecondDifference": 0.012,
+      "values": [
+        0.531,
+        0.528,
+        0.521,
+        0.51,
+        0.498,
+        0.485,
+        0.472,
+        0.461,
+        0.454,
+        0.451,
+        0.448,
+        0.441,
+        0.43,
+        0.416,
+        0.402,
+        0.388,
+        0.376,
+        0.368,
+        0.364,
+        0.374,
+        0.409,
+        0.463,
+        0.529,
+        0.601,
+        0.67,
+        0.731,
+        0.776,
+        0.798,
+        0.794,
+        0.772,
+        0.738,
+        0.696,
+        0.65,
+        0.605,
+        0.566,
+        0.536,
+        0.52,
+        0.513,
+        0.481,
+        0.43,
+        0.365,
+        0.294,
+        0.224,
+        0.161,
+        0.113,
+        0.086,
+        0.092,
+        0.144,
+        0.236,
+        0.352,
+        0.481,
+        0.611,
+        0.727,
+        0.818,
+        0.871,
+        0.878,
+        0.861,
+        0.832,
+        0.794,
+        0.752,
+        0.709,
+        0.67,
+        0.639,
+        0.62
+      ]
+    },
+    "multiscale": {
+      "meanAdjacentDelta": 0.043,
+      "meanSecondDifference": 0.022,
+      "values": [
+        0.393,
+        0.42,
+        0.471,
+        0.505,
+        0.531,
+        0.565,
+        0.584,
+        0.624,
+        0.68,
+        0.71,
+        0.714,
+        0.707,
+        0.661,
+        0.597,
+        0.528,
+        0.429,
+        0.328,
+        0.273,
+        0.259,
+        0.256,
+        0.274,
+        0.344,
+        0.426,
+        0.501,
+        0.607,
+        0.696,
+        0.719,
+        0.711,
+        0.687,
+        0.605,
+        0.512,
+        0.432,
+        0.36,
+        0.319,
+        0.287,
+        0.226,
+        0.17,
+        0.174,
+        0.216,
+        0.259,
+        0.301,
+        0.327,
+        0.297,
+        0.238,
+        0.21,
+        0.213,
+        0.217,
+        0.238,
+        0.306,
+        0.429,
+        0.537,
+        0.595,
+        0.643,
+        0.702,
+        0.746,
+        0.757,
+        0.78,
+        0.809,
+        0.823,
+        0.825,
+        0.829,
+        0.831,
+        0.822,
+        0.822
+      ]
+    }
+  },
+  "constraints": {
+    "maxEnvelopeRadius": 90,
+    "viewBox": 200,
+    "primaryInkBackgroundContrastMinProxy": 4.5,
+    "motifReachMin": 51,
+    "motifReachMax": 62
+  }
+}

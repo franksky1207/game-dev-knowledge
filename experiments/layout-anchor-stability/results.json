@@ -1,0 +1,1377 @@
+{
+  "browser": "151.0.7922.34",
+  "results": [
+    {
+      "width": 320,
+      "height": 720,
+      "mode": "automatic",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 304,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 304,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 52,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [
+        {
+          "t": 146.89999999850988,
+          "value": 0.024047116126543207,
+          "hadRecentInput": false,
+          "sources": [
+            {
+              "node": "board",
+              "previous": {
+                "x": 8,
+                "y": 96
+              },
+              "current": {
+                "x": 8,
+                "y": 148
+              }
+            },
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 86
+              }
+            },
+            {
+              "node": "time",
+              "previous": {
+                "x": 12,
+                "y": 60
+              },
+              "current": {
+                "x": 12,
+                "y": 86
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 86
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.024047116126543207,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "mode": "after-click",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 304,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 304,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 52,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [
+        {
+          "t": 209.69999999552965,
+          "value": 0.024047116126543207,
+          "hadRecentInput": true,
+          "sources": [
+            {
+              "node": "board",
+              "previous": {
+                "x": 8,
+                "y": 96
+              },
+              "current": {
+                "x": 8,
+                "y": 148
+              }
+            },
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 86
+              }
+            },
+            {
+              "node": "time",
+              "previous": {
+                "x": 12,
+                "y": 60
+              },
+              "current": {
+                "x": 12,
+                "y": 86
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 86
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "mode": "transform",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 304,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 304,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 0,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [
+        {
+          "t": 139.30000000447035,
+          "value": 0.0003970675998263889,
+          "hadRecentInput": false,
+          "sources": [
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 60
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 60
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.0003970675998263889,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "mode": "resize",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 304,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 96,
+        "w": 304,
+        "h": 232
+      },
+      "visualDy": 0,
+      "flowDy": 0,
+      "flowHeightDelta": 52,
+      "areaDelta": 15808,
+      "entries": [
+        {
+          "t": 140,
+          "value": 0.0011999421296296294,
+          "hadRecentInput": false,
+          "sources": [
+            {
+              "node": "marker",
+              "previous": {
+                "x": 134,
+                "y": 160
+              },
+              "current": {
+                "x": 134,
+                "y": 186
+              }
+            },
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 60
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 60
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.0011999421296296294,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "mode": "stable",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 304,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 96,
+        "w": 304,
+        "h": 180
+      },
+      "visualDy": 0,
+      "flowDy": 0,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "mode": "transform-pure",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 304,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 304,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 0,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "mode": "resize-pure",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 304,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 96,
+        "w": 304,
+        "h": 232
+      },
+      "visualDy": 0,
+      "flowDy": 0,
+      "flowHeightDelta": 52,
+      "areaDelta": 15808,
+      "entries": [],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "automatic",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 374,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 374,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 52,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [
+        {
+          "t": 136.10000000149012,
+          "value": 0.01739890538547352,
+          "hadRecentInput": false,
+          "sources": [
+            {
+              "node": "board",
+              "previous": {
+                "x": 8,
+                "y": 96
+              },
+              "current": {
+                "x": 8,
+                "y": 148
+              }
+            },
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 86
+              }
+            },
+            {
+              "node": "time",
+              "previous": {
+                "x": 12,
+                "y": 60
+              },
+              "current": {
+                "x": 12,
+                "y": 86
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 86
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.01739890538547352,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "after-click",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 374,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 374,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 52,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [
+        {
+          "t": 194.89999999850988,
+          "value": 0.01739890538547352,
+          "hadRecentInput": true,
+          "sources": [
+            {
+              "node": "board",
+              "previous": {
+                "x": 8,
+                "y": 96
+              },
+              "current": {
+                "x": 8,
+                "y": 148
+              }
+            },
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 86
+              }
+            },
+            {
+              "node": "time",
+              "previous": {
+                "x": 12,
+                "y": 60
+              },
+              "current": {
+                "x": 12,
+                "y": 86
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 86
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "transform",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 374,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 374,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 0,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [
+        {
+          "t": 144.10000000149012,
+          "value": 0.00023709910880431533,
+          "hadRecentInput": false,
+          "sources": [
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 60
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 60
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00023709910880431533,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "resize",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 374,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 96,
+        "w": 374,
+        "h": 232
+      },
+      "visualDy": 0,
+      "flowDy": 0,
+      "flowHeightDelta": 52,
+      "areaDelta": 19448,
+      "entries": [
+        {
+          "t": 166.19999999552965,
+          "value": 0.0007165158015318614,
+          "hadRecentInput": false,
+          "sources": [
+            {
+              "node": "marker",
+              "previous": {
+                "x": 169,
+                "y": 160
+              },
+              "current": {
+                "x": 169,
+                "y": 186
+              }
+            },
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 60
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 60
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.0007165158015318614,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "stable",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 374,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 96,
+        "w": 374,
+        "h": 180
+      },
+      "visualDy": 0,
+      "flowDy": 0,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "transform-pure",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 374,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 374,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 0,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "resize-pure",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 374,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 96,
+        "w": 374,
+        "h": 232
+      },
+      "visualDy": 0,
+      "flowDy": 0,
+      "flowHeightDelta": 52,
+      "areaDelta": 19448,
+      "entries": [],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "automatic",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 828,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 828,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 52,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [
+        {
+          "t": 148.40000000596046,
+          "value": 0.037113946227622915,
+          "hadRecentInput": false,
+          "sources": [
+            {
+              "node": "board",
+              "previous": {
+                "x": 8,
+                "y": 96
+              },
+              "current": {
+                "x": 8,
+                "y": 148
+              }
+            },
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 86
+              }
+            },
+            {
+              "node": "time",
+              "previous": {
+                "x": 12,
+                "y": 60
+              },
+              "current": {
+                "x": 12,
+                "y": 86
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 86
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.037113946227622915,
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "after-click",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 828,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 828,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 52,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [
+        {
+          "t": 242.30000000447035,
+          "value": 0.037113946227622915,
+          "hadRecentInput": true,
+          "sources": [
+            {
+              "node": "board",
+              "previous": {
+                "x": 8,
+                "y": 96
+              },
+              "current": {
+                "x": 8,
+                "y": 148
+              }
+            },
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 86
+              }
+            },
+            {
+              "node": "time",
+              "previous": {
+                "x": 12,
+                "y": 60
+              },
+              "current": {
+                "x": 12,
+                "y": 86
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 86
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "transform",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 828,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 828,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 0,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [
+        {
+          "t": 158.5,
+          "value": 0.00023709910880431533,
+          "hadRecentInput": false,
+          "sources": [
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 60
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 60
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00023709910880431533,
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "resize",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 828,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 96,
+        "w": 828,
+        "h": 232
+      },
+      "visualDy": 0,
+      "flowDy": 0,
+      "flowHeightDelta": 52,
+      "areaDelta": 43056,
+      "entries": [
+        {
+          "t": 144.20000000298023,
+          "value": 0.0007165158015318614,
+          "hadRecentInput": false,
+          "sources": [
+            {
+              "node": "marker",
+              "previous": {
+                "x": 396,
+                "y": 160
+              },
+              "current": {
+                "x": 396,
+                "y": 186
+              }
+            },
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 60
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 60
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.0007165158015318614,
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "stable",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 828,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 96,
+        "w": 828,
+        "h": 180
+      },
+      "visualDy": 0,
+      "flowDy": 0,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "transform-pure",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 828,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 828,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 0,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "resize-pure",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 828,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 96,
+        "w": 828,
+        "h": 232
+      },
+      "visualDy": 0,
+      "flowDy": 0,
+      "flowHeightDelta": 52,
+      "areaDelta": 43056,
+      "entries": [],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "mode": "automatic",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 1264,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 1264,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 52,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [
+        {
+          "t": 227.10000000149012,
+          "value": 0.010559467230902777,
+          "hadRecentInput": false,
+          "sources": [
+            {
+              "node": "board",
+              "previous": {
+                "x": 8,
+                "y": 96
+              },
+              "current": {
+                "x": 8,
+                "y": 148
+              }
+            },
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 86
+              }
+            },
+            {
+              "node": "time",
+              "previous": {
+                "x": 12,
+                "y": 60
+              },
+              "current": {
+                "x": 12,
+                "y": 86
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 86
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.010559467230902777,
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "mode": "after-click",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 1264,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 1264,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 52,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [
+        {
+          "t": 239.20000000298023,
+          "value": 0.010559467230902777,
+          "hadRecentInput": true,
+          "sources": [
+            {
+              "node": "board",
+              "previous": {
+                "x": 8,
+                "y": 96
+              },
+              "current": {
+                "x": 8,
+                "y": 148
+              }
+            },
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 86
+              }
+            },
+            {
+              "node": "time",
+              "previous": {
+                "x": 12,
+                "y": 60
+              },
+              "current": {
+                "x": 12,
+                "y": 86
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 86
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "mode": "transform",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 1264,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 1264,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 0,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [
+        {
+          "t": 144.39999999850988,
+          "value": 0.00004467010498046875,
+          "hadRecentInput": false,
+          "sources": [
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 60
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 60
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00004467010498046875,
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "mode": "resize",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 1264,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 96,
+        "w": 1264,
+        "h": 232
+      },
+      "visualDy": 0,
+      "flowDy": 0,
+      "flowHeightDelta": 52,
+      "areaDelta": 65728,
+      "entries": [
+        {
+          "t": 147.19999999552965,
+          "value": 0.00013499348958333335,
+          "hadRecentInput": false,
+          "sources": [
+            {
+              "node": "marker",
+              "previous": {
+                "x": 614,
+                "y": 160
+              },
+              "current": {
+                "x": 614,
+                "y": 186
+              }
+            },
+            {
+              "node": "progress",
+              "previous": {
+                "x": 78.765625,
+                "y": 60
+              },
+              "current": {
+                "x": 87.90625,
+                "y": 60
+              }
+            },
+            {
+              "node": "value",
+              "previous": {
+                "x": 156.34375,
+                "y": 60
+              },
+              "current": {
+                "x": 174.640625,
+                "y": 60
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00013499348958333335,
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "mode": "stable",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 1264,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 96,
+        "w": 1264,
+        "h": 180
+      },
+      "visualDy": 0,
+      "flowDy": 0,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "mode": "transform-pure",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 1264,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 148,
+        "w": 1264,
+        "h": 180
+      },
+      "visualDy": 52,
+      "flowDy": 0,
+      "flowHeightDelta": 0,
+      "areaDelta": 0,
+      "entries": [],
+      "cls": 0,
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "mode": "resize-pure",
+      "before": {
+        "x": 8,
+        "y": 96,
+        "w": 1264,
+        "h": 180
+      },
+      "after": {
+        "x": 8,
+        "y": 96,
+        "w": 1264,
+        "h": 232
+      },
+      "visualDy": 0,
+      "flowDy": 0,
+      "flowHeightDelta": 52,
+      "areaDelta": 65728,
+      "entries": [],
+      "cls": 0,
+      "errors": []
+    }
+  ]
+}

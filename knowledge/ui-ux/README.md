@@ -4,15 +4,18 @@
 
 ## 目前主題
 
-- [Taste Skill：以需求、設計品味、實際操作和證據改善介面](taste-design-method.md)
-- [首次體驗、操作可發現性及內容閱讀](first-time-experience.md)
+### 設計與文字
 
-- [複合介面、焦點連續性與事件所有權](interaction-continuity.md)
-- [設計代幣及跨情境視覺語言](design-token-architecture.md)
+- [Taste 設計方法與實證](taste-design-method.md)
+- [設計代幣及視覺語言](design-token-architecture.md)
+- [繁中混排及語意斷行](cjk-typography.md)
 
+### 操作與跨情境
+
+- [首次體驗、引導及可發現性](first-time-experience.md)
+- [焦點連續性、複合輸入及事件所有權](interaction-continuity.md)
 - [適應式多欄與工作情境](adaptive-pane-architecture.md)
-- [繁體中文混排與語意斷行](cjk-typography.md)
-- [行動發現、命令入口及可逆性](action-discovery-and-reversibility.md)
+- [命令入口、可逆操作及行動發現](action-discovery-and-reversibility.md)
 
 ## 關聯知識與實驗
 

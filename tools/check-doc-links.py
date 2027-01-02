@@ -6,7 +6,7 @@ No network requests, package installs, or changes to repo files.
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from collections import Counter, deque, defaultdict
 from pathlib import Path
 import re
 import sys
@@ -52,13 +52,16 @@ def anchors(text: str) -> set[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
-    root = parser.parse_args().root.resolve()
+    parser.add_argument('--coverage', action='store_true', help='Also check Markdown reachability from README.md; review exceptions instead of deleting files automatically.')
+    args = parser.parse_args()
+    root = args.root.resolve()
     documents = sorted(p for p in root.rglob('*.md') if '.git' not in p.relative_to(root).parts)
     contents = {p: markdown_lines(p.read_text(encoding='utf-8')) for p in documents}
     known = {p: anchors(text) for p, text in contents.items()}
     local = anchored = external = 0
     external_urls = set()
     errors: list[str] = []
+    adjacency: dict[Path, set[Path]] = defaultdict(set)
     for path, text in contents.items():
         links = sorted([*INLINE.finditer(text), *REFERENCE.finditer(text)], key=lambda x: x.start())
         for match in links:
@@ -95,6 +98,8 @@ def main() -> int:
                     if fragment:
                         errors.append(f'{where}: directory anchor without README {raw}')
                     continue
+            if destination in known:
+                adjacency[path].add(destination)
             if fragment:
                 anchored += 1
                 if destination.suffix.lower() == '.md':
@@ -108,6 +113,25 @@ def main() -> int:
                             continue
                     if fragment not in known[destination]:
                         errors.append(f'{where}: missing Markdown anchor {raw}')
+    if args.coverage:
+        entry = root / 'README.md'
+        distance = {entry: 0} if entry in known else {}
+        queue = deque(distance)
+        while queue:
+            current = queue.popleft()
+            for destination in sorted(adjacency[current]):
+                if destination not in distance:
+                    distance[destination] = distance[current] + 1
+                    queue.append(destination)
+        topics = [p for p in documents if p.is_relative_to(root / 'knowledge') and p.name != 'README.md']
+        exp_indexes = [p for p in documents if p.is_relative_to(root / 'experiments') and p.name == 'README.md' and p != root / 'experiments/README.md']
+        for p in documents:
+            if p not in distance:
+                errors.append(f'{p.relative_to(root)}: not reachable from root README (review navigation)')
+        max_depth = max(distance.values(), default=0)
+        print(f'Navigation: {len(distance)}/{len(documents)} Markdown reachable; '
+              f'{sum(p in distance for p in topics)}/{len(topics)} topic files; '
+              f'{sum(p in distance for p in exp_indexes)}/{len(exp_indexes)} experiment indexes; maximum depth {max_depth}')
     print(f'Markdown files: {len(documents)}; local links: {local}; with fragments: {anchored}; '
           f'external links: {external}; unique external destinations: {len(external_urls)}; errors: {len(errors)}')
     for error in errors:

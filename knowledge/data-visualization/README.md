@@ -5,6 +5,7 @@
 ## 目前主題
 
 - [資料標籤自適應配置](adaptive-labels.md)
+- [固定比較基準及同時閱讀](simultaneous-comparison.md)
 
 ## 關聯知識
 

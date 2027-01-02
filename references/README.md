@@ -29,6 +29,12 @@
 | Mindustry、Factorio Calculator | 科技路徑與帶迴路資源網路 | [長期進展](../knowledge/game-systems/meaningful-progression.md)、[資源網路](../knowledge/game-systems/resource-network-solving.md) |
 | JSXGraph、KaTeX、MathJax、MathLive、SymPy、Lean、Moodle、mirt | 數學圖文、符號與評量診斷的實作與界線 | [數學圖文](../knowledge/education-learning/math-visual-interaction.md)、[符號等價](../knowledge/mathematical-methods/symbolic-equivalence.md)、[題目診斷](../knowledge/education-learning/item-diagnostics.md) |
 | SALib、OR-Tools | 敏感度抽樣與離散求解器狀態、界限 | [敏感度](../knowledge/mathematical-methods/sensitivity-and-comparison.md)、[最佳化](../knowledge/mathematical-methods/constraint-optimization.md) |
+| Shattered Pixel Dungeon、WaveFunctionCollapse、Cataclysm-DDA、Mesa | 內容生成、樣式組合與代理人排程的固定原碼 | [程序化生成](../knowledge/game-systems/procedural-content-diversity.md)、[組合契約](../knowledge/game-systems/content-composition-contracts.md)、[代理人模擬](../knowledge/mathematical-methods/agent-based-simulation.md) |
+| Recast/Detour、OSRM | 路徑合法性與狀態拓樸實碼 | [導航拓樸](../knowledge/mathematical-methods/navigation-topology.md) |
+| TanStack Table、web-vitals、p5.js、Paper.js、Shan Shui | 表格語意、佈局指標、可重現視覺語法 | [資料比較](../knowledge/data-visualization/simultaneous-comparison.md)、[視覺品質](../knowledge/performance-resources/visual-quality-cost.md)、[程序化美術](../knowledge/art-direction/procedural-visual-language.md) |
+| OpenTelemetry、HdrHistogram、CPython、openpyxl、Workbox | 追蹤上下文、長尾及防禦性匯入實作 | [可觀測性](../knowledge/performance-resources/observability-and-tail-latency.md)、[安全／隱私](../knowledge/security-privacy/bounded-import-and-data-minimization.md)、[版本快取](../knowledge/performance-resources/web-release-cache-consistency.md) |
+| TestDesign、H5P、xAPI | 全域組裝、作者資料及學習事件契約 | [題組](../knowledge/education-learning/constrained-assembly.md)、[學習事件](../knowledge/education-learning/interactive-content-events.md) |
+| Pandoc、pandoc-types、Typst、CSS Paged Media | AST、OfficeXML、增量出版；實際用本機既有Pandoc測試 | [文件出版](../knowledge/document-publishing/structured-document-conversion.md)、[列印布局](../knowledge/document-publishing/assessment-print-layout.md) |
 
 ## 成熟產品、開發者與官方工程方法
 
@@ -46,6 +52,8 @@
 | Failbetter、Factorio FFF、Guild Wars 2、Valve、EA | 作者內容增長、跨系統路徑、節奏與實玩經驗 | [故事圖](../knowledge/narrative-interaction/stateful-story-graphs.md)、[進展](../knowledge/game-systems/meaningful-progression.md)、[節奏](../knowledge/player-experience/adaptive-pacing.md)、[體驗證據](../knowledge/player-experience/experience-evidence.md) |
 | CLReq、Unicode UAX 14、CSS Text／Color | 中文文字及配色標準與實際瀏覽器差異 | [繁中斷行](../knowledge/ui-ux/cjk-typography.md)、[感知色彩](../knowledge/art-direction/perceptual-palette.md) |
 | SPDX、SLSA、C2PA | 軟體及數位內容來源、版本／完整性、授權與信任區分 | [產物來歷](../knowledge/ai-engineering/artifact-provenance.md) |
+| W3C Privacy Principles、OWASP、W3C Trace Context | 用途限制、最小化、防禦性匯入及跨層關聯 | [安全](../knowledge/security-privacy/bounded-import-and-data-minimization.md)、[長尾診斷](../knowledge/performance-resources/observability-and-tail-latency.md) |
+| NetLogo 教育模型、CommonMark | 模型適用問題及文檔語意解析 | [個體互動](../knowledge/mathematical-methods/agent-based-simulation.md)、[結構化出版](../knowledge/document-publishing/structured-document-conversion.md) |
 
 ## 學術研究與原始論文
 
@@ -62,6 +70,8 @@
 | QuickCheck及後續測試方法 | 性質、生成器、模型、反例；不保證任意正確 | [模型式回歸](../knowledge/ai-engineering/model-based-regression.md) |
 | Saltelli等、Glasserman與Yao；Mavrotas、Bérubé等 | 全域敏感度、配對模擬與多目標最佳化 | [數學方法](../knowledge/mathematical-methods/README.md) |
 | HEART、長期A/B、心流及適應性研究 | 量測的代理、漏失及情境限制 | [體驗證據](../knowledge/player-experience/experience-evidence.md)、[節奏與難度](../knowledge/player-experience/adaptive-pacing.md) |
+| Launchpad、MAP-Elites研究；ODD、POM及排程研究 | 多樣性分布、原始模型描述、長期校準及重現邊界 | [程序化內容](../knowledge/game-systems/procedural-content-diversity.md)、[代理人模型](../knowledge/mathematical-methods/agent-based-simulation.md) |
+| 導航空間認知研究；IRT／DIF、shadow test及生成干擾項研究 | 地標與方向辨識、題目公平性、組裝及生成品質 | [探索](../knowledge/player-experience/exploration-wayfinding.md)、[教育學習](../knowledge/education-learning/README.md) |
 
 本庫[隔離實驗](../experiments/README.md)是獨立自編證據，不等同外部實證、正式遊戲或真機結果。
 

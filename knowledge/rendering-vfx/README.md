@@ -6,9 +6,7 @@
 
 - [程序化特效：00GameDevs-VFX-Library](procedural-effects.md)
 - [重疊實體的視覺配置：穩定槽位、碰撞代理與戰鬥座標分離](stable-visual-slots.md)
-
 - [場景結構、繪製順序與快取](retained-rendering.md)
-
 - [環景投影與跨視口構圖](panorama-framing.md)
 
 ## 關聯知識與實驗

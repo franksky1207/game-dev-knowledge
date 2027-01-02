@@ -1,0 +1,52 @@
+{
+  "runtime": {
+    "python": "3.12.16",
+    "openpyxl": "3.1.5"
+  },
+  "package": {
+    "valid": {
+      "accepted": true,
+      "entries": 2
+    },
+    "rejected": {
+      "incorrect_digest": "manifest-mismatch",
+      "unexpected_entry": "unexpected-entry",
+      "duplicated_archive_name": "duplicate-entry",
+      "expanded_member_over_limit": "declared-member-size",
+      "expanded_total_over_limit": "declared-total-size",
+      "non_regular_member": "entry-kind",
+      "malformed_container": "container-invalid",
+      "duplicate_json_key": "duplicate-json-key",
+      "extra_field_cannot_become_authority": "unknown-or-missing-field",
+      "schema_bool_not_int": "data-shape",
+      "out_of_range": "value-invalid",
+      "duplicate_business_id": "identity-invalid",
+      "outer_size_over_limit": "container-size"
+    }
+  },
+  "purpose_projection": {
+    "blacklist_remove_label_still_leaks_sentinel_occurrences": 6,
+    "stats_sentinels": 0,
+    "selected_transfer_sentinels": 0,
+    "log_sentinels": 0,
+    "stats_keys": [
+      "count",
+      "sum"
+    ],
+    "log_keys": [
+      "count",
+      "event"
+    ],
+    "unknown_scope_rejected": true,
+    "note": "Selected transfer intentionally retains authorized demo IDs and is not anonymization."
+  },
+  "spreadsheet": {
+    "default_cell_type": "f",
+    "explicit_cell_type": "s",
+    "serialized_formula_cells": [
+      "A1"
+    ],
+    "explicit_text_value_preserved": true,
+    "no_spreadsheet_execution": true
+  }
+}

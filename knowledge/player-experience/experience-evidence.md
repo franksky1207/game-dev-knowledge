@@ -50,3 +50,5 @@ Microsoft Dmitriev等 [Pitfalls of Long-Term Online Controlled Experiments（IEE
 ## 由證據回到設計，而非加一張儀表板
 
 上述來源為原論文、成熟開發者案例與第一方方法說明，除標示之開源程式及論文授權外未取得重製授權；2027-01-02查閱，僅引用提煉。本庫未觀察真人試用、未安裝分析工具、未新增追蹤。交叉參考[多維品質流程](../ai-engineering/multi-perspective-quality.md)、[首次操作](../ui-ux/first-time-experience.md)、[長期經濟分布](../game-systems/economy-progression.md)；通用研究的成果應包含「什麼會改變結論」及哪種證據尚待取得，知識庫的模型與案例不是任何正式採用授權。
+
+跨系統的定點合法操作與多視角複核見[多維品質](../ai-engineering/multi-perspective-quality.md)。此處聚焦真人、長程資料及漏失／分母的證據問題。

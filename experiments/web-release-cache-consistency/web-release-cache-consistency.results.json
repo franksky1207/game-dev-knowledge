@@ -1,0 +1,153 @@
+{
+  "browser": "151.0.7922.34",
+  "modes": {
+    "mutable": {
+      "initial": {
+        "shell": 1,
+        "controller": 1,
+        "chunk": {
+          "status": 200,
+          "version": 1
+        }
+      },
+      "oldAfterUpdate": {
+        "shell": 1,
+        "controller": 2,
+        "chunk": {
+          "status": 200,
+          "version": 2
+        }
+      },
+      "fresh": {
+        "shell": 2,
+        "controller": 2,
+        "chunk": {
+          "status": 200,
+          "version": 2
+        }
+      },
+      "oldOffline": {
+        "status": 200,
+        "version": 2
+      },
+      "freshOffline": {
+        "status": 200,
+        "version": 2
+      }
+    },
+    "purge": {
+      "initial": {
+        "shell": 1,
+        "controller": 1,
+        "chunk": {
+          "status": 200,
+          "version": 1
+        }
+      },
+      "oldAfterUpdate": {
+        "shell": 1,
+        "controller": 2,
+        "chunk": {
+          "status": 404,
+          "version": null
+        }
+      },
+      "fresh": {
+        "shell": 2,
+        "controller": 2,
+        "chunk": {
+          "status": 200,
+          "version": 2
+        }
+      },
+      "oldOffline": {
+        "status": 503,
+        "version": null
+      },
+      "freshOffline": {
+        "status": 200,
+        "version": 2
+      }
+    },
+    "retain": {
+      "initial": {
+        "shell": 1,
+        "controller": 1,
+        "chunk": {
+          "status": 200,
+          "version": 1
+        }
+      },
+      "oldAfterUpdate": {
+        "shell": 1,
+        "controller": 2,
+        "chunk": {
+          "status": 200,
+          "version": 1
+        }
+      },
+      "fresh": {
+        "shell": 2,
+        "controller": 2,
+        "chunk": {
+          "status": 200,
+          "version": 2
+        }
+      },
+      "oldOffline": {
+        "status": 200,
+        "version": 1
+      },
+      "freshOffline": {
+        "status": 200,
+        "version": 2
+      }
+    },
+    "wait": {
+      "initial": {
+        "shell": 1,
+        "controller": 1,
+        "chunk": {
+          "status": 200,
+          "version": 1
+        }
+      },
+      "waiting": true,
+      "oldWhileWaiting": {
+        "shell": 1,
+        "controller": 1,
+        "chunk": {
+          "status": 200,
+          "version": 1
+        }
+      },
+      "fresh": {
+        "shell": 2,
+        "controller": 2,
+        "chunk": {
+          "status": 200,
+          "version": 2
+        }
+      }
+    },
+    "installfail": {
+      "initial": {
+        "shell": 1,
+        "controller": 1,
+        "chunk": {
+          "status": 200,
+          "version": 1
+        }
+      },
+      "failedInstallState": "redundant",
+      "oldAfterFailure": {
+        "shell": 1,
+        "controller": 1,
+        "chunk": {
+          "status": 200,
+          "version": 1
+        }
+      }
+    }
+  }
+}

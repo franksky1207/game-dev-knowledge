@@ -1,0 +1,4037 @@
+{
+  "browser": "151.0.7922.34",
+  "results": [
+    {
+      "width": 1280,
+      "height": 900,
+      "mode": "cards",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 1280,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 1108,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "weight",
+          "spreadX": 1108,
+          "spreadY": 40.453125,
+          "coVisiblePossible": true,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "cost",
+          "spreadX": 1108,
+          "spreadY": 43.90625,
+          "coVisiblePossible": true,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "time",
+          "spreadX": 1108,
+          "spreadY": 42.359375,
+          "coVisiblePossible": true,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "rate",
+          "spreadX": 1108,
+          "spreadY": 43.8125,
+          "coVisiblePossible": true,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "bad",
+          "spreadX": 1108,
+          "spreadY": 47.265625,
+          "coVisiblePossible": true,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "extra",
+          "spreadX": 1108,
+          "spreadY": 46.71875,
+          "coVisiblePossible": true,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "offline",
+          "spreadX": 1108,
+          "spreadY": 48.171875,
+          "coVisiblePossible": true,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "quality",
+          "spreadX": 1108,
+          "spreadY": 48.625,
+          "coVisiblePossible": true,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "same",
+          "spreadX": 1108,
+          "spreadY": 49.078125,
+          "coVisiblePossible": true,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "same2",
+          "spreadX": 1108,
+          "spreadY": 49.53125,
+          "coVisiblePossible": true,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "mode": "matrix",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 1126,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "weight",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "cost",
+          "spreadX": 827,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "time",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "rate",
+          "spreadX": 827,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "bad",
+          "spreadX": 827,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "extra",
+          "spreadX": 827,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "offline",
+          "spreadX": 827,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "quality",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same2",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "mode": "adaptive",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 1126,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "weight",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "cost",
+          "spreadX": 827,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "time",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "rate",
+          "spreadX": 827,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "bad",
+          "spreadX": 827,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "extra",
+          "spreadX": 827,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "offline",
+          "spreadX": 827,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "quality",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same2",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "cards",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 1440,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 1108,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "weight",
+          "spreadX": 1108,
+          "spreadY": 40.453125,
+          "coVisiblePossible": true,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "cost",
+          "spreadX": 1108,
+          "spreadY": 43.90625,
+          "coVisiblePossible": true,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "time",
+          "spreadX": 1108,
+          "spreadY": 42.359375,
+          "coVisiblePossible": true,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "rate",
+          "spreadX": 1108,
+          "spreadY": 43.8125,
+          "coVisiblePossible": true,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "bad",
+          "spreadX": 1108,
+          "spreadY": 47.265625,
+          "coVisiblePossible": true,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "extra",
+          "spreadX": 1108,
+          "spreadY": 46.71875,
+          "coVisiblePossible": true,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "offline",
+          "spreadX": 1108,
+          "spreadY": 48.171875,
+          "coVisiblePossible": true,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "quality",
+          "spreadX": 1108,
+          "spreadY": 48.625,
+          "coVisiblePossible": true,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "same",
+          "spreadX": 1108,
+          "spreadY": 49.078125,
+          "coVisiblePossible": true,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "same2",
+          "spreadX": 1108,
+          "spreadY": 49.53125,
+          "coVisiblePossible": true,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "matrix",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 1126,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "weight",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "cost",
+          "spreadX": 827,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "time",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "rate",
+          "spreadX": 827,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "bad",
+          "spreadX": 827,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "extra",
+          "spreadX": 827,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "offline",
+          "spreadX": 827,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "quality",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same2",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "adaptive",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 1126,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "weight",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "cost",
+          "spreadX": 827,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "time",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "rate",
+          "spreadX": 827,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "bad",
+          "spreadX": 827,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "extra",
+          "spreadX": 827,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "offline",
+          "spreadX": 827,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "quality",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same2",
+          "spreadX": 827,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "cards",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 390,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 348,
+          "spreadY": 1949.015625,
+          "coVisiblePossible": false,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "weight",
+          "spreadX": 348,
+          "spreadY": 1949.46875,
+          "coVisiblePossible": false,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "cost",
+          "spreadX": 348,
+          "spreadY": 1952.921875,
+          "coVisiblePossible": false,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "time",
+          "spreadX": 348,
+          "spreadY": 1951.375,
+          "coVisiblePossible": false,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "rate",
+          "spreadX": 348,
+          "spreadY": 1952.828125,
+          "coVisiblePossible": false,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "bad",
+          "spreadX": 348,
+          "spreadY": 1956.28125,
+          "coVisiblePossible": false,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "extra",
+          "spreadX": 348,
+          "spreadY": 1955.734375,
+          "coVisiblePossible": false,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "offline",
+          "spreadX": 348,
+          "spreadY": 1957.1875,
+          "coVisiblePossible": false,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "quality",
+          "spreadX": 348,
+          "spreadY": 1957.640625,
+          "coVisiblePossible": false,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "same",
+          "spreadX": 348,
+          "spreadY": 1958.09375,
+          "coVisiblePossible": false,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "same2",
+          "spreadX": 348,
+          "spreadY": 1958.546875,
+          "coVisiblePossible": false,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "matrix",
+      "rootOverflow": false,
+      "internalScroll": true,
+      "regionWidth": 366,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 479,
+          "spreadY": 40,
+          "coVisiblePossible": false,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "weight",
+          "spreadX": 479,
+          "spreadY": 40,
+          "coVisiblePossible": false,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "cost",
+          "spreadX": 479,
+          "spreadY": 43,
+          "coVisiblePossible": false,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "time",
+          "spreadX": 479,
+          "spreadY": 40,
+          "coVisiblePossible": false,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "rate",
+          "spreadX": 479,
+          "spreadY": 41,
+          "coVisiblePossible": false,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "bad",
+          "spreadX": 479,
+          "spreadY": 43,
+          "coVisiblePossible": false,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "extra",
+          "spreadX": 479,
+          "spreadY": 41,
+          "coVisiblePossible": false,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "offline",
+          "spreadX": 479,
+          "spreadY": 41,
+          "coVisiblePossible": false,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "quality",
+          "spreadX": 479,
+          "spreadY": 40,
+          "coVisiblePossible": false,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "same",
+          "spreadX": 479,
+          "spreadY": 40,
+          "coVisiblePossible": false,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "same2",
+          "spreadX": 479,
+          "spreadY": 40,
+          "coVisiblePossible": false,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "adaptive",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 366,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 352,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "weight",
+          "spreadX": 352,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "cost",
+          "spreadX": 352,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "time",
+          "spreadX": 352,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "rate",
+          "spreadX": 352,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "bad",
+          "spreadX": 352,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "extra",
+          "spreadX": 352,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "offline",
+          "spreadX": 352,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "quality",
+          "spreadX": 352,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same",
+          "spreadX": 352,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same2",
+          "spreadX": 352,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "mode": "cards",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 320,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 278,
+          "spreadY": 1949.015625,
+          "coVisiblePossible": false,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "weight",
+          "spreadX": 278,
+          "spreadY": 1949.46875,
+          "coVisiblePossible": false,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "cost",
+          "spreadX": 278,
+          "spreadY": 1952.921875,
+          "coVisiblePossible": false,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "time",
+          "spreadX": 278,
+          "spreadY": 1951.375,
+          "coVisiblePossible": false,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "rate",
+          "spreadX": 278,
+          "spreadY": 1952.828125,
+          "coVisiblePossible": false,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "bad",
+          "spreadX": 278,
+          "spreadY": 1956.28125,
+          "coVisiblePossible": false,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "extra",
+          "spreadX": 278,
+          "spreadY": 1955.734375,
+          "coVisiblePossible": false,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "offline",
+          "spreadX": 278,
+          "spreadY": 1957.1875,
+          "coVisiblePossible": false,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "quality",
+          "spreadX": 278,
+          "spreadY": 1957.640625,
+          "coVisiblePossible": false,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "same",
+          "spreadX": 278,
+          "spreadY": 1958.09375,
+          "coVisiblePossible": false,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        },
+        {
+          "id": "same2",
+          "spreadX": 278,
+          "spreadY": 1958.546875,
+          "coVisiblePossible": false,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 1
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "mode": "matrix",
+      "rootOverflow": false,
+      "internalScroll": true,
+      "regionWidth": 296,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 479,
+          "spreadY": 40,
+          "coVisiblePossible": false,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "weight",
+          "spreadX": 479,
+          "spreadY": 40,
+          "coVisiblePossible": false,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "cost",
+          "spreadX": 479,
+          "spreadY": 43,
+          "coVisiblePossible": false,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "time",
+          "spreadX": 479,
+          "spreadY": 40,
+          "coVisiblePossible": false,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "rate",
+          "spreadX": 479,
+          "spreadY": 41,
+          "coVisiblePossible": false,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "bad",
+          "spreadX": 479,
+          "spreadY": 43,
+          "coVisiblePossible": false,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "extra",
+          "spreadX": 479,
+          "spreadY": 41,
+          "coVisiblePossible": false,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "offline",
+          "spreadX": 479,
+          "spreadY": 41,
+          "coVisiblePossible": false,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "quality",
+          "spreadX": 479,
+          "spreadY": 40,
+          "coVisiblePossible": false,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "same",
+          "spreadX": 479,
+          "spreadY": 40,
+          "coVisiblePossible": false,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "same2",
+          "spreadX": 479,
+          "spreadY": 40,
+          "coVisiblePossible": false,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 1,
+          "actualVisibleHeadings": 0
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "mode": "adaptive",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 296,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 282,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "weight",
+          "spreadX": 282,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "cost",
+          "spreadX": 282,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "time",
+          "spreadX": 282,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "rate",
+          "spreadX": 282,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "bad",
+          "spreadX": 282,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "extra",
+          "spreadX": 282,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "offline",
+          "spreadX": 282,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "quality",
+          "spreadX": 282,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same",
+          "spreadX": 282,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same2",
+          "spreadX": 282,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "cards",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 844,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 802,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "weight",
+          "spreadX": 802,
+          "spreadY": 40.453125,
+          "coVisiblePossible": true,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "cost",
+          "spreadX": 802,
+          "spreadY": 43.90625,
+          "coVisiblePossible": true,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "time",
+          "spreadX": 802,
+          "spreadY": 42.359375,
+          "coVisiblePossible": true,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "rate",
+          "spreadX": 802,
+          "spreadY": 43.8125,
+          "coVisiblePossible": true,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "bad",
+          "spreadX": 802,
+          "spreadY": 47.265625,
+          "coVisiblePossible": true,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "extra",
+          "spreadX": 802,
+          "spreadY": 46.71875,
+          "coVisiblePossible": true,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "offline",
+          "spreadX": 802,
+          "spreadY": 48.171875,
+          "coVisiblePossible": true,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "quality",
+          "spreadX": 802,
+          "spreadY": 48.625,
+          "coVisiblePossible": true,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "same",
+          "spreadX": 802,
+          "spreadY": 49.078125,
+          "coVisiblePossible": true,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "same2",
+          "spreadX": 802,
+          "spreadY": 49.53125,
+          "coVisiblePossible": true,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "matrix",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 820,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 597.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "weight",
+          "spreadX": 597.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "cost",
+          "spreadX": 597.5,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "time",
+          "spreadX": 597.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "rate",
+          "spreadX": 597.5,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "bad",
+          "spreadX": 597.5,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "extra",
+          "spreadX": 597.5,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "offline",
+          "spreadX": 597.5,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "quality",
+          "spreadX": 597.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "same",
+          "spreadX": 597.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "same2",
+          "spreadX": 597.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "adaptive",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 820,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 597.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "weight",
+          "spreadX": 597.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "cost",
+          "spreadX": 597.5,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "time",
+          "spreadX": 597.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "rate",
+          "spreadX": 597.5,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "bad",
+          "spreadX": 597.5,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "extra",
+          "spreadX": 597.5,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "offline",
+          "spreadX": 597.5,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "quality",
+          "spreadX": 597.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same",
+          "spreadX": 597.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same2",
+          "spreadX": 597.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 360,
+      "mode": "cards",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 1024,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 982,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "weight",
+          "spreadX": 982,
+          "spreadY": 40.453125,
+          "coVisiblePossible": true,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "cost",
+          "spreadX": 982,
+          "spreadY": 43.90625,
+          "coVisiblePossible": true,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "time",
+          "spreadX": 982,
+          "spreadY": 42.359375,
+          "coVisiblePossible": true,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "rate",
+          "spreadX": 982,
+          "spreadY": 43.8125,
+          "coVisiblePossible": true,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "bad",
+          "spreadX": 982,
+          "spreadY": 47.265625,
+          "coVisiblePossible": true,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "extra",
+          "spreadX": 982,
+          "spreadY": 46.71875,
+          "coVisiblePossible": true,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "offline",
+          "spreadX": 982,
+          "spreadY": 48.171875,
+          "coVisiblePossible": true,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "quality",
+          "spreadX": 982,
+          "spreadY": 48.625,
+          "coVisiblePossible": true,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "same",
+          "spreadX": 982,
+          "spreadY": 49.078125,
+          "coVisiblePossible": true,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "same2",
+          "spreadX": 982,
+          "spreadY": 49.53125,
+          "coVisiblePossible": true,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 360,
+      "mode": "matrix",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 1000,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 732.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "weight",
+          "spreadX": 732.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "cost",
+          "spreadX": 732.5,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "time",
+          "spreadX": 732.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "rate",
+          "spreadX": 732.5,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "bad",
+          "spreadX": 732.5,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "extra",
+          "spreadX": 732.5,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "offline",
+          "spreadX": 732.5,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "quality",
+          "spreadX": 732.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "same",
+          "spreadX": 732.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        },
+        {
+          "id": "same2",
+          "spreadX": 732.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 0
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 360,
+      "mode": "adaptive",
+      "rootOverflow": false,
+      "internalScroll": false,
+      "regionWidth": 1000,
+      "metrics": [
+        {
+          "id": "size",
+          "spreadX": 732.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "128GB",
+            "256GB",
+            "512GB"
+          ],
+          "deltas": [
+            "",
+            "+128GB",
+            "+384GB"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "weight",
+          "spreadX": 732.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "185g",
+            "177g",
+            "209g"
+          ],
+          "deltas": [
+            "",
+            "-8g",
+            "+24g"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "cost",
+          "spreadX": 732.5,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "299元",
+            "399元",
+            "299元"
+          ],
+          "deltas": [
+            "",
+            "+100元",
+            "0元"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "time",
+          "spreadX": 732.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "120ms",
+            "95ms",
+            "95ms"
+          ],
+          "deltas": [
+            "",
+            "-25ms",
+            "-25ms"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "rate",
+          "spreadX": 732.5,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "83.00%",
+            "91.25%",
+            "78.00%"
+          ],
+          "deltas": [
+            "",
+            "+8.25點",
+            "-5.00點"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "bad",
+          "spreadX": 732.5,
+          "spreadY": 43,
+          "coVisiblePossible": true,
+          "values": [
+            "0次",
+            "3次",
+            "0次"
+          ],
+          "deltas": [
+            "",
+            "+3次",
+            "0次"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "extra",
+          "spreadX": 732.5,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "—",
+            "32GB",
+            "0GB"
+          ],
+          "deltas": [
+            "",
+            "新增資料",
+            "新增資料"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "offline",
+          "spreadX": 732.5,
+          "spreadY": 41,
+          "coVisiblePossible": true,
+          "values": [
+            "24h",
+            "24h",
+            "—"
+          ],
+          "deltas": [
+            "",
+            "0h",
+            "未提供"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "quality",
+          "spreadX": 732.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "1080px",
+            "1080px",
+            "2160px"
+          ],
+          "deltas": [
+            "",
+            "0px",
+            "+1080px"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same",
+          "spreadX": 732.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "4",
+            "4",
+            "4"
+          ],
+          "deltas": [
+            "",
+            "0",
+            "0"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        },
+        {
+          "id": "same2",
+          "spreadX": 732.5,
+          "spreadY": 40,
+          "coVisiblePossible": true,
+          "values": [
+            "20ml",
+            "20ml",
+            "20ml"
+          ],
+          "deltas": [
+            "",
+            "0ml",
+            "0ml"
+          ],
+          "valueOverflow": 0,
+          "actualVisible": 3,
+          "actualVisibleHeadings": 3
+        }
+      ],
+      "filtered": {
+        "rows": 9,
+        "cells": 27
+      },
+      "errors": []
+    }
+  ]
+}

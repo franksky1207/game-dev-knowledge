@@ -1,0 +1,1020 @@
+{
+  "files": 49,
+  "sections": 233,
+  "positive_queries": 10,
+  "negative_queries": 2,
+  "variants": {
+    "literal_file": {
+      "top1": 0,
+      "hit3": 0,
+      "mrr": 0.0,
+      "recall5": 0.0,
+      "neg_returned": 0,
+      "rows": [
+        {
+          "query": "手指很寬手機橫直轉換原本的編輯草稿搜尋結果不能清掉",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/adaptive-pane-architecture"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "長中文專有名詞和小數百分比出現在行末如何避免斷開和水平捲動",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/cjk-typography"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "點了選單指令預覽但尚未確認不能真的改資料再按復原",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/action-discovery-and-reversibility"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "給定課堂不同學生首次無提示表現怎樣判斷題目鑑別和公平",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/item-diagnostics"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "兩份算式七個測試點結果相同但不能證明函數相等",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "三個參數逐一固定試算找不到交互作用貢獻變異",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/sensitivity-and-comparison"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "有多個不可兼得條件不用綜合分數找合法配置是否最佳",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/constraint-optimization"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "網路資源預先抓取卻阻礙玩家真正下一頁解碼如何衡量",
+          "kind": "改寫",
+          "relevant": [
+            "performance-resources/asset-readiness-prefetch"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "反覆開啟相同頁籤先前非同步回傳如何避免改寫剛開的畫面",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/async-lifecycle-and-replay"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "成品圖像雜湊相同但來源授權未證實",
+          "kind": "改寫",
+          "relevant": [
+            "ai-engineering/artifact-provenance"
+          ],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "費米子蒙地卡羅符號問題研究",
+          "kind": "負例",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "鹵素阻燃反應化學動力學",
+          "kind": "負例",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "bigram_file": {
+      "top1": 8,
+      "hit3": 9,
+      "mrr": 0.875,
+      "recall5": 1.0,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "手指很寬手機橫直轉換原本的編輯草稿搜尋結果不能清掉",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/adaptive-pane-architecture"
+          ],
+          "results": [
+            "ui-ux/taste-design-method",
+            "ui-ux/action-discovery-and-reversibility",
+            "data-reliability/local-first-and-convergence",
+            "ui-ux/adaptive-pane-architecture",
+            "data-reliability/schema-evolution-and-migration"
+          ],
+          "first_section": 1,
+          "rank1_score": 11.8536,
+          "rr": 0.25,
+          "recall5": 1.0
+        },
+        {
+          "query": "長中文專有名詞和小數百分比出現在行末如何避免斷開和水平捲動",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/cjk-typography"
+          ],
+          "results": [
+            "ui-ux/cjk-typography",
+            "information-retrieval/lexical-retrieval",
+            "data-visualization/adaptive-labels",
+            "data-reliability/schema-evolution-and-migration",
+            "education-learning/assessment-authority"
+          ],
+          "first_section": 1,
+          "rank1_score": 30.857,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "點了選單指令預覽但尚未確認不能真的改資料再按復原",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/action-discovery-and-reversibility"
+          ],
+          "results": [
+            "ui-ux/action-discovery-and-reversibility",
+            "data-visualization/adaptive-labels",
+            "narrative-interaction/stateful-story-graphs",
+            "data-reliability/local-first-and-convergence",
+            "data-reliability/atomic-command-persistence"
+          ],
+          "first_section": 1,
+          "rank1_score": 13.8118,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "給定課堂不同學生首次無提示表現怎樣判斷題目鑑別和公平",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/item-diagnostics"
+          ],
+          "results": [
+            "education-learning/item-diagnostics",
+            "education-learning/assessment-authority",
+            "education-learning/retrieval-practice",
+            "ai-engineering/model-based-regression",
+            "ui-ux/first-time-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 26.1136,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "兩份算式七個測試點結果相同但不能證明函數相等",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "results": [
+            "mathematical-methods/symbolic-equivalence",
+            "education-learning/math-visual-interaction",
+            "data-reliability/local-first-and-convergence",
+            "player-experience/experience-evidence",
+            "education-learning/assessment-authority"
+          ],
+          "first_section": 1,
+          "rank1_score": 20.8383,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "三個參數逐一固定試算找不到交互作用貢獻變異",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/sensitivity-and-comparison"
+          ],
+          "results": [
+            "mathematical-methods/sensitivity-and-comparison",
+            "game-systems/economy-progression",
+            "education-learning/item-diagnostics",
+            "game-systems/meaningful-progression",
+            "education-learning/assessment-authority"
+          ],
+          "first_section": 1,
+          "rank1_score": 21.1608,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "有多個不可兼得條件不用綜合分數找合法配置是否最佳",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/constraint-optimization"
+          ],
+          "results": [
+            "mathematical-methods/constraint-optimization",
+            "game-systems/economy-progression",
+            "game-systems/resource-network-solving",
+            "education-learning/assessment-authority",
+            "mathematical-methods/sensitivity-and-comparison"
+          ],
+          "first_section": 1,
+          "rank1_score": 16.7887,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "網路資源預先抓取卻阻礙玩家真正下一頁解碼如何衡量",
+          "kind": "改寫",
+          "relevant": [
+            "performance-resources/asset-readiness-prefetch"
+          ],
+          "results": [
+            "performance-resources/asset-readiness-prefetch",
+            "audio-design/audio-lifecycle",
+            "ai-engineering/multi-perspective-quality",
+            "ai-engineering/third-party-tools",
+            "data-reliability/async-lifecycle-and-replay"
+          ],
+          "first_section": 1,
+          "rank1_score": 13.8147,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "反覆開啟相同頁籤先前非同步回傳如何避免改寫剛開的畫面",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/async-lifecycle-and-replay"
+          ],
+          "results": [
+            "ai-engineering/model-based-regression",
+            "data-reliability/async-lifecycle-and-replay",
+            "ui-ux/action-discovery-and-reversibility",
+            "ui-ux/interaction-continuity",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 1,
+          "rank1_score": 11.1763,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "成品圖像雜湊相同但來源授權未證實",
+          "kind": "改寫",
+          "relevant": [
+            "ai-engineering/artifact-provenance"
+          ],
+          "results": [
+            "ai-engineering/artifact-provenance",
+            "game-systems/authoritative-events",
+            "art-direction/scene-led-interfaces",
+            "education-learning/assessment-authority",
+            "ai-engineering/third-party-tools"
+          ],
+          "first_section": 1,
+          "rank1_score": 8.0883,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "費米子蒙地卡羅符號問題研究",
+          "kind": "負例",
+          "relevant": [],
+          "results": [
+            "information-retrieval/lexical-retrieval",
+            "mathematical-methods/symbolic-equivalence",
+            "education-learning/assessment-authority",
+            "ui-ux/cjk-typography",
+            "data-visualization/adaptive-labels"
+          ],
+          "first_section": 1,
+          "rank1_score": 3.6175,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "鹵素阻燃反應化學動力學",
+          "kind": "負例",
+          "relevant": [],
+          "results": [
+            "animation-game-feel/interruptible-motion",
+            "player-experience/experience-evidence",
+            "animation-game-feel/simulation-presentation-time",
+            "game-systems/meaningful-progression",
+            "education-learning/item-diagnostics"
+          ],
+          "first_section": 1,
+          "rank1_score": 3.61,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "bigram_section": {
+      "top1": 9,
+      "hit3": 10,
+      "mrr": 0.95,
+      "recall5": 1.0,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "手指很寬手機橫直轉換原本的編輯草稿搜尋結果不能清掉",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/adaptive-pane-architecture"
+          ],
+          "results": [
+            "data-reliability/local-first-and-convergence",
+            "ui-ux/adaptive-pane-architecture",
+            "ui-ux/interaction-continuity",
+            "ui-ux/taste-design-method",
+            "ui-ux/action-discovery-and-reversibility"
+          ],
+          "first_section": 44,
+          "rank1_score": 14.8011,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "長中文專有名詞和小數百分比出現在行末如何避免斷開和水平捲動",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/cjk-typography"
+          ],
+          "results": [
+            "ui-ux/cjk-typography",
+            "information-retrieval/lexical-retrieval",
+            "animation-game-feel/interruptible-motion",
+            "data-visualization/adaptive-labels",
+            "mathematical-methods/sensitivity-and-comparison"
+          ],
+          "first_section": 12,
+          "rank1_score": 23.8488,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "點了選單指令預覽但尚未確認不能真的改資料再按復原",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/action-discovery-and-reversibility"
+          ],
+          "results": [
+            "ui-ux/action-discovery-and-reversibility",
+            "data-visualization/adaptive-labels",
+            "data-reliability/atomic-command-persistence",
+            "narrative-interaction/stateful-story-graphs",
+            "game-systems/economy-progression"
+          ],
+          "first_section": 25,
+          "rank1_score": 12.7248,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "給定課堂不同學生首次無提示表現怎樣判斷題目鑑別和公平",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/item-diagnostics"
+          ],
+          "results": [
+            "education-learning/item-diagnostics",
+            "education-learning/assessment-authority",
+            "education-learning/retrieval-practice",
+            "ui-ux/first-time-experience",
+            "game-systems/meaningful-progression"
+          ],
+          "first_section": 3,
+          "rank1_score": 22.3699,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "兩份算式七個測試點結果相同但不能證明函數相等",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "results": [
+            "mathematical-methods/symbolic-equivalence",
+            "data-reliability/local-first-and-convergence",
+            "ai-engineering/model-based-regression",
+            "ai-engineering/artifact-provenance",
+            "ai-engineering/agent-task-evidence"
+          ],
+          "first_section": 5,
+          "rank1_score": 19.9599,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "三個參數逐一固定試算找不到交互作用貢獻變異",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/sensitivity-and-comparison"
+          ],
+          "results": [
+            "mathematical-methods/sensitivity-and-comparison",
+            "game-systems/economy-progression",
+            "game-systems/meaningful-progression",
+            "information-retrieval/lexical-retrieval",
+            "education-learning/item-diagnostics"
+          ],
+          "first_section": 15,
+          "rank1_score": 23.7644,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "有多個不可兼得條件不用綜合分數找合法配置是否最佳",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/constraint-optimization"
+          ],
+          "results": [
+            "mathematical-methods/constraint-optimization",
+            "education-learning/assessment-authority",
+            "game-systems/authoritative-events",
+            "game-systems/economy-progression",
+            "mathematical-methods/sensitivity-and-comparison"
+          ],
+          "first_section": 3,
+          "rank1_score": 29.783,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "網路資源預先抓取卻阻礙玩家真正下一頁解碼如何衡量",
+          "kind": "改寫",
+          "relevant": [
+            "performance-resources/asset-readiness-prefetch"
+          ],
+          "results": [
+            "performance-resources/asset-readiness-prefetch",
+            "ai-engineering/third-party-tools",
+            "ai-engineering/multi-perspective-quality",
+            "audio-design/audio-lifecycle",
+            "performance-resources/texture-representation-budgets"
+          ],
+          "first_section": 5,
+          "rank1_score": 19.2255,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "反覆開啟相同頁籤先前非同步回傳如何避免改寫剛開的畫面",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/async-lifecycle-and-replay"
+          ],
+          "results": [
+            "data-reliability/async-lifecycle-and-replay",
+            "ui-ux/interaction-continuity",
+            "ui-ux/action-discovery-and-reversibility",
+            "ai-engineering/model-based-regression",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 45,
+          "rank1_score": 16.6833,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "成品圖像雜湊相同但來源授權未證實",
+          "kind": "改寫",
+          "relevant": [
+            "ai-engineering/artifact-provenance"
+          ],
+          "results": [
+            "ai-engineering/artifact-provenance",
+            "ai-engineering/third-party-tools",
+            "game-systems/authoritative-events",
+            "art-direction/scene-led-interfaces",
+            "performance-resources/texture-representation-budgets"
+          ],
+          "first_section": 3,
+          "rank1_score": 12.2422,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "費米子蒙地卡羅符號問題研究",
+          "kind": "負例",
+          "relevant": [],
+          "results": [
+            "player-experience/long-term-experience",
+            "data-reliability/async-lifecycle-and-replay",
+            "mathematical-methods/symbolic-equivalence",
+            "game-systems/meaningful-progression",
+            "ai-engineering/artifact-provenance"
+          ],
+          "first_section": 1,
+          "rank1_score": 4.693,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "鹵素阻燃反應化學動力學",
+          "kind": "負例",
+          "relevant": [],
+          "results": [
+            "player-experience/experience-evidence",
+            "game-systems/meaningful-progression",
+            "animation-game-feel/simulation-presentation-time",
+            "animation-game-feel/interruptible-motion",
+            "player-experience/adaptive-pacing"
+          ],
+          "first_section": 32,
+          "rank1_score": 5.1832,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "bigram_section_title3": {
+      "top1": 9,
+      "hit3": 10,
+      "mrr": 0.9333,
+      "recall5": 1.0,
+      "neg_returned": 2,
+      "rows": [
+        {
+          "query": "手指很寬手機橫直轉換原本的編輯草稿搜尋結果不能清掉",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/adaptive-pane-architecture"
+          ],
+          "results": [
+            "data-reliability/local-first-and-convergence",
+            "ui-ux/interaction-continuity",
+            "ui-ux/adaptive-pane-architecture",
+            "ui-ux/taste-design-method",
+            "ui-ux/action-discovery-and-reversibility"
+          ],
+          "first_section": 44,
+          "rank1_score": 14.8891,
+          "rr": 0.3333333333333333,
+          "recall5": 1.0
+        },
+        {
+          "query": "長中文專有名詞和小數百分比出現在行末如何避免斷開和水平捲動",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/cjk-typography"
+          ],
+          "results": [
+            "ui-ux/cjk-typography",
+            "information-retrieval/lexical-retrieval",
+            "animation-game-feel/interruptible-motion",
+            "data-visualization/adaptive-labels",
+            "mathematical-methods/sensitivity-and-comparison"
+          ],
+          "first_section": 12,
+          "rank1_score": 25.2981,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "點了選單指令預覽但尚未確認不能真的改資料再按復原",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/action-discovery-and-reversibility"
+          ],
+          "results": [
+            "ui-ux/action-discovery-and-reversibility",
+            "data-visualization/adaptive-labels",
+            "data-reliability/atomic-command-persistence",
+            "narrative-interaction/stateful-story-graphs",
+            "game-systems/economy-progression"
+          ],
+          "first_section": 25,
+          "rank1_score": 12.7101,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "給定課堂不同學生首次無提示表現怎樣判斷題目鑑別和公平",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/item-diagnostics"
+          ],
+          "results": [
+            "education-learning/item-diagnostics",
+            "education-learning/assessment-authority",
+            "education-learning/retrieval-practice",
+            "ui-ux/first-time-experience",
+            "ai-engineering/model-based-regression"
+          ],
+          "first_section": 3,
+          "rank1_score": 25.6521,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "兩份算式七個測試點結果相同但不能證明函數相等",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "results": [
+            "mathematical-methods/symbolic-equivalence",
+            "data-reliability/local-first-and-convergence",
+            "ai-engineering/model-based-regression",
+            "ai-engineering/artifact-provenance",
+            "ai-engineering/agent-task-evidence"
+          ],
+          "first_section": 5,
+          "rank1_score": 20.0369,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "三個參數逐一固定試算找不到交互作用貢獻變異",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/sensitivity-and-comparison"
+          ],
+          "results": [
+            "mathematical-methods/sensitivity-and-comparison",
+            "game-systems/economy-progression",
+            "game-systems/meaningful-progression",
+            "information-retrieval/lexical-retrieval",
+            "education-learning/item-diagnostics"
+          ],
+          "first_section": 15,
+          "rank1_score": 23.9399,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "有多個不可兼得條件不用綜合分數找合法配置是否最佳",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/constraint-optimization"
+          ],
+          "results": [
+            "mathematical-methods/constraint-optimization",
+            "education-learning/assessment-authority",
+            "game-systems/authoritative-events",
+            "game-systems/economy-progression",
+            "mathematical-methods/sensitivity-and-comparison"
+          ],
+          "first_section": 3,
+          "rank1_score": 29.8288,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "網路資源預先抓取卻阻礙玩家真正下一頁解碼如何衡量",
+          "kind": "改寫",
+          "relevant": [
+            "performance-resources/asset-readiness-prefetch"
+          ],
+          "results": [
+            "performance-resources/asset-readiness-prefetch",
+            "ai-engineering/third-party-tools",
+            "ai-engineering/multi-perspective-quality",
+            "audio-design/audio-lifecycle",
+            "rendering-vfx/retained-rendering"
+          ],
+          "first_section": 5,
+          "rank1_score": 19.4883,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "反覆開啟相同頁籤先前非同步回傳如何避免改寫剛開的畫面",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/async-lifecycle-and-replay"
+          ],
+          "results": [
+            "data-reliability/async-lifecycle-and-replay",
+            "ui-ux/interaction-continuity",
+            "ui-ux/action-discovery-and-reversibility",
+            "ai-engineering/model-based-regression",
+            "player-experience/long-term-experience"
+          ],
+          "first_section": 45,
+          "rank1_score": 19.5077,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "成品圖像雜湊相同但來源授權未證實",
+          "kind": "改寫",
+          "relevant": [
+            "ai-engineering/artifact-provenance"
+          ],
+          "results": [
+            "ai-engineering/artifact-provenance",
+            "ai-engineering/third-party-tools",
+            "game-systems/authoritative-events",
+            "performance-resources/texture-representation-budgets",
+            "art-direction/scene-led-interfaces"
+          ],
+          "first_section": 3,
+          "rank1_score": 12.2493,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "費米子蒙地卡羅符號問題研究",
+          "kind": "負例",
+          "relevant": [],
+          "results": [
+            "mathematical-methods/symbolic-equivalence",
+            "player-experience/long-term-experience",
+            "game-systems/meaningful-progression",
+            "data-reliability/async-lifecycle-and-replay",
+            "information-retrieval/lexical-retrieval"
+          ],
+          "first_section": 38,
+          "rank1_score": 5.3627,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "鹵素阻燃反應化學動力學",
+          "kind": "負例",
+          "relevant": [],
+          "results": [
+            "player-experience/experience-evidence",
+            "education-learning/item-diagnostics",
+            "game-systems/meaningful-progression",
+            "animation-game-feel/simulation-presentation-time",
+            "animation-game-feel/interruptible-motion"
+          ],
+          "first_section": 32,
+          "rank1_score": 5.163,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    },
+    "trigram_section_title3": {
+      "top1": 5,
+      "hit3": 7,
+      "mrr": 0.6,
+      "recall5": 0.7,
+      "neg_returned": 0,
+      "rows": [
+        {
+          "query": "手指很寬手機橫直轉換原本的編輯草稿搜尋結果不能清掉",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/adaptive-pane-architecture"
+          ],
+          "results": [
+            "data-reliability/local-first-and-convergence",
+            "player-experience/experience-evidence",
+            "data-reliability/atomic-command-persistence",
+            "ai-engineering/model-based-regression",
+            "game-systems/resource-network-solving"
+          ],
+          "first_section": 44,
+          "rank1_score": 10.3412,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "長中文專有名詞和小數百分比出現在行末如何避免斷開和水平捲動",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/cjk-typography"
+          ],
+          "results": [
+            "ui-ux/cjk-typography",
+            "information-retrieval/lexical-retrieval",
+            "mathematical-methods/sensitivity-and-comparison",
+            "player-experience/experience-evidence",
+            "animation-game-feel/interruptible-motion"
+          ],
+          "first_section": 12,
+          "rank1_score": 7.6956,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "點了選單指令預覽但尚未確認不能真的改資料再按復原",
+          "kind": "改寫",
+          "relevant": [
+            "ui-ux/action-discovery-and-reversibility"
+          ],
+          "results": [
+            "ai-engineering/model-based-regression",
+            "data-visualization/adaptive-labels",
+            "data-reliability/atomic-command-persistence",
+            "data-reliability/local-first-and-convergence",
+            "rendering-vfx/procedural-effects"
+          ],
+          "first_section": 17,
+          "rank1_score": 7.4592,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "給定課堂不同學生首次無提示表現怎樣判斷題目鑑別和公平",
+          "kind": "改寫",
+          "relevant": [
+            "education-learning/item-diagnostics"
+          ],
+          "results": [
+            "education-learning/item-diagnostics",
+            "education-learning/retrieval-practice"
+          ],
+          "first_section": 18,
+          "rank1_score": 12.205,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "兩份算式七個測試點結果相同但不能證明函數相等",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/symbolic-equivalence"
+          ],
+          "results": [
+            "ai-engineering/artifact-provenance",
+            "mathematical-methods/symbolic-equivalence",
+            "ai-engineering/model-based-regression",
+            "ai-engineering/agent-task-evidence",
+            "player-experience/experience-evidence"
+          ],
+          "first_section": 3,
+          "rank1_score": 13.8158,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "三個參數逐一固定試算找不到交互作用貢獻變異",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/sensitivity-and-comparison"
+          ],
+          "results": [
+            "mathematical-methods/sensitivity-and-comparison",
+            "game-systems/economy-progression",
+            "game-systems/meaningful-progression",
+            "information-retrieval/lexical-retrieval",
+            "education-learning/retrieval-practice"
+          ],
+          "first_section": 15,
+          "rank1_score": 8.7791,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "有多個不可兼得條件不用綜合分數找合法配置是否最佳",
+          "kind": "改寫",
+          "relevant": [
+            "mathematical-methods/constraint-optimization"
+          ],
+          "results": [
+            "mathematical-methods/constraint-optimization",
+            "education-learning/assessment-authority",
+            "education-learning/math-visual-interaction",
+            "game-systems/economy-progression",
+            "mathematical-methods/sensitivity-and-comparison"
+          ],
+          "first_section": 3,
+          "rank1_score": 10.9745,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "網路資源預先抓取卻阻礙玩家真正下一頁解碼如何衡量",
+          "kind": "改寫",
+          "relevant": [
+            "performance-resources/asset-readiness-prefetch"
+          ],
+          "results": [
+            "ai-engineering/third-party-tools",
+            "performance-resources/asset-readiness-prefetch"
+          ],
+          "first_section": 5,
+          "rank1_score": 12.685,
+          "rr": 0.5,
+          "recall5": 1.0
+        },
+        {
+          "query": "反覆開啟相同頁籤先前非同步回傳如何避免改寫剛開的畫面",
+          "kind": "改寫",
+          "relevant": [
+            "data-reliability/async-lifecycle-and-replay"
+          ],
+          "results": [
+            "data-reliability/async-lifecycle-and-replay",
+            "ai-engineering/model-based-regression",
+            "animation-game-feel/simulation-presentation-time",
+            "education-learning/math-visual-interaction",
+            "game-systems/deterministic-time"
+          ],
+          "first_section": 45,
+          "rank1_score": 8.3927,
+          "rr": 1.0,
+          "recall5": 1.0
+        },
+        {
+          "query": "成品圖像雜湊相同但來源授權未證實",
+          "kind": "改寫",
+          "relevant": [
+            "ai-engineering/artifact-provenance"
+          ],
+          "results": [
+            "ai-engineering/third-party-tools",
+            "game-systems/authoritative-events"
+          ],
+          "first_section": 5,
+          "rank1_score": 12.0434,
+          "rr": 0,
+          "recall5": 0.0
+        },
+        {
+          "query": "費米子蒙地卡羅符號問題研究",
+          "kind": "負例",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        },
+        {
+          "query": "鹵素阻燃反應化學動力學",
+          "kind": "負例",
+          "relevant": [],
+          "results": [],
+          "first_section": null,
+          "rank1_score": null,
+          "rr": 0,
+          "recall5": null
+        }
+      ]
+    }
+  }
+}
