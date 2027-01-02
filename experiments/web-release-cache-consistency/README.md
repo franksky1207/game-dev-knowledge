@@ -29,3 +29,5 @@ JSON 保存所有客戶端 shell / controller / chunk 版本與 HTTP 結果；�
 此實驗不測 HTTP/CDN revalidation、瀏覽器空間不足淘汰、真機／Safari、複雜多入口、跨代資料遷移、發布平台的原子性與任意長時間斷網。不要將局部 fixture 的 cache-first 策略直接套入私人資料或正式遊戲。
 
 對應知識：[Web 發布、離線快取與版本一致性](../../knowledge/performance-resources/web-release-cache-consistency.md)。
+
+另有[資源閉包](resource-closure.cjs)與[結果](resource-closure-results.json)：真 Chromium local HTTP，初態觀察漏掉DPR及延遲模組依賴，驗證分支、query及每alias的MIME。非正式SW或產品發布。

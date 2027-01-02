@@ -8,6 +8,7 @@
 - [命令入口、可逆操作及行動發現](action-discovery-and-reversibility.md)
 - [焦點連續性、複合輸入及事件所有權](interaction-continuity.md)
 - [Canvas語意投影與合法互動](canvas-semantic-projection.md)
+- [長任務導航及素材工作流](long-workflow-navigation.md)
 
 ## 等待、失聯、回覆與恢復
 

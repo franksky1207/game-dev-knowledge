@@ -96,3 +96,12 @@
 [本庫實測](../../experiments/snapshot-pagination/README.md)SQLite3.55.0真WAL兩連線、5筆合成資料：`reverse_unordered_selects`驗出無排序可逆轉；兩種合法強制索引對同分第一名b/a可能不同，增加ID排序後恆為a。初頁a,b後另一連線插入x在前及y在中，同一讀快照第二頁c,d不變；即時OFFSET第二頁b,c重覆b；即時keyset第二頁c,y雖不重覆b，卻混進新成員；之後已看過的a改分從前面移到游標後又能讀到a。兩次輸出一致；非PostgreSQL、任意規劃器、自動化權限或效能保證。[SQLite reverse_unordered_selects](https://www.sqlite.org/pragma.html#pragma_reverse_unordered_selects)亦明示此檢查非所有查詢都能反轉。此類定點測試應核對全成員ID、順序及版本，與[分母血緣](../data-visualization/simultaneous-comparison.md)和[交易權威](atomic-command-persistence.md)互補。
 
 快照亦有維護成本。[SQLite WAL官方說明](https://www.sqlite.org/wal.html)指出讀者持有舊end mark會限制checkpoint。相同實驗新增第二個暫存庫：清空WAL後持有讀快照1筆，另一連線提交16次追加；PASSIVE checkpoint回(0,16,0)，65,952 bytes WAL未能回收，快照1筆而即時17筆。結束讀交易後TRUNCATE checkpoint成功、WAL0 bytes。0 busy不表示所有frames已checkpoint；需看進度、實際儲存與讀交易生命週期。長輸出若可在合理時限內固定版本並物化，再釋放來源快照以供低速下載、互動或重試，通常比長期持有活讀交易更符合資源責任。此是局部合成證據，不等於所有裝置或資料庫的容量保證。
+### 文字解析的契約先於schema：重複鍵、隱式型別與不合法數字
+
+設定檔、作者資料、研究結果及文件front matter的可讀格式仍可能在進入業務模型前失去資訊。[RFC8259 JSON](https://www.rfc-editor.org/rfc/rfc8259)指出物件名稱應唯一，重複名的接收行為並未可靠一致；[YAML 1.2.2](https://yaml.org/spec/1.2.2/)要求mapping鍵唯一，但[1.1→1.2變更](https://yaml.org/spec/1.2.2/ext/changes/)也改變yes/on等布林及octal表示。與型別化交換同理，能解析或通過JSON Schema不代表原始文字所表示的資料已無歧義。若解析器先覆寫重複鍵，後續schema已看不到消失的鍵和值。
+
+本機PyYAML6.0.3實讀 yaml/constructor.py 的BaseConstructor.construct_mapping逐一建鍵後直接map賦值，SafeConstructor.construct_mapping先flatten_mapping再呼叫父方法；safe_load的安全構造器目的並不是保證作者的欄位唯一或YAML1.2核心型別。[Python3.12 json](https://docs.python.org/3.12/library/json.html)提供object_pairs_hook、parse_constant、parse_float等介面，預設允許部分非標準非有限數值；必須視需求採適當嚴格profile。設定只攔NaN/Infinity字面extension仍可能在大指數轉float時產生inf，精確貨幣/ID等另需明確表示及範圍檢查，不能依賴float。
+
+[隔離驗證](../../experiments/structured-parser-contract/README.md)：Python3.12.16、PyYAML6.0.3、jsonschema4.26.0及tomllib實跑。合成JSON/YAML cap=1000後再一個cap=10都保留10且通過schema；同名JSON經Unicode escape亦如此。PyYAML的yes→bool、00123→octal剖析為83、日期→date；yes及true亦可碰撞為同布林鍵。正確引用的文字三值配型別schema可保留原意。Python JSON預設可讀NaN及1e9999變inf，明確非有限限制需兩個邊界。原型提前檢查唯一字串鍵、拒絕此profile未允許的YAML merge與非有限JSON，9案全拒絕，正常正例通過；tomllib重複鍵亦拒絕。第二次結果一致。原型仍使用PyYAML scalar resolver，非通用YAML1.2、安全輸入或任意精度實作。
+
+工程契約應由讀取格式版本/loader詳細設定、內部權威型別及商業schema共同組成。若正式資料採有限子集，明文規範唯一字串鍵、重複判定位置（包含逸出解碼後的鍵）、是否允許merge／引用／隱式型別、非有限及精度界限；對維護者提供有意義的來源檔案/欄位錯誤，不默默決定取第一或最後。原本可合法使用某格式的資料不能因小子集拒絕就自動刪掉特性，應先依有權裁決的schema版本進行遷移。對可能不信任的資料還須採[有界輸入](../security-privacy/bounded-import-and-data-minimization.md)等資源與安全措施；本輪不執行任何第三方程式或安全攻擊。

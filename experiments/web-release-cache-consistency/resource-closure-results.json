@@ -1,0 +1,583 @@
+{
+  "runtime": {
+    "node": "v24.24.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34"
+  },
+  "scope": "localhost synthetic explicit closure; package allow-list simulation, not real SW/offline",
+  "declared": {
+    "logical": 15,
+    "uniqueHashes": 14,
+    "bytes": 2386,
+    "uniqueBytes": 2354,
+    "excluded": [
+      "/demo/source/unused.txt"
+    ],
+    "missingRejected": true,
+    "manifest": [
+      {
+        "path": "/demo/",
+        "mime": "text/html; charset=utf-8",
+        "hash": "cfce9c9a4c107a11190a1f150e05f3ce177c842f42a780a6920d4c3c4dd0b18d",
+        "bytes": 325
+      },
+      {
+        "path": "/demo/common.mjs",
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "24833be573b0135fc6bcccf5b861a2f8ff36934bc0b17a7b7257a39a0c64b006",
+        "bytes": 33
+      },
+      {
+        "path": "/demo/data/rules.json?variant=lite",
+        "mime": "application/json; charset=utf-8",
+        "hash": "7d852b67a05c64f32b28749db5f24d76c1df578f5fcac0f53fb3fcb4eb6b144d",
+        "bytes": 18
+      },
+      {
+        "path": "/demo/data/rules.json?variant=rich",
+        "mime": "application/json; charset=utf-8",
+        "hash": "779c000daa180e260abe1e233cb237dfc7442450fa9efe6ff2fda77755e8927c",
+        "bytes": 18
+      },
+      {
+        "path": "/demo/data/source.txt",
+        "mime": "text/plain; charset=utf-8",
+        "hash": "ed291f046874d7ad133e85cd31b6b065feb2397c8b0349d1bec99541724b4bd3",
+        "bytes": 32
+      },
+      {
+        "path": "/demo/main.mjs",
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "0f974abeef4c82c08ddf0fe1514256bc0857f9a853feaa360ad43faea796a45c",
+        "bytes": 765
+      },
+      {
+        "path": "/demo/media/hero.svg",
+        "mime": "image/svg+xml",
+        "hash": "f862b9e93fdf0a88f1c000f29095cc53a105af19a80504cc8e3f0c2fe06ea787",
+        "bytes": 111
+      },
+      {
+        "path": "/demo/media/large.svg",
+        "mime": "image/svg+xml",
+        "hash": "520c47b308c3f4d940b58352ba1ed9cb91e39bcaa7321108a25045947ac2f6da",
+        "bytes": 111
+      },
+      {
+        "path": "/demo/media/small.svg",
+        "mime": "image/svg+xml",
+        "hash": "73c956e0475cd1f4035f21e566951babdbdf596635fede0a16d363770560c3c2",
+        "bytes": 111
+      },
+      {
+        "path": "/demo/modes/advanced.mjs",
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "1e9137c19ef2248e38d2fddc122d9db3150cc91154848af921992e08711540a7",
+        "bytes": 388
+      },
+      {
+        "path": "/demo/modes/shared.mjs",
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "ed291f046874d7ad133e85cd31b6b065feb2397c8b0349d1bec99541724b4bd3",
+        "bytes": 32
+      },
+      {
+        "path": "/demo/style/base.css",
+        "mime": "text/css; charset=utf-8",
+        "hash": "920fc15526cf278d0cd98e605ae2ce03da923a86ae9ee497b15ab929f7d5d554",
+        "bytes": 25
+      },
+      {
+        "path": "/demo/style/main.css",
+        "mime": "text/css; charset=utf-8",
+        "hash": "92b9208e3f41e078dac9531e54a0c4141a517483bd6c4c5fbcb45f369d247309",
+        "bytes": 97
+      },
+      {
+        "path": "/demo/workers/helper.mjs",
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "b0ad9850d30959142b1f3c450e2f5e3909ba9278091072fc5f38309fe3c5b99c",
+        "bytes": 29
+      },
+      {
+        "path": "/demo/workers/job.mjs",
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "ca445bfd9a625ecbff6df3aeb13740c215bdd76ec6c29fc8b02067fc19e2cc9e",
+        "bytes": 291
+      }
+    ]
+  },
+  "observedWarmup": {
+    "seen": 9,
+    "missing": [
+      "/demo/data/rules.json?variant=rich",
+      "/demo/media/large.svg",
+      "/demo/modes/advanced.mjs",
+      "/demo/modes/shared.mjs",
+      "/demo/workers/helper.mjs",
+      "/demo/workers/job.mjs"
+    ],
+    "run": {
+      "initial": "lite:source",
+      "final": "lite:source",
+      "image": {
+        "path": "/demo/media/small.svg",
+        "decoded": true
+      },
+      "color": "rgb(11, 22, 33)",
+      "pageErrors": [],
+      "requests": [
+        {
+          "requested": "/demo/",
+          "served": "/demo/",
+          "status": 200,
+          "mime": "text/html; charset=utf-8",
+          "hash": "cfce9c9a4c107a11190a1f150e05f3ce177c842f42a780a6920d4c3c4dd0b18d"
+        },
+        {
+          "requested": "/demo/common.mjs",
+          "served": "/demo/common.mjs",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8",
+          "hash": "24833be573b0135fc6bcccf5b861a2f8ff36934bc0b17a7b7257a39a0c64b006"
+        },
+        {
+          "requested": "/demo/data/rules.json?variant=lite",
+          "served": "/demo/data/rules.json?variant=lite",
+          "status": 200,
+          "mime": "application/json; charset=utf-8",
+          "hash": "7d852b67a05c64f32b28749db5f24d76c1df578f5fcac0f53fb3fcb4eb6b144d"
+        },
+        {
+          "requested": "/demo/data/source.txt",
+          "served": "/demo/data/source.txt",
+          "status": 200,
+          "mime": "text/plain; charset=utf-8",
+          "hash": "ed291f046874d7ad133e85cd31b6b065feb2397c8b0349d1bec99541724b4bd3"
+        },
+        {
+          "requested": "/demo/main.mjs",
+          "served": "/demo/main.mjs",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8",
+          "hash": "0f974abeef4c82c08ddf0fe1514256bc0857f9a853feaa360ad43faea796a45c"
+        },
+        {
+          "requested": "/demo/media/hero.svg",
+          "served": "/demo/media/hero.svg",
+          "status": 200,
+          "mime": "image/svg+xml",
+          "hash": "f862b9e93fdf0a88f1c000f29095cc53a105af19a80504cc8e3f0c2fe06ea787"
+        },
+        {
+          "requested": "/demo/media/small.svg",
+          "served": "/demo/media/small.svg",
+          "status": 200,
+          "mime": "image/svg+xml",
+          "hash": "73c956e0475cd1f4035f21e566951babdbdf596635fede0a16d363770560c3c2"
+        },
+        {
+          "requested": "/demo/style/base.css",
+          "served": "/demo/style/base.css",
+          "status": 200,
+          "mime": "text/css; charset=utf-8",
+          "hash": "920fc15526cf278d0cd98e605ae2ce03da923a86ae9ee497b15ab929f7d5d554"
+        },
+        {
+          "requested": "/demo/style/main.css",
+          "served": "/demo/style/main.css",
+          "status": 200,
+          "mime": "text/css; charset=utf-8",
+          "hash": "92b9208e3f41e078dac9531e54a0c4141a517483bd6c4c5fbcb45f369d247309"
+        }
+      ]
+    }
+  },
+  "observedOnlyReplay": {
+    "initial": "lite:source",
+    "final": "failed:TypeError",
+    "image": {
+      "path": "/demo/media/large.svg",
+      "decoded": false
+    },
+    "color": "rgb(11, 22, 33)",
+    "pageErrors": [],
+    "requests": [
+      {
+        "requested": "/demo/",
+        "served": "/demo/",
+        "status": 200,
+        "mime": "text/html; charset=utf-8",
+        "hash": "cfce9c9a4c107a11190a1f150e05f3ce177c842f42a780a6920d4c3c4dd0b18d"
+      },
+      {
+        "requested": "/demo/common.mjs",
+        "served": "/demo/common.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "24833be573b0135fc6bcccf5b861a2f8ff36934bc0b17a7b7257a39a0c64b006"
+      },
+      {
+        "requested": "/demo/data/rules.json?variant=lite",
+        "served": "/demo/data/rules.json?variant=lite",
+        "status": 200,
+        "mime": "application/json; charset=utf-8",
+        "hash": "7d852b67a05c64f32b28749db5f24d76c1df578f5fcac0f53fb3fcb4eb6b144d"
+      },
+      {
+        "requested": "/demo/data/source.txt",
+        "served": "/demo/data/source.txt",
+        "status": 200,
+        "mime": "text/plain; charset=utf-8",
+        "hash": "ed291f046874d7ad133e85cd31b6b065feb2397c8b0349d1bec99541724b4bd3"
+      },
+      {
+        "requested": "/demo/main.mjs",
+        "served": "/demo/main.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "0f974abeef4c82c08ddf0fe1514256bc0857f9a853feaa360ad43faea796a45c"
+      },
+      {
+        "requested": "/demo/media/hero.svg",
+        "served": "/demo/media/hero.svg",
+        "status": 200,
+        "mime": "image/svg+xml",
+        "hash": "f862b9e93fdf0a88f1c000f29095cc53a105af19a80504cc8e3f0c2fe06ea787"
+      },
+      {
+        "requested": "/demo/media/large.svg",
+        "served": null,
+        "status": 404
+      },
+      {
+        "requested": "/demo/modes/advanced.mjs",
+        "served": null,
+        "status": 404
+      },
+      {
+        "requested": "/demo/style/base.css",
+        "served": "/demo/style/base.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8",
+        "hash": "920fc15526cf278d0cd98e605ae2ce03da923a86ae9ee497b15ab929f7d5d554"
+      },
+      {
+        "requested": "/demo/style/main.css",
+        "served": "/demo/style/main.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8",
+        "hash": "92b9208e3f41e078dac9531e54a0c4141a517483bd6c4c5fbcb45f369d247309"
+      }
+    ]
+  },
+  "fullClosureRun": {
+    "initial": "lite:source",
+    "final": "SHARED:rich",
+    "image": {
+      "path": "/demo/media/large.svg",
+      "decoded": true
+    },
+    "color": "rgb(11, 22, 33)",
+    "pageErrors": [],
+    "requests": [
+      {
+        "requested": "/demo/",
+        "served": "/demo/",
+        "status": 200,
+        "mime": "text/html; charset=utf-8",
+        "hash": "cfce9c9a4c107a11190a1f150e05f3ce177c842f42a780a6920d4c3c4dd0b18d"
+      },
+      {
+        "requested": "/demo/common.mjs",
+        "served": "/demo/common.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "24833be573b0135fc6bcccf5b861a2f8ff36934bc0b17a7b7257a39a0c64b006"
+      },
+      {
+        "requested": "/demo/data/rules.json?variant=lite",
+        "served": "/demo/data/rules.json?variant=lite",
+        "status": 200,
+        "mime": "application/json; charset=utf-8",
+        "hash": "7d852b67a05c64f32b28749db5f24d76c1df578f5fcac0f53fb3fcb4eb6b144d"
+      },
+      {
+        "requested": "/demo/data/rules.json?variant=rich",
+        "served": "/demo/data/rules.json?variant=rich",
+        "status": 200,
+        "mime": "application/json; charset=utf-8",
+        "hash": "779c000daa180e260abe1e233cb237dfc7442450fa9efe6ff2fda77755e8927c"
+      },
+      {
+        "requested": "/demo/data/source.txt",
+        "served": "/demo/data/source.txt",
+        "status": 200,
+        "mime": "text/plain; charset=utf-8",
+        "hash": "ed291f046874d7ad133e85cd31b6b065feb2397c8b0349d1bec99541724b4bd3"
+      },
+      {
+        "requested": "/demo/main.mjs",
+        "served": "/demo/main.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "0f974abeef4c82c08ddf0fe1514256bc0857f9a853feaa360ad43faea796a45c"
+      },
+      {
+        "requested": "/demo/media/hero.svg",
+        "served": "/demo/media/hero.svg",
+        "status": 200,
+        "mime": "image/svg+xml",
+        "hash": "f862b9e93fdf0a88f1c000f29095cc53a105af19a80504cc8e3f0c2fe06ea787"
+      },
+      {
+        "requested": "/demo/media/large.svg",
+        "served": "/demo/media/large.svg",
+        "status": 200,
+        "mime": "image/svg+xml",
+        "hash": "520c47b308c3f4d940b58352ba1ed9cb91e39bcaa7321108a25045947ac2f6da"
+      },
+      {
+        "requested": "/demo/modes/advanced.mjs",
+        "served": "/demo/modes/advanced.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "1e9137c19ef2248e38d2fddc122d9db3150cc91154848af921992e08711540a7"
+      },
+      {
+        "requested": "/demo/modes/shared.mjs",
+        "served": "/demo/modes/shared.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "ed291f046874d7ad133e85cd31b6b065feb2397c8b0349d1bec99541724b4bd3"
+      },
+      {
+        "requested": "/demo/style/base.css",
+        "served": "/demo/style/base.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8",
+        "hash": "920fc15526cf278d0cd98e605ae2ce03da923a86ae9ee497b15ab929f7d5d554"
+      },
+      {
+        "requested": "/demo/style/main.css",
+        "served": "/demo/style/main.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8",
+        "hash": "92b9208e3f41e078dac9531e54a0c4141a517483bd6c4c5fbcb45f369d247309"
+      },
+      {
+        "requested": "/demo/workers/helper.mjs",
+        "served": "/demo/workers/helper.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "b0ad9850d30959142b1f3c450e2f5e3909ba9278091072fc5f38309fe3c5b99c"
+      },
+      {
+        "requested": "/demo/workers/job.mjs",
+        "served": "/demo/workers/job.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "ca445bfd9a625ecbff6df3aeb13740c215bdd76ec6c29fc8b02067fc19e2cc9e"
+      }
+    ]
+  },
+  "mimeDedupWrong": {
+    "initial": "lite:source",
+    "final": "failed:TypeError",
+    "image": {
+      "path": "/demo/media/small.svg",
+      "decoded": true
+    },
+    "color": "rgb(11, 22, 33)",
+    "pageErrors": [],
+    "requests": [
+      {
+        "requested": "/demo/",
+        "served": "/demo/",
+        "status": 200,
+        "mime": "text/html; charset=utf-8",
+        "hash": "cfce9c9a4c107a11190a1f150e05f3ce177c842f42a780a6920d4c3c4dd0b18d"
+      },
+      {
+        "requested": "/demo/common.mjs",
+        "served": "/demo/common.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "24833be573b0135fc6bcccf5b861a2f8ff36934bc0b17a7b7257a39a0c64b006"
+      },
+      {
+        "requested": "/demo/data/rules.json?variant=lite",
+        "served": "/demo/data/rules.json?variant=lite",
+        "status": 200,
+        "mime": "application/json; charset=utf-8",
+        "hash": "7d852b67a05c64f32b28749db5f24d76c1df578f5fcac0f53fb3fcb4eb6b144d"
+      },
+      {
+        "requested": "/demo/data/source.txt",
+        "served": "/demo/data/source.txt",
+        "status": 200,
+        "mime": "text/plain; charset=utf-8",
+        "hash": "ed291f046874d7ad133e85cd31b6b065feb2397c8b0349d1bec99541724b4bd3"
+      },
+      {
+        "requested": "/demo/main.mjs",
+        "served": "/demo/main.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "0f974abeef4c82c08ddf0fe1514256bc0857f9a853feaa360ad43faea796a45c"
+      },
+      {
+        "requested": "/demo/media/hero.svg",
+        "served": "/demo/media/hero.svg",
+        "status": 200,
+        "mime": "image/svg+xml",
+        "hash": "f862b9e93fdf0a88f1c000f29095cc53a105af19a80504cc8e3f0c2fe06ea787"
+      },
+      {
+        "requested": "/demo/media/small.svg",
+        "served": "/demo/media/small.svg",
+        "status": 200,
+        "mime": "image/svg+xml",
+        "hash": "73c956e0475cd1f4035f21e566951babdbdf596635fede0a16d363770560c3c2"
+      },
+      {
+        "requested": "/demo/modes/advanced.mjs",
+        "served": "/demo/modes/advanced.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "1e9137c19ef2248e38d2fddc122d9db3150cc91154848af921992e08711540a7"
+      },
+      {
+        "requested": "/demo/modes/shared.mjs",
+        "served": "/demo/modes/shared.mjs",
+        "status": 200,
+        "mime": "text/plain; charset=utf-8",
+        "hash": "ed291f046874d7ad133e85cd31b6b065feb2397c8b0349d1bec99541724b4bd3"
+      },
+      {
+        "requested": "/demo/style/base.css",
+        "served": "/demo/style/base.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8",
+        "hash": "920fc15526cf278d0cd98e605ae2ce03da923a86ae9ee497b15ab929f7d5d554"
+      },
+      {
+        "requested": "/demo/style/main.css",
+        "served": "/demo/style/main.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8",
+        "hash": "92b9208e3f41e078dac9531e54a0c4141a517483bd6c4c5fbcb45f369d247309"
+      }
+    ]
+  },
+  "queryStripWrong": {
+    "initial": "lite:source",
+    "final": "SHARED:lite",
+    "image": {
+      "path": "/demo/media/small.svg",
+      "decoded": true
+    },
+    "color": "rgb(11, 22, 33)",
+    "pageErrors": [],
+    "requests": [
+      {
+        "requested": "/demo/",
+        "served": "/demo/",
+        "status": 200,
+        "mime": "text/html; charset=utf-8",
+        "hash": "cfce9c9a4c107a11190a1f150e05f3ce177c842f42a780a6920d4c3c4dd0b18d"
+      },
+      {
+        "requested": "/demo/common.mjs",
+        "served": "/demo/common.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "24833be573b0135fc6bcccf5b861a2f8ff36934bc0b17a7b7257a39a0c64b006"
+      },
+      {
+        "requested": "/demo/data/rules.json?variant=lite",
+        "served": "/demo/data/rules.json?variant=lite",
+        "status": 200,
+        "mime": "application/json; charset=utf-8",
+        "hash": "7d852b67a05c64f32b28749db5f24d76c1df578f5fcac0f53fb3fcb4eb6b144d"
+      },
+      {
+        "requested": "/demo/data/rules.json?variant=rich",
+        "served": "/demo/data/rules.json?variant=lite",
+        "status": 200,
+        "mime": "application/json; charset=utf-8",
+        "hash": "7d852b67a05c64f32b28749db5f24d76c1df578f5fcac0f53fb3fcb4eb6b144d"
+      },
+      {
+        "requested": "/demo/data/source.txt",
+        "served": "/demo/data/source.txt",
+        "status": 200,
+        "mime": "text/plain; charset=utf-8",
+        "hash": "ed291f046874d7ad133e85cd31b6b065feb2397c8b0349d1bec99541724b4bd3"
+      },
+      {
+        "requested": "/demo/main.mjs",
+        "served": "/demo/main.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "0f974abeef4c82c08ddf0fe1514256bc0857f9a853feaa360ad43faea796a45c"
+      },
+      {
+        "requested": "/demo/media/hero.svg",
+        "served": "/demo/media/hero.svg",
+        "status": 200,
+        "mime": "image/svg+xml",
+        "hash": "f862b9e93fdf0a88f1c000f29095cc53a105af19a80504cc8e3f0c2fe06ea787"
+      },
+      {
+        "requested": "/demo/media/small.svg",
+        "served": "/demo/media/small.svg",
+        "status": 200,
+        "mime": "image/svg+xml",
+        "hash": "73c956e0475cd1f4035f21e566951babdbdf596635fede0a16d363770560c3c2"
+      },
+      {
+        "requested": "/demo/modes/advanced.mjs",
+        "served": "/demo/modes/advanced.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "1e9137c19ef2248e38d2fddc122d9db3150cc91154848af921992e08711540a7"
+      },
+      {
+        "requested": "/demo/modes/shared.mjs",
+        "served": "/demo/modes/shared.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "ed291f046874d7ad133e85cd31b6b065feb2397c8b0349d1bec99541724b4bd3"
+      },
+      {
+        "requested": "/demo/style/base.css",
+        "served": "/demo/style/base.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8",
+        "hash": "920fc15526cf278d0cd98e605ae2ce03da923a86ae9ee497b15ab929f7d5d554"
+      },
+      {
+        "requested": "/demo/style/main.css",
+        "served": "/demo/style/main.css",
+        "status": 200,
+        "mime": "text/css; charset=utf-8",
+        "hash": "92b9208e3f41e078dac9531e54a0c4141a517483bd6c4c5fbcb45f369d247309"
+      },
+      {
+        "requested": "/demo/workers/helper.mjs",
+        "served": "/demo/workers/helper.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "b0ad9850d30959142b1f3c450e2f5e3909ba9278091072fc5f38309fe3c5b99c"
+      },
+      {
+        "requested": "/demo/workers/job.mjs",
+        "served": "/demo/workers/job.mjs",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "hash": "ca445bfd9a625ecbff6df3aeb13740c215bdd76ec6c29fc8b02067fc19e2cc9e"
+      }
+    ]
+  }
+}

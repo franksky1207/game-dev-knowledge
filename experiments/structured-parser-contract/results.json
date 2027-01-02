@@ -1,0 +1,35 @@
+{
+  "pyyaml": "6.0.3",
+  "legacy_json_and_yaml_duplicate_overwritten": true,
+  "post_parse_schema_valid": true,
+  "legacy_yaml_scalar_types": {
+    "flag": "bool",
+    "id": "int",
+    "date": "date"
+  },
+  "legacy_yaml_scalar_values": {
+    "flag": "True",
+    "id": "83",
+    "date": "2026-01-02"
+  },
+  "yaml_boolean_key_collision": true,
+  "legacy_json_nan_and_exponent_overflow_nonfinite": true,
+  "strict_boundary_rejections": {
+    "json_duplicate": true,
+    "json_escaped_duplicate": true,
+    "json_nested_duplicate": true,
+    "json_nan": true,
+    "json_overflow": true,
+    "yaml_duplicate": true,
+    "yaml_implicitly_same_bool_keys": true,
+    "yaml_merge": true,
+    "toml_duplicate": true
+  },
+  "quoted_scalar_strings": {
+    "flag": "yes",
+    "id": "00123",
+    "date": "2026-01-02"
+  },
+  "scalar_schema_rejects_unquoted_conversion": true,
+  "valid_positive_profile": true
+}

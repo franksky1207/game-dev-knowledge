@@ -1,0 +1,327 @@
+{
+  "browser": "151.0.7922.34",
+  "results": [
+    {
+      "mode": "visible-first",
+      "steps": [
+        {
+          "label": "review-filter-hides-B",
+          "group": "待複核",
+          "active": null,
+          "lastIntent": "B",
+          "display": null,
+          "reason": null,
+          "draft": null,
+          "disabled": null,
+          "authoritativeB": "已完成半份範例，保留細節",
+          "statusB": "草稿已保留",
+          "visible": [
+            {
+              "id": "task-A",
+              "label": "整理參考材料｜可開始"
+            },
+            {
+              "id": "task-C",
+              "label": "校對並發行｜尚未可執行"
+            },
+            {
+              "id": "task-D",
+              "label": "確認授權｜可開始"
+            }
+          ]
+        },
+        {
+          "label": "resume-after-filter",
+          "group": "待複核",
+          "active": "A",
+          "lastIntent": "A",
+          "display": "整理參考材料",
+          "reason": "",
+          "draft": "",
+          "disabled": false,
+          "authoritativeB": "已完成半份範例，保留細節",
+          "statusB": "草稿已保留",
+          "visible": [
+            {
+              "id": "task-A",
+              "label": "整理參考材料｜可開始"
+            },
+            {
+              "id": "task-C",
+              "label": "校對並發行｜尚未可執行"
+            },
+            {
+              "id": "task-D",
+              "label": "確認授權｜可開始"
+            }
+          ]
+        },
+        {
+          "label": "manual-recover-B",
+          "group": "全部工作",
+          "active": "B",
+          "lastIntent": "B",
+          "display": "撰寫範例",
+          "reason": "",
+          "draft": "已完成半份範例，保留細節",
+          "disabled": false,
+          "authoritativeB": "已完成半份範例，保留細節",
+          "statusB": "草稿已保留",
+          "visible": [
+            {
+              "id": "task-A",
+              "label": "整理參考材料｜可開始"
+            },
+            {
+              "id": "task-B",
+              "label": "撰寫範例｜草稿已保留"
+            },
+            {
+              "id": "task-C",
+              "label": "校對並發行｜尚未可執行"
+            },
+            {
+              "id": "task-D",
+              "label": "確認授權｜可開始"
+            }
+          ]
+        },
+        {
+          "label": "resume-after-new-dependency",
+          "group": "待複核",
+          "active": "A",
+          "lastIntent": "A",
+          "display": "整理參考材料",
+          "reason": "",
+          "draft": "",
+          "disabled": false,
+          "authoritativeB": "已完成半份範例，保留細節",
+          "statusB": "尚未可執行",
+          "visible": [
+            {
+              "id": "task-A",
+              "label": "整理參考材料｜可開始"
+            },
+            {
+              "id": "task-C",
+              "label": "校對並發行｜尚未可執行"
+            },
+            {
+              "id": "task-D",
+              "label": "確認授權｜可開始"
+            }
+          ]
+        },
+        {
+          "label": "manual-recover-blocked-B",
+          "group": "全部工作",
+          "active": "B",
+          "lastIntent": "B",
+          "display": "撰寫範例",
+          "reason": "先完成：確認授權",
+          "draft": "已完成半份範例，保留細節",
+          "disabled": true,
+          "authoritativeB": "已完成半份範例，保留細節",
+          "statusB": "尚未可執行",
+          "visible": [
+            {
+              "id": "task-A",
+              "label": "整理參考材料｜可開始"
+            },
+            {
+              "id": "task-B",
+              "label": "撰寫範例｜尚未可執行"
+            },
+            {
+              "id": "task-C",
+              "label": "校對並發行｜尚未可執行"
+            },
+            {
+              "id": "task-D",
+              "label": "確認授權｜可開始"
+            }
+          ]
+        },
+        {
+          "label": "completed-on-single-authority",
+          "group": "全部工作",
+          "active": "B",
+          "lastIntent": "B",
+          "display": "撰寫範例",
+          "reason": "",
+          "draft": "已完成半份範例，保留細節",
+          "disabled": true,
+          "authoritativeB": "已完成半份範例，保留細節",
+          "statusB": "已完成",
+          "visible": [
+            {
+              "id": "task-A",
+              "label": "整理參考材料｜可開始"
+            },
+            {
+              "id": "task-B",
+              "label": "撰寫範例｜草稿已保留"
+            },
+            {
+              "id": "task-C",
+              "label": "校對並發行｜尚未可執行"
+            },
+            {
+              "id": "task-D",
+              "label": "確認授權｜已完成"
+            }
+          ]
+        },
+        {
+          "label": "same-item-done-other-view",
+          "group": "寫作工作",
+          "active": null,
+          "lastIntent": "B",
+          "display": null,
+          "reason": null,
+          "draft": null,
+          "disabled": null,
+          "authoritativeB": "已完成半份範例，保留細節",
+          "statusB": "已完成",
+          "visible": [
+            {
+              "id": "task-B",
+              "label": "撰寫範例｜已完成"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "explicit-intent",
+      "steps": [
+        {
+          "label": "review-filter-hides-B",
+          "group": "待複核",
+          "active": null,
+          "lastIntent": "B",
+          "display": null,
+          "reason": null,
+          "draft": null,
+          "disabled": null,
+          "authoritativeB": "已完成半份範例，保留細節",
+          "statusB": "草稿已保留",
+          "visible": [
+            {
+              "id": "task-A",
+              "label": "整理參考材料｜可開始"
+            },
+            {
+              "id": "task-C",
+              "label": "校對並發行｜尚未可執行"
+            },
+            {
+              "id": "task-D",
+              "label": "確認授權｜可開始"
+            }
+          ]
+        },
+        {
+          "label": "resume-after-filter",
+          "group": "待複核",
+          "active": "B",
+          "lastIntent": "B",
+          "display": "撰寫範例",
+          "reason": "",
+          "draft": "已完成半份範例，保留細節",
+          "disabled": false,
+          "authoritativeB": "已完成半份範例，保留細節",
+          "statusB": "草稿已保留",
+          "visible": [
+            {
+              "id": "task-A",
+              "label": "整理參考材料｜可開始"
+            },
+            {
+              "id": "task-C",
+              "label": "校對並發行｜尚未可執行"
+            },
+            {
+              "id": "task-D",
+              "label": "確認授權｜可開始"
+            }
+          ]
+        },
+        {
+          "label": "resume-after-new-dependency",
+          "group": "待複核",
+          "active": "B",
+          "lastIntent": "B",
+          "display": "撰寫範例",
+          "reason": "先完成：確認授權",
+          "draft": "已完成半份範例，保留細節",
+          "disabled": true,
+          "authoritativeB": "已完成半份範例，保留細節",
+          "statusB": "尚未可執行",
+          "visible": [
+            {
+              "id": "task-A",
+              "label": "整理參考材料｜可開始"
+            },
+            {
+              "id": "task-C",
+              "label": "校對並發行｜尚未可執行"
+            },
+            {
+              "id": "task-D",
+              "label": "確認授權｜可開始"
+            }
+          ]
+        },
+        {
+          "label": "completed-on-single-authority",
+          "group": "全部工作",
+          "active": "B",
+          "lastIntent": "B",
+          "display": "撰寫範例",
+          "reason": "",
+          "draft": "已完成半份範例，保留細節",
+          "disabled": true,
+          "authoritativeB": "已完成半份範例，保留細節",
+          "statusB": "已完成",
+          "visible": [
+            {
+              "id": "task-A",
+              "label": "整理參考材料｜可開始"
+            },
+            {
+              "id": "task-B",
+              "label": "撰寫範例｜草稿已保留"
+            },
+            {
+              "id": "task-C",
+              "label": "校對並發行｜尚未可執行"
+            },
+            {
+              "id": "task-D",
+              "label": "確認授權｜已完成"
+            }
+          ]
+        },
+        {
+          "label": "same-item-done-other-view",
+          "group": "寫作工作",
+          "active": null,
+          "lastIntent": "B",
+          "display": null,
+          "reason": null,
+          "draft": null,
+          "disabled": null,
+          "authoritativeB": "已完成半份範例，保留細節",
+          "statusB": "已完成",
+          "visible": [
+            {
+              "id": "task-B",
+              "label": "撰寫範例｜已完成"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
