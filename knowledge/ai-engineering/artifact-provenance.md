@@ -78,3 +78,12 @@ a,b = pack('a',1),pack('b',2)
 assert a != b and gzip.decompress(a) == gzip.decompress(b)
 assert pack('',0) == pack('',0)
 ```
+## 閱讀註解、來源管理與研究綜合的分工
+
+成熟研究工具的價值不在保存更多 PDF，而在從論述回到可核對來源。2027-01-03 查閱 Zotero 官方文件（現行文件、無固定版本；未執行軟體，也未複製外部文章或原碼）：
+
+- [Library Items](https://www.zotero.org/support/kb/library_items)、[Collections and Tags](https://www.zotero.org/support/collections_and_tags/)：有書目資料的來源項目與其附件分開；同一項目可屬多個集合，不需複製同份來源。連結網頁與保存網頁快照並不等同，引用目前網頁仍須核對實際讀到的版本；保存附件必須另有適當權限。
+- [PDF Reader and Note Editor](https://www.zotero.org/support/pdf_reader)、[Notes](https://www.zotero.org/support/notes)：閱讀者可把 PDF 註解帶入筆記保留引用及回到 PDF 頁面的連結；來源的子筆記和跨來源獨立筆記不同，適合分辨摘錄與綜合。外部 PDF 閱讀器不一定能開在指定頁面，從外部增刪、旋轉、重排 PDF 頁面亦可讓註解定位失效，故可追溯連結不是永遠正確的內容證明。
+- [Annotations in database](https://www.zotero.org/support/kb/annotations_in_database)：Zotero 的註解保存在資料庫，而不是一般寫入整份 PDF。原附件和匯出含嵌入註解的 PDF 是不同分享產物。外部原有註解可閱讀，但不是所有軟體在所有時間都看見相同註解狀態。不可為協作便利而將未授權私人註解、評語或原文整份對外散布。
+
+可借用的最小研究流程：同一來源使用書目識別及實際版本／取得日；個別證據記錄對應頁、段落、圖表、必要上下文及來源限制；自己的推論、反例、未解問題和跨來源綜合則依知識主題管理。一個來源可跨多個主題引用，但不複製正文。引用格式正確、頁碼可開、原稿可下載分別是三項能力，都不等於文獻支持當前結論；審查時抽查具關鍵影響的「主張→原始證據→適用條件」，來源改版只重驗受影響主張。以此補充前節的版本漂移與 [長工作流導航](../ui-ux/long-workflow-navigation.md)，避免把閱讀紀錄當正式知識正文。

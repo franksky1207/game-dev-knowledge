@@ -1,0 +1,563 @@
+{
+  "browser": "151.0.7922.34",
+  "outcomes": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "legacy",
+      "steps": {
+        "initial": {
+          "filter": null,
+          "table": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "bars": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "summary": "全部樣本：6筆",
+          "detail": "最低 10，最高 93",
+          "chartName": "全部樣本：6筆。最低 10，最高 93。使用範圍欄位查詢。",
+          "focus": "",
+          "brushDisplay": "none"
+        },
+        "drag": {
+          "filter": [
+            30,
+            60
+          ],
+          "table": [
+            "b",
+            "c",
+            "d"
+          ],
+          "bars": [
+            "b",
+            "c",
+            "d"
+          ],
+          "summary": "分數 30–60：3／6筆",
+          "detail": "最低 30，最高 60",
+          "chartName": "分數 30–60：3／6筆。最低 30，最高 60。使用範圍欄位查詢。",
+          "focus": "",
+          "brushDisplay": "inline"
+        },
+        "cleared": {
+          "filter": null,
+          "table": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "bars": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "summary": "全部樣本：6筆",
+          "detail": "最低 10，最高 93",
+          "chartName": "全部樣本：6筆。最低 10，最高 93。使用範圍欄位查詢。",
+          "focus": "clear",
+          "brushDisplay": "none"
+        },
+        "keyboardEquivalent": {
+          "filter": [
+            30,
+            60
+          ],
+          "table": [
+            "b",
+            "c",
+            "d"
+          ],
+          "bars": [
+            "b",
+            "c",
+            "d"
+          ],
+          "summary": "分數 30–60：3／6筆",
+          "detail": "最低 30，最高 60",
+          "chartName": "分數 30–60：3／6筆。最低 30，最高 60。使用範圍欄位查詢。",
+          "focus": "apply",
+          "brushDisplay": "inline"
+        },
+        "noMatch": {
+          "filter": [
+            45,
+            50
+          ],
+          "table": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "bars": [],
+          "summary": "分數 45–50：0／6筆",
+          "detail": "此範圍沒有資料",
+          "chartName": "分數 45–50：0／6筆。此範圍沒有資料。使用範圍欄位查詢。",
+          "focus": "apply",
+          "brushDisplay": "inline"
+        },
+        "clearAgain": {
+          "filter": null,
+          "table": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "bars": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "summary": "全部樣本：6筆",
+          "detail": "最低 10，最高 93",
+          "chartName": "全部樣本：6筆。最低 10，最高 93。使用範圍欄位查詢。",
+          "focus": "clear",
+          "brushDisplay": "none"
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "shared",
+      "steps": {
+        "initial": {
+          "filter": null,
+          "table": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "bars": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "summary": "全部樣本：6筆",
+          "detail": "最低 10，最高 93",
+          "chartName": "全部樣本：6筆。最低 10，最高 93。使用範圍欄位查詢。",
+          "focus": "",
+          "brushDisplay": "none"
+        },
+        "drag": {
+          "filter": [
+            30,
+            60
+          ],
+          "table": [
+            "b",
+            "c",
+            "d"
+          ],
+          "bars": [
+            "b",
+            "c",
+            "d"
+          ],
+          "summary": "分數 30–60：3／6筆",
+          "detail": "最低 30，最高 60",
+          "chartName": "分數 30–60：3／6筆。最低 30，最高 60。使用範圍欄位查詢。",
+          "focus": "",
+          "brushDisplay": "inline"
+        },
+        "cleared": {
+          "filter": null,
+          "table": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "bars": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "summary": "全部樣本：6筆",
+          "detail": "最低 10，最高 93",
+          "chartName": "全部樣本：6筆。最低 10，最高 93。使用範圍欄位查詢。",
+          "focus": "clear",
+          "brushDisplay": "none"
+        },
+        "keyboardEquivalent": {
+          "filter": [
+            30,
+            60
+          ],
+          "table": [
+            "b",
+            "c",
+            "d"
+          ],
+          "bars": [
+            "b",
+            "c",
+            "d"
+          ],
+          "summary": "分數 30–60：3／6筆",
+          "detail": "最低 30，最高 60",
+          "chartName": "分數 30–60：3／6筆。最低 30，最高 60。使用範圍欄位查詢。",
+          "focus": "apply",
+          "brushDisplay": "inline"
+        },
+        "noMatch": {
+          "filter": [
+            45,
+            50
+          ],
+          "table": [],
+          "bars": [],
+          "summary": "分數 45–50：0／6筆",
+          "detail": "此範圍沒有資料",
+          "chartName": "分數 45–50：0／6筆。此範圍沒有資料。使用範圍欄位查詢。",
+          "focus": "apply",
+          "brushDisplay": "inline"
+        },
+        "clearAgain": {
+          "filter": null,
+          "table": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "bars": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "summary": "全部樣本：6筆",
+          "detail": "最低 10，最高 93",
+          "chartName": "全部樣本：6筆。最低 10，最高 93。使用範圍欄位查詢。",
+          "focus": "clear",
+          "brushDisplay": "none"
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "mode": "legacy",
+      "steps": {
+        "initial": {
+          "filter": null,
+          "table": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "bars": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "summary": "全部樣本：6筆",
+          "detail": "最低 10，最高 93",
+          "chartName": "全部樣本：6筆。最低 10，最高 93。使用範圍欄位查詢。",
+          "focus": "",
+          "brushDisplay": "none"
+        },
+        "drag": {
+          "filter": [
+            30,
+            60
+          ],
+          "table": [
+            "b",
+            "c",
+            "d"
+          ],
+          "bars": [
+            "b",
+            "c",
+            "d"
+          ],
+          "summary": "分數 30–60：3／6筆",
+          "detail": "最低 30，最高 60",
+          "chartName": "分數 30–60：3／6筆。最低 30，最高 60。使用範圍欄位查詢。",
+          "focus": "",
+          "brushDisplay": "inline"
+        },
+        "cleared": {
+          "filter": null,
+          "table": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "bars": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "summary": "全部樣本：6筆",
+          "detail": "最低 10，最高 93",
+          "chartName": "全部樣本：6筆。最低 10，最高 93。使用範圍欄位查詢。",
+          "focus": "clear",
+          "brushDisplay": "none"
+        },
+        "keyboardEquivalent": {
+          "filter": [
+            30,
+            60
+          ],
+          "table": [
+            "b",
+            "c",
+            "d"
+          ],
+          "bars": [
+            "b",
+            "c",
+            "d"
+          ],
+          "summary": "分數 30–60：3／6筆",
+          "detail": "最低 30，最高 60",
+          "chartName": "分數 30–60：3／6筆。最低 30，最高 60。使用範圍欄位查詢。",
+          "focus": "apply",
+          "brushDisplay": "inline"
+        },
+        "noMatch": {
+          "filter": [
+            45,
+            50
+          ],
+          "table": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "bars": [],
+          "summary": "分數 45–50：0／6筆",
+          "detail": "此範圍沒有資料",
+          "chartName": "分數 45–50：0／6筆。此範圍沒有資料。使用範圍欄位查詢。",
+          "focus": "apply",
+          "brushDisplay": "inline"
+        },
+        "clearAgain": {
+          "filter": null,
+          "table": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "bars": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "summary": "全部樣本：6筆",
+          "detail": "最低 10，最高 93",
+          "chartName": "全部樣本：6筆。最低 10，最高 93。使用範圍欄位查詢。",
+          "focus": "clear",
+          "brushDisplay": "none"
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "mode": "shared",
+      "steps": {
+        "initial": {
+          "filter": null,
+          "table": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "bars": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "summary": "全部樣本：6筆",
+          "detail": "最低 10，最高 93",
+          "chartName": "全部樣本：6筆。最低 10，最高 93。使用範圍欄位查詢。",
+          "focus": "",
+          "brushDisplay": "none"
+        },
+        "drag": {
+          "filter": [
+            30,
+            60
+          ],
+          "table": [
+            "b",
+            "c",
+            "d"
+          ],
+          "bars": [
+            "b",
+            "c",
+            "d"
+          ],
+          "summary": "分數 30–60：3／6筆",
+          "detail": "最低 30，最高 60",
+          "chartName": "分數 30–60：3／6筆。最低 30，最高 60。使用範圍欄位查詢。",
+          "focus": "",
+          "brushDisplay": "inline"
+        },
+        "cleared": {
+          "filter": null,
+          "table": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "bars": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "summary": "全部樣本：6筆",
+          "detail": "最低 10，最高 93",
+          "chartName": "全部樣本：6筆。最低 10，最高 93。使用範圍欄位查詢。",
+          "focus": "clear",
+          "brushDisplay": "none"
+        },
+        "keyboardEquivalent": {
+          "filter": [
+            30,
+            60
+          ],
+          "table": [
+            "b",
+            "c",
+            "d"
+          ],
+          "bars": [
+            "b",
+            "c",
+            "d"
+          ],
+          "summary": "分數 30–60：3／6筆",
+          "detail": "最低 30，最高 60",
+          "chartName": "分數 30–60：3／6筆。最低 30，最高 60。使用範圍欄位查詢。",
+          "focus": "apply",
+          "brushDisplay": "inline"
+        },
+        "noMatch": {
+          "filter": [
+            45,
+            50
+          ],
+          "table": [],
+          "bars": [],
+          "summary": "分數 45–50：0／6筆",
+          "detail": "此範圍沒有資料",
+          "chartName": "分數 45–50：0／6筆。此範圍沒有資料。使用範圍欄位查詢。",
+          "focus": "apply",
+          "brushDisplay": "inline"
+        },
+        "clearAgain": {
+          "filter": null,
+          "table": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "bars": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "summary": "全部樣本：6筆",
+          "detail": "最低 10，最高 93",
+          "chartName": "全部樣本：6筆。最低 10，最高 93。使用範圍欄位查詢。",
+          "focus": "clear",
+          "brushDisplay": "none"
+        }
+      }
+    }
+  ]
+}

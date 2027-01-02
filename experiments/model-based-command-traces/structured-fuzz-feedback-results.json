@@ -1,0 +1,1320 @@
+{
+  "python": "3.12.16",
+  "scope": "original bounded JSON fixture, actual CPython line arcs only, not native libFuzzer or general parser security",
+  "risk_seed": {
+    "version": 2,
+    "kind": "quiz",
+    "quota": 12,
+    "shuffle": true,
+    "entries": [
+      {
+        "id": "A",
+        "points": 3
+      },
+      {
+        "id": "B",
+        "points": 5
+      }
+    ]
+  },
+  "corrected_candidate_agrees_every_execution": true,
+  "totals": {
+    "random_ascii": {
+      "executions": 3600,
+      "parsed": 14,
+      "arc_range": [
+        19,
+        20
+      ],
+      "runs_detecting_duplicate": 0,
+      "runs_detecting_quota": 0,
+      "semantic_failures_without_novel_arc": 0,
+      "faults_total": {}
+    },
+    "byte_static": {
+      "executions": 3600,
+      "parsed": 1176,
+      "arc_range": [
+        24,
+        26
+      ],
+      "runs_detecting_duplicate": 0,
+      "runs_detecting_quota": 0,
+      "semantic_failures_without_novel_arc": 0,
+      "faults_total": {}
+    },
+    "byte_feedback": {
+      "executions": 3600,
+      "parsed": 970,
+      "arc_range": [
+        23,
+        24
+      ],
+      "runs_detecting_duplicate": 0,
+      "runs_detecting_quota": 0,
+      "semantic_failures_without_novel_arc": 0,
+      "faults_total": {}
+    },
+    "grammar_static": {
+      "executions": 3600,
+      "parsed": 3600,
+      "arc_range": [
+        28,
+        28
+      ],
+      "runs_detecting_duplicate": 0,
+      "runs_detecting_quota": 3,
+      "semantic_failures_without_novel_arc": 4,
+      "faults_total": {
+        "quota-total": 4
+      }
+    },
+    "grammar_feedback": {
+      "executions": 3600,
+      "parsed": 3600,
+      "arc_range": [
+        28,
+        28
+      ],
+      "runs_detecting_duplicate": 0,
+      "runs_detecting_quota": 5,
+      "semantic_failures_without_novel_arc": 7,
+      "faults_total": {
+        "quota-total": 7
+      }
+    },
+    "grammar_risk_seed_feedback": {
+      "executions": 3600,
+      "parsed": 3600,
+      "arc_range": [
+        29,
+        29
+      ],
+      "runs_detecting_duplicate": 6,
+      "runs_detecting_quota": 6,
+      "semantic_failures_without_novel_arc": 100,
+      "faults_total": {
+        "quota-total": 34,
+        "duplicate-id": 72
+      }
+    }
+  },
+  "runs": [
+    {
+      "strategy": "random_ascii",
+      "seed": 0,
+      "budget": 600,
+      "actual_target_line_arcs": 20,
+      "feedback_corpus_size": 2,
+      "parsed": 3,
+      "accepted": 2,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "random_ascii",
+      "seed": 1,
+      "budget": 600,
+      "actual_target_line_arcs": 19,
+      "feedback_corpus_size": 2,
+      "parsed": 2,
+      "accepted": 2,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "random_ascii",
+      "seed": 2,
+      "budget": 600,
+      "actual_target_line_arcs": 20,
+      "feedback_corpus_size": 2,
+      "parsed": 3,
+      "accepted": 2,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "random_ascii",
+      "seed": 3,
+      "budget": 600,
+      "actual_target_line_arcs": 19,
+      "feedback_corpus_size": 2,
+      "parsed": 2,
+      "accepted": 2,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "random_ascii",
+      "seed": 4,
+      "budget": 600,
+      "actual_target_line_arcs": 19,
+      "feedback_corpus_size": 2,
+      "parsed": 2,
+      "accepted": 2,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "random_ascii",
+      "seed": 5,
+      "budget": 600,
+      "actual_target_line_arcs": 19,
+      "feedback_corpus_size": 2,
+      "parsed": 2,
+      "accepted": 2,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "byte_static",
+      "seed": 0,
+      "budget": 600,
+      "actual_target_line_arcs": 25,
+      "feedback_corpus_size": 2,
+      "parsed": 193,
+      "accepted": 6,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "byte_static",
+      "seed": 1,
+      "budget": 600,
+      "actual_target_line_arcs": 26,
+      "feedback_corpus_size": 2,
+      "parsed": 194,
+      "accepted": 5,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "byte_static",
+      "seed": 2,
+      "budget": 600,
+      "actual_target_line_arcs": 24,
+      "feedback_corpus_size": 2,
+      "parsed": 207,
+      "accepted": 6,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "byte_static",
+      "seed": 3,
+      "budget": 600,
+      "actual_target_line_arcs": 25,
+      "feedback_corpus_size": 2,
+      "parsed": 185,
+      "accepted": 4,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "byte_static",
+      "seed": 4,
+      "budget": 600,
+      "actual_target_line_arcs": 24,
+      "feedback_corpus_size": 2,
+      "parsed": 193,
+      "accepted": 3,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "byte_static",
+      "seed": 5,
+      "budget": 600,
+      "actual_target_line_arcs": 24,
+      "feedback_corpus_size": 2,
+      "parsed": 204,
+      "accepted": 3,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "byte_feedback",
+      "seed": 0,
+      "budget": 600,
+      "actual_target_line_arcs": 23,
+      "feedback_corpus_size": 7,
+      "parsed": 159,
+      "accepted": 2,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "byte_feedback",
+      "seed": 1,
+      "budget": 600,
+      "actual_target_line_arcs": 23,
+      "feedback_corpus_size": 7,
+      "parsed": 156,
+      "accepted": 2,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "byte_feedback",
+      "seed": 2,
+      "budget": 600,
+      "actual_target_line_arcs": 23,
+      "feedback_corpus_size": 7,
+      "parsed": 171,
+      "accepted": 4,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "byte_feedback",
+      "seed": 3,
+      "budget": 600,
+      "actual_target_line_arcs": 23,
+      "feedback_corpus_size": 7,
+      "parsed": 169,
+      "accepted": 2,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "byte_feedback",
+      "seed": 4,
+      "budget": 600,
+      "actual_target_line_arcs": 24,
+      "feedback_corpus_size": 8,
+      "parsed": 167,
+      "accepted": 2,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "byte_feedback",
+      "seed": 5,
+      "budget": 600,
+      "actual_target_line_arcs": 23,
+      "feedback_corpus_size": 7,
+      "parsed": 148,
+      "accepted": 2,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "grammar_static",
+      "seed": 0,
+      "budget": 600,
+      "actual_target_line_arcs": 28,
+      "feedback_corpus_size": 2,
+      "parsed": 600,
+      "accepted": 185,
+      "faults": {
+        "quota-total": 1
+      },
+      "no_novel_arc_faults": 1,
+      "first_witnesses": {
+        "quota-total": {
+          "execution": 486,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 20
+              },
+              {
+                "id": "B",
+                "points": 5
+              }
+            ],
+            "kind": "quiz",
+            "quota": 12,
+            "shuffle": false,
+            "version": 2
+          },
+          "had_new_arc": false,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 20
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": false,
+            "version": 2
+          }
+        }
+      }
+    },
+    {
+      "strategy": "grammar_static",
+      "seed": 1,
+      "budget": 600,
+      "actual_target_line_arcs": 28,
+      "feedback_corpus_size": 2,
+      "parsed": 600,
+      "accepted": 166,
+      "faults": {
+        "quota-total": 2
+      },
+      "no_novel_arc_faults": 2,
+      "first_witnesses": {
+        "quota-total": {
+          "execution": 534,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 10
+              },
+              {
+                "id": "B",
+                "points": 5
+              }
+            ],
+            "kind": "quiz",
+            "quota": 12,
+            "shuffle": false,
+            "version": 2
+          },
+          "had_new_arc": false,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 10
+              },
+              {
+                "id": "B",
+                "points": 5
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": false,
+            "version": 2
+          }
+        }
+      }
+    },
+    {
+      "strategy": "grammar_static",
+      "seed": 2,
+      "budget": 600,
+      "actual_target_line_arcs": 28,
+      "feedback_corpus_size": 2,
+      "parsed": 600,
+      "accepted": 180,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "grammar_static",
+      "seed": 3,
+      "budget": 600,
+      "actual_target_line_arcs": 28,
+      "feedback_corpus_size": 2,
+      "parsed": 600,
+      "accepted": 166,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "grammar_static",
+      "seed": 4,
+      "budget": 600,
+      "actual_target_line_arcs": 28,
+      "feedback_corpus_size": 2,
+      "parsed": 600,
+      "accepted": 180,
+      "faults": {
+        "quota-total": 1
+      },
+      "no_novel_arc_faults": 1,
+      "first_witnesses": {
+        "quota-total": {
+          "execution": 277,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 3
+              },
+              {
+                "id": "B",
+                "points": 5
+              },
+              {
+                "id": "C",
+                "points": 5
+              }
+            ],
+            "kind": "quiz",
+            "quota": 12,
+            "shuffle": false,
+            "version": 2
+          },
+          "had_new_arc": false,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 3
+              },
+              {
+                "id": "B",
+                "points": 5
+              },
+              {
+                "id": "C",
+                "points": 5
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": false,
+            "version": 2
+          }
+        }
+      }
+    },
+    {
+      "strategy": "grammar_static",
+      "seed": 5,
+      "budget": 600,
+      "actual_target_line_arcs": 28,
+      "feedback_corpus_size": 2,
+      "parsed": 600,
+      "accepted": 167,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "grammar_feedback",
+      "seed": 0,
+      "budget": 600,
+      "actual_target_line_arcs": 28,
+      "feedback_corpus_size": 12,
+      "parsed": 600,
+      "accepted": 100,
+      "faults": {
+        "quota-total": 1
+      },
+      "no_novel_arc_faults": 1,
+      "first_witnesses": {
+        "quota-total": {
+          "execution": 396,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 3
+              },
+              {
+                "id": "B",
+                "points": 5
+              },
+              {
+                "id": "C",
+                "points": 5
+              }
+            ],
+            "kind": "quiz",
+            "quota": 12,
+            "shuffle": false,
+            "version": 2
+          },
+          "had_new_arc": false,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 3
+              },
+              {
+                "id": "B",
+                "points": 5
+              },
+              {
+                "id": "C",
+                "points": 5
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": false,
+            "version": 2
+          }
+        }
+      }
+    },
+    {
+      "strategy": "grammar_feedback",
+      "seed": 1,
+      "budget": 600,
+      "actual_target_line_arcs": 28,
+      "feedback_corpus_size": 12,
+      "parsed": 600,
+      "accepted": 84,
+      "faults": {
+        "quota-total": 2
+      },
+      "no_novel_arc_faults": 2,
+      "first_witnesses": {
+        "quota-total": {
+          "execution": 280,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 20
+              },
+              {
+                "id": "B",
+                "points": 5
+              }
+            ],
+            "kind": "quiz",
+            "quota": 20,
+            "shuffle": false,
+            "version": 2
+          },
+          "had_new_arc": false,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 20
+              },
+              {
+                "id": "B",
+                "points": 1
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": false,
+            "version": 2
+          }
+        }
+      }
+    },
+    {
+      "strategy": "grammar_feedback",
+      "seed": 2,
+      "budget": 600,
+      "actual_target_line_arcs": 28,
+      "feedback_corpus_size": 12,
+      "parsed": 600,
+      "accepted": 108,
+      "faults": {
+        "quota-total": 1
+      },
+      "no_novel_arc_faults": 1,
+      "first_witnesses": {
+        "quota-total": {
+          "execution": 248,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 3
+              },
+              {
+                "id": "B",
+                "points": 5
+              },
+              {
+                "id": "E",
+                "points": 10
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": false,
+            "version": 2
+          },
+          "had_new_arc": false,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "E",
+                "points": 1
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": false,
+            "version": 2
+          }
+        }
+      }
+    },
+    {
+      "strategy": "grammar_feedback",
+      "seed": 3,
+      "budget": 600,
+      "actual_target_line_arcs": 28,
+      "feedback_corpus_size": 12,
+      "parsed": 600,
+      "accepted": 102,
+      "faults": {
+        "quota-total": 2
+      },
+      "no_novel_arc_faults": 2,
+      "first_witnesses": {
+        "quota-total": {
+          "execution": 290,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 10
+              },
+              {
+                "id": "B",
+                "points": 5
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": false,
+            "version": 2
+          },
+          "had_new_arc": false,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "B",
+                "points": 1
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": false,
+            "version": 2
+          }
+        }
+      }
+    },
+    {
+      "strategy": "grammar_feedback",
+      "seed": 4,
+      "budget": 600,
+      "actual_target_line_arcs": 28,
+      "feedback_corpus_size": 12,
+      "parsed": 600,
+      "accepted": 102,
+      "faults": {},
+      "no_novel_arc_faults": 0,
+      "first_witnesses": {}
+    },
+    {
+      "strategy": "grammar_feedback",
+      "seed": 5,
+      "budget": 600,
+      "actual_target_line_arcs": 28,
+      "feedback_corpus_size": 12,
+      "parsed": 600,
+      "accepted": 113,
+      "faults": {
+        "quota-total": 1
+      },
+      "no_novel_arc_faults": 1,
+      "first_witnesses": {
+        "quota-total": {
+          "execution": 389,
+          "original": {
+            "entries": [
+              {
+                "id": "F",
+                "points": 10
+              }
+            ],
+            "kind": "quiz",
+            "quota": 5,
+            "shuffle": false,
+            "version": 2
+          },
+          "had_new_arc": false,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "F",
+                "points": 10
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": false,
+            "version": 2
+          }
+        }
+      }
+    },
+    {
+      "strategy": "grammar_risk_seed_feedback",
+      "seed": 0,
+      "budget": 600,
+      "actual_target_line_arcs": 29,
+      "feedback_corpus_size": 14,
+      "parsed": 600,
+      "accepted": 115,
+      "faults": {
+        "quota-total": 6,
+        "duplicate-id": 17
+      },
+      "no_novel_arc_faults": 22,
+      "first_witnesses": {
+        "quota-total": {
+          "execution": 39,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 3
+              },
+              {
+                "id": "B",
+                "points": 20
+              }
+            ],
+            "kind": "quiz",
+            "quota": 10,
+            "shuffle": true,
+            "version": 2
+          },
+          "had_new_arc": false,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "B",
+                "points": 20
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": true,
+            "version": 2
+          }
+        },
+        "duplicate-id": {
+          "execution": 58,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 3
+              },
+              {
+                "id": "B",
+                "points": 5
+              },
+              {
+                "id": "B",
+                "points": 5
+              },
+              {
+                "id": "B",
+                "points": 5
+              }
+            ],
+            "kind": "quiz",
+            "quota": 12,
+            "shuffle": true,
+            "version": 2
+          },
+          "had_new_arc": true,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "B",
+                "points": 0
+              },
+              {
+                "id": "B",
+                "points": 0
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": true,
+            "version": 2
+          }
+        }
+      }
+    },
+    {
+      "strategy": "grammar_risk_seed_feedback",
+      "seed": 1,
+      "budget": 600,
+      "actual_target_line_arcs": 29,
+      "feedback_corpus_size": 14,
+      "parsed": 600,
+      "accepted": 103,
+      "faults": {
+        "duplicate-id": 16,
+        "quota-total": 3
+      },
+      "no_novel_arc_faults": 18,
+      "first_witnesses": {
+        "duplicate-id": {
+          "execution": 52,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 3
+              },
+              {
+                "id": "B",
+                "points": 5
+              },
+              {
+                "id": "A",
+                "points": 3
+              }
+            ],
+            "kind": "quiz",
+            "quota": 12,
+            "shuffle": true,
+            "version": 2
+          },
+          "had_new_arc": true,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 0
+              },
+              {
+                "id": "A",
+                "points": 0
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": true,
+            "version": 2
+          }
+        },
+        "quota-total": {
+          "execution": 83,
+          "original": {
+            "entries": [
+              {
+                "id": "B",
+                "points": 5
+              },
+              {
+                "id": "D",
+                "points": 20
+              }
+            ],
+            "kind": "quiz",
+            "quota": 12,
+            "shuffle": true,
+            "version": 2
+          },
+          "had_new_arc": false,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "D",
+                "points": 20
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": true,
+            "version": 2
+          }
+        }
+      }
+    },
+    {
+      "strategy": "grammar_risk_seed_feedback",
+      "seed": 2,
+      "budget": 600,
+      "actual_target_line_arcs": 29,
+      "feedback_corpus_size": 14,
+      "parsed": 600,
+      "accepted": 132,
+      "faults": {
+        "quota-total": 8,
+        "duplicate-id": 9
+      },
+      "no_novel_arc_faults": 16,
+      "first_witnesses": {
+        "quota-total": {
+          "execution": 91,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 3
+              },
+              {
+                "id": "B",
+                "points": 5
+              }
+            ],
+            "kind": "quiz",
+            "quota": 5,
+            "shuffle": false,
+            "version": 2
+          },
+          "had_new_arc": false,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 1
+              },
+              {
+                "id": "B",
+                "points": 5
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": false,
+            "version": 2
+          }
+        },
+        "duplicate-id": {
+          "execution": 95,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 5
+              },
+              {
+                "id": "B",
+                "points": 5
+              },
+              {
+                "id": "B",
+                "points": 5
+              }
+            ],
+            "kind": "quiz",
+            "quota": 12,
+            "shuffle": true,
+            "version": 2
+          },
+          "had_new_arc": true,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "B",
+                "points": 0
+              },
+              {
+                "id": "B",
+                "points": 0
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": true,
+            "version": 2
+          }
+        }
+      }
+    },
+    {
+      "strategy": "grammar_risk_seed_feedback",
+      "seed": 3,
+      "budget": 600,
+      "actual_target_line_arcs": 29,
+      "feedback_corpus_size": 14,
+      "parsed": 600,
+      "accepted": 103,
+      "faults": {
+        "quota-total": 5,
+        "duplicate-id": 15
+      },
+      "no_novel_arc_faults": 19,
+      "first_witnesses": {
+        "quota-total": {
+          "execution": 8,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 3
+              },
+              {
+                "id": "B",
+                "points": 5
+              },
+              {
+                "id": "D",
+                "points": 20
+              }
+            ],
+            "kind": "quiz",
+            "quota": 12,
+            "shuffle": true,
+            "version": 2
+          },
+          "had_new_arc": false,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "D",
+                "points": 20
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": true,
+            "version": 2
+          }
+        },
+        "duplicate-id": {
+          "execution": 48,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 3
+              },
+              {
+                "id": "A",
+                "points": 5
+              },
+              {
+                "id": "A",
+                "points": 3
+              }
+            ],
+            "kind": "quiz",
+            "quota": 12,
+            "shuffle": true,
+            "version": 2
+          },
+          "had_new_arc": true,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 0
+              },
+              {
+                "id": "A",
+                "points": 0
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": true,
+            "version": 2
+          }
+        }
+      }
+    },
+    {
+      "strategy": "grammar_risk_seed_feedback",
+      "seed": 4,
+      "budget": 600,
+      "actual_target_line_arcs": 29,
+      "feedback_corpus_size": 14,
+      "parsed": 600,
+      "accepted": 135,
+      "faults": {
+        "quota-total": 6,
+        "duplicate-id": 5
+      },
+      "no_novel_arc_faults": 10,
+      "first_witnesses": {
+        "quota-total": {
+          "execution": 227,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 3
+              },
+              {
+                "id": "B",
+                "points": 20
+              }
+            ],
+            "kind": "quiz",
+            "quota": 12,
+            "shuffle": true,
+            "version": 2
+          },
+          "had_new_arc": false,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "B",
+                "points": 20
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": true,
+            "version": 2
+          }
+        },
+        "duplicate-id": {
+          "execution": 333,
+          "original": {
+            "entries": [
+              {
+                "id": "C",
+                "points": 3
+              },
+              {
+                "id": "B",
+                "points": 5
+              },
+              {
+                "id": "C",
+                "points": 1
+              }
+            ],
+            "kind": "quiz",
+            "quota": 12,
+            "shuffle": true,
+            "version": 2
+          },
+          "had_new_arc": true,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "C",
+                "points": 0
+              },
+              {
+                "id": "C",
+                "points": 0
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": true,
+            "version": 2
+          }
+        }
+      }
+    },
+    {
+      "strategy": "grammar_risk_seed_feedback",
+      "seed": 5,
+      "budget": 600,
+      "actual_target_line_arcs": 29,
+      "feedback_corpus_size": 14,
+      "parsed": 600,
+      "accepted": 127,
+      "faults": {
+        "quota-total": 6,
+        "duplicate-id": 10
+      },
+      "no_novel_arc_faults": 15,
+      "first_witnesses": {
+        "quota-total": {
+          "execution": 15,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 3
+              },
+              {
+                "id": "B",
+                "points": 5
+              },
+              {
+                "id": "E",
+                "points": 20
+              }
+            ],
+            "kind": "quiz",
+            "quota": 12,
+            "shuffle": true,
+            "version": 2
+          },
+          "had_new_arc": false,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "E",
+                "points": 20
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": true,
+            "version": 2
+          }
+        },
+        "duplicate-id": {
+          "execution": 200,
+          "original": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 3
+              },
+              {
+                "id": "B",
+                "points": 5
+              },
+              {
+                "id": "A",
+                "points": 3
+              }
+            ],
+            "kind": "quiz",
+            "quota": 12,
+            "shuffle": true,
+            "version": 2
+          },
+          "had_new_arc": true,
+          "shrunk": {
+            "entries": [
+              {
+                "id": "A",
+                "points": 0
+              },
+              {
+                "id": "A",
+                "points": 0
+              }
+            ],
+            "kind": "quiz",
+            "quota": 0,
+            "shuffle": true,
+            "version": 2
+          }
+        }
+      }
+    }
+  ]
+}

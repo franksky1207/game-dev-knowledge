@@ -1,0 +1,347 @@
+{
+  "sympy": "1.14.0",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "cases": {
+    "even_tangent": {
+      "author_polynomial": "(x - 1037/1000)**2",
+      "isolating_intervals": [
+        [
+          "1037/1000",
+          "1037/1000",
+          2
+        ]
+      ],
+      "exact_sturm_distinct_count": 1,
+      "total_including_multiplicity": 2,
+      "sampled_grid_zero_nodes": [],
+      "brentq_roots_from_sign_brackets": [],
+      "binary_coeff_polynomial_exact_distinct_count": 0,
+      "exact_binary_coefficients_ascending": [
+        "4843031427685783/4503599627370496",
+        "-1167558203395801/562949953421312",
+        "1"
+      ],
+      "numpy_roots": [
+        {
+          "real": 1.0369999999999997,
+          "imag": 1.517933611326031e-08
+        },
+        {
+          "real": 1.0369999999999997,
+          "imag": -1.517933611326031e-08
+        }
+      ]
+    },
+    "close_pair_1e-6": {
+      "author_polynomial": "(x - 1037/1000)**2 - 1/1000000000000",
+      "isolating_intervals": [
+        [
+          "1036999/1000000",
+          "1036999/1000000",
+          1
+        ],
+        [
+          "1037001/1000000",
+          "1037001/1000000",
+          1
+        ]
+      ],
+      "exact_sturm_distinct_count": 2,
+      "total_including_multiplicity": 2,
+      "sampled_grid_zero_nodes": [],
+      "brentq_roots_from_sign_brackets": [],
+      "binary_coeff_polynomial_exact_distinct_count": 2,
+      "exact_binary_coefficients_ascending": [
+        "4843031427681279/4503599627370496",
+        "-1167558203395801/562949953421312",
+        "1"
+      ],
+      "numpy_roots": [
+        {
+          "real": 1.0370009998856822,
+          "imag": 0.0
+        },
+        {
+          "real": 1.0369990001143174,
+          "imag": 0.0
+        }
+      ]
+    },
+    "close_pair_1e-9": {
+      "author_polynomial": "(x - 1037/1000)**2 - 1/1000000000000000000",
+      "isolating_intervals": [
+        [
+          "1036972/999973",
+          "1038009/1000973",
+          1
+        ],
+        [
+          "1037028/1000027",
+          "2073019/1999054",
+          1
+        ]
+      ],
+      "exact_sturm_distinct_count": 2,
+      "total_including_multiplicity": 2,
+      "sampled_grid_zero_nodes": [],
+      "brentq_roots_from_sign_brackets": [],
+      "binary_coeff_polynomial_exact_distinct_count": 0,
+      "exact_binary_coefficients_ascending": [
+        "4843031427685783/4503599627370496",
+        "-1167558203395801/562949953421312",
+        "1"
+      ],
+      "numpy_roots": [
+        {
+          "real": 1.0369999999999997,
+          "imag": 1.517933611326031e-08
+        },
+        {
+          "real": 1.0369999999999997,
+          "imag": -1.517933611326031e-08
+        }
+      ]
+    },
+    "no_real_near_1e-9": {
+      "author_polynomial": "(x - 1037/1000)**2 + 1/1000000000000000000",
+      "isolating_intervals": [],
+      "exact_sturm_distinct_count": 0,
+      "total_including_multiplicity": 0,
+      "sampled_grid_zero_nodes": [],
+      "brentq_roots_from_sign_brackets": [],
+      "binary_coeff_polynomial_exact_distinct_count": 0,
+      "exact_binary_coefficients_ascending": [
+        "4843031427685783/4503599627370496",
+        "-1167558203395801/562949953421312",
+        "1"
+      ],
+      "numpy_roots": [
+        {
+          "real": 1.0369999999999997,
+          "imag": 1.517933611326031e-08
+        },
+        {
+          "real": 1.0369999999999997,
+          "imag": -1.517933611326031e-08
+        }
+      ]
+    },
+    "odd_tangent": {
+      "author_polynomial": "(x - 1037/1000)**3",
+      "isolating_intervals": [
+        [
+          "1037/1000",
+          "1037/1000",
+          3
+        ]
+      ],
+      "exact_sturm_distinct_count": 1,
+      "total_including_multiplicity": 3,
+      "sampled_grid_zero_nodes": [],
+      "brentq_roots_from_sign_brackets": [
+        {
+          "root": 1.0370000000077582,
+          "converged_default": false,
+          "iterations_default": 100,
+          "longer_budget": {
+            "root": 1.0370000000004165,
+            "converged": true,
+            "iterations": 106
+          }
+        }
+      ],
+      "binary_coeff_polynomial_exact_distinct_count": 1,
+      "exact_binary_coefficients_ascending": [
+        "-5022223590510157/4503599627370496",
+        "3632273570764337/1125899906842624",
+        "-7005349220374807/2251799813685248",
+        "1"
+      ],
+      "numpy_roots": [
+        {
+          "real": 1.0370055540388705,
+          "imag": 9.619967262528281e-06
+        },
+        {
+          "real": 1.0370055540388705,
+          "imag": -9.619967262528281e-06
+        },
+        {
+          "real": 1.0369888919222607,
+          "imag": 0.0
+        }
+      ]
+    },
+    "sixfold": {
+      "author_polynomial": "(x - 1)**6",
+      "isolating_intervals": [
+        [
+          "1",
+          "1",
+          6
+        ]
+      ],
+      "exact_sturm_distinct_count": 1,
+      "total_including_multiplicity": 6,
+      "sampled_grid_zero_nodes": [
+        "1"
+      ],
+      "brentq_roots_from_sign_brackets": [],
+      "binary_coeff_polynomial_exact_distinct_count": 1,
+      "exact_binary_coefficients_ascending": [
+        "1",
+        "-6",
+        "15",
+        "-20",
+        "15",
+        "-6",
+        "1"
+      ],
+      "numpy_roots": [
+        {
+          "real": 1.0029555876594602,
+          "imag": 0.0017152722738437314
+        },
+        {
+          "real": 1.0029555876594602,
+          "imag": -0.0017152722738437314
+        },
+        {
+          "real": 0.9999846391424814,
+          "imag": 0.0034039560516359807
+        },
+        {
+          "real": 0.9999846391424814,
+          "imag": -0.0034039560516359807
+        },
+        {
+          "real": 0.9970597731980612,
+          "imag": 0.001688665818043246
+        },
+        {
+          "real": 0.9970597731980612,
+          "imag": -0.001688665818043246
+        }
+      ]
+    },
+    "irrational": {
+      "author_polynomial": "x**2 - 2",
+      "isolating_intervals": [
+        [
+          "1607521/1136689",
+          "2273378/1607521",
+          1
+        ]
+      ],
+      "exact_sturm_distinct_count": 1,
+      "total_including_multiplicity": 1,
+      "sampled_grid_zero_nodes": [],
+      "brentq_roots_from_sign_brackets": [
+        {
+          "root": 1.4142135623730951,
+          "converged_default": true,
+          "iterations_default": 6
+        }
+      ],
+      "binary_coeff_polynomial_exact_distinct_count": 1,
+      "exact_binary_coefficients_ascending": [
+        "-2",
+        "0",
+        "1"
+      ],
+      "numpy_roots": [
+        {
+          "real": -1.4142135623730951,
+          "imag": 0.0
+        },
+        {
+          "real": 1.414213562373095,
+          "imag": 0.0
+        }
+      ]
+    },
+    "mixed_multiplicity": {
+      "author_polynomial": "(x - 7/5)**3*(x - 1/3)**2*(x**2 + 1)",
+      "isolating_intervals": [
+        [
+          "1/3",
+          "1/3",
+          2
+        ],
+        [
+          "7/5",
+          "7/5",
+          3
+        ]
+      ],
+      "exact_sturm_distinct_count": 2,
+      "total_including_multiplicity": 5,
+      "sampled_grid_zero_nodes": [
+        "7/5"
+      ],
+      "brentq_roots_from_sign_brackets": [],
+      "binary_coeff_polynomial_exact_distinct_count": 3,
+      "exact_binary_coefficients_ascending": [
+        "-2746194972778809/9007199254740992",
+        "349404271090161/140737488355328",
+        "-8371691307323155/1125899906842624",
+        "3173286337441111/281474976710656",
+        "-3376949120589977/281474976710656",
+        "2755952771971445/281474976710656",
+        "-5479379546634103/1125899906842624",
+        "1"
+      ],
+      "numpy_roots": [
+        {
+          "real": 4.718447854656915e-16,
+          "imag": 0.9999999999999999
+        },
+        {
+          "real": 4.718447854656915e-16,
+          "imag": -0.9999999999999999
+        },
+        {
+          "real": 1.400019860896377,
+          "imag": 0.0
+        },
+        {
+          "real": 1.3999900695518106,
+          "imag": 1.7199825384904036e-05
+        },
+        {
+          "real": 1.3999900695518106,
+          "imag": -1.7199825384904036e-05
+        },
+        {
+          "real": 0.33333335469171654,
+          "imag": 0.0
+        },
+        {
+          "real": 0.33333331197495375,
+          "imag": 0.0
+        }
+      ]
+    }
+  },
+  "boundary_roots": {
+    "closed_count": 3,
+    "intervals": [
+      [
+        "0",
+        "0",
+        1
+      ],
+      [
+        "1",
+        "1",
+        2
+      ],
+      [
+        "2",
+        "2",
+        1
+      ]
+    ]
+  }
+}

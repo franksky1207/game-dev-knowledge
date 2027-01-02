@@ -1,0 +1,99 @@
+{
+  "sympy": "1.14.0",
+  "mpmath": "1.3.0",
+  "forced_simplifications": [
+    {
+      "name": "sqrt_square",
+      "original": "sqrt(z**2)",
+      "forced": "z",
+      "witness_original": "1",
+      "witness_forced": "-1"
+    },
+    {
+      "name": "sqrt_product",
+      "original": "sqrt(w)*sqrt(z)",
+      "forced": "sqrt(w*z)",
+      "witness_original": "-1",
+      "witness_forced": "1"
+    },
+    {
+      "name": "expand_log",
+      "original": "log(w*z)",
+      "forced": "log(w) + log(z)",
+      "witness_original": "0",
+      "witness_forced": "2*I*pi"
+    },
+    {
+      "name": "combine_log",
+      "original": "log(w) + log(z)",
+      "forced": "log(w*z)",
+      "witness_original": "2*I*pi",
+      "witness_forced": "0"
+    }
+  ],
+  "assumptions": {
+    "sqrt_general": "sqrt(z**2)",
+    "sqrt_refine_real": "Abs(z)",
+    "sqrt_refine_positive": "z",
+    "sqrt_refine_negative": "-z",
+    "log_expand_positive": "log(p) + log(q)"
+  },
+  "cube_root": {
+    "principal": "1 + sqrt(3)*I",
+    "real": "-2",
+    "principal_squared": "-2 + 2*sqrt(3)*I",
+    "real_squared": "4"
+  },
+  "inverse_trig": {
+    "asin_sin": {
+      "input": "3*pi/4",
+      "composed": "pi/4"
+    },
+    "acos_cos": {
+      "input": "5*pi/4",
+      "composed": "3*pi/4"
+    },
+    "atan_tan": {
+      "input": "3*pi/4",
+      "composed": "-pi/4"
+    }
+  },
+  "principal_log_exp": {
+    "input": "2*I*pi",
+    "output": "0"
+  },
+  "cuts": [
+    {
+      "epsilon": "0.0001",
+      "input_distance": "0.0002",
+      "log_difference_abs": "6.282985307180253143587953",
+      "sqrt_difference_abs": "2.0000000024999999921875",
+      "log_jump_matches_analytic": true
+    },
+    {
+      "epsilon": "1.0e-12",
+      "input_distance": "2.0e-12",
+      "log_difference_abs": "6.283185307177586476925287",
+      "sqrt_difference_abs": "2.0",
+      "log_jump_matches_analytic": true
+    },
+    {
+      "epsilon": "1.0e-30",
+      "input_distance": "2.0e-30",
+      "log_difference_abs": "6.283185307179586476925287",
+      "sqrt_difference_abs": "2.0",
+      "log_jump_matches_analytic": true
+    },
+    {
+      "epsilon": "1.0e-50",
+      "input_distance": "2.0e-50",
+      "log_difference_abs": "6.283185307179586476925287",
+      "sqrt_difference_abs": "2.0",
+      "log_jump_matches_analytic": true
+    }
+  ],
+  "exact_negative_real_axis_cmath_signed_zero_observation": {
+    "upper": "3.141592653589793j",
+    "lower": "-3.141592653589793j"
+  }
+}

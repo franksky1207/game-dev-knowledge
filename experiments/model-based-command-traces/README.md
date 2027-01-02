@@ -26,3 +26,7 @@ node experiments/model-based-command-traces/model-based-command-traces.mjs /tmp/
 另有[受控排程重播](schedule-replay.py)及[結果](schedule-replay-results.json)：真 asyncio 6/30個可達交錯，固定seed不能取代當下ready-set及操作身分。只測小型模型，不聲稱整體交錯全覆蓋或執行Coyote。
 
 另有[受限組合覆蓋](constrained-coverage.py)及[結果](constrained-coverage-results.json)，比較合法配置分母、不同t-way及明確風險錨點；不把合成覆蓋當正式玩法驗收。
+
+另有[並行歷史一致性](history-linearization.py)及[結果](history-linearization-results.json)：區分重疊順序、未完成請求、實際觀測及最終狀態，另實際查 SQLite WAL 兩連線讀取快照語意及拒絕過期寫入；不以單一讀值宣稱任意 DB 線性化。
+
+另有[良性結構式模糊生成](structured-fuzz-feedback.py)及[結果](structured-fuzz-feedback-results.json)，比較語法、覆蓋與獨立語意oracle，僅原創資料及刻意遺漏規則。

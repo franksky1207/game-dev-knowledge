@@ -10,6 +10,7 @@ from collections import Counter, deque, defaultdict
 from pathlib import Path
 import re
 import sys
+import subprocess
 from urllib.parse import unquote, urlsplit
 
 # Markdown used in the knowledge base: inline links/images and reference definitions.
@@ -55,10 +56,31 @@ def anchors(text: str) -> set[str]:
     return result
 
 
+def comparison(root: Path, ref: str, contents: dict[Path, str]) -> None:
+    """Diagnose change of headings/paths without treating every authorized move as loss."""
+    def git(*args):
+        return subprocess.check_output(["git","-C",str(root),*args], text=True)
+    revision=git("rev-parse","--verify","--end-of-options",ref+"^{commit}").strip()
+    paths=[p for p in git("ls-tree","-r","--name-only","-z",revision,"--","knowledge").split("\0") if p.endswith(".md") and not p.endswith("/README.md")]
+    old={p:markdown_lines(git("show",revision+":"+p)) for p in paths}
+    now={p.relative_to(root).as_posix():text for p,text in contents.items() if p.is_relative_to(root/"knowledge") and p.name!="README.md"}
+    def hs(doc):return Counter(re.sub(r"\s+"," ",h.strip()).casefold() for h in HEADING.findall(doc))
+    old_head=Counter();new_head=Counter()
+    for text in old.values():old_head.update(hs(text))
+    for text in now.values():new_head.update(hs(text))
+    gone=sorted(set(old)-set(now));added=sorted(set(now)-set(old))
+    missing=old_head-new_head
+    changed=sum(old[k]!=now[k] for k in old.keys() & now.keys())
+    print(f"Comparison {revision}: {len(old)}→{len(now)} topic paths; {len(gone)} removed or moved, {len(added)} added, {changed} existing text changes.")
+    for path in gone: print("  Review old topic path:",path)
+    for h,count in missing.items():print(f"  Review missing or renamed heading ({count}): {h}")
+    print("Comparison is diagnostic only: moved or renamed text may be legitimate; same headings do not prove content/authority preservation. No files changed.")
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--coverage', action='store_true', help='Also check Markdown reachability from README.md; review exceptions instead of deleting files automatically.')
+    parser.add_argument("--against", help="Optional fixed Git commit for topic path/heading change diagnostics; not a content-loss verdict.")
     args = parser.parse_args()
     root = args.root.resolve()
     documents = sorted(p for p in root.rglob('*.md') if '.git' not in p.relative_to(root).parts)
@@ -138,6 +160,10 @@ def main() -> int:
         print(f'Navigation: {len(distance)}/{len(documents)} Markdown reachable; '
               f'{sum(p in distance for p in topics)}/{len(topics)} topic files; '
               f'{sum(p in distance for p in exp_indexes)}/{len(exp_indexes)} experiment indexes; maximum depth {max_depth}')
+    if args.against:
+        try: comparison(root,args.against,contents)
+        except (subprocess.CalledProcessError,OSError) as exc:
+            errors.append(f'comparison failed: {exc}')
     print(f'Markdown files: {len(documents)}; local links: {local}; with fragments: {anchored}; '
           f'external links: {external}; unique external destinations: {len(external_urls)}; errors: {len(errors)}')
     for error in errors:

@@ -26,3 +26,5 @@ python3 tools/search-knowledge.py --ref 128e3f50422864019e097a4e473ef2aad321b8af
 小型專題的可重現實驗程式見[實驗目錄](../experiments/README.md)，不當成所有研修的強制gate。
 
 工具定點回歸：[test-knowledge-tools.py](test-knowledge-tools.py)，以 `PYTHONDONTWRITEBYTECODE=1 python3 tools/test-knowledge-tools.py` 執行。2027-01-03 參考 [GitHub 文件](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)、[github-slugger 2.0.0 原碼](https://github.com/Flet/github-slugger/blob/3461c4350868329c8530904d170358bca1d31448/index.js)及 [CommonMark](https://spec.commonmark.org/0.31.2/) 觀察唯一錨點及平衡括號語法，僅自編輕量修正，無移植或安裝外部程式。
+
+架構重整或大型研修後，可用 `python3 tools/check-doc-links.py --coverage --against FIXED_COMMIT` 比較前後正式知識主題路徑、文字變更及標題多重集合。診斷「移動／更名」及「待核對標題」不判定內容遺失，不阻擋合法重構，也不能代替逐章證據及現行權威複核。

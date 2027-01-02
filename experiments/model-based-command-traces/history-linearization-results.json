@@ -1,0 +1,581 @@
+{
+  "python": "3.12.16",
+  "scope": "synthetic bounded operation histories, exact sequential spec and known logical real-time edges; no implementation benchmark",
+  "cases": {
+    "legal_overlap_register": {
+      "history": [
+        {
+          "id": "W1",
+          "call": 0,
+          "ret": 5,
+          "kind": "write",
+          "arg": 1,
+          "observed": "ok"
+        },
+        {
+          "id": "W2",
+          "call": 1,
+          "ret": 4,
+          "kind": "write",
+          "arg": 2,
+          "observed": "ok"
+        },
+        {
+          "id": "R",
+          "call": 2,
+          "ret": 3,
+          "kind": "read",
+          "arg": null,
+          "observed": 2
+        },
+        {
+          "id": "Final",
+          "call": 6,
+          "ret": 7,
+          "kind": "read",
+          "arg": null,
+          "observed": 1
+        }
+      ],
+      "initial_state": 0,
+      "looks_correct_last_observation": true,
+      "linearizable": {
+        "compatible": true,
+        "candidate_permutations": 24,
+        "real_time_candidates": 6,
+        "witness_count": 1,
+        "sample_witnesses": [
+          {
+            "order": [
+              "W2",
+              "R",
+              "W1",
+              "Final"
+            ],
+            "responses": [
+              {
+                "id": "W2",
+                "response": "ok",
+                "pending": false
+              },
+              {
+                "id": "R",
+                "response": 2,
+                "pending": false
+              },
+              {
+                "id": "W1",
+                "response": "ok",
+                "pending": false
+              },
+              {
+                "id": "Final",
+                "response": 1,
+                "pending": false
+              }
+            ],
+            "final_model_state": 1,
+            "included_pending": []
+          }
+        ],
+        "possible_pending_inclusions": [
+          []
+        ],
+        "possible_model_end_states": [
+          1
+        ]
+      },
+      "ignoring_real_time_compatible": true
+    },
+    "stale_read_but_final_state_matches": {
+      "history": [
+        {
+          "id": "W1",
+          "call": 0,
+          "ret": 1,
+          "kind": "write",
+          "arg": 1,
+          "observed": "ok"
+        },
+        {
+          "id": "Stale",
+          "call": 2,
+          "ret": 3,
+          "kind": "read",
+          "arg": null,
+          "observed": 0
+        },
+        {
+          "id": "W2",
+          "call": 4,
+          "ret": 5,
+          "kind": "write",
+          "arg": 2,
+          "observed": "ok"
+        },
+        {
+          "id": "Final",
+          "call": 6,
+          "ret": 7,
+          "kind": "read",
+          "arg": null,
+          "observed": 2
+        }
+      ],
+      "initial_state": 0,
+      "looks_correct_last_observation": true,
+      "linearizable": {
+        "compatible": false,
+        "candidate_permutations": 24,
+        "real_time_candidates": 1,
+        "witness_count": 0,
+        "sample_witnesses": [],
+        "possible_pending_inclusions": [],
+        "possible_model_end_states": []
+      },
+      "ignoring_real_time_compatible": true
+    },
+    "double_success_but_final_balance_looks_legal": {
+      "history": [
+        {
+          "id": "A",
+          "call": 0,
+          "ret": 3,
+          "kind": "debit",
+          "arg": 60,
+          "observed": "ok"
+        },
+        {
+          "id": "B",
+          "call": 1,
+          "ret": 4,
+          "kind": "debit",
+          "arg": 60,
+          "observed": "ok"
+        },
+        {
+          "id": "Final",
+          "call": 5,
+          "ret": 6,
+          "kind": "read",
+          "arg": null,
+          "observed": 40
+        }
+      ],
+      "initial_state": 100,
+      "looks_correct_last_observation": true,
+      "linearizable": {
+        "compatible": false,
+        "candidate_permutations": 6,
+        "real_time_candidates": 2,
+        "witness_count": 0,
+        "sample_witnesses": [],
+        "possible_pending_inclusions": [],
+        "possible_model_end_states": []
+      },
+      "ignoring_real_time_compatible": false
+    },
+    "one_success_one_rejected": {
+      "history": [
+        {
+          "id": "A",
+          "call": 0,
+          "ret": 3,
+          "kind": "debit",
+          "arg": 60,
+          "observed": "ok"
+        },
+        {
+          "id": "B",
+          "call": 1,
+          "ret": 4,
+          "kind": "debit",
+          "arg": 60,
+          "observed": "reject"
+        },
+        {
+          "id": "Final",
+          "call": 5,
+          "ret": 6,
+          "kind": "read",
+          "arg": null,
+          "observed": 40
+        }
+      ],
+      "initial_state": 100,
+      "looks_correct_last_observation": true,
+      "linearizable": {
+        "compatible": true,
+        "candidate_permutations": 6,
+        "real_time_candidates": 2,
+        "witness_count": 1,
+        "sample_witnesses": [
+          {
+            "order": [
+              "A",
+              "B",
+              "Final"
+            ],
+            "responses": [
+              {
+                "id": "A",
+                "response": "ok",
+                "pending": false
+              },
+              {
+                "id": "B",
+                "response": "reject",
+                "pending": false
+              },
+              {
+                "id": "Final",
+                "response": 40,
+                "pending": false
+              }
+            ],
+            "final_model_state": 40,
+            "included_pending": []
+          }
+        ],
+        "possible_pending_inclusions": [
+          []
+        ],
+        "possible_model_end_states": [
+          40
+        ]
+      },
+      "ignoring_real_time_compatible": true
+    },
+    "pending_with_read_after_effect": {
+      "history": [
+        {
+          "id": "UnknownDebit",
+          "call": 0,
+          "ret": null,
+          "kind": "debit",
+          "arg": 60,
+          "observed": null
+        },
+        {
+          "id": "Read",
+          "call": 1,
+          "ret": 2,
+          "kind": "read",
+          "arg": null,
+          "observed": 40
+        }
+      ],
+      "initial_state": 100,
+      "looks_correct_last_observation": true,
+      "linearizable": {
+        "compatible": true,
+        "candidate_permutations": 3,
+        "real_time_candidates": 3,
+        "witness_count": 1,
+        "sample_witnesses": [
+          {
+            "order": [
+              "UnknownDebit",
+              "Read"
+            ],
+            "responses": [
+              {
+                "id": "UnknownDebit",
+                "response": "ok",
+                "pending": true
+              },
+              {
+                "id": "Read",
+                "response": 40,
+                "pending": false
+              }
+            ],
+            "final_model_state": 40,
+            "included_pending": [
+              "UnknownDebit"
+            ]
+          }
+        ],
+        "possible_pending_inclusions": [
+          [
+            "UnknownDebit"
+          ]
+        ],
+        "possible_model_end_states": [
+          40
+        ]
+      },
+      "ignoring_real_time_compatible": true
+    },
+    "pending_with_read_before_effect_or_dropped": {
+      "history": [
+        {
+          "id": "UnknownDebit",
+          "call": 0,
+          "ret": null,
+          "kind": "debit",
+          "arg": 60,
+          "observed": null
+        },
+        {
+          "id": "Read",
+          "call": 1,
+          "ret": 2,
+          "kind": "read",
+          "arg": null,
+          "observed": 100
+        }
+      ],
+      "initial_state": 100,
+      "looks_correct_last_observation": true,
+      "linearizable": {
+        "compatible": true,
+        "candidate_permutations": 3,
+        "real_time_candidates": 3,
+        "witness_count": 2,
+        "sample_witnesses": [
+          {
+            "order": [
+              "Read"
+            ],
+            "responses": [
+              {
+                "id": "Read",
+                "response": 100,
+                "pending": false
+              }
+            ],
+            "final_model_state": 100,
+            "included_pending": []
+          },
+          {
+            "order": [
+              "Read",
+              "UnknownDebit"
+            ],
+            "responses": [
+              {
+                "id": "Read",
+                "response": 100,
+                "pending": false
+              },
+              {
+                "id": "UnknownDebit",
+                "response": "ok",
+                "pending": true
+              }
+            ],
+            "final_model_state": 40,
+            "included_pending": [
+              "UnknownDebit"
+            ]
+          }
+        ],
+        "possible_pending_inclusions": [
+          [],
+          [
+            "UnknownDebit"
+          ]
+        ],
+        "possible_model_end_states": [
+          100,
+          40
+        ]
+      },
+      "ignoring_real_time_compatible": true
+    },
+    "joint_atomic_transfer_illegal_snapshot": {
+      "history": [
+        {
+          "id": "T",
+          "call": 0,
+          "ret": 5,
+          "kind": "transfer",
+          "arg": 10,
+          "observed": "ok"
+        },
+        {
+          "id": "S",
+          "call": 1,
+          "ret": 2,
+          "kind": "snapshot",
+          "arg": null,
+          "observed": [
+            90,
+            100
+          ]
+        },
+        {
+          "id": "Final",
+          "call": 6,
+          "ret": 7,
+          "kind": "snapshot",
+          "arg": null,
+          "observed": [
+            90,
+            110
+          ]
+        }
+      ],
+      "initial_state": [
+        100,
+        100
+      ],
+      "looks_correct_last_observation": true,
+      "linearizable": {
+        "compatible": false,
+        "candidate_permutations": 6,
+        "real_time_candidates": 2,
+        "witness_count": 0,
+        "sample_witnesses": [],
+        "possible_pending_inclusions": [],
+        "possible_model_end_states": []
+      },
+      "ignoring_real_time_compatible": false
+    }
+  },
+  "joint_operation_bad_partition": {
+    "A": {
+      "compatible": true,
+      "candidate_permutations": 6,
+      "real_time_candidates": 2,
+      "witness_count": 1,
+      "sample_witnesses": [
+        {
+          "order": [
+            "TA",
+            "SA",
+            "FA"
+          ],
+          "responses": [
+            {
+              "id": "TA",
+              "response": "ok",
+              "pending": false
+            },
+            {
+              "id": "SA",
+              "response": 90,
+              "pending": false
+            },
+            {
+              "id": "FA",
+              "response": 90,
+              "pending": false
+            }
+          ],
+          "final_model_state": 90,
+          "included_pending": []
+        }
+      ],
+      "possible_pending_inclusions": [
+        []
+      ],
+      "possible_model_end_states": [
+        90
+      ]
+    },
+    "B": {
+      "compatible": true,
+      "candidate_permutations": 6,
+      "real_time_candidates": 2,
+      "witness_count": 1,
+      "sample_witnesses": [
+        {
+          "order": [
+            "SB",
+            "TB",
+            "FB"
+          ],
+          "responses": [
+            {
+              "id": "SB",
+              "response": 100,
+              "pending": false
+            },
+            {
+              "id": "TB",
+              "response": "ok",
+              "pending": false
+            },
+            {
+              "id": "FB",
+              "response": 110,
+              "pending": false
+            }
+          ],
+          "final_model_state": 110,
+          "included_pending": []
+        }
+      ],
+      "possible_pending_inclusions": [
+        []
+      ],
+      "possible_model_end_states": [
+        110
+      ]
+    }
+  },
+  "actual_sqlite_snapshot": {
+    "sqlite": "3.55.0",
+    "mode": "wal",
+    "snapshot_read_before_writer": 0,
+    "same_snapshot_after_writer_commit": 0,
+    "stale_snapshot_upgrade_error": "SQLITE_BUSY_SNAPSHOT",
+    "fresh_read_after_snapshot_end": 1,
+    "deferred_begin_without_prior_read_after_write": 2,
+    "transaction_model": {
+      "compatible": true,
+      "candidate_permutations": 6,
+      "real_time_candidates": 2,
+      "witness_count": 1,
+      "sample_witnesses": [
+        {
+          "order": [
+            "Snapshot",
+            "Writer",
+            "Fresh"
+          ],
+          "responses": [
+            {
+              "id": "Snapshot",
+              "response": [
+                0,
+                0
+              ],
+              "pending": false
+            },
+            {
+              "id": "Writer",
+              "response": "ok",
+              "pending": false
+            },
+            {
+              "id": "Fresh",
+              "response": 1,
+              "pending": false
+            }
+          ],
+          "final_model_state": 1,
+          "included_pending": []
+        }
+      ],
+      "possible_pending_inclusions": [
+        []
+      ],
+      "possible_model_end_states": [
+        1
+      ]
+    },
+    "wrong_standalone_query_model": {
+      "compatible": false,
+      "candidate_permutations": 24,
+      "real_time_candidates": 1,
+      "witness_count": 0,
+      "sample_witnesses": [],
+      "possible_pending_inclusions": [],
+      "possible_model_end_states": []
+    },
+    "case_limit": "actual overlapping transactions in two local connections, logical ordered driver events; rejected upgrade recorded separately, no crash/concurrent CPU scheduling"
+  }
+}

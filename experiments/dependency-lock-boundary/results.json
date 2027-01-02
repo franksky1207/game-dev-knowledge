@@ -22,6 +22,7 @@
     "local-parent"
   ],
   "same_lock_bytes": true,
+  "root_resolves_undeclared_transitive_metadata": true,
   "same_version_mutated_tarball_rejected_cold_cache": true,
   "warm_integrity_cache_reused_original": true,
   "stale_manifest_rejected": true,

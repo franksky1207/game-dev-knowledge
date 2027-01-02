@@ -9,6 +9,8 @@
 
 - [地理座標、投影與跨界](geospatial-coordinate-contract.md)
 
+- [互動資料探索](interactive-data-exploration.md)：關聯圖表選擇、同一查詢權威、空結果及可及性。
+
 ## 關聯知識
 
 - [多輸入與可用性](../ui-ux/interaction-continuity.md)

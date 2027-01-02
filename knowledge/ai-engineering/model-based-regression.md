@@ -88,3 +88,41 @@ NIST [SP 800-142](https://csrc.nist.gov/pubs/sp/800/142/final)（Kuhn 等，2010
 - fast-check 固定 SHA/MIT，以上精選原始碼及官方文檔；原始碼確認、未執行。
 - Hypothesis 官方 Stateful tests、FoundationDB 8.0.1 [Simulation and Testing](https://apple.github.io/foundationdb/testing.html)、官方 Engineering 說明；外部專案方法描述，未在本庫執行。
 - 本庫原創簡化實驗、固定種子和完整反例 trace；合成測試證據，不代表任何正式產品測過此套 oracle。
+
+### 並行權威的歷史驗收：最後狀態正確不代表過程有合法解釋
+
+若產品承諾單一權威物件（例如資源帳、已接受命令、版本讀寫）的同步可見性，可把並行操作記成 invocation／response、輸入、實際返回、意圖及合法因果先後，檢查是否存在符合簡單順序規格的歷史，且任何已完成 A 在 B 開始前的操作都保持 A→B。重疊操作不一定按收到或完成順序線性化；合法順序可能不只一個。這是 Herlihy 與 Wing 的[linearizability 原論文](https://www.cs.cmu.edu/~wing/publications/HerlihyWing90.pdf)（1990）的實用觀念。此處只在正式介面承諾強一致性時使用，異步投影、容許過期快取或離線同步需另外描述其一致性與更新契約，不以所有 UI 都立即一致當成無條件要求。多物件交易與即時順序又涉及[strict serializability 等模型](https://jepsen.io/consistency/models/strong-serializable)，不能從單 key 的線性化直接推定多 key 原子交易；網路分區下強一致性也不保證永遠可立即完成。
+
+成熟 [Porcupine](https://github.com/anishathalye/porcupine) 實查 main [97cd067d](https://github.com/anishathalye/porcupine/tree/97cd067defd99df172053ba7f4ca5bbae57fe446)，[MIT](https://github.com/anishathalye/porcupine/blob/97cd067defd99df172053ba7f4ca5bbae57fe446/LICENSE.md)，2027-01-03。[model.go L101–117](https://github.com/anishathalye/porcupine/blob/97cd067defd99df172053ba7f4ca5bbae57fe446/model.go#L101-L117)要求純 sequential Step，分區需能保證各區通過等價全體通過。[checker.go L256–324](https://github.com/anishathalye/porcupine/blob/97cd067defd99df172053ba7f4ca5bbae57fe446/checker.go#L256-L324)實碼將已線性化 bitset 與 model state 作查重／回溯，選擇合法 call/return 配對；[L371–449](https://github.com/anishathalye/porcupine/blob/97cd067defd99df172053ba7f4ca5bbae57fe446/checker.go#L371-L449)並行檢查分區、timeout/cancel、必要時保存最長部分見證，結果 `Ok/Illegal/Unknown` 分開。超時 Unknown 不得冒稱已證明正確；運算對規模與模型敏感，只有確定彼此獨立的軸才拆分以加速。以上讀原碼、不運行 Porcupine，也未推定其完整 Operation 介面會自動處理任意未回覆請求。
+
+[本庫小型歷史判定](../../experiments/model-based-command-traces/history-linearization.py)（自行實作 Python 3.12.16，`python experiments/model-based-command-traces/history-linearization.py`、[結果](../../experiments/model-based-command-traces/history-linearization-results.json)）對7個合成單物件／小型 joint-object 歷史精確枚舉所有合法順序及可能的未完成操作延伸，不宣稱可擴展工具。每個例子的最後觀察值刻意設成看似合法，但整段呈現下列不同結果：
+
+- 登錄器兩個 write 加讀取重疊，存在 `W2→R→W1→Final` 合法見證，不因完成順序不同而拒絕；非重疊環境下一個舊讀取後又寫對最後資料，忽略即時先手仍可找順序，保留正確先後便無任何見證。
+- 100資源兩個重疊扣60皆回成功，最後讀40看似非負，但順序契約只允許一個成功，無解。真合法一成功一拒絕，讀40，有解。
+- 無回覆的扣60與之後讀40：相容歷史必須包含該 operation 的效果；與之後讀100：相容歷史可略去該 pending operation，或在讀取後產生其效果，模型結尾有100與40兩種。這是可相容延伸，不是實際提交查證或允許盲目重送；以權威收據和可恢復結果處理。
+- 聯合帳戶(100,100)本應原子移10，重疊時實際 snapshot `(90,100)`、結尾`(90,110)`，全體不合法。若錯誤把同一 transfer 和 snapshot 人工拆成 A/B 兩個獨立物件，它們各自都有合法見證（A先轉再讀、B先讀再轉），會錯誤接受。分區必須依實際權威及交易語義，不以資料 key 數量決定。
+
+合成案例時序為已知邏輯 call/return，沒有 runtime 引入 non-deterministic delay，並非真資料庫或分散式 wall clock；下方另有真SQLite兩連線對照。實際跨機器紀錄應利用可查證的操作邊界、明確同步及 happens-before，不能以時間戳毫秒排序假造不存在的先手；時間精度同值亦不任意判嚴格先行。既有[受控排程測試](../../experiments/model-based-command-traces/schedule-replay.py)用來發現具體交錯，歷史驗收負責判斷觀察是否存在合法 sequential explanation；兩者及[真正原子提交查證](../data-reliability/atomic-command-persistence.md)不互相冒充。與不可逆資料安全、使用者結果及效能都應按需要有個別證據。
+
+**實際操作邊界反例（同一實驗的 SQLite 3.55.0 WAL 對照）**：[SQLite isolation](https://www.sqlite.org/isolation.html)、[transaction](https://www.sqlite.org/lang_transaction.html)說明 read transaction 保存舊 snapshot、`BEGIN DEFERRED`直到首次存取才真正開始讀取。兩個真本機連線：reader 先讀0建立 snapshot，writer 寫1並提交，reader 在同 transaction 後一次 SELECT仍讀0；嘗試升級寫入回 `SQLITE_BUSY_SNAPSHOT`，結束舊 transaction 後新 read 得1。單獨 BEGIN DEFERRED 而沒有先讀，writer 再寫2後第一次 read 則得2。按真讀 transaction 生命週期與 writer commit 建立邏輯 call/return，`snapshot→writer→fresh`存在合法見證；若故意將第二次 SELECT標成 commit 後新發起的獨立「最新狀態」讀取，判定反而無解。同一證據要按產品實際公開契約選對邊界：要求最新狀態讀回時不可悄悄用舊 snapshot；若正式介面承諾同一 snapshot 的一致閱讀，不能把合法舊值當 bug。此為真兩連線重疊交易按明確 driver 事件順序、拒絕的升級操作另記，非 SQLite 所有並行操作、實際多程序、硬體同步或斷電驗收；兩次重現結果相同。
+
+### 結構化 fuzz＋覆蓋回饋仍要有真正語意 oracle
+
+對檔案／資料設定、生成內容、輸入解析器，純隨機 bytes 可找外層解析錯誤，從合法範例變異較有機會觸及內部規則；可辨識 grammar／schema 的生成或變異能保留結構，專注非法值、跨欄位條件及合法組合的語意差異。應分配格式破壞與結構保持兩種測試域，不以一種全面取代另一種。coverage-guided fuzz 以新的執行特徵回饋 corpus（後續再變異的種子集合），並不等於生成器有全域搜尋保證，也不等於 oracle 可辨識所有重要結果。保留各次檢查的語意反例，包括沒有增加覆蓋的案例，不只把 edge/line 覆蓋或無 crash 當通過。受信任的合成/隔離輸入、大小／時間限制、可清理工作狀態亦是前提，不任意對外部產品或不可信程式進行 fuzz。
+
+LLVM [LibFuzzer 官方](https://llvm.org/docs/LibFuzzer.html)、[結構化 fuzz test Domain](https://github.com/google/fuzztest/blob/main/doc/domains-reference.md)展示執行回饋及 typed input domain。2027-01-03 實讀 LLVM [llvmorg-20.1.8，Apache-2.0 WITH LLVM exception](https://github.com/llvm/llvm-project/blob/llvmorg-20.1.8/LICENSE.TXT) [FuzzerLoop.cpp L508–555](https://github.com/llvm/llvm-project/blob/llvmorg-20.1.8/compiler-rt/lib/fuzzer/FuzzerLoop.cpp#L508-L555)執行目標後收集 features、標記是否新／較小代表，符合條件加入 corpus；[L723–773](https://github.com/llvm/llvm-project/blob/llvmorg-20.1.8/compiler-rt/lib/fuzzer/FuzzerLoop.cpp#L723-L773)從 corpus 選擇、變異與重新執行。[FuzzerCorpus.h L303–334](https://github.com/llvm/llvm-project/blob/llvmorg-20.1.8/compiler-rt/lib/fuzzer/FuzzerCorpus.h#L303-L334)的選擇策略不等於簡單隨機遍歷取樣；正式 native 工具的 sanitizer、coverage 特徵、cmp guidance 及 mutators 都可影響成果。本機沒有已裝 Clang/libFuzzer，本輪不安裝、不執行外部工具或程式碼。
+
+[隔離合成 validator](../../experiments/model-based-command-traces/structured-fuzz-feedback.py)（`python experiments/model-based-command-traces/structured-fuzz-feedback.py`、[結果](../../experiments/model-based-command-traces/structured-fuzz-feedback-results.json)）：原創小型教育練習 JSON 設定（v1/v2、practice/quiz、quota、shuffle、entries），故意留下兩種語意錯誤：v2 shuffle 下接受重複ID、v2 quiz 忽略 quota 總分限制。用**獨立 set／sum oracle**判 checks，CPython3.12.16 `sys.settrace` 只記 target 相鄰行事件 arcs，與 native edge/feature coverage 不等同。每策略6固定 seeds×600次（含合法初始範例），兩次同輸出；另每個輸入重新檢查移除故意缺陷的正確版，與 oracle 全部一致。這不是外部程式安全 fuzz、正式產品問題率或通用生成器比較。
+
+| 方法 | 3,600次中成功解析 | 每seed target line arc 範圍 | 6個seed中發現 quota／重複ID的次數 | 無新增arc的語意失敗次數 |
+|---|---:|---:|---:|---:|
+| 無結構隨機 ASCII | 14（含12個初始seed） | 19～20 | 0／0 | 0 |
+| 固定seed byte變異 | 1,176 | 24～26 | 0／0 | 0 |
+| byte變異＋新arc加入corpus | 970 | 23～24 | 0／0 | 0 |
+| 結構變異固定seed | 3,600 | 28 | 3／0 | 4 |
+| 結構變異＋新arc加入corpus | 3,600 | 28 | 5／0 | 7 |
+| 事後補合法v2 shuffle高風險seed＋結構回饋 | 3,600 | 29 | 6／6 | 100 |
+
+關鍵負向發現：此簡單 line-arc feedback 的 byte 變異甚至未優於固定seed，結構變異起初所有seed皆未觸發較深的 duplicate 缺陷；只有在確認 domain 缺口後補一組**本身合法**的高風險條件，6/6試次找到兩類錯誤（quota 34次、重複ID72次），其中100次沒有新arc。後者為事後有目的補充，不是盲 holdout 模型表現；第一見證及保持相同 oracle 原因的簡易縮減記於結果，不宣稱全域最短。所有 target 沒有重新拋出意外 crash，缺少語意 oracle 就會完全漏掉上述錯誤。兩實作都依賴同一 JSON parser，故這輪也不宣稱檢查 duplicate raw key、任意 schema 安全或 parser 正確性（見[格式契約](../data-reliability/schema-evolution-and-migration.md)）。
+
+實務建議：固定有代表性的合法及非法 corpus、用覆蓋和業務分支找明顯未涉入的語意域，在高風險組合補合法種子、固定真反例和已知裁決；每個輸入按獨立結果或性質驗證，不能靠 coverage 成長當正確性報告。對正式規格與交易優先[明確權威結果](../data-reliability/atomic-command-persistence.md)，對組合覆蓋及狀態序列採合適模型；小型針對性定點反例可能比盲跑一百萬更省成本。

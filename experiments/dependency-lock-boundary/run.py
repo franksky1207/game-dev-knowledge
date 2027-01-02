@@ -43,6 +43,10 @@ with tempfile.TemporaryDirectory() as folder:
     omitted=names()
     assert linux==["local-common","local-linux","local-parent"] and mac==["local-common","local-mac","local-parent"]
     assert omitted==["local-common","local-parent"]
+    # Exact read-only resolution of metadata only, not importing/running any package.
+    phantom=subprocess.run(["node","-e","console.log(require.resolve('local-common/package.json'))"],cwd=p,
+                           capture_output=True,text=True,check=True)
+    assert Path(phantom.stdout.strip()).is_file() and "local-common" not in manifest["dependencies"]
     assert (p/"package-lock.json").read_bytes()==lock_bytes
     # Same package name/version, changed artifact bytes; separate cold cache to remove warm old artifact.
     original_common=(p/"common.tgz").read_bytes()
@@ -63,6 +67,6 @@ with tempfile.TemporaryDirectory() as folder:
     result={"npm":subprocess.check_output(["npm","--version"],text=True).strip(),"locked_packages":locked,
             "all_locked_tarballs_have_integrity":True,"simulated_linux_installed":linux,
             "simulated_darwin_installed":mac,"simulated_linux_omit_optional":omitted,
-            "same_lock_bytes":True,"same_version_mutated_tarball_rejected_cold_cache":True,"warm_integrity_cache_reused_original":True,"stale_manifest_rejected":True,"existing_tree_retained_on_failed_ci":names()==omitted}
+            "same_lock_bytes":True,"root_resolves_undeclared_transitive_metadata":True,"same_version_mutated_tarball_rejected_cold_cache":True,"warm_integrity_cache_reused_original":True,"stale_manifest_rejected":True,"existing_tree_retained_on_failed_ci":names()==omitted}
 out=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).with_name("results.json")
 out.write_text(json.dumps(result,indent=2)+"\n"); print(json.dumps(result,indent=2))

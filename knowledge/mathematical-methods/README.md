@@ -10,6 +10,7 @@
 - [穩健幾何判定與精確構造](robust-geometric-construction.md)：近退化、誤差、精確構造與幾何圖稿。
 - [量、單位與語意型別](quantity-semantics.md)
 - [因果介入及政策效益](causal-policy-evaluation.md)
+- [線性數值條件與有效秩](numerical-conditioning.md)：精確與浮點輸入、殘差、最小平方法。
 - [保形內插與外插](shape-preserving-interpolation.md)
 - 應用：[遊戲系統與數學](../game-systems/README.md)、[教育評量](../education-learning/README.md)、[資料視覺化](../data-visualization/README.md)。
 

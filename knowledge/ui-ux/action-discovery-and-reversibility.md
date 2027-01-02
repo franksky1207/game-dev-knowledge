@@ -101,3 +101,5 @@
 此為單一記憶體演示，查詢用簡單文字 includes，不測檢索排名；故障與外部改動為人工注入，不是多頁或多人真實同步，undo 比對座標快照也不代表已建成通用 transaction 或資料合併。未做實際 IME、真人首次探索及快捷鍵學習時間。介面是否應加入命令搜尋，必須看真正功能規模、熟練者頻率與操作價值，不能只因研究了 VS Code 就強制所有遊戲有命令面板。
 
 關聯：[首次體驗、可發現性](first-time-experience.md)｜[自適應多面板](adaptive-pane-architecture.md)｜[焦點連續性](interaction-continuity.md)。
+
+對共享來源、實例及批次創作的非破壞性變更，見[批次套用及繼承影響](../document-publishing/interactive-document-state.md#非破壞性創作批次套用與繼承影響)。

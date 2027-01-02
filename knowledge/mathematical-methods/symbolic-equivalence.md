@@ -74,4 +74,46 @@ Lean是依賴類型理論的證明助手。相較CAS求值及化簡，若要驗�
 
 ## 來源／證據限制
 
-2027-01-02查閱。SymPy 1.14.0使用本機既有安裝（BSD授權 metadata），讀本地對應源碼、參考[官方版本原始碼](https://github.com/sympy/sympy/tree/sympy-1.14.0)；外部授權依其正式發布套件及依賴，未下載安裝。Lean 固定來源b0a109a97213947ddbff1a49fe18e8f1b3e1a0f2，[Apache-2.0](https://github.com/leanprover/lean4/blob/b0a109a97213947ddbff1a49fe18e8f1b3e1a0f2/LICENSE)，官方Theorem Proving in Lean 4讀到4.33.0說明文字，不將固定HEAD當成同發布版本。本輪只閱讀source、未安裝或執行Lean、未驗證形式化定理。自建實驗有小型定義域、文法及多項式限制；不涵蓋任意變數多項式、複數分支、超越函數、一般證明及正式不可信輸入隔離。
+2027-01-02查閱。SymPy 1.14.0使用本機既有安裝（BSD授權 metadata），讀本地對應源碼、參考[官方版本原始碼](https://github.com/sympy/sympy/tree/sympy-1.14.0)；外部授權依其正式發布套件及依賴，未下載安裝。Lean 固定來源b0a109a97213947ddbff1a49fe18e8f1b3e1a0f2，[Apache-2.0](https://github.com/leanprover/lean4/blob/b0a109a97213947ddbff1a49fe18e8f1b3e1a0f2/LICENSE)，官方Theorem Proving in Lean 4讀到4.33.0說明文字，不將固定HEAD當成同發布版本。本輪只閱讀source、未安裝或執行Lean、未驗證形式化定理。2027-01-02的自建實驗有小型定義域、文法及多項式限制；後續補有特定一元根隔離、複數分支案例（見下文），仍不涵蓋任意變數多項式、通用超越式等價決策、一般證明及正式不可信輸入隔離。
+
+## 根的存在、隔離及重數：單一找根器不是所有根的證明
+
+數學圖形交點、切線、代數題、自製數值模型中，需先分清「找到一個近似根」、「已知區間存在根」、「已列出所有相異根與重數」。符號變換後要保留原定義域；圖形顯示及根的數學合法性不應由畫面像素/固定取樣密度決定。
+
+連續函數在端點異號時有至少一根，可用括區法（如Brent）精煉；同號不表示無根：偶重根相切而不變號，極近兩根也可能同處兩個網格點間。變號不保證唯一；不連續函數甚至可因斷點而假變號。普通Newton、固定掃描及浮點多項式根分解等都不是完整性證明。
+
+對非零、精確有理數一元多項式，先由 gcd(f,f′) 或平方自由分解分離重數，再用適當實根計數/隔離策略。Sturm序列 f₀為平方自由部分、f₁=f₀′、後續負Euclidean餘式；若 a,b非根，忽略序列值中0後的符號變換數 V(a)−V(b) 是 (a,b) 相異實根數。端點可能為根時需另行明確納入，不用開區間公式直接代替閉區間。每個隔離區間應驗恰一根、互相分離且計數涵蓋所需範圍，重數另核驗。多項式為零恒等時有無限根，不走有限根表流程。上述不直接推廣至任意超越式/含參數式、浮點量測係數或複數幾何。
+
+[隔離實驗](../../experiments/polynomial-root-isolation/README.md)：SymPy1.14.0真正使用 Poly.intervals（VAS實根隔離）、count_roots；自己用 Fraction 實作多項式Euclidean除法、平方自由部分及Sturm符號差，獨立核對8組原始有理多項式相異根數、分離區間及有理根重數。範圍[0,2]，另以0、.1、…、2的**精確**採樣值形成數值括區並實際執行 SciPy brentq：
+
+- a=1.037，(x−a)² 有一個二重根但網格沒有0值或變號，(x−a)²−10^-12 在a±10^-6有兩根也完全漏掉。這是掃描完整性問題，與浮點誤差無關。
+- (x−a)²−10^-18、單一切根、(x−a)²+10^-18 分別2、1、0個原作者相異實根；展開係數轉binary64後三者**確切係數完全相同**，此例的精確binary多項式無實根。NumPy roots亦回傳同複根對，若把小虛部一律裁0，反而可能造假實根；高精確處理輸入也無法復原已遺失的原式。
+- (x−1)^6 的展開係數本身都是小整數，binary輸入並未改變實根一個、重數6；此實際 NumPy根算法卻輸出6個非零虛部的近似值（虛部約.00169～.00340），不能直接依虛部為零作相異實根計數。不是泛化為算法缺陷，而是重根擾動敏感。
+- 奇數三重根在掃描中確有異號括區，真Brent於預設100步未達收斂（回傳接近1.037的候選，但仍需看狀態），明確提高至400步上限後在106步收斂；正常sqrt(2)例6步。閉區間[0,2]端點0、2及中點二重根的控制例獨立確認API含兩端、相異3根。
+
+實際應用若作者給出精確多項式/幾何條件，應保留有理數或適當的代數結構，不將圖形或浮點展開反過來定義題目；先計數/隔離及域合法性，再近似顯示或進行已驗證的數值運算。當係數本為量測/近似，可依實際誤差及條件分析標示根的可能區間或未定，而非假裝原式精確。參考[穩健幾何建構](robust-geometric-construction.md)的原輸入/浮點判定、[數學圖像互動](../education-learning/math-visual-interaction.md)的定義域和斷點。
+
+來源及範圍：[Akritas & Strzebonski 2005 實根隔離原論文](https://doi.org/10.15388/NA.2005.10.4.15110)、[SymPy1.14.0原始碼](https://github.com/sympy/sympy/blob/sympy-1.14.0/sympy/polys/rootisolation.py)（BSD3），本機實讀 `dup_sturm` 先作平方自由部分、`dup_count_real_roots` 以符號變換數且補左端根；`dup_isolate_real_roots` 清有理分母到ZZ、作平方自由因素分解及VAS有理區間隔離，並保存重數。獨立Fraction Sturm只是核對，不宣稱實作VAS。[SciPy brentq及括區條件](https://docs.scipy.org/doc/scipy-1.17.0/tutorial/optimize.html)，[SymPy官方根查找指南](https://docs.sympy.org/latest/guides/solving/find-roots-polynomial.html)也提醒近似根可能帶不實虛部。無大型求根/真人題庫或正式產品測試。
+
+## 實數域、複數主值及反函數分支不可默默互換
+
+根號、分數次方、對數與反三角函數會把「哪一個值、哪一種分支、什麼定義域」帶進數學語意。實數教材中的平方根是非負主根，負數奇次根在實數有唯一實根；複數 n 次根要區分全部 n 個根和特定主值。複數主對數以指定幅角分支（通常 −π<arg≤π 的主值慣例；解析分支及切割邊界另需說明），複數次方可用 exp(a Log z) 指定主值，並不沿用所有正實數代數恆等式。不要把 CAS 的預設實作反過來當作題目的數學定義。
+
+| 運算關係 | 常見足夠條件或反例 |
+|---|---|
+| √(x²)=x | x≥0 時成立；x實數一般為|x|；複數另依主值分支 |
+| √z√w=√(zw) | z,w非負實數時成立；z=w=−1 複數主值左−1、右1 |
+| Log z+Log w=Log(zw) | z,w正實數時成立；複數z=w=−1 主值左2πi、右0。對數分支可能有2πi差 |
+| Log(exp z)=z | z實數時成立，複數z=2πi 時左0、右2πi |
+| arcsin(sin x)=x、arccos(cos x)=x、arctan(tan x)=x | 實數各自反函數選定區間內成立（[-π/2,π/2]、[0,π]、(−π/2,π/2)）；區間外需依週期及對稱；反方向的輸入域亦另定 |
+
+上述為常見充分條件及明確反例，不主張列出恆等式成立的所有可能複數域。尤其把 log 的乘法條件、平方根的實數主值、複數主次方合併時，不應靠一般化簡消掉先備條件。對求方程全部解，使用所需域與解集，而不是只取 principal inverse 當全部解。
+
+[隔離實際實驗](../../experiments/math-branch-semantics/README.md)：
+- SymPy1.14.0 真 `powdenest`、`powsimp`、`expand_log`、`logcombine(force=True)` 在一般符號下強制轉換，代入負數所列4組精確反例不等價；工具的 force 是強制/假設性操作，不是已證一般等價。refine √(z²) 在實數、正數、負數假設下分別 |z|、z、−z。
+- SymPy對(-8)^(1/3) 複數主值精確為1+√3 i、`real_root(-8,3)`為−2，兩者三次方均−8，但平方分別−2+2√3 i與4；不可把實數題的奇次根權威導成另一分支。實做 arcsin(sin(3π/4))=π/4、arccos(cos(5π/4))=3π/4、arctan(tan(3π/4))=−π/4。
+- mpmath1.3.0 80位設定對z±=−1±iε（ε=10^-4、^-12、^-30、^-50），輸入距離2ε趨0，複數主log差的大小趨2π、principal sqrt差趨2；log虛部差與獨立解析式2(π−atan ε)吻合。切割附近不可假設小的輸入差必有小輸出差。Python3.12 `cmath.log(complex(-1.0,+0.0))` 與 `...(-0.0)` 實際為+πi與−πi，官方以 signed zero 區分切割兩側；不同工具的「正好在切割上」如何選邊要明確，不盲目抹除浮點符號零。
+
+導入：正式題目/數學模型保存實數或複數、允許的分支/正域、是否需要所有根、函數定義及逆函數限制；只在假設足夠時套用等式。高風險自動評分另保留反例及不可判定入口；數值測試選在分支內及分支/切割邊緣，不能以強制化簡輸出或近似值當全部證據。不提供通用超越式等價決策程序。
+
+來源：[NIST DLMF §4.2](https://dlmf.nist.gov/4.2)、[§4.23](https://dlmf.nist.gov/4.23)複數主值／逆三角分支；[SymPy1.14.0公式化簡官方文件](https://docs.sympy.org/latest/tutorial/simplification.html)及本機同版 [powsimp.py](https://github.com/sympy/sympy/blob/sympy-1.14.0/sympy/simplify/powsimp.py)、[simplify.py](https://github.com/sympy/sympy/blob/sympy-1.14.0/sympy/simplify/simplify.py)實讀（BSD3）：powdenest force 使用posify後再替回符號，powsimp據條件或force合併，logcombine依正域及force設定；並非無條件定理引擎。[mpmath1.3.0 官方 powers/logs](https://mpmath.org/doc/current/functions/powers.html)，[Python3.12 cmath branch cuts](https://docs.python.org/3.12/library/cmath.html)。真工具執行原創小例，不涉正式題庫或產品。

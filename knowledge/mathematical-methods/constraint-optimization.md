@@ -43,3 +43,5 @@
 - [Waterloo Rafael Oliveira 2024 線性規劃與對偶性課程](https://cs.uwaterloo.ca/~r5olivei/courses/2024-spring-cs466/lecture-notes/lecture11/)（Farkas alternatives）；本例乘數直接代數轉換與自建驗證。
 - [SciPy 1.17.0 原始碼](https://github.com/scipy/scipy/tree/v1.17.0/scipy/optimize)（BSD-3-Clause）、本機同版 `_linprog_highs.py` 實讀 primal feasibility tolerance 說明，預設 1e-7。已執行實際本機 bundled HiGHS1.8.0（MIT），[HiGHS 官方 feasibility/optimality 說明](https://ergo-code.github.io/HiGHS/stable/guide/kkt/)確認一般數值求解的容差設計；線上 stable 版本不冒充本機版。未測其他求解器或大型模型。
 - [SCIP 10.0.1 exact mode 官方契約](https://scipopt.org/doc-10.0.1/html/EXACT.php)及[VIPR 作者專案](https://github.com/scipopt/vipr)展示獨立精確 MILP 證書方向；官方說明某些含切割的輸出需要補完成才可驗證。本輪未安裝執行 SCIP/VIPR，不聲稱本小驗證器支援通用整數證書。
+
+連續線性方程與擬合的輸入敏感度、有效秩及殘差：見[線性數值條件](numerical-conditioning.md)。
